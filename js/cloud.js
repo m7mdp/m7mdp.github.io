@@ -13,7 +13,7 @@
   C.secretKey = secretKey;
 
   var sb = null, USER = null, PROF = null, GATE = null, OFFLINE_MODE = false;
-  var SYNC = { pf: null, st: null, rp: {}, ver: { pf: 0, rp: {} }, known: {}, busy: false, again: false, retry: 0, timer: 0, gen: 0, themeJ: "" };
+  var SYNC = { pf: null, st: null, rp: {}, ver: { pf: 0, rp: {} }, hasPf: false, known: {}, busy: false, again: false, retry: 0, timer: 0, gen: 0, themeJ: "" };
   var qs = function (s) { return document.querySelector(s); };
   var E = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var uuid = function () { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }); };
@@ -87,7 +87,7 @@
   function buildState(sv) {
     var S2 = Object.assign({ meta: {}, ev: {} }, (sv.pf && sv.pf.data) || {}); S2.ev = {};
     S2.meta = Object.assign({ year: "1448هـ", term: "الأول", dt: "", students: "", lic: "", licExp: "", courses: "", logo: null }, S2.meta || {});
-    SYNC.ver = { pf: sv.pf ? sv.pf.version : 0, rp: {} }; SYNC.rp = {};
+    SYNC.ver = { pf: sv.pf ? sv.pf.version : 0, rp: {} }; SYNC.hasPf = !!sv.pf; SYNC.rp = {};.rp = {};
     sv.rp.slice().sort(function (a, b) { return a.pos - b.pos; }).forEach(function (r) {
       var en = Object.assign({}, r.data, { _id: r.id }); (S2.ev[r.ev_key] = S2.ev[r.ev_key] || []).push(en); SYNC.ver.rp[r.id] = r.version;
     });
@@ -157,9 +157,9 @@
       // 1) البيانات الأساسية
       var rest = Object.assign({}, S); delete rest.ev; var pj = ser(rest), ph = hash(pj);
       if (ph !== SYNC.pf) {
-        var u = await sb.from("portfolios").update({ data: JSON.parse(pj) }).eq("owner_id", USER.id).eq("version", SYNC.ver.pf).select("version");
-        if (u.error) throw u.error;
-        if (!u.data.length) conflicts.push({ t: "pf" }); else { SYNC.ver.pf = u.data[0].version; SYNC.pf = ph; }
+        var u = !SYNC.hasPf ? await sb.from("portfolios").insert({ owner_id: USER.id, data: JSON.parse(pj) }).select("version") : await sb.from("portfolios").update({ data: JSON.parse(pj) }).eq("owner_id", USER.id).eq("version", SYNC.ver.pf).select("version");
+        if (u.error) { if (!SYNC.hasPf && (u.error.code === "23505" || /duplicate key/i.test(u.error.message || ""))) conflicts.push({ t: "pf" }); else throw u.error; }
+        if (!u.data || !u.data.length) conflicts.push({ t: "pf" }); else { SYNC.hasPf = true; SYNC.ver.pf = u.data[0].version; SYNC.pf = ph; }
       }
       // 2) التصميم
       var tj = SYNC.themeJ || themeJson(), th = hash(tj);
