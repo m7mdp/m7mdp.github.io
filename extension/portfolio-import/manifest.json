@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "مستورد ملف الإنجاز",
+  "version": "0.1.0",
+  "description": "استيراد ملفات تحاضير وتقارير يختارها المستخدم إلى ملف الإنجاز بعد المعاينة والموافقة.",
+  "action": { "default_title": "استيراد إلى ملف الإنجاز", "default_popup": "popup.html" },
+  "permissions": ["scripting"],
+  "optional_host_permissions": ["https://m7mdp.github.io/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
+
