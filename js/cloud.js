@@ -87,7 +87,7 @@
   function buildState(sv) {
     var S2 = Object.assign({ meta: {}, ev: {} }, (sv.pf && sv.pf.data) || {}); S2.ev = {};
     S2.meta = Object.assign({ year: "1448هـ", term: "الأول", dt: "", students: "", lic: "", licExp: "", courses: "", logo: null }, S2.meta || {});
-    SYNC.ver = { pf: sv.pf ? sv.pf.version : 0, rp: {} }; SYNC.hasPf = !!sv.pf; SYNC.rp = {};.rp = {};
+    SYNC.ver = { pf: sv.pf ? sv.pf.version : 0, rp: {} }; SYNC.hasPf = !!sv.pf; SYNC.rp = {};
     sv.rp.slice().sort(function (a, b) { return a.pos - b.pos; }).forEach(function (r) {
       var en = Object.assign({}, r.data, { _id: r.id }); (S2.ev[r.ev_key] = S2.ev[r.ev_key] || []).push(en); SYNC.ver.rp[r.id] = r.version;
     });
