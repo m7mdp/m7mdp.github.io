@@ -67,9 +67,11 @@ $("import").addEventListener("click", async () => {
   $("import").disabled = false;
 });
 
-function importIntoPortfolio(payload) {
+async function importIntoPortfolio(payload) {
   const msg = (ok, message) => ({ ok, message });
   if (!window.CLOUD || !window.CLOUD.sb || !window.S) return msg(false, "افتح ملف الإنجاز وسجّل الدخول إلى حسابك أولاً، ثم أعد المحاولة.");
+  const currentUser = await window.CLOUD.sb.auth.getUser();
+  if (!currentUser || !currentUser.data || !currentUser.data.user) return msg(false, "انتهت جلسة موقع ملف الإنجاز أو لم تُسجّل الدخول بعد.");
   const meta = window.S.meta || (window.S.meta = {});
   const seen = Array.isArray(meta.extension_import_fingerprints) ? meta.extension_import_fingerprints : [];
   if (seen.includes(payload.fingerprint)) return msg(false, "لم يُستورد الملف لأنه مطابق لملف استوردته سابقًا.");
@@ -80,7 +82,8 @@ function importIntoPortfolio(payload) {
   meta.extension_imports = records;
   meta.extension_import_fingerprints = [...seen, payload.fingerprint].slice(-500);
   if (typeof window.touch === "function") window.touch();
-  if (typeof window.save === "function") window.save();
+  if (typeof window.save !== "function") return msg(false, "تعذر الوصول إلى وظيفة الحفظ في الموقع؛ لم يكتمل الاستيراد.");
+  try { await window.save(); } catch (error) { return msg(false, "تعذر حفظ المسودة في حسابك. لم تُؤكَّد عملية الاستيراد."); }
   return msg(true, "حُفظت مسودة الاستيراد في حسابك عبر جلسة الموقع. لم تُرسل أي كلمة مرور أو جلسة إلى الإضافة.");
 }
 
