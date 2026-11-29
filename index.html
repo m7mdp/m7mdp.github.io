@@ -216,9 +216,6 @@ button.x{min-width:44px;min-height:44px;padding:0;margin:0;color:#b3392f;border-
 .sheet .hd .lgx{width:auto;max-width:42mm;object-fit:contain;opacity:var(--lgx-op,1)}
 .lgc .sheet .hd .lg1{filter:none!important}
 /* design credit: always visible */
-.sheet .ft .crd{display:block!important;visibility:visible!important;text-align:center;font-family:var(--rf-ft,var(--rf-h));font-size:var(--r-cr,7.5pt);line-height:1.5;padding:1mm 0 .6mm;color:var(--crd-l,#3a4a4a);letter-spacing:.2px;opacity:1!important}
-.sheet.t3 .ft .crd,.sheet.t10 .ft .crd{color:var(--crd-d,#ffffffde)}
-.sheet .ft .crd b{font-weight:700}
 
 /* ===== template 4: double frame ===== */
 .sheet.t4{padding:8mm 8mm 34mm}
@@ -263,7 +260,6 @@ button.x{min-width:44px;min-height:44px;padding:0;margin:0;color:#b3392f;border-
 .sheet.t8 .sec{border-radius:0 var(--rad) 0 var(--rad)}
 .sheet.t8 .bt{height:11mm;margin-top:2mm;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 30C20 0 36 40 54 22S86 6 100 26V100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 30C20 0 36 40 54 22S86 6 100 26V100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 /* ===== template 9: cards ===== */
-.sheet.t9{background:color-mix(in srgb,var(--g1) 8%,var(--sbg))}
 .sheet.t9 .hd{width:calc(100% - 8mm);margin:4mm auto 0;border-radius:12px;border-bottom:0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .sheet.t9 .rib{border-radius:10px;border-bottom:0;margin:4mm auto;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .sheet.t9 .bx,.sheet.t9 .f,.sheet.t9 .ct{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07)}
@@ -325,6 +321,156 @@ button.x{min-width:44px;min-height:44px;padding:0;margin:0;color:#b3392f;border-
 .crw{background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:8px;display:flex;justify-content:center;padding:6px}
 .crw canvas{max-width:100%;max-height:52vh;height:auto}
 .bd.rdy{background:#e3f1fb;color:#1c5d8c}.bd.noev{background:#fdecec;color:#a33}
+
+/* ===== v17: white pages, unified footer/credit, 24 designs ===== */
+.sheet{background:#fff!important}
+/* shared footer zone: the credit always sits in the same place (centre of the bottom band) */
+.sheet .btw{position:relative;height:9mm;margin-top:6px}
+.sheet .btw .bt{position:absolute;inset:0;height:auto!important;margin:0!important;-webkit-mask:none;mask:none}
+.sheet.b-line .btw .bt{bottom:auto;height:var(--blh,1.2mm)!important}
+.sheet.b-none .btw .bt,.nobar .sheet .btw .bt{display:none}
+.sheet .btw .crd{position:absolute;inset:0;display:flex!important;align-items:flex-end;justify-content:flex-end;padding:0 7mm 1.6mm;box-sizing:border-box;visibility:visible!important;opacity:1!important;z-index:3;font-family:var(--rf-ft,var(--rf-h));font-size:var(--r-cr,7.5pt);font-weight:500;letter-spacing:.2px;color:var(--crd-w);white-space:nowrap;pointer-events:none}
+.sheet.b-bar .btw .crd{color:var(--crd-b)}
+.sheet.b-dark .btw .crd{color:var(--crd-d)}
+.nobar .sheet.b-bar .btw .crd{color:var(--crd-w)}
+/* templates with frames: frames stop above the footer band so they never cross the credit */
+.sheet.t4::after{inset:4.5mm 4.5mm 11mm}.sheet.t4 .ft{right:8mm;left:8mm;bottom:0}
+.sheet.t7::after{inset:3.5mm 3.5mm 11mm}.sheet.t7 .ft{right:7mm;left:7mm;bottom:0}
+.sheet.t2 .btw .bt{--blh:3mm}.sheet.t3 .btw .bt{background:linear-gradient(var(--gdir,to right),var(--g1),var(--g2))}
+.sheet.b-dark .btw{margin-top:0}
+.sheet.t9 .ft{background:#fff;border-top:1px solid var(--cbd);margin:0;border-radius:0}
+.sheet.t9 .bx,.sheet.t9 .f,.sheet.t9 .ct{border-color:var(--cbd)}
+.sheet.t8 .btw .bt{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 30C20 0 36 40 54 22S86 6 100 26V100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 30C20 0 36 40 54 22S86 6 100 26V100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* light header templates: dark logo */
+.sheet.t11 .hd .lg1,.sheet.t13 .hd .lg1,.sheet.t16 .hd .lg1,.sheet.t17 .hd .lg1,.sheet.t18 .hd .lg1,.sheet.t19 .hd .lg1,.sheet.t21 .hd .lg1,.sheet.t23 .hd .lg1,.sheet.t24 .hd .lg1{filter:brightness(0) opacity(.85)}
+/* 11: top band, side title */
+.sheet.t11::after{content:"";position:absolute;top:0;left:0;right:0;height:5mm;background:linear-gradient(var(--gdir,to right),var(--g1),var(--g2));z-index:2}
+.sheet.t11 .hd{background:transparent;color:var(--tx);border-radius:0;border-bottom:1px solid var(--cbd);margin-top:5mm}
+.sheet.t11 .rib{width:auto;margin:5mm var(--rpad) 4mm;background:transparent;color:var(--hc);border:0;border-right:7px solid var(--g1);border-radius:0;text-align:right;padding:2px 12px}
+.sheet.t11 .sec{background:transparent;color:var(--g1);border-bottom:2px solid var(--cbd);border-radius:0}
+/* 12: split header block */
+.sheet.t12 .hd{background:linear-gradient(to left,var(--g1) 0 36%,#fff 36%);color:var(--tx);border-radius:0;border-bottom:3px solid var(--g1)}
+.sheet.t12 .hd td.r{color:#fff}.sheet.t12 .hd .lg1{filter:brightness(0) opacity(.85)}
+.sheet.t12 .rib{background:color-mix(in srgb,var(--g1) 9%,#fff);color:var(--hc);border:0;border-bottom:5px solid var(--g2);border-radius:0;width:82%;margin:5mm auto 4mm}
+.sheet.t12 .sec{background:transparent;color:var(--hc);border-bottom:3px solid var(--g2);border-radius:0}
+/* 13: thick page border */
+.sheet.t13::after{content:"";position:absolute;inset:0 0 11mm;border:6px solid var(--g1);border-bottom-width:0;pointer-events:none;z-index:2}
+.sheet.t13{padding:6px 6px 34mm}
+.sheet.t13 .hd{background:transparent;color:var(--tx);border-radius:0;border-bottom:2px solid var(--g1)}
+.sheet.t13 .rib{width:100%;margin:0 0 5mm;border-radius:0;background:var(--g1);border:0;box-sizing:border-box}
+.sheet.t13 .sec{border-radius:0}
+/* 14: curved header, pill title */
+.sheet.t14 .hd{border-radius:0 0 50% 50%/0 0 12mm 12mm;border-bottom:0;padding-bottom:5mm}
+.sheet.t14 .rib{background:#fff;color:var(--g1);border:2px solid var(--g1);border-radius:999px;width:auto;display:table;margin:-6mm auto 4mm;padding:3px 22px}
+.sheet.t14 .sec{border-radius:999px}
+/* 15: slanted edges */
+.sheet.t15 .hd{border-radius:0;border-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,0 78%);padding-bottom:5mm}
+.sheet.t15 .rib{clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);border-radius:0;border-bottom:0;width:70%;margin:3mm auto 4mm}
+.sheet.t15 .sec{clip-path:polygon(0 0,100% 0,98% 100%,0 100%);border-radius:0}
+.sheet.t15 .btw .bt{clip-path:polygon(0 22%,100% 0,100% 100%,0 100%)}
+/* 16: double rules */
+.sheet.t16 .hd{background:transparent;color:var(--tx);border-radius:0;border-top:3px solid var(--g1);border-bottom:4px double var(--g1)}
+.sheet.t16 .rib{background:transparent;color:var(--hc);border:0;border-top:4px double var(--g1);border-bottom:4px double var(--g1);border-radius:0;width:76%;margin:5mm auto 4mm}
+.sheet.t16 .sec{background:transparent;color:var(--hc);border-bottom:3px double var(--g1);border-radius:0}
+.sheet.t16 .btw .bt{border-top:3px double var(--g1);background:transparent!important;--blh:3mm}
+/* 17: light tinted header */
+.sheet.t17 .hd{background:color-mix(in srgb,var(--g1) 11%,#fff);color:var(--tx);border-radius:0 0 var(--rad) var(--rad);border-bottom:2px solid var(--g1)}
+.sheet.t17 .rib{background:color-mix(in srgb,var(--g2) 13%,#fff);color:var(--hc);border:0;border-right:5px solid var(--g1);border-radius:var(--rad);width:80%;margin:5mm auto 4mm}
+.sheet.t17 .sec{background:color-mix(in srgb,var(--g1) 10%,#fff);color:var(--hc)}
+.sheet.t17 .btw .bt{--blh:2mm}
+/* 18: dashed frame */
+.sheet.t18::after{content:"";position:absolute;inset:4.5mm 4.5mm 11mm;border:2px dashed var(--g1);border-radius:3mm;pointer-events:none;z-index:2}
+.sheet.t18{padding:8mm 8mm 34mm}.sheet.t18 .ft{right:8mm;left:8mm}
+.sheet.t18 .hd{background:transparent;color:var(--tx);border-radius:0;border-bottom:2px dashed var(--g1)}
+.sheet.t18 .rib{background:transparent;color:var(--hc);border:2px dashed var(--g1);border-radius:var(--rad);width:70%;margin:5mm auto 4mm}
+.sheet.t18 .sec{background:transparent;color:var(--hc);border:1px dashed var(--g1)}
+/* 19: floating white header over a colour band */
+.sheet.t19::after{content:"";position:absolute;top:0;left:0;right:0;height:24mm;background:linear-gradient(var(--gdir,135deg),var(--g1),var(--g2));z-index:0}
+.sheet.t19 .hd{position:relative;z-index:2;background:#fff;color:var(--tx);width:calc(100% - 14mm);margin:6mm auto 0;border-radius:12px;border-bottom:0;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.sheet.t19 .rib{margin:5mm auto 4mm;border-radius:var(--rad);border-bottom:0}
+/* 20: ornamented title */
+.sheet.t20 .rib{display:flex;align-items:center;gap:10px;background:transparent;color:var(--hc);border:0;width:86%;margin:5mm auto 4mm;border-radius:0}
+.sheet.t20 .rib::before,.sheet.t20 .rib::after{content:"";flex:1;height:2px;background:linear-gradient(to left,var(--ac),var(--g1))}
+.sheet.t20 .rib::after{background:linear-gradient(to right,var(--ac),var(--g1))}
+.sheet.t20 .hd{border-radius:0;border-bottom:3px solid var(--ac)}
+.sheet.t20 .sec{background:transparent;color:var(--hc);border-right:4px solid var(--ac);border-radius:0}
+/* 21: twin side rules */
+.sheet.t21::after{content:"";position:absolute;inset:0 0 11mm;pointer-events:none;z-index:2;background:linear-gradient(var(--g1),var(--g1)) right 3mm top 0/2.2mm 100% no-repeat,linear-gradient(var(--g2),var(--g2)) right 6.5mm top 0/.8mm 100% no-repeat,linear-gradient(var(--g1),var(--g1)) left 3mm top 0/2.2mm 100% no-repeat,linear-gradient(var(--g2),var(--g2)) left 6.5mm top 0/.8mm 100% no-repeat}
+.sheet.t21{padding:0 9mm 34mm}.sheet.t21 .ft{right:9mm;left:9mm}
+.sheet.t21 .hd{background:transparent;color:var(--tx);border-radius:0;border-bottom:1px solid var(--g1)}
+.sheet.t21 .rib{background:var(--g1);border-radius:0;border-bottom:3px solid var(--g2);width:64%;margin:5mm auto 4mm}
+.sheet.t21 .sec{background:transparent;color:var(--g1);border-bottom:1px solid var(--g1);border-radius:0}
+/* 22: raised */
+.sheet.t22 .hd{border-radius:0 0 var(--rad) var(--rad);border-bottom:0;box-shadow:0 4px 10px rgba(0,0,0,.22)}
+.sheet.t22 .rib{margin:6mm auto 4mm;border-radius:999px;border-bottom:0;box-shadow:0 3px 8px rgba(0,0,0,.2);width:66%}
+.sheet.t22 .sec{border-radius:var(--rad);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+/* 23: geometric corners */
+.sheet.t23::after{content:"";position:absolute;inset:0 0 11mm;pointer-events:none;z-index:2;background:linear-gradient(135deg,var(--g1) 0 13mm,transparent 13mm) top left/26mm 26mm no-repeat,linear-gradient(225deg,var(--g2) 0 9mm,transparent 9mm) top right/18mm 18mm no-repeat,linear-gradient(315deg,var(--g1) 0 9mm,transparent 9mm) bottom right/18mm 18mm no-repeat,linear-gradient(45deg,var(--g2) 0 6mm,transparent 6mm) bottom left/12mm 12mm no-repeat}
+.sheet.t23 .hd{background:transparent;color:var(--tx);border-radius:0;border-bottom:2px solid var(--g2);width:calc(100% - 20mm);margin:4mm auto 0}
+.sheet.t23 .rib{background:linear-gradient(var(--gdir,to right),var(--g1),var(--g2));border-radius:0 var(--rad) 0 var(--rad);border-bottom:0;width:66%;margin:5mm auto 4mm}
+.sheet.t23 .sec{border-radius:0 var(--rad) 0 var(--rad)}
+/* 24: academic classic */
+.sheet.t24 .hd{background:transparent;color:var(--g1);border-radius:0;border-top:1px solid var(--g1);border-bottom:1px solid var(--g1);box-shadow:0 3px 0 #fff,0 4px 0 var(--g2)}
+.sheet.t24 .rib{background:transparent;color:var(--g1);border:0;border-bottom:1px solid var(--g2);border-radius:0;width:auto;display:table;margin:7mm auto 5mm;padding:0 14mm 2px;letter-spacing:.4px}
+.sheet.t24 .sec{background:transparent;color:var(--g2);border-bottom:1px solid var(--g1);border-radius:0}
+.sheet.t24 .btw .bt{background:var(--g2)!important;--blh:.6mm}
+/* black & white output */
+.bw .sheet img,.bw .lgprev img{filter:grayscale(1)!important}
+.bw .sheet::before{filter:grayscale(1)}
+.outsw{display:flex;gap:10px;flex-wrap:wrap}
+.outsw label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--cbd);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.outsw label.on{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 8%,#fff)}
+.outsw input{width:auto}
+details.cust summary{cursor:pointer;padding:4px 0;list-style:revert}
+details.cust[open] summary{margin-bottom:8px}
+/* status box */
+.st17{border:1.5px solid var(--cbd);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.st17.s-inc{border-color:#e3a6a0;background:#fff8f7}.st17.s-rev{border-color:#f0c27a;background:#fffaf0}.st17.s-rdy{border-color:#8cc3e6;background:#f5fbff}.st17.s-ok{border-color:#8fd0a8;background:#f4fbf6}
+.st17h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.st17h small{color:#4a5560}
+.st17b{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.st17b button[disabled]{opacity:.45;cursor:not-allowed}
+.st17r{margin-top:6px;font-size:.85em}.st17r summary{cursor:pointer;color:var(--pr)}.st17r ul{margin:6px 0;padding-right:18px}
+/* visits + self-reflection */
+.vch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.vch button{font:inherit;font-size:13px;text-align:right;border:1px solid var(--cbd);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;line-height:1.5;max-width:100%}
+.vch button.on{background:color-mix(in srgb,var(--pr) 10%,#fff);border-color:var(--pr);color:var(--tx)}
+.vgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vgo button{font-size:12px;padding:3px 9px}
+.sheet .vlv{margin:2mm 0;padding:1.5mm 3mm;border:var(--bw) solid var(--bdr);border-radius:var(--rad);text-align:center;font-size:var(--r-txt)}
+.sheet .vlv b{color:var(--hc)}
+.sheet.norib .pg{padding-top:5mm}
+.sheet .rfnm{margin-top:4mm;text-align:left;padding-left:8mm;font-size:var(--r-n,var(--r-ft));font-family:var(--rf-n,var(--rf-h))}
+.sheet .fmr td,.sheet .fmr th{padding:2px 5px}
+.sheet .rfnm{display:none}.nonames .sheet .rfnm{display:block}
+/* courses */
+.crsr{border:1px solid var(--cbd);border-radius:12px;padding:10px;margin:10px 0;background:#fbfdfd}
+.crsh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.crscert{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.crscert img{max-height:110px;max-width:160px;border:1px solid var(--cbd);border-radius:8px;cursor:zoom-in}
+.crscert .chk{display:flex;align-items:center;gap:6px;width:100%}.crscert .chk input{width:auto}
+.crsl{margin:6px 0;padding-right:18px;line-height:1.9}
+.sheet .crst td,.sheet .crst th{font-size:calc(var(--r-tbl) * .92)}
+.sheet .crsg{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.sheet .crsg figure{margin:0;border:1px solid var(--cbd);border-radius:var(--rad);padding:2mm;break-inside:avoid}
+.sheet .crsg .cim{height:78mm;display:flex;align-items:center;justify-content:center}
+.sheet .crsg img{max-width:100%;max-height:100%;object-fit:contain}
+.sheet .crsg figcaption{text-align:center;font-size:var(--r-txt);color:var(--mu);margin-top:1mm}
+.sheet.certp{padding:0}.sheet.certp::before{display:none}
+.sheet.certp .pg{padding:8mm;height:calc(297mm - 9mm - 16mm);box-sizing:border-box}
+.sheet.certp .certi{height:100%}.sheet.certp .certi img{max-width:100%;max-height:100%;object-fit:contain}
+.sheet.certp .certft{position:absolute;bottom:0;left:0;right:0}
+/* smart import */
+.impbtns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.impbtns button{min-height:48px}
+.impnote{background:#f4f8fb;border:1px solid var(--cbd);border-radius:10px;padding:8px 10px;font-size:.88em;margin-top:8px}
+.impmsg{margin-top:8px;font-weight:600;color:var(--pr);min-height:1.2em}
+.impbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.impbar select{max-width:360px}
+.impg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.impc{position:relative;border:1.5px solid var(--cbd);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.impc.unk{border-color:#e6b86a}.impc.off{opacity:.5}
+.impc img{width:100%;height:150px;object-fit:cover;background:#eef2f2;cursor:zoom-in}
+.impb{padding:8px;display:flex;flex-direction:column;gap:6px}.impb select,.impb textarea{font-size:14px}
+.impsel{position:absolute;top:6px;right:6px;background:#fff;border-radius:6px;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.2)}.impsel input{width:18px;height:18px}
+.impwhy{color:#4a5560;font-size:12px}.impdup{color:#a33;font-size:12px;font-weight:600}
+.chk{display:flex;align-items:center;gap:6px}.chk input{width:auto}
+.gencard{margin-top:8px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -1254,7 +1400,399 @@ const _render16=render;render=function(){try{subsInit();sync12();seed16()}catch(
 const _admin16=admin;admin=function(id){let h=_admin16(id);if(id==="admin-vis"){const on=C("i12")!==false;h=h.replace('<div class="sg">',`<div class="sg">${sChk("البند 12: الأنشطة المدرسية","يظهر في آخر الملف، وإخفاؤه لا يحذف بياناته",on,"cfgSet('i12',this.checked);sync12()")}`)}
  if(id==="admin-lists")h=h.replace('<div class="ac2"><h3>الفئة المستهدفة</h3>',listEd("edu","الإدارات التعليمية","القائمة الرسمية لإدارات التعليم (16 إدارة)، ويمكنك تعديلها أو الإضافة إليها.")+'<div class="ac2"><h3>الفئة المستهدفة</h3>');return h};
 
+/* ===== v17: 24 complete designs (layout + palette), white background, color/BW output, unified credit ===== */
+const CREDIT17="تصميم الأستاذ محمد العصيمي";
+function c17h(h){h=String(h||"#000").replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h.slice(0,6),16)||0;return[n>>16&255,n>>8&255,n&255]}
+function c17x(r){return"#"+r.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("")}
+function c17m(a,b,t){const A=c17h(a),B=c17h(b);return c17x(A.map((v,i)=>v+(B[i]-v)*t))}
+/* id, name, description, layout, footer type (bar|line|dark|none), colors [start, end, accent] */
+const DESIGNS=[
+ [1,"المتدرج","ترويسة متدرجة بزاوية دائرية وعنوان بشريط متدرج",1,"bar",["#2a7fc1","#40b57d","#3fb57d"]],
+ [2,"المحدَّد","ترويسة بيضاء بإطار ملوّن وعنوان محدد",2,"line",["#1f4e79","#2e75b6","#f0a030"]],
+ [3,"الكحلي","ترويسة وتذييل داكنان بلمسة متدرجة",3,"dark",["#24395c","#3d5a80","#c9a227"]],
+ [4,"الإطار المزدوج","إطار مزدوج حول الصفحة وعنوان بخط مزدوج",4,"line",["#7b2d3b","#a8475a","#c9a227"]],
+ [5,"الشريط الجانبي","شريط عمودي على جانب الصفحة وعنوان على شكل لسان",5,"bar",["#0f766e","#14b8a6","#f59e0b"]],
+ [6,"البسيط","خطوط رفيعة وعنوان بخط سفلي ومساحات هادئة",6,"line",["#374151","#6b7280","#0ea5a4"]],
+ [7,"الزوايا الزخرفية","زوايا ملوّنة وترويسة وعناوين دائرية الأطراف",7,"bar",["#5b3c99","#8e6ad1","#e0a84a"]],
+ [8,"الموجة","ترويسة وتذييل بحافة موجية",8,"bar",["#0b7285","#4dabf7","#f76707"]],
+ [9,"البطاقات","محتوى في بطاقات بظلال خفيفة على خلفية بيضاء",9,"none",["#3f51b5","#7986cb","#ff9800"]],
+ [10,"الرسمي الداكن","ترويسة داكنة بخط ذهبي وعنوان بعرض الصفحة",10,"dark",["#2b2b2b","#4a4a4a","#b8912a"]],
+ [11,"الشريط العلوي","شريط رفيع أعلى الصفحة وعنوان جانبي بخط عريض",11,"bar",["#2f6b3a","#6a9f58","#d4a017"]],
+ [12,"الترويسة المقسومة","ترويسة بكتلة ملوّنة في جانبها وعنوان بخط سفلي سميك",12,"bar",["#1d4f91","#3b82c4","#f2b134"]],
+ [13,"الإطار السميك","إطار ملوّن عريض على حافة الصفحة وعنوان بعرضها",13,"bar",["#8b5e34","#c08a53","#6b8e4e"]],
+ [14,"المنحني","ترويسة بحافة سفلية منحنية وعنوان في كبسولة",14,"bar",["#8e3b62","#c0628b","#e9a23b"]],
+ [15,"الزاوية المائلة","ترويسة وعنوان بحواف مائلة",15,"bar",["#34495e","#5d7a94","#e67e22"]],
+ [16,"الخطوط المزدوجة","ترويسة بيضاء بين خطين وعنوان بين خطين مزدوجين",16,"line",["#6b705c","#a5a58d","#cb997e"]],
+ [17,"الترويسة الفاتحة","ترويسة بلون فاتح ونص داكن وعنوان مظلل",17,"line",["#2b7bb9","#5aa9e6","#f08c00"]],
+ [18,"الإطار المنقط","إطار متقطع حول الصفحة وعنوان بحدود متقطعة",18,"line",["#b5543c","#d9825b","#2f7d6d"]],
+ [19,"البطاقة العائمة","ترويسة بيضاء عائمة فوق شريط ملوّن",19,"bar",["#134e5e","#71b280","#f4b942"]],
+ [20,"العنوان المزخرف","ترويسة متدرجة وعنوان بزخارف جانبية",20,"bar",["#1e5631","#4c9a2a","#c9a227"]],
+ [21,"الشريطان الجانبيان","شريطان رفيعان على جانبي الصفحة وترويسة بيضاء",21,"line",["#455a64","#78909c","#26a69a"]],
+ [22,"المرتفع","ترويسة بظل وعنوان عائم بحواف دائرية",22,"bar",["#b45309","#e08a1e","#2b6cb0"]],
+ [23,"الهندسي","مثلثات هندسية في الزوايا وترويسة بيضاء",23,"line",["#4c51bf","#9f7aea","#ed8936"]],
+ [24,"الأكاديمي","ترويسة كلاسيكية بخطوط رفيعة وعنوان بخط عريض",24,"line",["#1f2d4d","#7a1f2b","#b08d57"]]];
+const DSN={};DESIGNS.forEach(d=>DSN[d[0]]={id:d[0],n:d[1],d:d[2],lay:d[3],b:d[4],c:d[5]});
+function mkPal(id){const d=DSN[id]||DSN[1],[a,b,ac]=d.c,dk=c17m(a,"#000",.28);
+ return{g1:a,g2:b,gdir:id===8||id===19?"135deg":"to right",hdbd:dk,hdt:"#ffffff",rib1:a,rib2:b,ribt:"#ffffff",ribbd:dk,bdr:c17m(a,"#ffffff",.45),cbd:c17m(a,"#ffffff",.75),lab:c17m(a,"#000",.08),hc:c17m(a,"#000",.12),
+  tx:"#1f2a30",mu:"#5b6670",pr:a,ac:ac,thR:c17m(a,"#ffffff",.9),th1:a,thc:"#ffffff",tbc:"#1f2a30",rowAlt:c17m(a,"#ffffff",.95),sbg:"#ffffff",bg:"#ffffff",bxbg:"#ffffff",cd:"#ffffff",
+  hdc:id===10?"#1c1c1c":c17m(a,"#000",.45),bt1:a,bt2:b,ftc:"#1f2a30",ftl:c17m(a,"#ffffff",.7)}}
+const COLK=Object.keys(mkPal(1));
+TPLS.length=0;DESIGNS.forEach(d=>TPLS.push([d[0],d[1],d[2]]));
+/* keep stored settings; force a white page; up to 24 designs */
+const _normTs16=normTs;
+normTs=function(x){const r=_normTs16(Object.assign({},x||{},{tpl:1}));const t=+((x||{}).tpl);r.tpl=DSN[t]?t:1;r.out=(x&&x.out)==="bw"?"bw":"color";r.cur.sbg="#ffffff";r.cur.bg="#ffffff";SV={cur:{...r.cur},tpl:r.tpl};return r};
+/* page = layout class + design class + footer type */
+function sheet(inner,title,sub){const d=DSN[TS.tpl]||DSN[1];return`<section class="sheet t${d.lay} d${d.id} b-${d.b}">${hd()}<div class="rib">${esc(title)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:""}<div class="pg">${inner}</div>${ft()}</section>`}
+/* one shared footer + credit component, used by every design */
+function ft(){return`<div class="ft"><table width="100%"><tr><td><span class="fn ftt">المعلم / ${FIX.t}</span></td><td><span class="fn ftp">مدير المدرسة / ${FIX.pr}</span></td></tr></table>${crdBox()}</div>`}
+function crdBox(){return`<div class="btw"><div class="bt"></div><div class="crd">${CREDIT17}</div></div>`}
+/* black & white output: grey palette with kept contrast */
+function greyTheme(t){const o={...t};const LINE=["bdr","cbd","ftl","hdbd","ribbd"],FILL=["thR","rowAlt","bxbg"];
+ COLK.forEach(k=>{const v=t[k];if(!/^#[0-9a-f]{6}$/i.test(v||""))return;const L=lum(v),g=Math.round(255*Math.pow(L,1/2.2));let c=c17x([g,g,g]);
+  if(LINE.indexOf(k)>=0&&g>150)c="#8c8c8c";if(FILL.indexOf(k)>=0)c=g<225?"#ededed":c;if(["g1","g2","rib1","rib2","bt1","bt2","th1","hdc","pr"].indexOf(k)>=0&&g>110)c=k==="g2"||k==="rib2"||k==="bt2"?"#555555":"#333333";
+  if(["hc","lab","tx","tbc","ftc"].indexOf(k)>=0&&g>90)c="#222222";o[k]=c});o.sbg="#ffffff";o.bg="#ffffff";["hcCty","hcEdu","hcSch","hcYr","hcT","hcP"].forEach(k=>{if(t[k])o[k]=""});o.lgClr=t.lgClr&&t.lgClr!=="orig"&&t.lgClr!=="cus"?t.lgClr:(t.lgClr==="cus"?"#ffffff":t.lgClr);return o}
+function isBW(){return TS.out==="bw"}
+const _applyTheme16=applyTheme;
+applyTheme=function(){TH.sbg="#ffffff";TH.bg="#ffffff";const keep=TH;if(isBW())TH=greyTheme(keep);try{_applyTheme16()}finally{TH=keep}
+ const eff=isBW()?greyTheme(TH):TH,dk=c=>lum(c)<.42,cr=(x,y)=>{const A=lum(x),B=lum(y);return(Math.max(A,B)+.05)/(Math.min(A,B)+.05)},on=(a,b)=>cr("#ffffff",a)>=cr("#1f2a30",a)?"#ffffff":"#1f2a30";
+ const st=document.getElementById("v17dyn")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"v17dyn"}));
+ st.textContent=":root{--crd-w:#4a5560;--crd-b:"+on(eff.bt1||eff.g1,eff.bt2||eff.g2)+";--crd-d:"+on(((DSN[TS.tpl]||{}).lay===10?eff.ac:eff.hdc)||eff.hdc)+"}";document.body.classList.toggle("bw",isBW())};
+/* Word export uses the same effective colors */
+const _exportDocx17=exportDocx;
+exportDocx=async function(){const keep=TH;if(isBW())TH=greyTheme(keep);try{return await _exportDocx17.apply(this,arguments)}finally{TH=keep}};
+const _wSheet16=wSheet;
+wSheet=function(sh){const m=sh.className.match(/\bd(\d+)\b/),d=m?DSN[+m[1]]:null;if(d){sh.classList.remove("t"+d.lay);sh.classList.add("t"+(({1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:1,12:1,13:1,14:7,15:1,16:4,17:2,18:4,19:2,20:1,21:6,22:7,23:6,24:4})[d.id]||1))}
+ let o=_wSheet16(sh);return o.replace("إعداد وتصميم الأستاذ محمد العصيمي",CREDIT17)};
+/* choose a design: layout + its own palette, keeping fonts, sizes, logos and watermark */
+function designApply(id){if(!DSN[id])return;const p=mkPal(id);TS.tpl=id;TS.cur={...TS.cur,...p};TH=TS.cur;TS.act="";applyTheme();tsTouch();
+ document.querySelectorAll(".tcard").forEach(c=>c.classList.toggle("act",+c.dataset.t===id));const pv=$("#pvs");if(pv)pv.innerHTML=G(SAMP());setTimeout(fitPv,0);rr0v()}
+setTpl=function(i){designApply(i)};
+function designReset(){if(!confirm("استعادة ألوان القالب «"+(DSN[TS.tpl]||DSN[1]).n+"» الأصلية؟ تُلغى تعديلات الألوان فقط."))return;designApply(TS.tpl)}
+function setOut(v){TS.out=v==="bw"?"bw":"color";applyTheme();tsTouch();rr0v()}
+const _persist17=persist;
+persist=async function(){return _persist17()};
+setM=function(o){if(isBW()&&Object.keys(o).some(k=>COLK.indexOf(k)>=0)){toast("الألوان غير قابلة للتعديل في وضع الأبيض والأسود");return}for(const k in o)TH[k]=o[k];TH.sbg="#ffffff";applyTheme();tsTouch();fitPv()};
+resetAll=function(){if(!confirm("استعادة التصميم الأصلي (القالب الأول وألوانه وخطوطه)؟ لن تتأثر بياناتك وتقاريرك."))return;TS.cur={...TD,...mkPal(1)};TH=TS.cur;TS.tpl=1;TS.out="color";TS.act="";applyTheme();tsSave();rr();toast("تمت استعادة التصميم الأصلي")};
+function palVars(id){let p=mkPal(id);if(isBW())p=greyTheme({...TH,...p});return COLK.map(k=>"--"+(VARN[k]||k)+":"+p[k]).join(";")}
+/* design gallery (no separate palette lists) */
+const _admin17=admin;
+admin=function(id){let h=_admin17(id);if(id!=="admin-tpl")return h;const cut=h.indexOf('<div class="cz">');if(cut<0)return h;
+ const box=(t,x,hint)=>`<div class="ac2"><h3>${t}</h3>${hint?`<p class="sm">${hint}</p>`:""}<div class="sg">${x}</div></div>`,cd=DSN[TS.tpl]||DSN[1],bw=isBW();
+ const body=`<div class="ac2"><h3>طريقة إخراج الملف</h3><div class="outsw"><label class="${bw?"":"on"}"><input type="radio" name="out" ${bw?"":"checked"} onchange="setOut('color')"> 🎨 ملوّن</label><label class="${bw?"on":""}"><input type="radio" name="out" ${bw?"checked":""} onchange="setOut('bw')"> ⚫⚪ أبيض وأسود</label></div><p class="sm">في وضع الأبيض والأسود تتحول ألوان التصميم والصور إلى درجات رمادية واضحة للطباعة مع المحافظة على الحدود والتباين. الخلفية بيضاء دائماً في جميع القوالب.</p></div>
+ <div class="ac2"><h3>القوالب (${DESIGNS.length} تصميماً)</h3><p class="sm">لكل قالب شكل ترويسة وتوزيع وألوان خاصة به ومتناسقة. اضغط على القالب لمعاينته واختياره.</p><div class="tpg tpg10">${DESIGNS.map(d=>`<div class="tcard${TS.tpl===d[0]?" act":""}" data-t="${d[0]}" onclick="setTpl(${d[0]})" role="button" tabindex="0" aria-label="قالب ${d[1]}"><div class="thb" style="${palVars(d[0])}">${withTpl(d[0],SAMP)}</div><b>${d[0]}. ${d[1]}</b><small>${d[2]}</small></div>`).join("")}</div></div>
+ <details class="ac2 cust"${bw?"":""}><summary><b>تخصيص ألوان القالب الحالي «${esc(cd.n)}»</b> <small class="sm">(اختياري — كل عنصر مستقل)</small></summary>${bw?`<p class="sm">التخصيص متاح في الوضع الملوّن فقط.</p>`:
+ box("الترويسة",`${sCol("لون بداية التدرج","g1")}${sCol("لون نهاية التدرج","g2")}${sSel("اتجاه التدرج","",TH.gdir,[["to right","من اليمين لليسار"],["to left","من اليسار لليمين"],["to bottom","من الأعلى للأسفل"],["to top","من الأسفل للأعلى"],["135deg","قطري ↘"],["45deg","قطري ↗"]],"setM({gdir:this.value})")}${sCol("نص الترويسة","hdt")}${sCol("خط أسفل الترويسة","hdbd")}${sCol("اللون الداكن","hdc","يُستخدم في القوالب الداكنة")}`)
+ +box("عنوان الصفحة والأقسام",`${sCol("بداية التدرج","rib1")}${sCol("نهاية التدرج","rib2")}${sCol("نص العنوان","ribt")}${sCol("الخط السفلي للعنوان","ribbd")}`)
+ +box("العناوين والنصوص",`${sCol("العناوين الرئيسية","hc")}${sCol("العناوين الفرعية","lab")}${sCol("نص التقرير","tx")}${sCol("النص الثانوي","mu")}${sCol("لون التمييز","ac")}`)
+ +box("الحقول والجداول والإطارات",`${sCol("حدود الحقول والإطارات","bdr")}${sCol("خلفية الحقول","bxbg")}${sCol("خلفية رأس الجدول","thR")}${sCol("الصفوف المتبادلة","rowAlt")}${sCol("نص الجداول","tbc")}${sCol("الخطوط الفاصلة","cbd")}`)
+ +box("التذييل",`${sCol("بداية شريط التذييل","bt1")}${sCol("نهاية شريط التذييل","bt2")}${sCol("نص التذييل","ftc")}${sCol("خط التذييل","ftl")}`,"عبارة «"+CREDIT17+"» ثابتة في موضعها أسفل كل صفحة، ويتغير لونها تلقائياً لتبقى واضحة.")
+ +`<div class="bar"><button class="ab" onclick="designReset()">↺ استعادة ألوان القالب الأصلية</button></div>`}</details>
+ <div class="ac2 rowb"><span><span class="tsv" id="tsv"></span></span><button class="ab d" onclick="resetAll()">↺ استعادة التصميم الأصلي</button></div>`;
+ return h.slice(0,cut)+`<div class="cz"><div>${body}</div>${pvAside()}</div></main></div>`};
+/* year and term live in basic data (year defaults to 1448هـ) */
+const _settings17=settings;
+settings=function(){const m=S.meta;if(!m.year)m.year="1448هـ";let h=_settings17();const yr=`<label>العام الدراسي<input data-m="year" value="${esc(m.year||"1448هـ")}" placeholder="1448هـ"></label><label>الفصل الدراسي<select data-m="term">${TERM.map(c=>`<option ${c===m.term?"selected":""}>${c}</option>`).join("")}</select></label>`;
+ return h.replace(/(<label>المرحلة التعليمية<select)/,yr+"$1")};
+const _home17=home;
+home=function(){return _home17().replace(/<div class="card g3"><label>العام الدراسي<input data-m="year"[\s\S]*?<\/select><\/label><\/div>/,"")};
+try{TS=normTs({...TS,v2:1});TH=TS.cur}catch(e){}
+
+/* ===== v17b: automatic report status ===== */
+/* Rules (shown to the teacher):
+   - يحتاج بيانات إضافية: a required field (visible in print) is empty, a photo/attachment is missing, or the teacher name is missing in basic data.
+   - يحتاج مراجعة: complete, but filled automatically by the assistant and not yet opened/edited by the teacher.
+   - جاهز: complete (all visible required fields + at least one attachment), reviewed by the teacher.
+   - تم اعتماده: only when the teacher presses «اعتماد التقرير»; drops back automatically if it becomes incomplete. */
+ST.inc="يحتاج بيانات إضافية";ST.rev="يحتاج مراجعة";ST.rdy="جاهز";ST.ok="تم اعتماده";delete ST.noev;
+const REQF=["type","target","method","field","date","cnt","goals","axes","res"];
+const FORMREQ={};
+function stMissing(en,kk){const miss=[];if(!(S.meta.tname||"").trim())miss.push("اسم المعلم في البيانات الأساسية");
+ if(FORMREQ[kk])return miss.concat(FORMREQ[kk](en));
+ REQF.forEach(f=>{if(f==="reason"&&kk!=="e3_3")return;if(hidP(kk,f))return;let v=en[f];if(v===undefined)return;if(f==="period"&&!String(v).trim())v=S.meta.term||"";if(!String(v).trim())miss.push(FKL[f])});
+ if(!hidP(kk,"att")&&!(en.att||[]).length)miss.push("صورة أو مرفق الشاهد");return miss}
+function stCalc(en,kk){if(!en)return"inc";if(en.appr&&en.st==="ok"&&en._mig17===undefined){}const m=stMissing(en,kk);if(m.length)return"inc";if(en.auto)return"rev";return en.appr?"ok":"rdy"}
+const _entries17=entries;
+entries=function(i,j){const a=_entries17(i,j);if(!a)return a;const kk=key(i,j);a.forEach(en=>{if(en._mig17===undefined){en._mig17=1;if(en.st==="ok")en.appr=1}en.st=stCalc(en,kk)});return a};
+function evSt(i,j){const a=entries(i,j);if(!a)return"inc";const s=a.map(x=>x.st);if(s.every(x=>x==="ok"))return"ok";if(s.indexOf("inc")>=0)return"inc";if(s.indexOf("rev")>=0)return"rev";return"rdy"}
+function stats(){let ok=0,rev=0,rdy=0,t=0;const per=I.map(it=>{let o=0;it.ev.forEach((_,j)=>{const s=evSt(it.n,j);t++;if(s==="ok"){o++;ok++}else if(s==="rev")rev++;else if(s==="rdy")rdy++});return o});return{ok,rev,rdy,inc:t-ok-rev-rdy,t,per,pct:Math.round((ok+rdy)/t*100),apct:Math.round(ok/t*100)}}
+function stBox(en,kk){const s=stCalc(en,kk),m=stMissing(en,kk);
+ return`<div class="st17 s-${s}" id="st17"><div class="st17h"><span class="bd ${s}">${ST[s]}</span>${s==="inc"?`<small>ينقص: ${m.map(esc).join("، ")}</small>`:s==="rev"?`<small>جهّزه المساعد تلقائياً؛ راجعه أو عدّل أي حقل ليصبح جاهزاً.</small>`:s==="rdy"?`<small>التقرير مكتمل البيانات والشواهد.</small>`:`<small>اعتمدتَ هذا التقرير.</small>`}</div>
+ <div class="st17b">${s==="rev"?`<button class="ab" onclick="stReviewed()">✔ راجعته</button>`:""}${en.appr?`<button class="ab" onclick="stAppr(0)">إلغاء الاعتماد</button>`:`<button class="ab p" ${s==="inc"?"disabled title=\"أكمل البيانات والشواهد أولاً\"":""} onclick="stAppr(1)">✔ اعتماد التقرير</button>`}</div>
+ <details class="st17r"><summary>كيف تُحسب الحالة؟</summary><ul><li><b>يحتاج بيانات إضافية</b>: حقل ظاهر فارغ، أو لا توجد صورة/مرفق شاهد، أو اسم المعلم غير مكتوب في البيانات الأساسية.</li><li><b>يحتاج مراجعة</b>: مكتمل لكن جهّزه المساعد تلقائياً ولم تراجعه بعد.</li><li><b>جاهز</b>: جميع الحقول الظاهرة معبأة ويوجد شاهد واحد على الأقل.</li><li><b>تم اعتماده</b>: فقط عند ضغطك «اعتماد التقرير»، ويعود تلقائياً إذا نقص شيء.</li><li>الحقول المخفية لا تُحسب.</li></ul></details></div>`}
+function stAppr(v){const en=cur(),kk=curKey();if(v&&stMissing(en,kk).length){toast("أكمل البيانات والشواهد قبل الاعتماد");return}en.appr=v?1:0;delete en.auto;en.st=stCalc(en,kk);touch();rr();toast(v?"تم اعتماد التقرير":"أُلغي الاعتماد")}
+function stReviewed(){const en=cur();delete en.auto;delete en.sd;en.st=stCalc(en,curKey());touch();rr()}
+function stLive(){const b=$("#st17");if(!b)return;let en,kk;try{en=cur();kk=curKey()}catch(e){return}if(!en||!kk)return;en.st=stCalc(en,kk);const t=document.createElement("div");t.innerHTML=stBox(en,kk);const o=t.firstElementChild;o.querySelector("details").open=b.querySelector("details").open;b.replaceWith(o)}
+document.addEventListener("input",e=>{if(!/^#e\d+-\d+/.test(location.hash))return;if(!e.target.closest||!e.target.closest("#app"))return;if(e.target.closest("#st17"))return;const en=cur&&cur();if(en){delete en.auto;delete en.sd}setTimeout(stLive,0)},true);
+document.addEventListener("change",e=>{if(!/^#e\d+-\d+/.test(location.hash))return;if(!e.target.closest||!e.target.closest("#app"))return;setTimeout(stLive,0)},true);
+const _entryPage17=entryPage;
+entryPage=function(n,j,k){let h=_entryPage17(n,j,k);const kk=key(n,j),a=S.ev[kk]||[],en=a[Math.min(k,a.length-1)];if(!en)return h;en.st=stCalc(en,kk);
+ return h.replace(/<label>حالة الشاهد<select data-f="st">[\s\S]*?<\/select><\/label><div class="sm">لا يُعدّ الشاهد مكتملاً إلا بتأكيد المعلم\.<\/div>/,stBox(en,kk))};
+/* attachments added or removed → status updates immediately */
+["addAtt","delAtt","repAtt"].forEach(fn=>{const o=window[fn];if(typeof o!=="function")return;window[fn]=function(){const en=cur&&cur();if(en){delete en.auto;delete en.sd}const r=o.apply(this,arguments);Promise.resolve(r).then(()=>setTimeout(stLive,50));return r}});
+
+const _home17b=home;
+home=function(){const s=stats();return _home17b().replace(/<div><b>\d+<\/b>مكتمل<\/div><div><b>\d+<\/b>غير مكتمل<\/div><div><b>\d+<\/b>يحتاج مراجعة<\/div><div><b>\d+%<\/b>اكتمال الملف<\/div>/,`<div><b>${s.ok}</b>تم اعتماده</div><div><b>${s.rdy}</b>جاهز</div><div><b>${s.rev}</b>يحتاج مراجعة</div><div><b>${s.inc}</b>يحتاج بيانات</div><div><b>${s.pct}%</b>جاهزية الملف</div>`)};
+
+/* ===== v17c: teacher visit exchange + self-reflection redesign ===== */
+const VLV=["ممتاز","جيد جداً","جيد","يحتاج إلى تحسين"];
+const VPOS=[
+ ["تميز المعلم في تنظيم بيئة التعلم وإدارة وقت الحصة بكفاءة عالية.","وضوح عرض المفاهيم وربطها بأمثلة تطبيقية من واقع الطلاب.","توظيف استراتيجيات تعليمية محفزة رفعت مشاركة جميع الطلاب.","مراعاة واضحة للفروق الفردية بتنويع الأنشطة والأسئلة.","إتقان المادة العلمية وعرضها بتسلسل منطقي سلس.","توظيف التقنية والوسائل التعليمية بصورة أضافت قيمة حقيقية للتعلم.","تعزيز إيجابي مستمر أسهم في بناء ثقة الطلاب وحماسهم.","أسئلة متدرجة عالية الجودة تنمي التفكير الناقد لدى الطلاب.","ضبط صفي متميز قائم على الاحترام والتفاعل الإيجابي.","غلق محكم للدرس وتقويم ختامي يقيس تحقق الأهداف بدقة.","بيئة صفية آمنة تشجع الطلاب على طرح الأسئلة والمبادرة."],
+ ["تنظيم جيد لبيئة التعلم مع إدارة مناسبة لوقت الحصة.","عرض واضح للمفاهيم مع أمثلة مناسبة لمستوى الطلاب.","توظيف استراتيجيات تعلم نشط أسهمت في مشاركة معظم الطلاب.","اهتمام ملحوظ بالفروق الفردية في بعض أنشطة الدرس.","تمكن جيد من المادة العلمية وتسلسل مناسب للخطوات.","استخدام مناسب للوسائل التعليمية والتقنية في الشرح.","حرص على تعزيز الطلاب وتشجيعهم أثناء المشاركة.","طرح أسئلة متنوعة تقيس الفهم وتثير التفكير.","إدارة صفية جيدة حافظت على انتباه الطلاب.","تقويم بنائي مناسب خلال مراحل الدرس.","تواصل لفظي واضح ولغة مناسبة لمستوى الطلاب."],
+ ["وضوح أهداف الدرس للطلاب في بدايته.","التزام بخطوات الدرس الرئيسة وتسلسلها.","حرص المعلم على مشاركة عدد من الطلاب في النقاش.","استخدام وسيلة تعليمية مساعدة في عرض بعض المفاهيم.","إلمام جيد بمحتوى الدرس.","المحافظة على الهدوء العام داخل الفصل.","تقديم عبارات تشجيع للطلاب المشاركين.","طرح أسئلة مباشرة للتأكد من الفهم.","حسن التعامل مع الطلاب واحترامهم.","تنفيذ نشاط تطبيقي مرتبط بالدرس.","الاهتمام بتصحيح أخطاء الطلاب أثناء الحصة."],
+ ["حرص المعلم على تقديم الدرس وفق الخطة المعدة.","وجود رغبة واضحة في التطوير وتقبل الملاحظات.","تعامل إيجابي ومحترم مع الطلاب.","إلمام بالمفاهيم الأساسية للدرس.","الالتزام بوقت بداية الحصة.","محاولة إشراك بعض الطلاب في الإجابة.","استخدام السبورة في توضيح النقاط الرئيسة.","الاهتمام بانضباط الطلاب داخل الفصل.","تقديم أمثلة مبسطة في بعض أجزاء الدرس.","حرص على إنهاء محتوى الدرس.","وضوح الصوت وسلامة اللغة في العرض."]];
+const VREC=[
+ ["الاستمرار في توظيف استراتيجيات التعلم النشط ونقلها للزملاء.","مشاركة الممارسات المتميزة في مجتمعات التعلم المهنية بالمدرسة.","توثيق الدرس كنموذج تطبيقي يستفاد منه في تبادل الخبرات.","التوسع في توظيف التقنيات الحديثة والمنصات التفاعلية.","تقديم ورشة عمل للزملاء حول إدارة الصف وتحفيز الطلاب.","الاستمرار في تنويع أساليب التقويم البنائي داخل الحصة.","إثراء الدرس بأنشطة إبداعية تتحدى الطلاب المتفوقين.","تفعيل أدوار قيادية للطلاب داخل مجموعات التعلم.","الاستمرار في ربط الدروس بالقيم والمهارات الحياتية.","تبادل الزيارات مع معلمي التخصصات الأخرى لتوسيع الخبرة.","المشاركة بالتجربة في المسابقات والجوائز التعليمية."],
+ ["تنويع أساليب التقويم أثناء الدرس لقياس فهم جميع الطلاب.","تعزيز مشاركة الطلاب الأقل تفاعلاً بأدوار محددة.","زيادة توظيف أنشطة التعلم التعاوني في الحصة.","التوسع في استخدام التقنية بما يخدم أهداف الدرس.","الاستمرار في تبادل الخبرات التعليمية مع الزملاء.","تخصيص وقت أطول للتطبيق والتدريب الموجه.","تنويع مستويات الأسئلة لتشمل مهارات التفكير العليا.","إعداد أنشطة إثرائية وعلاجية تراعي الفروق الفردية.","تفعيل التغذية الراجعة الفورية لإجابات الطلاب.","إحكام غلق الدرس بنشاط تلخيصي يشارك فيه الطلاب.","توظيف التعزيز المعنوي بصورة أكثر تنوعاً."],
+ ["توظيف استراتيجيات تعلم نشط متنوعة لزيادة المشاركة.","تعزيز مشاركة جميع الطلاب وعدم الاقتصار على المتميزين.","تنويع أساليب التقويم البنائي خلال مراحل الدرس.","زيادة استخدام الوسائل التعليمية والتقنية في العرض.","تحسين إدارة وقت الحصة لتغطية جميع مراحل الدرس.","مراعاة الفروق الفردية بأنشطة متدرجة الصعوبة.","تطوير صياغة الأسئلة لتنمية التفكير والاستنتاج.","الاستفادة من زيارة دروس نموذجية لدى الزملاء.","تعزيز الطلاب بصورة أكثر انتظاماً وتنوعاً.","إحكام غلق الدرس بتقويم ختامي واضح.","ربط الدرس بأمثلة من حياة الطلاب اليومية."],
+ ["إعداد خطة تطوير مهني قصيرة المدى بالتعاون مع الزملاء وقائد المدرسة.","حضور حصص نموذجية لدى الزملاء المتميزين والاستفادة منها.","التدرب على استراتيجيات التعلم النشط وتطبيقها تدريجياً.","تحديد أهداف الدرس بوضوح ومشاركتها مع الطلاب في بدايته.","تنظيم وقت الحصة بتقسيمه على مراحل الدرس.","زيادة فرص مشاركة الطلاب في النقاش والتطبيق.","توظيف وسائل تعليمية مناسبة لتبسيط المفاهيم.","تطوير أساليب ضبط الصف القائمة على التحفيز الإيجابي.","تنويع أساليب التقويم والتأكد من فهم الطلاب قبل الانتقال.","الالتحاق ببرامج تدريبية في التخطيط والتدريس الفعال.","الاستفادة من التغذية الراجعة للزيارة في تحسين الدروس القادمة."]];
+const VGOALS=["تبادل الخبرات المهنية بين المعلمين وتطوير الممارسات التدريسية الفاعلة.","الاطلاع على الممارسات الصفية المتميزة ونقل أثرها إلى التدريس.","تحسين جودة التعليم من خلال التعلم المهني المشترك بين الزملاء.","تعزيز ثقافة الزيارات التبادلية بوصفها أداة للنمو المهني المستمر.","تبادل الاستراتيجيات التدريسية الناجحة وتبادل التغذية الراجعة البناءة."];
+LDEF.vtype=["زيارة صفية تبادلية","زيارة لحضور درس تطبيقي","زيارة لتبادل الخبرات","زيارة لدرس نموذجي"];
+FORMS.e2_0.parts[0].o=["ممتاز","جيد جداً","جيد","لم ينفذ"];
+function vfm(en){const f=fmOf(en);if(f.lvl===undefined)f.lvl=0;f.info.goal=f.info.goal||VGOALS[0];f.info.vtype=f.info.vtype||lst("vtype")[0];f.info.subj=f.info.subj||S.meta.sub||"";
+ if(f.t.pos===undefined&&f.t.rec===undefined&&f.t.notes){f.t.pos=f.t.notes;f.t.rec=""}if(f.t.pos===undefined)f.t.pos=VPOS[f.lvl].slice(0,3).join("\n");if(f.t.rec===undefined)f.t.rec=VREC[f.lvl].slice(0,3).join("\n");return f}
+const vlines=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+function vSet(k,v){vfm(cur()).info[k]=v;touch()}
+function vLvl(l){const f=vfm(cur()),old=f.lvl;f.lvl=+l;const keepP=vlines(f.t.pos).filter(x=>VPOS[old].indexOf(x)<0),keepR=vlines(f.t.rec).filter(x=>VREC[old].indexOf(x)<0);
+ f.t.pos=VPOS[f.lvl].slice(0,3).concat(keepP).join("\n");f.t.rec=VREC[f.lvl].slice(0,3).concat(keepR).join("\n");touch();rr()}
+function vTog(kind,i){const f=vfm(cur()),bank=(kind==="pos"?VPOS:VREC)[f.lvl],x=bank[i],L=vlines(f.t[kind]),at=L.indexOf(x);if(at>=0)L.splice(at,1);else L.push(x);f.t[kind]=L.join("\n");touch();rr()}
+function vMore(kind){const f=vfm(cur()),bank=(kind==="pos"?VPOS:VREC)[f.lvl],L=vlines(f.t[kind]),nx=bank.filter(x=>L.indexOf(x)<0);if(!nx.length){toast("استُخدمت كل الصيغ لهذا المستوى");return}L.push(nx[Math.floor(Math.random()*nx.length)]);f.t[kind]=L.join("\n");touch();rr()}
+function vSwap(kind){const f=vfm(cur()),bank=(kind==="pos"?VPOS:VREC)[f.lvl],L=vlines(f.t[kind]),n=Math.max(1,L.filter(x=>bank.indexOf(x)>=0).length||3),pool=bank.slice().sort(()=>Math.random()-.5);f.t[kind]=pool.slice(0,n).concat(L.filter(x=>bank.indexOf(x)<0)).join("\n");touch();rr()}
+function vGoal(i){const f=vfm(cur());f.info.goal=VGOALS[i];touch();rr()}
+function visitEditor(en){const f=vfm(en),gr=GRADES,subs=(S.meta.subs||[{name:S.meta.sub}]).map(s=>s.name).filter(Boolean),r=f.r.a||[];
+ const chips=kind=>{const bank=(kind==="pos"?VPOS:VREC)[f.lvl],L=vlines(f.t[kind]);return`<div class="vch">${bank.map((x,i)=>`<button type="button" class="${L.indexOf(x)>=0?"on":""}" onclick="vTog('${kind}',${i})">${L.indexOf(x)>=0?"✔ ":"+ "}${esc(x)}</button>`).join("")}</div>`};
+ return`<div class="card fm"><b class="fmt">📝 بيانات الزيارة</b><div class="g2">
+ <label>المعلم الزائر<input value="${esc(S.meta.tname||"")}" readonly class="ro1"><small class="sm">من البيانات الأساسية.</small></label>
+ <label>المعلم المُزار<input value="${esc(f.info.visited||"")}" oninput="vSet('visited',this.value)" placeholder="اكتب اسم المعلم المُزار"></label>
+ <label>الصف<select onchange="vSet('cls',this.value)"><option value="">— اختر الصف —</option>${gr.map(g=>`<option${f.info.cls===g?" selected":""}>${g}</option>`).join("")}</select></label>
+ <label>المادة<select onchange="vSet('subj',this.value)">${subs.concat(subs.indexOf(f.info.subj)<0&&f.info.subj?[f.info.subj]:[]).map(s=>`<option${f.info.subj===s?" selected":""}>${esc(s)}</option>`).join("")}</select></label>
+ <label>تاريخ الزيارة<input id="fi_vdate" readonly onclick="openCal('vdate')" value="${esc(fmtDate(f.info.vdate,f.info.vdate_c||"h"))}" placeholder="اضغط لاختيار التاريخ"></label>
+ <label>نوع الزيارة<select onchange="if(this.value==='__m'){const v=prompt('اكتب نوع الزيارة:');if(v){vSet('vtype',v);rr()}else rr()}else vSet('vtype',this.value)">${lst("vtype").concat(lst("vtype").indexOf(f.info.vtype)<0?[f.info.vtype]:[]).map(s=>`<option${f.info.vtype===s?" selected":""}>${esc(s)}</option>`).join("")}<option value="__m">✍️ نوع آخر…</option></select></label>
+ <label class="w">موضوع الدرس<input value="${esc(f.info.topic||"")}" oninput="vSet('topic',this.value)" placeholder="عنوان الدرس الذي تمت زيارته"></label>
+ <label class="w">الهدف من الزيارة<textarea rows="2" oninput="vSet('goal',this.value)">${esc(f.info.goal)}</textarea><span class="vgo">${VGOALS.map((g,i)=>`<button type="button" onclick="vGoal(${i})" title="${esc(g)}">صيغة ${i+1}</button>`).join("")}</span></label></div></div>
+ <div class="card fm"><b class="fmt">📋 مجالات الزيارة</b><div class="rt">${FORMS.e2_0.parts[0].rows.map((x,i)=>`<div class="rr"><div class="rq">${dg(i+1)}. ${esc(x[0])}</div><div class="ro">${FORMS.e2_0.parts[0].o.map((o,k)=>`<label class="${r[i]===k?"on":""}"><input type="radio" name="r_a_${i}" ${r[i]===k?"checked":""} onchange="fmR('a',${i},${k},this)">${o}</label>`).join("")}</div></div>`).join("")}</div><button type="button" onclick="vAll()">تحديد «ممتاز» للجميع</button></div>
+ <div class="card fm"><b class="fmt">⭐ التقييم العام والملاحظات</b><label>التقييم العام<select onchange="vLvl(this.value)">${VLV.map((l,i)=>`<option value="${i}"${f.lvl===i?" selected":""}>${l}</option>`).join("")}</select><small class="sm">تتغير الصيغ المقترحة بحسب التقييم.</small></label>
+ <label>الملاحظات الإيجابية<textarea rows="4" oninput="cur().fm.t.pos=this.value;touch()">${esc(f.t.pos)}</textarea></label>${chips("pos")}<div class="bar"><button type="button" onclick="vMore('pos')">+ صيغة أخرى</button><button type="button" onclick="vSwap('pos')">↻ تغيير الصيغ</button></div>
+ <label>التوصيات<textarea rows="4" oninput="cur().fm.t.rec=this.value;touch()">${esc(f.t.rec)}</textarea></label>${chips("rec")}<div class="bar"><button type="button" onclick="vMore('rec')">+ صيغة أخرى</button><button type="button" onclick="vSwap('rec')">↻ تغيير الصيغ</button></div></div>`}
+function vAll(){const f=vfm(cur());f.r.a=FORMS.e2_0.parts[0].rows.map(()=>0);touch();rr()}
+function visitSheet(n,j,en){const f=vfm(en),r=f.r.a||[],p=FORMS.e2_0.parts[0];const row=(a,b,c,d)=>`<tr><th>${a}</th><td>${b||"&nbsp;"}</td><th>${c}</th><td>${d||"&nbsp;"}</td></tr>`;
+ const info=`<table class="ct fmi">${row("المعلم الزائر",FIX.t,"المعلم المُزار",esc(f.info.visited||""))}${row("الصف",esc(f.info.cls||""),"المادة",esc(f.info.subj||""))}${row("تاريخ الزيارة",esc(fmtDate(f.info.vdate,f.info.vdate_c||"h")),"نوع الزيارة",esc(f.info.vtype||""))}<tr><th>موضوع الدرس</th><td colspan="3">${esc(f.info.topic||"")||"&nbsp;"}</td></tr><tr><th>الهدف من الزيارة</th><td colspan="3">${esc(f.info.goal||"")}</td></tr></table>`;
+ const tb=`<table class="ct fmr"><tr><th class="c n">م</th><th class="q">المجال</th>${p.o.map(o=>`<th class="c">${o}</th>`).join("")}</tr>${p.rows.map((x,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(x[0])}</td>${p.o.map((o,k)=>`<td class="c rk">${r[i]===k?"✔":""}</td>`).join("")}</tr>`).join("")}</table>`;
+ const lv=`<div class="vlv">التقييم العام للزيارة: <b>${VLV[f.lvl]}</b></div>`;
+ const bxs=`<div class="cb">${bx("الملاحظات الإيجابية",vlines(f.t.pos).map(x=>`<div>• ${esc(x)}</div>`).join("")||"&nbsp;")}${bx("التوصيات",vlines(f.t.rec).map(x=>`<div>• ${esc(x)}</div>`).join("")||"&nbsp;")}</div>`;
+ const sg=`<table class="ct fms"><tr><th>المعلم الزائر</th><th>المعلم المُزار</th><th>المادة</th></tr><tr><td>${FIX.t}</td><td>${esc(f.info.visited||"")||"&nbsp;"}</td><td>${esc(f.info.subj||"")}</td></tr><tr><td>التوقيع:</td><td>التوقيع:</td><td></td></tr></table>`;
+ return sheet(info+tb+lv+bxs+sg,"تقرير تبادل الزيارات بين المعلمين",`البند ${n}: ${I[n-1].name}`)}
+FORMREQ.e2_0=en=>{const f=vfm(en),m=[];if(!(f.info.visited||"").trim())m.push("اسم المعلم المُزار");if(!f.info.cls)m.push("الصف");if(!(f.info.subj||"").trim())m.push("المادة");if(!f.info.vdate)m.push("تاريخ الزيارة");if(!(f.info.topic||"").trim())m.push("موضوع الدرس");
+ const r=f.r.a||[];if(FORMS.e2_0.parts[0].rows.some((_,i)=>r[i]===undefined||r[i]===null))m.push("تقييم مجالات الزيارة");if(!vlines(f.t.pos).length)m.push("الملاحظات الإيجابية");if(!vlines(f.t.rec).length)m.push("التوصيات");return m};
+/* ---------- self-reflection ---------- */
+const RFROWS=RFA.map(x=>[x[0],x[1],"a"]).concat(RFB.map(x=>[x,"بعد التدريس","b"]));
+const SSTR=[["أمارس التأمل الذاتي بصورة منتظمة قبل التدريس وأثناءه وبعده.","أخطط لدروسي مسبقاً وأتصور إجراءاتها بدقة.","أوظف استراتيجيات تدريس متنوعة تناسب طلابي.","أستخدم التقويم المستمر لتحسين تعلم الطلاب.","أراعي الفروق الفردية وأربط التعلم بحياة الطلاب.","أحرص على النمو المهني والتعلم الذاتي المستمر.","أتبادل الخبرات مع الزملاء وأستفيد من تجاربهم.","أوظف التقنية بما يضيف قيمة حقيقية للتعلم.","أحلل المواقف التدريسية وأطور ممارساتي بناءً عليها.","أحفز الطلاب على التفكير والاستقصاء والمشاركة."],
+ ["أخطط لدروسي بصورة جيدة في أغلب الأحيان.","أحرص على تنويع الأنشطة التعليمية.","أهتم بمشاركة الطلاب وتقديم التغذية الراجعة.","أسعى لتطوير أدائي المهني باستمرار.","أستفيد من ملاحظات الزملاء في تحسين ممارساتي.","أحرص على ربط الدروس بمواقف حياتية."]];
+const SFUT=["التوسع في توظيف التقنيات التعليمية الحديثة والمنصات التفاعلية.","تنويع مصادر التعلم الرقمية والمطبوعة.","تطوير أساليب التقويم البديل والتقويم القائم على الأداء.","تبادل الخبرات المهنية عبر مجتمعات التعلم والزيارات التبادلية.","الاطلاع على أحدث البحوث التربوية وتطبيق نتائجها.","تصميم أنشطة إثرائية تنمي مهارات التفكير العليا.","المشاركة في برامج التطوير المهني المتخصصة.","توثيق الممارسات المتميزة ونشرها بين الزملاء."];
+function impFor(t){return[`تطوير ممارسة «${t}» بوضع خطة قصيرة المدى ومتابعة أثرها.`,`الاستفادة من خبرات الزملاء في «${t}» من خلال الزيارات التبادلية.`,`حضور برنامج تدريبي أو قراءة مصادر متخصصة تدعم «${t}».`]}
+function rfm(en){const f=fmOf(en);["a","b"].forEach(k=>{const n=k==="a"?RFA.length:RFB.length;f.r[k]=f.r[k]||[];for(let i=0;i<n;i++)if(f.r[k][i]===undefined||f.r[k][i]===null)f.r[k][i]=0});
+ if(f.t.str===undefined||f.t.str===""){f.t.str="";f.strA=1}if(f.t.imp===undefined||f.t.imp===""){f.t.imp="";f.impA=1}rfAuto(f);return f}
+function rfAuto(f){const low=rfLow(f);if(f.strA)f.t.str=(low.length>RFROWS.length/3?SSTR[1]:SSTR[0]).slice(0,4).join("\n");if(f.impA)f.t.imp=(low.length?low.slice(0,3).map(t=>impFor(t)[0]):SFUT.slice(0,3)).join("\n")}
+function rfLow(f){const o=[];RFROWS.forEach((x,i)=>{const k=x[2],idx=k==="a"?i:i-RFA.length,v=(f.r[k]||[])[idx];if(v>0)o.push(x[0])});return o}
+function rfR(k,i,v){const f=rfm(cur());f.r[k][i]=v;rfAuto(f);touch();rr()}
+function rfAll(){const f=fmOf(cur());f.r.a=RFA.map(()=>0);f.r.b=RFB.map(()=>0);rfAuto(f);touch();rr()}
+function rfTog(kind,x){const f=rfm(cur()),key=kind==="str"?"str":"imp";f[key+"A"]=0;const L=vlines(f.t[key]),at=L.indexOf(x);if(at>=0)L.splice(at,1);else L.push(x);f.t[key]=L.join("\n");touch();rr()}
+function rfSug(f){const low=rfLow(f),str=low.length>RFROWS.length/3?SSTR[1].concat(SSTR[0]):SSTR[0].concat(SSTR[1]);const imp=low.length?[].concat(...low.map(impFor)).concat(SFUT):SFUT;return{str:str.filter((x,i)=>str.indexOf(x)===i),imp:imp}}
+function reflEditor(en){const f=rfm(en),sg=rfSug(f),Ls=vlines(f.t.str),Li=vlines(f.t.imp),low=rfLow(f);
+ const rows=RFROWS.map((x,i)=>{const k=x[2],idx=k==="a"?i:i-RFA.length,v=f.r[k][idx];return`<div class="rr"><div class="rq">${dg(i+1)}. ${esc(x[0])} <span class="chip">${x[1]}</span></div><div class="ro">${RO.map((o,q)=>`<label class="${v===q?"on":""}"><input type="radio" name="rf_${i}" ${v===q?"checked":""} onchange="rfR('${k}',${idx},${q})">${o}</label>`).join("")}</div></div>`}).join("");
+ const chip=(kind,arr,L)=>`<div class="vch">${arr.map(x=>`<button type="button" class="${L.indexOf(x)>=0?"on":""}" onclick='rfTog("${kind}",${JSON.stringify(x).replace(/'/g,"&#39;")})'>${L.indexOf(x)>=0?"✔ ":"+ "}${esc(x)}</button>`).join("")}</div>`;
+ return`<div class="card fm"><b class="fmt">📋 مؤشرات التأمل الذاتي</b><div class="sm">جميع المؤشرات محددة افتراضياً على «متميز»، ويمكنك تغيير أي مؤشر.</div><div class="rt">${rows}</div><button type="button" onclick="rfAll()">تحديد «متميز» للجميع</button></div>
+ <div class="card fm"><b class="fmt">💪 أبرز جوانب القوة</b><textarea rows="4" oninput="cur().fm.t.str=this.value;cur().fm.strA=0;touch()">${esc(f.t.str)}</textarea><div class="sm">صيغ مقترحة بحسب تقييماتك:</div>${chip("str",sg.str,Ls)}</div>
+ <div class="card fm"><b class="fmt">🎯 مجالات التحسين</b>${low.length?`<div class="sm">مقترحة للمؤشرات التي قيّمتها أقل من «متميز» (${low.length}).</div>`:`<div class="sm">جميع مؤشراتك «متميز»؛ المقترحات مجالات تطوير مهني مستقبلية.</div>`}<textarea rows="4" oninput="cur().fm.t.imp=this.value;cur().fm.impA=0;touch()">${esc(f.t.imp)}</textarea>${chip("imp",sg.imp.slice(0,18),Li)}</div>`}
+function reflSheet(n,j,en){const f=rfm(en);const tb=`<table class="ct fmr"><tr><th class="c n">م</th><th class="c stc">المرحلة</th><th class="q">مؤشر الأداء (الممارسة التأملية)</th>${RO.map(o=>`<th class="c">${o}</th>`).join("")}</tr>${RFROWS.map((x,i)=>{const k=x[2],idx=k==="a"?i:i-RFA.length,v=f.r[k][idx];return`<tr><td class="c">${dg(i+1)}</td><td class="c stg">${x[1]}</td><td>${esc(x[0])}</td>${RO.map((o,q)=>`<td class="c rk">${v===q?"✔":""}</td>`).join("")}</tr>`}).join("")}</table>`;
+ const b=`<div class="cb">${bx("أبرز جوانب القوة",vlines(f.t.str).map(x=>`<div>• ${esc(x)}</div>`).join("")||"&nbsp;")}${bx("مجالات التحسين",vlines(f.t.imp).map(x=>`<div>• ${esc(x)}</div>`).join("")||"&nbsp;")}</div>`;
+ const nm=`<div class="rfnm">المعلم: <b>${FIX.t}</b></div>`;
+ return sheet(tb+b+nm,"استمارة التأمل الذاتي","").replace(/<div class="rib">[\s\S]*?<\/div>/,"").replace('<section class="sheet ','<section class="sheet norib ')}
+FORMREQ.e2_4=en=>{const f=rfm(en),m=[];if(!vlines(f.t.str).length)m.push("أبرز جوانب القوة");if(!vlines(f.t.imp).length)m.push("مجالات التحسين");return m};
+/* print: these two reports no longer have the generic first page */
+const _entrySheet17=entrySheet;
+entrySheet=function(it,j,en,k,tot){const kk=key(it.n,j);if((kk==="e2_0"&&C("fVisit"))||(kk==="e2_4"&&C("fRefl")))return"";return _entrySheet17(it,j,en,k,tot)};
+const _fmSheetsA17=fmSheetsA;
+fmSheetsA=function(n,j,en){const kk=key(n,j);if(kk==="e2_0"&&en)return[visitSheet(n,j,en)];if(kk==="e2_4"&&en)return[reflSheet(n,j,en)];return _fmSheetsA17(n,j,en)};
+const _grp17=typeof grp==="function"?grp:null;
+/* editor: replace generic fields with the dedicated form */
+const _entryPage17c=entryPage;
+entryPage=function(n,j,k){let h=_entryPage17c(n,j,k);const kk=key(n,j);if(!((kk==="e2_0"&&C("fVisit"))||(kk==="e2_4"&&C("fRefl"))))return h;const a=S.ev[kk]||[],en=a[Math.min(k,a.length-1)];if(!en)return h;
+ if(kk==="e2_0")en.title="تقرير تبادل الزيارات بين المعلمين";else en.title="استمارة التأمل الذاتي";
+ const s=h.indexOf('<div class="card">'),e=h.lastIndexOf('<div class="bar">');if(s<0||e<0)return h;
+ return h.slice(0,s)+stBox(en,kk)+(kk==="e2_0"?visitEditor(en):reflEditor(en))+h.slice(e)};
+/* attachments are optional for these two forms */
+Object.assign(FVD,{e2_0:(FVD.e2_0||[]).concat(["att"]),e2_4:(FVD.e2_4||[]).concat(["att"])});
+const _admin17c=admin;admin=function(id){let h=_admin17c(id);if(id==="admin-lists")h=h.replace('<div class="ac2"><h3>الفئة المستهدفة</h3>',listEd("vtype","أنواع الزيارات","تظهر في تقرير تبادل الزيارات بين المعلمين.")+'<div class="ac2"><h3>الفئة المستهدفة</h3>');return h};
+
+/* ===== v17d: training courses & workshops (basic data) linked to item 2 certificates ===== */
+const CKIND=["دورة تدريبية","ورشة عمل","برنامج تدريبي","لقاء مهني","ندوة","مؤتمر"];
+const CUNIT=["ساعات","أيام","أسابيع"];
+LDEF.crole=["متدرب","حاضر","مقدّم","منظم","مشارك"];
+function crs(){return(S.meta.crs=Array.isArray(S.meta.crs)?S.meta.crs:[])}
+function crsNew(){return{id:"c"+Date.now().toString(36),kind:CKIND[0],name:"",date:"",dcal:"h",dur:"",unit:CUNIT[0],org:"",role:lst("crole")[0],cert:null,own:false}}
+function crsAdd(){crs().push(crsNew());touch();rr();setTimeout(()=>{const l=document.querySelectorAll(".crsr");if(l.length)l[l.length-1].scrollIntoView({block:"center"})},60)}
+function crsSet(i,k,v){const c=crs()[i];if(!c)return;c[k]=v;touch()}
+function crsDel(i){const c=crs()[i];if(!c)return;if(!confirm("حذف «"+(c.name||c.kind)+"»"+(c.cert?" وشهادتها":"")+"؟ ستُحذف أيضاً من قسم «شهادات حضور الدورات والورش».\nلا يمكن التراجع."))return;crs().splice(i,1);touch();rr()}
+function crsCert(i){const f=document.createElement("input");f.type="file";f.accept="image/*,application/pdf";f.onchange=async()=>{const file=f.files[0];if(!file)return;const r=await up(file);if(r){const c=crs()[i];c.cert={id:r.id,url:r.url,path:r.path,type:file.type||r.type||"image/jpeg",name:file.name};if(!r.path)delete c.cert.path;touch();rr();toast("حُفظت الشهادة وظهرت في قسم الشهادات")}};f.click()}
+function crsCertDel(i){const c=crs()[i];if(!c||!c.cert)return;if(!confirm("حذف صورة الشهادة؟ ستُحذف من قسم الشهادات أيضاً."))return;c.cert=null;touch();rr()}
+function crsCal(i){const c=crs()[i];if(!c)return;const t=new Date();t.setHours(12,0,0,0);CAL={c:c.dcal||"h",v:fromIso(c.date)||t,o:c,k:"date",ck:"dcal",inp:"crsd_"+i};calDraw()}
+function crsDur(c){return c.dur?`${c.dur} ${c.unit||""}`.trim():""}
+function crsCard(){const L=crs();return`<div class="card crsc"><b>🎓 الدورات التدريبية والورش المهنية</b><p class="sm">كل سجل مستقل. صورة الشهادة تنتقل تلقائياً إلى قسم «شهادات حضور الدورات والورش» في البند 2 دون رفعها مرة ثانية.</p>
+ ${L.map((c,i)=>`<div class="crsr"><div class="crsh"><b>${dg(i+1)}. ${esc(c.name||"دورة / ورشة جديدة")}</b><button class="ab d" onclick="crsDel(${i})" title="حذف">🗑️ حذف</button></div><div class="g2">
+ <label>نوع المشاركة<select onchange="crsSet(${i},'kind',this.value)">${CKIND.map(k=>`<option${c.kind===k?" selected":""}>${k}</option>`).join("")}</select></label>
+ <label>اسم الدورة أو الورشة<input value="${esc(c.name)}" oninput="crsSet(${i},'name',this.value)" placeholder="مثال: استراتيجيات التعلم النشط"></label>
+ <label>التاريخ<input id="crsd_${i}" readonly onclick="crsCal(${i})" value="${esc(fmtDate(c.date,c.dcal))}" placeholder="اضغط لاختيار التاريخ"></label>
+ <label>المدة<span class="rw"><input type="number" min="0" step="1" inputmode="numeric" value="${esc(c.dur)}" oninput="crsSet(${i},'dur',this.value)" style="max-width:90px"><select onchange="crsSet(${i},'unit',this.value)">${CUNIT.map(u=>`<option${c.unit===u?" selected":""}>${u}</option>`).join("")}</select></span></label>
+ <label>الجهة المنفذة<input value="${esc(c.org)}" oninput="crsSet(${i},'org',this.value)" placeholder="مثال: إدارة التعليم بالمنطقة الشرقية"></label>
+ <label>الدور أو المشاركة<input list="crolel" value="${esc(c.role)}" oninput="crsSet(${i},'role',this.value)"></label></div>
+ <div class="crscert">${c.cert?`${(c.cert.type||"").indexOf("image/")===0?`<img src="${c.cert.data||c.cert.url}" alt="" onclick="zoomImg(this.src)">`:`<span>📎 ${esc(c.cert.name||"ملف الشهادة")}</span>`}<div class="bar"><button class="ab" onclick="crsCert(${i})">استبدال الشهادة</button><button class="ab d" onclick="crsCertDel(${i})">حذف الشهادة</button></div><label class="chk"><input type="checkbox" ${c.own?"checked":""} onchange="crsSet(${i},'own',this.checked)"> عرض الشهادة في صفحة مستقلة كاملة (بلا ترويسة أو بيانات)</label>`:`<button class="ab p" onclick="crsCert(${i})">📎 إرفاق صورة الشهادة</button><span class="sm">أو تخطَّ هذه الخطوة وأضفها لاحقاً.</span>`}</div></div>`).join("")}
+ <datalist id="crolel">${lst("crole").map(r=>`<option value="${esc(r)}">`).join("")}</datalist><button class="pri" onclick="crsAdd()">+ إضافة دورة أو ورشة أخرى</button></div>`}
+const _settings17d=settings;settings=function(){const h=_settings17d();const i=h.indexOf('<div class="card g2">');const c=crsCard();return i>0?h.slice(0,i)+c+h.slice(i):h+c};
+/* item 2: certificates section reads the course records (single source, no copies) */
+function crsSheets(n){const L=crs();if(!L.length)return[];const out=[];
+ const rows=L.map((c,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(c.kind)}</td><td>${esc(c.name)}</td><td class="c">${esc(fmtDate(c.date,c.dcal))||"&nbsp;"}</td><td class="c">${esc(crsDur(c))||"&nbsp;"}</td><td>${esc(c.org)}</td><td>${esc(c.role)}</td></tr>`).join("");
+ const imgs=L.filter(c=>c.cert&&!c.own&&(c.cert.type||"").indexOf("image/")===0);
+ out.push(sheet(`<table class="ct crst"><tr><th class="c">م</th><th>النوع</th><th>اسم الدورة / الورشة</th><th class="c">التاريخ</th><th class="c">المدة</th><th>الجهة المنفذة</th><th>الدور</th></tr>${rows}</table>${imgs.length?`<div class="crsg">${imgs.map(c=>`<figure><div class="cim"><img src="${c.cert.data||c.cert.url}" alt=""></div><figcaption>${esc(c.name||c.kind)}</figcaption></figure>`).join("")}</div>`:""}`,"سجل الدورات التدريبية والورش المهنية",`البند ${n}: ${I[n-1].name}`));
+ L.filter(c=>c.cert&&c.own&&(c.cert.type||"").indexOf("image/")===0).forEach(c=>{const d=DSN[TS.tpl]||DSN[1];out.push(`<section class="sheet certp t${d.lay} d${d.id} b-none"><div class="pg"><div class="schd certi"><img src="${c.cert.data||c.cert.url}" alt=""></div></div><div class="ft certft">${crdBox()}</div></section>`)});return out}
+const _extraA17d=extraA;extraA=function(n,j,en){const a=_extraA17d(n,j,en);if(key(n,j)==="e2_3")return a.concat(crsSheets(n));return a};
+const _stMissing17=stMissing;stMissing=function(en,kk){const m=_stMissing17(en,kk);if(kk==="e2_3"&&crs().some(c=>c.cert)){const i=m.indexOf("صورة أو مرفق الشاهد");if(i>=0)m.splice(i,1)}return m};
+const _entryPage17d=entryPage;entryPage=function(n,j,k){let h=_entryPage17d(n,j,k);if(key(n,j)!=="e2_3")return h;const L=crs();
+ const card=`<div class="card"><b>🎓 الدورات والشهادات المرتبطة (${L.length})</b><p class="sm">تُدار من «البيانات الأساسية»، وتظهر هنا وفي الطباعة تلقائياً.</p>${L.length?`<ul class="crsl">${L.map(c=>`<li>${c.cert?"✅":"⬜"} ${esc(c.name||c.kind)} <small class="sm">${esc(c.kind)}${c.date?" · "+esc(fmtDate(c.date,c.dcal)):""}${c.cert?(c.own?" · شهادة بصفحة مستقلة":" · مع الشهادة"):" · بلا شهادة"}</small></li>`).join("")}</ul>`:`<div class="em">لم تُضف دورات بعد.</div>`}<a class="b" href="#admin">إدارة الدورات في البيانات الأساسية ←</a></div>`;
+ const b=h.lastIndexOf('<div class="bar">');return b>0?h.slice(0,b)+card+h.slice(b):h+card};
+/* legacy free-text courses remain shown in the introduction; structured records added there too */
+const _intro17=typeof intro==="function"?intro:null;
+
+/* ===== v17e: smart import of many photos and of a portfolio PDF, with review before saving ===== */
+const IMPR=[ /* [regex, destination, short label]; specific rules first */
+ [/شهادة\s*(حضور|اجتياز|إتمام|اتمام)|شهادات\s*حضور|حضور\s*الدورات|الدورات\s*والورش|certificate|حضور\s*(دورة|ورشة|برنامج|لقاء)|دورة\s*تدريبية|ورشة\s*عمل|برنامج\s*تدريبي|ساعات\s*تدريبية|ساعة\s*تدريبية/i,"crs","شهادة دورة أو ورشة"],
+ [/تكريم|شهادة\s*(تقدير|شكر|تفوق)|المتفوقين|الطالب\s*المتميز|لوحة\s*الشرف/,"e5_2","تكريم الطلاب"],
+ [/قبلي|بعدي/,"e5_3","الاختبار القبلي والبعدي"],
+ [/تشخيصي/,"e11_0","الاختبار التشخيصي"],
+ [/الفاقد\s*التعليمي/,"e10_1","معالجة الفاقد التعليمي"],
+ [/خطة\s*علاجية|منخفضي\s*التحصيل|العلاجية/,"e5_0","الخطة العلاجية"],
+ [/نتائج|درجات|الدرجة|تحليل|المتوسط|النسبة\s*المئوية|رصد/,"e5_1","نتائج الاختبارات"],
+ [/تقويم\s*تكويني|ورقة\s*عمل|بطاقة\s*خروج|أوراق\s*عمل/,"e11_1","التقويم التكويني"],
+ [/بطاقة\s*ملاحظة/,"e11_2","بطاقة الملاحظة"],
+ [/مشروع|مشاريع|ملف\s*إنجاز\s*الطالب/,"e11_3","مشاريع الطلاب"],
+ [/ولي\s*الأمر|ولي\s*امر/,"e3_3","اجتماع ولي الأمر"],
+ [/أولياء\s*الأمور|الجمعية\s*العمومية/,"e3_1","الجمعية العمومية وأولياء الأمور"],
+ [/الخطة\s*الأسبوعية/,"e3_2","الخطة الأسبوعية"],
+ [/اجتماع|مجتمع(ات)?\s*التعلم|محضر|لقاء\s*(تربوي|مهني)/,"e2_2","الاجتماعات ومجتمعات التعلم المهنية"],
+ [/زيارة\s*صفية|تبادل\s*الزيارات/,"e2_0","تبادل الزيارات"],
+ [/عصف\s*ذهني|العصف\s*الذهني/,"e4_0#استراتيجية العصف الذهني","العصف الذهني"],
+ [/الدقيقة\s*الواحدة/,"e4_0#استراتيجية الدقيقة الواحدة","الدقيقة الواحدة"],
+ [/تعاوني|تعاونية/,"e4_0#استراتيجية التعلم التعاوني","التعلم التعاوني"],
+ [/الأقران|أقران/,"e4_0#استراتيجية التعلم بالأقران","التعلم بالأقران"],
+ [/التعلم\s*باللعب|لعبة\s*تعليمية|ألعاب\s*تعليمية/,"e4_0#استراتيجية التعلم باللعب","التعلم باللعب"],
+ [/سبورة\s*ذكية|السبورة\s*الذكية|السبورة\s*التفاعلية/,"e7_0#استخدام السبورة الذكية","السبورة الذكية"],
+ [/منصة\s*عين|عين\s*التعليمية|\bien\b/i,"e7_0#استخدام منصة عين التعليمية","منصة عين"],
+ [/wordwall|وورد\s*وول/i,"e7_0#استخدام Wordwall","Wordwall"],
+ [/فيديو|يوتيوب|youtube/i,"e7_0#عرض فيديو إثرائي للدرس","فيديو إثرائي"],
+ [/المصحف/,"e7_0#استخدام تطبيق المصحف المدرسي","تطبيق المصحف"],
+ [/وسيلة\s*تعليمية|وسائل\s*تعليمية|مجسم|لوحة\s*تعليمية/,"e7_1","الوسائل التعليمية"],
+ [/تحفيز|هدايا|بطاقة\s*تحفيزية|أوسمة/,"e8_0","التحفيز"],
+ [/قواعد\s*السلوك|الانضباط|ميثاق\s*الفصل/,"e9_2","الانضباط وقواعد السلوك"],
+ [/مدرستي\s*نظيفة|النظافة|نظافة/,"e12_0","مبادرة النظافة"],
+ [/السيرة\s*النبوية|سيرة\s*الرسول/,"e12_1","السيرة النبوية"],
+ [/مجالس\s*العلم|مجلس\s*علم/,"e12_2","مجالس العلم"],
+ [/مرور|مروري/,"e12_3","اليوم العالمي للمرور"],
+ [/القراءة|المكتبة|التعلم\s*الذاتي/,"e12_4","القراءة والتعلم الذاتي"],
+ [/اليوم\s*الوطني|يوم\s*التأسيس|الانتماء\s*الوطني|العلم\s*السعودي/,"e1_4","الانتماء الوطني"],
+ [/سجل\s*الانتظار|حصص\s*الانتظار|حصة\s*انتظار/,"e1_0","سجل الانتظار"],
+ [/توزيع\s*المنهج/,"e6_0","توزيع المنهج"],
+ [/أنماط\s*التعلم/,"e6_1","أنماط التعلم"],
+ [/تحضير|خطة\s*الدرس|إعداد\s*الدرس/,"e6_2","التحضير"],
+ [/نشاط\s*(صفي|لاصفي)|الأنشطة\s*الصفية/,"e6_3","الأنشطة الصفية"],
+ [/مبادرة/,"e2_1","المبادرات"]];
+function destList(){const o=[{id:"crs",l:"🎓 شهادات حضور الدورات والورش (سجل دورة جديد)",g:"البند 2"},{id:"none",l:"🗂️ صور تحتاج إلى تصنيف",g:"—"}];
+ I.forEach(it=>it.ev.forEach((e,j)=>{const kk=key(it.n,j);if(PRE[kk])PRE[kk].forEach(p=>o.push({id:kk+"#"+p[0],l:`${it.n}. ${p[0]}`,g:it.name}));else o.push({id:kk,l:`${it.n}. ${String(e[0]).replace(/\.$/,"")}`,g:it.name})}));return o}
+function destLabel(id){const d=destList().find(x=>x.id===id);return d?d.l:id}
+function normAr(t){return String(t||"").normalize("NFKC").replace(/\u0640/g,"").replace(/[\u064B-\u0652]/g,"")}
+function classify(text,name){text=normAr(text);const L=text.split(/\n/).map(x=>x.trim()).filter(x=>x.length>2),nm=normAr((name||"").replace(/[_\-.]+/g," "));let best=null;
+ IMPR.forEach((r,i)=>{let sc=0,m=null,w="";L.forEach((ln,q)=>{const x=ln.match(r[0]);if(x){sc+=q===0?3:q===1?2:1;if(!m){m=x[0];w=q===0?"العنوان":"النص المقروء"}}});const mn=nm.match(r[0]);if(mn){sc+=2;if(!m){m=mn[0];w="اسم الملف"}}if(sc&&(!best||sc>best.sc))best={sc:sc,r:r,m:m,w:w}});
+ return best?{dest:best.r[1],why:`${best.w} يحتوي «${best.m.trim()}» ← ${best.r[2]}`}:{dest:"none",why:"لم يُعثر على كلمات تدل على القسم"}}
+function capForDest(id){if(id==="none"||id==="crs")return"";const [kk,ps]=id.split("#");const en={title:ps||"",ps:ps||""};try{return G(capFor(en,kk)[0])}catch(e){return""}}
+async function fHash(blob){try{const b=await blob.arrayBuffer();if(crypto&&crypto.subtle){const h=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32)}let h=0;const u=new Uint8Array(b);for(let i=0;i<u.length;i+=Math.max(1,u.length>>12))h=(h*31+u[i])|0;return"s"+u.length+"_"+h}catch(e){return""}}
+function knownHashes(){const H={},P=[];const add=(a,k)=>{if(a.h)H[a.h]=k;if(a.ph)P.push(a.ph)};const walk=ev=>{for(const k in ev||{})(ev[k]||[]).forEach(en=>(en.att||[]).forEach(a=>add(a,k)))};walk(S.ev);for(const s in S.subEv||{})walk(S.subEv[s]);crs().forEach(c=>{if(c.cert)add(c.cert,"crs")});(S.meta.unc||[]).forEach(a=>add(a,"none"));H.__P=P;return H}
+async function thumbOf(blob,max){try{const bm=await createImageBitmap(blob);const ph=dHash(bm);const k=Math.min(1,(max||360)/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return{url:c.toDataURL("image/jpeg",.8),w:bm.width,h:bm.height,ph:ph}}catch(e){return{url:"",w:0,h:0,ph:""}}}
+function dHash(bm){try{const N=32,c=document.createElement("canvas");c.width=N;c.height=N;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,N,N);x.drawImage(bm,0,0,N,N);const d=x.getImageData(0,0,N,N).data,g=[];for(let i=0;i<d.length;i+=4)g.push(Math.round(d[i]*.3+d[i+1]*.59+d[i+2]*.11));return g.map(v=>v.toString(16).padStart(2,"0")).join("")}catch(e){return""}}
+function phVec(h){const g=[];for(let i=0;i<h.length;i+=2)g.push(parseInt(h.substr(i,2),16));const N=Math.round(Math.sqrt(g.length)),v=[];for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const i=y*N+x;v.push(g[i],Math.abs(g[i+1]-g[i])*2,Math.abs(g[i+N]-g[i])*2)}return v}
+function phNear(a,b){if(!a||!b||a.length!==b.length||a.length<2000)return false;const x=phVec(a),y=phVec(b),n=x.length;const mx=x.reduce((s,v)=>s+v,0)/n,my=y.reduce((s,v)=>s+v,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){const p=x[i]-mx,q=y[i]-my;sxy+=p*q;sx+=p*p;sy+=q*q}if(sx<n*40||sy<n*40)return false;return sxy/Math.sqrt(sx*sy)>PHT}
+let PHT=.99;function phCorr(a,b){const x=phVec(a),y=phVec(b),n=x.length;const mx=x.reduce((s,v)=>s+v,0)/n,my=y.reduce((s,v)=>s+v,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){const p=x[i]-mx,q=y[i]-my;sxy+=p*q;sx+=p*p;sy+=q*q}return sxy/Math.sqrt(sx*sy)}
+let SIMP={items:[],busy:false,msg:"",sug:[],ocr:true};
+function impMsg2(t){SIMP.msg=t;const e=$("#impmsg");if(e)e.textContent=t}
+async function impOCR(blob){if(!SIMP.ocr)return"";if(window.__ocrHook)return await window.__ocrHook(blob);try{const T=await loadTess();if(!SIMP.w)SIMP.w=await T.createWorker("ara");const r=await SIMP.w.recognize(await prepOcr(blob));return(r&&r.data&&r.data.text)||""}catch(e){SIMP.ocrFail=1;return""}}
+async function impAI(item){const s=await getSmp().catch(()=>null);if(!s)return null;try{const ds=destList().filter(d=>d.id!=="none"),r=await s.json?await s.json(`صنّف هذه الصورة كشاهد في ملف إنجاز معلم. اختر رقم القسم الأنسب من القائمة أو 0 إن لم يناسب أي قسم، واقترح تعليقاً تربوياً قصيراً (حتى 15 كلمة) يصف ما يظهر دون ذكر أسماء أشخاص.\n${ds.map((d,i)=>(i+1)+") "+d.l).join("\n")}\nأعد JSON فقط: {"n":رقم,"why":"سبب قصير","cap":"تعليق"}`,{images:[item.blob],modelTier:"quick"}):null;if(!r)return null;const d=ds[(+r.n||0)-1];return d?{dest:d.id,why:"تحليل محتوى الصورة: "+String(r.why||"").slice(0,80),cap:String(r.cap||"").slice(0,140)}:{dest:"none",why:"تحليل الصورة: لا يناسب قسماً محدداً",cap:""}}catch(e){return null}}
+async function impAdd(blob,name,src,extra){const t=await thumbOf(blob,360);if(t.w&&Math.max(t.w,t.h)<120)return;const h=await fHash(blob);const it={id:"m"+Math.random().toString(36).slice(2,9),blob:blob,name:name,src:src,thumb:t.url,text:"",h:h,ph:t.ph,inc:true,sel:false,dup:"",page:extra&&extra.page,ptext:extra&&extra.text||""};
+ const kh=knownHashes();if(h&&kh[h]){it.dup="موجودة مسبقاً في ملف الإنجاز";it.inc=false}else if(h&&SIMP.items.some(x=>x.h===h)){it.dup="مكررة ضمن الصور المختارة";it.inc=false}else if(t.ph&&kh.__P.some(q=>phNear(q,t.ph)))it.dup="تشبه صورة موجودة مسبقاً في ملف الإنجاز (تأكد أنها ليست مكررة قبل الحفظ)";else if(t.ph&&SIMP.items.some(x=>phNear(x.ph,t.ph)))it.dup="تشبه صورة أخرى ضمن الصور المختارة (تأكد أنها ليست مكررة)";SIMP.items.push(it);return it}
+async function impClassify(it){let r=null;if(src17AI())r=await impAI(it);if(!r||r.dest==="none"){let txt=it.ptext||"";if(!r&&(!txt||txt.length<8)){it.text=await impOCR(it.blob);txt=(txt+" "+it.text).trim()}const c=classify(txt,it.name);if(!r||c.dest!=="none")r={dest:c.dest,why:c.why,cap:r&&r.cap||""}}
+ it.dest=r.dest;it.why=r.why;it.cap=r.cap||capForDest(r.dest)}
+function src17AI(){return typeof claude!=="undefined"&&!!claude.use}
+async function impFiles(files){files=[].slice.call(files||[]);if(!files.length)return;SIMP.busy=true;let n=0;const imgs=files.filter(f=>(f.type||"").indexOf("image/")===0||/\.(jpe?g|png|webp|gif|heic)$/i.test(f.name)),pdfs=files.filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name));
+ for(const f of imgs){n++;impMsg2(`جارٍ تحليل الصورة ${n} من ${imgs.length}…`);const it=await impAdd(f,f.name,"img");if(it)await impClassify(it)}
+ for(const f of pdfs)await impPdf(f);SIMP.busy=false;impMsg2(SIMP.items.length?`اكتمل التحليل: ${SIMP.items.length} عنصراً. راجع التصنيف ثم اضغط «حفظ في ملف الإنجاز».`:"لم يُعثر على صور قابلة للاستيراد.");rr()}
+async function impPdf(file){let L;try{L=await loadPdfJs()}catch(e){toast("تعذر تحميل قارئ PDF؛ تحقق من الاتصال");return}impMsg2("جارٍ فتح ملف PDF…");let pdf;try{pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise}catch(e){toast("تعذر قراءة ملف PDF");return}
+ const all=[];for(let p=1;p<=pdf.numPages;p++){impMsg2(`جارٍ تحليل صفحة ${p} من ${pdf.numPages}…`);const pg=await pdf.getPage(p);let text="";try{const tc=await pg.getTextContent();text=pdfText(tc.items)}catch(e){}all.push(text);
+  let imgs=[];try{const ops=await pg.getOperatorList();for(let i=0;i<ops.fnArray.length;i++){if(ops.fnArray[i]===L.OPS.paintImageXObject||ops.fnArray[i]===L.OPS.paintJpegXObject){const nm=ops.argsArray[i][0];const o=await new Promise(ok=>{try{pg.objs.get(nm,ok)}catch(e){try{pg.commonObjs.get(nm,ok)}catch(x){ok(null)}}});if(o)imgs.push(o)}}}catch(e){}
+  const pcls=classify(text,"");let got=0;
+  for(const o of imgs){const b=await pdfImgBlob(o);if(!b)continue;const it=await impAdd(b,`${file.name} – صفحة ${p}`,"pdf",{page:p,text:text});if(!it)continue;got++;if(pcls.dest!=="none"){it.dest=pcls.dest;it.why=`نص الصفحة ${p} يدل على: ${pcls.why.split("←")[1]||""}`.trim();it.cap=capForDest(it.dest)}else await impClassify(it)}
+  if(!got&&text.length>30){const b=await pdfPageBlob(pg);if(b){const it=await impAdd(b,`${file.name} – صفحة ${p} (صفحة كاملة)`,"pdfpage",{page:p,text:text});if(it){it.dest=pcls.dest;it.why=pcls.dest==="none"?"صفحة نصية؛ لم يُحدَّد قسمها":"نص الصفحة يدل على: "+(pcls.why.split("←")[1]||"");it.cap=capForDest(it.dest);it.inc=pcls.dest!=="none"&&!it.dup}}}}
+ SIMP.sug=pdfSuggest(all.join("\n"))}
+async function pdfImgBlob(o){try{let c=document.createElement("canvas");if(o.bitmap){c.width=o.bitmap.width;c.height=o.bitmap.height;c.getContext("2d").drawImage(o.bitmap,0,0)}else if(o.data&&o.width){c.width=o.width;c.height=o.height;const x=c.getContext("2d"),id=x.createImageData(o.width,o.height),d=o.data;if(d.length===o.width*o.height*4)id.data.set(d);else if(d.length===o.width*o.height*3){for(let i=0,j=0;i<d.length;i+=3,j+=4){id.data[j]=d[i];id.data[j+1]=d[i+1];id.data[j+2]=d[i+2];id.data[j+3]=255}}else return null;x.putImageData(id,0,0)}else return null;if(Math.max(c.width,c.height)<120)return null;return await new Promise(r=>c.toBlob(r,"image/jpeg",.9))}catch(e){return null}}
+async function pdfPageBlob(pg){try{const v=pg.getViewport({scale:1.6}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;return await new Promise(r=>c.toBlob(r,"image/jpeg",.88))}catch(e){return null}}
+function pdfSuggest(t){const m=S.meta,o=[],pick=(re)=>{const x=t.match(re);return x?x[1].trim().replace(/\s+/g," "):""};
+ const c=[["tname","اسم المعلم",pick(/(?:اسم\s*المعلم|المعلمة?)\s*[:：\/]\s*([^\n:\/\d]{4,40}?)(?=\s{2,}|\s*(?:مدير|المدرسة|$))/)],["sch","اسم المدرسة",pick(/((?:مدرسة|ابتدائية|متوسطة|ثانوية)\s+[^\n\d:]{2,40}?(?:الابتدائية|المتوسطة|الثانوية))/)],["pname","اسم مدير المدرسة",pick(/(?:مدير\s*المدرسة|قائد\s*المدرسة)\s*[:：\/]\s*([^\n:\/\d]{4,40}?)(?=\s{2,}|$|\s*المعلم)/)],["edu","الإدارة التعليمية",pick(/((?:الإدارة\s*العامة\s*للتعليم|إدارة\s*التعليم)\s*(?:ب|في)[^\n\d]{3,30}?(?:الشرقية|الرياض|المكرمة|جدة|الطائف|الأحساء|المنورة|القصيم|عسير|تبوك|حائل|جازان|نجران|الباحة|الجوف|الشمالية))/)]];
+ c.forEach(([k,l,v])=>{if(v&&!(m[k]||"").trim())o.push({k:k,l:l,v:v,on:true})});return o}
+function impSet(id,k,v){const it=SIMP.items.find(x=>x.id===id);if(!it)return;it[k]=v;if(k==="dest"){it.cap=capForDest(v)||it.cap;it.why="غيّرتَ التصنيف يدوياً"}}
+function impBulk(){const v=$("#impbulk").value;if(!v)return;let n=0;SIMP.items.forEach(it=>{if(it.sel){it.dest=v;it.cap=capForDest(v)||it.cap;it.why="نُقلت يدوياً";it.sel=false;n++}});if(!n){toast("حدّد صوراً أولاً");return}toast(`نُقلت ${n} صورة`);rr()}
+function impSelAll(v){SIMP.items.forEach(it=>it.sel=v);rr()}
+function impClear(){if(SIMP.items.length&&!confirm("إلغاء جميع العناصر المحللة دون حفظ؟"))return;SIMP={items:[],busy:false,msg:"",sug:[],ocr:SIMP.ocr};rr()}
+function impTarget(id){const [kk,ps]=id.split("#"),m=kk.match(/^e(\d+)_(\d+)$/);if(!m)return null;const n=+m[1],j=+m[2],it=I[n-1];if(!it)return null;S.ev[kk]=S.ev[kk]||[];const a=S.ev[kk];
+ let en=ps?a.find(x=>x.title===ps||x.ps===ps):a[0];if(!en){en=ps&&PRE[kk]?Object.assign(preEntry(kk,PRE[kk].find(p=>p[0]===ps)||PRE[kk][0]),{}):newEntry(it,j);a.push(en)}fill(it,j,en);return en}
+async function simpApply(){if(SIMP.busy)return;const L=SIMP.items.filter(x=>x.inc);if(!L.length){toast("لا توجد عناصر محددة للحفظ");return}
+ const dups=L.filter(x=>x.dup);if(dups.length&&!confirm(`${dups.length} من العناصر المحددة مكررة. هل تريد إضافتها رغم ذلك؟`))return;
+ SIMP.busy=true;let n=0,ok=0;const unc=S.meta.unc=Array.isArray(S.meta.unc)?S.meta.unc:[];
+ for(const it of L){n++;impMsg2(`جارٍ الحفظ ${n} من ${L.length}…`);const f=new File([it.blob],(it.name||"img").replace(/[\\/:*?"<>|]+/g,"_").slice(0,60)+".jpg",{type:it.blob.type||"image/jpeg"});const r=await up(f);if(!r)continue;
+  const att={id:r.id,url:r.url,path:r.path,type:f.type,name:it.name,desc:it.cap||"",h:it.h,ph:it.ph,src:it.src==="img"?"import":"pdf"};if(!r.path)delete att.path;
+  if(it.dest==="crs"){const c=crsNew();c.name=(it.text||it.ptext||"").match(/(?:دورة|ورشة|برنامج)\s+[^\n]{3,50}/)?.[0]?.trim()||"";c.cert=att;c.auto=1;crs().push(c)}
+  else if(it.dest==="none")unc.push(att);else{const en=impTarget(it.dest);if(!en){unc.push(att);continue}en.att=en.att||[];en.att.push(att);en.auto=1}ok++}
+ SIMP.sug.filter(s=>s.on).forEach(s=>{if(!(S.meta[s.k]||"").trim())S.meta[s.k]=s.v});
+ SIMP.busy=false;touch();const left=SIMP.items.filter(x=>!x.inc).length;SIMP={items:[],busy:false,msg:`حُفظ ${ok} عنصراً في ملف الإنجاز. التقارير التي أضيفت إليها صور حالتها «يحتاج مراجعة» حتى تراجعها.`,sug:[],ocr:SIMP.ocr};rr();toast(`حُفظ ${ok} عنصراً`+(left?` (استُبعد ${left})`:""))}
+function uncAssign(i,dest){const a=S.meta.unc||[],att=a[i];if(!att||!dest)return;if(dest==="crs"){const c=crsNew();c.cert=att;crs().push(c)}else{const en=impTarget(dest);if(!en)return;en.att.push(Object.assign({},att,{desc:att.desc||capForDest(dest)}));en.auto=1}a.splice(i,1);touch();rr();toast("نُقلت الصورة إلى: "+destLabel(dest))}
+function uncDel(i){if(!confirm("حذف هذه الصورة من «صور تحتاج إلى تصنيف»؟"))return;(S.meta.unc||[]).splice(i,1);touch();rr()}
+function simpPick(acc,multi,cam){const f=document.createElement("input");f.type="file";f.accept=acc;f.multiple=!!multi;if(cam)f.setAttribute("capture","environment");f.onchange=()=>impFiles(f.files);f.click()}
+function destSel(cur,on,attr){const g={};destList().forEach(d=>(g[d.g]=g[d.g]||[]).push(d));return`<select ${attr||""} onchange="${on}">${Object.keys(g).map(k=>`<optgroup label="${esc(k)}">${g[k].map(d=>`<option value="${esc(d.id)}"${d.id===cur?" selected":""}>${esc(d.l)}</option>`).join("")}</optgroup>`).join("")}</select>`}
+function importPage(){const L=SIMP.items,unc=S.meta.unc||[],ai=src17AI();
+ return`<div class="ac2"><h3>📥 التعبئة الذكية للصور والشواهد</h3><p class="sm">اختر مجموعة صور (30 أو 40 أو أكثر) أو ملف إنجاز PDF، فيحللها المساعد ويقترح القسم والتعليق لكل صورة، ثم تراجع النتائج قبل الحفظ. لا يُستبدل أو يُحذف أي شيء موجود.</p>
+ <div class="impbtns"><button class="pri" ${SIMP.busy?"disabled":""} onclick="simpPick('image/*',1)">🖼️ اختيار صور (عدة صور)</button><button class="pri" ${SIMP.busy?"disabled":""} onclick="simpPick('application/pdf,.pdf',1)">📄 استيراد ملف PDF</button><button class="ab" ${SIMP.busy?"disabled":""} onclick="simpPick('image/*',0,1)">📷 التقاط صورة بالكاميرا (الجوال)</button></div>
+ <p class="sm">من الجوال: يفتح الزر معرض الصور أو «الملفات»، ومنها يمكنك اختيار الصور المحفوظة في Google Drive أو OneDrive أو Dropbox إذا كانت تطبيقاتها مثبتة على جهازك. أما الربط المباشر بحساب Google Drive أو OneDrive أو Dropbox من داخل الموقع فيتطلب تسجيل الموقع رسمياً لدى هذه الشركات، ولم يُفعَّل بعد، لذلك لا يظهر كخيار.</p>
+ <label class="chk"><input type="checkbox" ${SIMP.ocr?"checked":""} onchange="SIMP.ocr=this.checked"> قراءة النصوص داخل الصور لتحسين التصنيف (أبطأ قليلاً)</label>
+ <div class="impnote">${ai?"✨ في هذه النسخة يحلل الذكاء الاصطناعي محتوى كل صورة ويقترح القسم والتعليق.":"ℹ️ يصنّف الموقع الصور بالكلمات الموجودة في نصوصها وأسماء ملفاتها ونصوص صفحات PDF. الصور التي لا تحتوي نصاً (مثل صور الطلاب أثناء نشاط) توضع في «صور تحتاج إلى تصنيف» لتختار قسمها بنفسك، ويمكنك نقل عدة صور دفعة واحدة."}</div>
+ <div id="impmsg" class="impmsg">${esc(SIMP.msg||"")}</div></div>
+ ${SIMP.sug.length?`<div class="ac2"><h3>بيانات أساسية وُجدت في ملف PDF</h3><p class="sm">تُضاف فقط إلى الحقول الفارغة.</p>${SIMP.sug.map((s,i)=>`<label class="chk"><input type="checkbox" ${s.on?"checked":""} onchange="SIMP.sug[${i}].on=this.checked"> ${esc(s.l)}: <b>${esc(s.v)}</b></label>`).join("")}</div>`:""}
+ ${L.length?`<div class="ac2"><h3>مراجعة النتائج قبل الحفظ (${L.length})</h3><div class="impbar"><label class="chk"><input type="checkbox" onchange="impSelAll(this.checked)"> تحديد الكل</label><span>نقل المحدد إلى:</span>${destSel("","","id=\"impbulk\"")}<button class="ab" onclick="impBulk()">نقل</button></div>
+ <div class="impg">${L.map(it=>`<div class="impc${it.inc?"":" off"}${it.dest==="none"?" unk":""}"><label class="impsel"><input type="checkbox" ${it.sel?"checked":""} onchange="impSet('${it.id}','sel',this.checked)"></label><img src="${it.thumb}" alt="" onclick="zoomImg(this.src)"><div class="impb"><small class="sm">${esc(it.name)}</small>${it.dup?`<span class="impdup">⚠️ ${esc(it.dup)}</span>`:""}<label>القسم المقترح${destSel(it.dest,`impSet('${it.id}','dest',this.value);rr()`)}</label><small class="impwhy">السبب: ${esc(it.why||"")}</small><label>التعليق المقترح<textarea rows="2" onchange="impSet('${it.id}','cap',this.value)">${esc(it.cap||"")}</textarea></label><label class="chk"><input type="checkbox" ${it.inc?"checked":""} onchange="impSet('${it.id}','inc',this.checked);this.closest('.impc').classList.toggle('off',!this.checked)"> تضمين في ملف الإنجاز</label></div></div>`).join("")}</div>
+ <div class="bar"><button class="pri" ${SIMP.busy?"disabled":""} onclick="simpApply()">💾 حفظ في ملف الإنجاز (${L.filter(x=>x.inc).length})</button><button class="ab" onclick="impClear()">إلغاء</button></div></div>`:""}
+ ${unc.length?`<div class="ac2"><h3>🗂️ صور تحتاج إلى تصنيف (${unc.length})</h3><div class="impg">${unc.map((a,i)=>`<div class="impc unk"><img src="${a.data||a.url}" alt="" onclick="zoomImg(this.src)"><div class="impb"><small class="sm">${esc(a.name||"")}</small><label>انقلها إلى${destSel("none",`uncAssign(${i},this.value)`)}</label><button class="ab d" onclick="uncDel(${i})">حذف</button></div></div>`).join("")}</div></div>`:""}`}
+ATABS.splice(1,0,["admin-import","📥","التعبئة الذكية للصور"]);
+const _admin17e=admin;admin=function(id){let h=_admin17e(id);if(id!=="admin-import")return h;const a=h.indexOf('<span class="sv" id="sv"></span></div>');if(a<0)return h;return h.slice(0,a+'<span class="sv" id="sv"></span></div>'.length)+`<div class="impw">${importPage()}</div></main></div>`};
+const _home17e=home;home=function(){return _home17e().replace('<div class="bar">','<div class="bar"><a class="b pri" href="#admin-import">📥 استيراد صور أو ملف PDF وتوزيعها تلقائياً</a>')};
+/* illustration card generator (clearly an illustration, never a photo) */
+async function genCard(){const en=cur(),kk=curKey();if(!en)return;const W=1600,H=1000,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),t=TH;
+ const gr=x.createLinearGradient(W,0,0,H);gr.addColorStop(0,t.g1);gr.addColorStop(1,t.g2);x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle=gr;x.fillRect(0,0,W,230);
+ x.globalAlpha=.08;for(let i=0;i<9;i++){x.beginPath();x.arc(120+i*190,H-120+((i%2)*60),90+(i%3)*30,0,Math.PI*2);x.fillStyle=t.g1;x.fill()}x.globalAlpha=1;
+ x.direction="rtl";x.textAlign="right";x.fillStyle="#fff";x.font="700 64px Tajawal, Cairo, Arial";x.fillText((en.title||"").slice(0,40),W-80,135);x.font="400 34px Tajawal, Cairo, Arial";x.fillText((S.meta.sub||"")+(S.meta.stage?" · "+S.meta.stage:""),W-80,195);
+ const g=lines(en.goals).slice(0,4);x.fillStyle=t.hc;x.font="700 44px Tajawal, Cairo, Arial";x.fillText("الأهداف",W-80,320);x.fillStyle="#1f2a30";x.font="400 36px Tajawal, Cairo, Arial";g.forEach((s,i)=>{const y=400+i*95;x.fillStyle=t.g1;x.beginPath();x.arc(W-95,y-12,14,0,Math.PI*2);x.fill();x.fillStyle="#1f2a30";x.fillText(String(s).slice(0,62),W-130,y)});
+ x.strokeStyle=t.g2;x.lineWidth=6;x.strokeRect(20,20,W-40,H-40);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));const r=await up(new File([blob],"illustration.png",{type:"image/png"}));if(!r)return;en.att=en.att||[];en.att.push({id:r.id,url:r.url,path:r.path,type:"image/png",name:"بطاقة توضيحية",desc:"بطاقة توضيحية لأهداف "+(en.title||"التقرير"),src:"gen"});touch();rr();toast("أُضيفت بطاقة توضيحية (رسم وليس صورة فوتوغرافية)")}
+const _attEditor17e=attEditor;attEditor=function(en){return _attEditor17e(en)+`<div class="sm gencard"><button class="ab" onclick="genCard()">🎨 توليد بطاقة توضيحية للتقرير</button> رسم توضيحي يلخص أهداف التقرير، وليس توثيقاً فوتوغرافياً.</div>`};
+
+/* rebuild Arabic text from a PDF text layer: group glyphs into lines, order right-to-left, normalize shaped letters */
+function pdfText(items){const it=items.filter(i=>i.str!==undefined).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,h:Math.abs(i.transform[3])||10}));const lines=[];
+ it.forEach(i=>{let l=lines.find(L=>Math.abs(L.y-i.y)<i.h*.5);if(!l){l={y:i.y,a:[]};lines.push(l)}l.a.push(i)});lines.sort((a,b)=>b.y-a.y);
+ return lines.map(l=>{l.a.sort((a,b)=>b.x-a.x);let s="",prev=null;l.a.forEach(i=>{if(prev&&prev.x-(i.x+i.w)>i.h*.25)s+=" ";s+=i.s.trim()?i.s:" ";prev=i});return normAr(s).replace(/\s+/g," ").replace(/(\S) ([يةىه])(?=\s|$)/g,"$1$2").trim()}).filter(Boolean).join("\n")}
+
 </script>
 <script src="js/config.js"></script>
-<script src="js/cloud.js"></script>\n<script src="js/platform-link.js"></script>
+<script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>

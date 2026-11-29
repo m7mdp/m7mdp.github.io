@@ -400,7 +400,7 @@
   /* ---------- شريط المستخدم ---------- */
   function userBar() {
     if (!USER || GATE) return; var b = qs("#cbar");
-    if (!b) { b = document.createElement("div"); b.id = "cbar"; document.body.appendChild(b); }
+    if (!b) { b = document.createElement("div"); b.id = "cbar"; document.body.insertBefore(b, document.body.firstChild); }
     var admin = PROF && PROF.role === "super_admin";
     b.innerHTML = '<span class="who">👤 ' + E((PROF && PROF.full_name) || USER.email || "") + '</span><span id="cbst" class="cbst"></span>' + (admin ? '<a href="admin.html" class="adm-l">🛡️ لوحة مدير النظام</a>' : "") + '<button onclick="CLOUD.changePw()" title="تغيير كلمة المرور">🔑</button><button onclick="CLOUD.logout()">خروج</button>';
     setSt(state);
@@ -414,9 +414,10 @@
       + ".ag-err{display:none;background:#fdecea;color:#9b2c22;border:1px solid #f3c2bc;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.92em}.ag-ann{background:#eef7f5;border:1px solid #bfe3d8;border-radius:10px;padding:8px 10px;margin-bottom:8px}"
       + ".ag-type{display:flex;gap:8px;align-items:center;margin:10px 0}.ag-type>span{font-size:.92em;color:#294a52;flex:none}.ag-type .opt{flex:1;margin:0}"
       + ".ag-st{text-align:center;padding:16px 10px;border-radius:14px;background:#f5f9fa;border:1px solid #dbe6e9;margin:8px 0}.ag-st .ic{font-size:2.2em}.ag-st b{display:block;font-size:1.1em;margin:6px 0;color:#0f3d4a}.ag-st.rejected{background:#fdf1ef;border-color:#f1c9c3}.ag-st.suspended{background:#fff8ec;border-color:#f0d9a8}.ag-st .rs{color:#9b2c22;font-weight:600}.ag-c{justify-content:center}.ag-load{text-align:center;padding:30px;color:#5b7270}"
-      + "#cbar{position:fixed;bottom:10px;left:10px;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 20px);background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:13px}#cbar .who{font-weight:700;color:#0f3d4a;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbar button,#cbar a{margin:0;min-height:34px;padding:4px 12px;border-radius:999px;font-size:13px}#cbar .adm-l{background:#0f3d4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center}"
+      + "#cbar{position:relative;z-index:5;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:6px auto 0;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:4px 8px 4px 12px;font-size:13px;box-sizing:border-box}#cbar .who{font-weight:700;color:#0f3d4a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbar .cbsp{flex:1}#cbar button,#cbar a{margin:0;min-height:32px;padding:3px 12px;border-radius:999px;font-size:13px}#cbar .adm-l{background:#0f3d4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center}"
+
       + ".cbst{font-size:12px;color:#1b8a4b}.cbst.offline,.cbst.conflict{color:#a86400}.cbst.error{color:#b3392f}.cbst.saving,.cbst.dirty{color:#5b7270}.sv.offline,.sv.conflict{color:#a86400}.sv.error{color:#b3392f}"
-      + "body.printing #cbar{display:none}@media print{#cbar{display:none!important}}@media (max-width:600px){.ag-g2{grid-template-columns:1fr}#cbar{left:6px;right:6px;bottom:6px;border-radius:14px;justify-content:space-between}#cbar .who{max-width:120px}}";
+      + "body.printing #cbar{display:none}@media print{#cbar{display:none!important}}@media (max-width:600px){.ag-g2{grid-template-columns:1fr}#cbar{margin:4px 6px 0;padding:4px 6px 4px 10px}#cbar .who{max-width:130px}#cbar button,#cbar a{padding:3px 10px;font-size:12px}}";
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   }
 })();
