@@ -560,6 +560,15 @@ body:has(#cbar) .sv{display:none!important}
 .ck-infocv .cvb::before{z-index:-1}
 .cv8 .cvb.low{padding-top:185mm}.cvb.star .cvt{margin-top:82mm}.cvstar{height:40%}
 .cvb.ring{justify-content:flex-start;padding-top:150mm}
+.iebox{max-width:920px;width:96vw}.ietb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.ietb .chk{width:auto}.iecw{background:#2b2f33;border-radius:8px;padding:6px;text-align:center;max-height:55vh;overflow:auto}#iec{max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair}
+.iesl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px;margin:8px 0}.iesl label{display:flex;flex-direction:column;font-size:.85em}
+.hq{display:flex;align-items:center;gap:10px;margin:8px 0}.hqb{font-size:1.05em;padding:10px 18px}
+.stp .stpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.stpg a{border:1px solid #c9d6db;border-radius:8px;padding:8px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column}.stpg a.ok{background:#eaf6ef;border-color:#a9d8bd;color:#1f5c3a}.stpg small{font-size:.75em;color:#a35a00}
+.nxt{display:block;background:#fff8e6;border:1px solid #f0d79a;border-radius:10px;padding:8px 12px;margin:6px 0;text-decoration:none;color:#7a4f06}
+.wks{background:#eef6f8;border:1px solid #bcd9e1;border-radius:10px;padding:8px 12px;margin:6px 0}
+.st .ringc{display:flex;flex-direction:column;align-items:center}.st .clk{cursor:pointer}.st .clk small{display:block;font-size:.7em;color:var(--g1)}
+.bkst{display:flex;flex-direction:column;gap:4px}.bkst .w{color:#a35a00}
+@media(max-width:600px){.stp .stpg{grid-template-columns:1fr 1fr}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2466,6 +2475,100 @@ function prIssues(h){const out=[],seen={};I.forEach(it=>it.ev.forEach((e,j)=>{co
 const _doPrint18e=doPrint;
 doPrint=function(h,prev){if(prev||window.__prOK||window.__noPrChk||!/class="sheet/.test(h||"")){window.__prOK=0;return _doPrint18e(h,prev)}const L=prIssues(h);if(!L.length){toast("✓ الملف مكتمل");return _doPrint18e(h,prev)}
  window.__prH=h;modal(`<h3>⚠️ قبل الطباعة: وُجدت ${L.length} ملاحظة</h3><div class="pri2">${L.slice(0,25).map(x=>`<a href="${x[3]}" onclick="mClose()">${x[0]} <b>${x[1]}:</b> ${esc(x[2])}</a>`).join("")}${L.length>25?`<p class="sm">و${L.length-25} ملاحظة أخرى…</p>`:""}</div><div class="bar"><button class="ab" onclick="mClose()">إصلاح الآن</button><button class="pri" onclick="mClose();window.__prOK=1;doPrint(window.__prH)">طباعة على أي حال</button></div>`)};
+
+/* ===== v18f – محرر الصور الاحترافي، الصفحة الرئيسية الذكية، تاريخ الصورة، النسخ الاحتياطي ===== */
+/* ---------- (10) محرر الصور ---------- */
+let IE=null;
+cropOpen=function(y){imgEdit(y)};
+function imgEdit(y){const a=cur().att[y];if(!a)return;IE={y,src:a.data||a.url,st:[],cur:{rot:0,fx:0,fy:0,br:100,ct:100,sa:100,wa:0,sh:0,flt:"",crop:null,blurs:[],ratio:0},cmp:0,tool:"crop"};
+ const d=document.createElement("div");d.id="iem";d.className="v16md";d.innerHTML=`<div class="v16mb iebox"><h3>✏️ تحرير الصورة</h3>
+ <div class="ietb"><button class="ab" onclick="ieDo('rot',90)">↻ تدوير</button><button class="ab" onclick="ieDo('fx')">⇋ قلب أفقي</button><button class="ab" onclick="ieDo('fy')">⇵ قلب رأسي</button><button class="ab" onclick="ieAuto()">✨ تحسين تلقائي</button><button class="ab" onclick="ieUndo()">↶ تراجع</button><button class="ab" id="iecmp" onpointerdown="IE.cmp=1;ieDraw()" onpointerup="IE.cmp=0;ieDraw()" onpointerleave="IE.cmp=0;ieDraw()">👁 قبل / بعد (اضغط مطولاً)</button></div>
+ <div class="ietb"><span>الأداة:</span><label class="chk"><input type="radio" name="iet" checked onchange="IE.tool='crop'"> قص</label><label class="chk"><input type="radio" name="iet" onchange="IE.tool='blur'"> تمويه منطقة</label>
+ <select onchange="IE.cur.ratio=+this.value;IE.cur.crop=null;ieDraw()"><option value="0">قص حر</option><option value="1">مربع</option><option value="1.3333">٤:٣</option><option value="1.7778">١٦:٩</option><option value="0.7071">A4 طولي</option><option value="1.4142">A4 عرضي</option></select>
+ <button class="ab" onclick="ieFaces()">🙂 تمويه الوجوه تلقائياً</button></div>
+ <div class="iecw"><canvas id="iec"></canvas></div>
+ <div class="iesl">${[["br","السطوع",40,160],["ct","التباين",40,160],["sa","التشبع",0,200],["wa","الدفء",-50,50],["sh","الحدة",0,100]].map(x=>`<label><span>${x[1]}</span><input type="range" min="${x[2]}" max="${x[3]}" value="${IE.cur[x[0]]}" oninput="ieSet('${x[0]}',+this.value,1)" onchange="ieSet('${x[0]}',+this.value)"></label>`).join("")}</div>
+ <div class="ietb"><span>فلتر:</span>${[["","بدون"],["bw","أبيض وأسود"],["doc","تحسين المستند"],["warm","دافئ"],["cool","بارد"]].map(f=>`<button class="ab" onclick="ieSet('flt','${f[0]}')">${f[1]}</button>`).join("")}</div>
+ <div class="bar"><button class="pri" onclick="ieSave()">💾 حفظ</button>${a.orig?'<button class="ab" onclick="ieRestore()">↺ استعادة الأصل</button>':""}<button class="ab" onclick="ieClose()">إلغاء</button></div><p class="sm" id="iemsg">اسحب على الصورة لتحديد منطقة القص أو التمويه. الصورة الأصلية تبقى محفوظة ويمكن استعادتها.</p></div>`;
+ document.body.appendChild(d);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{IE.im=im;ieDraw()};im.onerror=()=>{toast("تعذر فتح الصورة للتحرير");ieClose()};im.src=IE.src;ieDrag()}
+function iePush(){IE.st.push(JSON.stringify(IE.cur));if(IE.st.length>40)IE.st.shift()}
+function ieUndo(){if(IE.st.length){IE.cur=JSON.parse(IE.st.pop());ieDraw()}}
+function ieDo(k,v){iePush();if(k==="rot")IE.cur.rot=(IE.cur.rot+v)%360;else IE.cur[k]=IE.cur[k]?0:1;IE.cur.crop=null;IE.cur.blurs=[];ieDraw()}
+function ieSet(k,v,live){if(!live)iePush();IE.cur[k]=v;ieDraw()}
+function ieBase(maxW){const c=IE.cur,im=IE.im,r=c.rot%180!==0,w=r?im.height:im.width,h=r?im.width:im.height,s=maxW?Math.min(1,maxW/w):1,cv=document.createElement("canvas");cv.width=Math.round(w*s);cv.height=Math.round(h*s);
+ const x=cv.getContext("2d");x.translate(cv.width/2,cv.height/2);x.rotate(c.rot*Math.PI/180);x.scale(c.fx?-1:1,c.fy?-1:1);const dw=im.width*s,dh=im.height*s;x.drawImage(im,-dw/2,-dh/2,dw,dh);return cv}
+function ieFilter(c){let f=`brightness(${c.br}%) contrast(${c.ct}%) saturate(${c.sa}%)`;if(c.wa>0)f+=` sepia(${c.wa*.6}%)`;if(c.wa<0)f+=` hue-rotate(${c.wa*.4}deg)`;
+ if(c.flt==="bw")f+=" grayscale(100%)";if(c.flt==="doc")f+=" grayscale(100%) contrast(180%) brightness(115%)";if(c.flt==="warm")f+=" sepia(25%) saturate(120%)";if(c.flt==="cool")f+=" hue-rotate(-12deg) saturate(90%)";return f}
+function ieRender(maxW,orig){const b=ieBase(maxW),c=IE.cur;if(orig)return b;const o=document.createElement("canvas");o.width=b.width;o.height=b.height;const x=o.getContext("2d");x.filter=ieFilter(c);x.drawImage(b,0,0);x.filter="none";
+ if(c.sh){const t=document.createElement("canvas");t.width=o.width;t.height=o.height;const y=t.getContext("2d");y.filter="blur(1px)";y.drawImage(o,0,0);x.globalAlpha=Math.min(.9,c.sh/100);x.globalCompositeOperation="difference";x.globalCompositeOperation="source-over";x.globalAlpha=1;x.filter=`contrast(${100+c.sh*.6}%)`;x.drawImage(o,0,0);x.filter="none"}
+ c.blurs.forEach(r=>{const X=r.x*o.width,Y=r.y*o.height,W=r.w*o.width,H=r.h*o.height;if(W<2||H<2)return;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.filter=`blur(${Math.max(6,Math.round(Math.max(W,H)/10))}px)`;x.drawImage(o,0,0);x.restore()});
+ if(c.crop&&c.crop.w>.02&&c.crop.h>.02){const k=c.crop,cv=document.createElement("canvas");cv.width=Math.round(k.w*o.width);cv.height=Math.round(k.h*o.height);cv.getContext("2d").drawImage(o,-k.x*o.width,-k.y*o.height);return cv}return o}
+function ieDraw(){if(!IE||!IE.im)return;const cv=$("#iec");if(!cv)return;const c=IE.cur,src=IE.cmp?ieBase(900):(()=>{const k=c.crop;c.crop=null;const r=ieRender(900);c.crop=k;return r})();cv.width=src.width;cv.height=src.height;const x=cv.getContext("2d");x.drawImage(src,0,0);
+ if(!IE.cmp&&c.crop){const k=c.crop;x.fillStyle="rgba(0,0,0,.45)";x.fillRect(0,0,cv.width,cv.height);x.drawImage(src,k.x*cv.width,k.y*cv.height,k.w*cv.width,k.h*cv.height,k.x*cv.width,k.y*cv.height,k.w*cv.width,k.h*cv.height);x.strokeStyle="#fff";x.lineWidth=2;x.setLineDash([6,4]);x.strokeRect(k.x*cv.width,k.y*cv.height,k.w*cv.width,k.h*cv.height)}}
+function ieDrag(){const cv=$("#iec");let s=null;const pt=e=>{const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+ cv.onpointerdown=e=>{s=pt(e);cv.setPointerCapture(e.pointerId);iePush()};
+ cv.onpointermove=e=>{if(!s)return;const p=pt(e);let x=Math.min(s[0],p[0]),y=Math.min(s[1],p[1]),w=Math.abs(p[0]-s[0]),h=Math.abs(p[1]-s[1]);
+  if(IE.tool==="crop"&&IE.cur.ratio){const ar=IE.cur.ratio*cv.height/cv.width;h=w/ar;if(y+h>1){h=1-y;w=h*ar}}
+  const r={x,y,w,h};if(IE.tool==="crop")IE.cur.crop=r;else IE._b=r;ieDraw();if(IE.tool==="blur"){const k=$("#iec").getContext("2d");k.strokeStyle="#ff0";k.strokeRect(x*cv.width,y*cv.height,w*cv.width,h*cv.height)}};
+ cv.onpointerup=()=>{if(IE.tool==="blur"&&IE._b){IE.cur.blurs.push(IE._b);IE._b=null;ieDraw()}s=null}}
+function ieAuto(){iePush();const b=ieBase(300),x=b.getContext("2d"),d=x.getImageData(0,0,b.width,b.height).data;let lo=255,hi=0,sum=0,n=0;for(let i=0;i<d.length;i+=16){const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);sum+=l;n++;if(l<lo)lo=l;if(l>hi)hi=l}
+ const avg=sum/n;IE.cur.br=Math.round(Math.max(85,Math.min(150,128/Math.max(40,avg)*100)));IE.cur.ct=Math.round(Math.max(100,Math.min(150,255/Math.max(60,hi-lo)*100)));IE.cur.sa=110;ieDraw();toast("✓ حُسّنت الإضاءة والتباين")}
+async function ieFaces(){const m=$("#iemsg");try{if(!("FaceDetector" in window))throw 0;const b=ieBase(1200),fd=new FaceDetector({fastMode:true,maxDetectedFaces:30}),f=await fd.detect(b);if(!f.length){m.textContent="لم يُعثر على وجوه في الصورة.";return}
+  iePush();f.forEach(x=>{const r=x.boundingBox;IE.cur.blurs.push({x:Math.max(0,(r.x-r.width*.15)/b.width),y:Math.max(0,(r.y-r.height*.2)/b.height),w:r.width*1.3/b.width,h:r.height*1.4/b.height})});ieDraw();m.textContent=`✓ مُوّه ${f.length} وجه. يمكنك التراجع أو تمويه منطقة إضافية يدوياً.`}
+ catch(e){IE.tool="blur";document.getElementsByName("iet")[1].checked=true;m.textContent="الاكتشاف التلقائي للوجوه غير مدعوم في هذا المتصفح؛ اسحب على كل وجه لتمويهه يدوياً."}}
+async function ieSave(){const en=cur(),y=IE.y,old=en.att[y];let blob;try{blob=await new Promise(r=>ieRender(2400).toBlob(r,"image/jpeg",.9))}catch(e){toast("تعذر حفظ الصورة (قيود المتصفح)");return}
+ const r=await up(new File([blob],(old.name||"img").replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}));if(!r)return;const orig=old.orig||{id:old.id,url:old.url,path:old.path,data:old.data,type:old.type};
+ en.att[y]={...old,id:r.id,url:r.url,path:r.path,data:undefined,type:"image/jpeg",orig};if(!r.path)delete en.att[y].path;touch();ieClose();rr();toast("✓ حُفظت الصورة المعدّلة")}
+function ieRestore(){const en=cur(),a=en.att[IE.y];if(!a.orig)return;const o=a.orig;en.att[IE.y]={...a,id:o.id,url:o.url,path:o.path,data:o.data,type:o.type||a.type};delete en.att[IE.y].orig;if(!o.path)delete en.att[IE.y].path;touch();ieClose();rr();toast("✓ استُعيدت الصورة الأصلية")}
+function ieClose(){const d=$("#iem");if(d)d.remove();IE=null}
+
+/* ---------- (39) تاريخ الصورة من بياناتها (EXIF) ---------- */
+async function exifDate(file){try{if(!/jpe?g/i.test(file.type||file.name||""))return"";const b=new DataView(await file.slice(0,131072).arrayBuffer());if(b.getUint16(0)!==0xFFD8)return"";let o=2;
+ while(o<b.byteLength-4){const mk=b.getUint16(o),ln=b.getUint16(o+2);if(mk===0xFFE1){const s=o+4;if(b.getUint32(s)!==0x45786966)return"";const t=s+6,le=b.getUint16(t)===0x4949,u16=p=>b.getUint16(p,le),u32=p=>b.getUint32(p,le);
+  const scan=(ifd)=>{const n=u16(t+ifd);for(let i=0;i<n;i++){const e=t+ifd+2+i*12,tag=u16(e);if(tag===0x9003||tag===0x0132){const off=u32(e+8);let str="";for(let k=0;k<19;k++)str+=String.fromCharCode(b.getUint8(t+off+k));return str}if(tag===0x8769){const r=scan(u32(e+8));if(r)return r}}return""};
+  const r=scan(u32(t+4)),m=/^(\d{4}):(\d\d):(\d\d)/.exec(r);return m?`${m[1]}-${m[2]}-${m[3]}`:""}o+=2+ln}}catch(e){}return""}
+function dateFromAtt(en,isoD){if(!isoD||String(en.date||"").trim())return 0;en.date=isoD;en.dcal="h";en.dsrc="photo";return 1}
+const _impAdd18=typeof impAdd==="function"?impAdd:null;
+if(_impAdd18)impAdd=async function(blob,name,src,extra){const it=await _impAdd18.apply(this,arguments);try{if(it&&blob)it.dt=await exifDate(blob)}catch(e){}return it};
+const _simpApply18=simpApply;
+simpApply=async function(){const by={};(SIMP.items||[]).forEach(it=>{if(it.inc&&it.dt&&it.dest&&it.dest!=="none")by[it.dest]=by[it.dest]&&by[it.dest]<it.dt?by[it.dest]:it.dt});const r=await _simpApply18.apply(this,arguments);
+ Object.keys(by).forEach(d=>{const p=d.split("#"),k=p[0];const a=S.ev[k];if(!a||!a.length)return;const en=p[1]?a.find(e=>e.title===p[1]):a[a.length-1];if(en&&dateFromAtt(en,by[d]))touch()});return r};
+document.addEventListener("change",async e=>{const t=e.target;if(!t||t.type!=="file"||!t.files||!t.files.length)return;if(!/^#e\d+-\d+/.test(location.hash))return;const f=[...t.files].find(x=>/image/.test(x.type));if(!f)return;const d=await exifDate(f);if(!d)return;setTimeout(()=>{const en=curEn();if(en&&dateFromAtt(en,d)){touch();rr();toast("📷 أُخذ تاريخ التنفيذ من تاريخ الصورة")}},1500)},true);
+
+/* ---------- (39) الصفحة الرئيسية الذكية ---------- */
+function steps(){const m=S.meta;return[["البيانات الأساسية",!!(m.tname&&m.sch),"#settings"],["رفع كشف الطلاب",ros().length>0,"#home",`${ros().length} طالب`],["صور فهرس الكتاب",!!currOf(),"#e11-0-0"],["اختيار القالب والغلاف",TS.cv!==undefined,"#admin-tpl"]]}
+function nextStep(){let best=null;I.forEach(it=>it.ev.forEach((e,j)=>{const a=entries(it.n,j)||[];const done=a.filter(en=>["rdy","ok"].indexOf(en.st)>=0).length;if(done)return;const sc=it.w||1;if(!best||sc>best.sc)best={sc,it,j,e,miss:a.length?((typeof stMissing==="function"?stMissing(a[0],key(it.n,j)):[])||[]).length:0}}));return best}
+function weekSug(){const c=currOf();if(!c)return null;const w=fuWeek()||1,i=Math.min(c.length-1,Math.floor((w-1)*c.length/FUW));const l=c[i];if(S.meta._wkSkip===w)return null;
+ const t=/تجويد/.test(l[0])?["النمذجة والمحاكاة (التلقين)","e4_0"]:/حفظ/.test(l[0])?["التسميع التبادلي","e4_0"]:/فقه/.test(l[0])?["لعب الأدوار","e4_0"]:["التعلم التعاوني","e4_0"];
+ const used=(S.ev.e4_0||[]).map(e=>e.kind);if(used.indexOf(t[0])>=0)t[0]=["فكّر – زاوج – شارك","الخرائط الذهنية","الرؤوس المرقمة"].find(x=>used.indexOf(x)<0)||t[0];return{w,l,t}}
+function wkStart(){const s=weekSug();if(!s)return;const a=S.ev.e4_0=S.ev.e4_0||[];const en=newEntry(I[3],0);en.title=s.t[0]+" – "+s.l[2];en.kind=s.t[0];const x=(bankOf("e4_0")||[]).find(b=>b[0]===s.t[0]);if(x)fillFrom(en,x[1],x[2],x[3],1);a.push(en);touch();location.hash="e4-0-"+(a.length-1)}
+function quickEv(){location.hash="admin-import";setTimeout(()=>simpPick("image/*",1,1),300)}
+function ring(p){const r=40,C2=2*Math.PI*r;return`<svg viewBox="0 0 100 100" width="96" height="96"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#e4ebee" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--g2,#1d9e75)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C2*p/100} ${C2}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="21" font-weight="700" fill="currentColor">${p}%</text></svg>`}
+function stList(st){const L=[];I.forEach(it=>it.ev.forEach((e,j)=>(entries(it.n,j)||[]).forEach((en,k)=>{if(en.st===st)L.push(`<a href="#e${it.n}-${j}-${k}" onclick="mClose()">البند ${it.n} – ${esc(en.title||e[0])}</a>`)})));modal(`<h3>${ST[st]||st} (${L.length})</h3><div class="pri2">${L.join("")||"<p>لا يوجد.</p>"}</div><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
+const _home18f=home;
+home=function(){let h=_home18f();const sp=steps(),done=sp.filter(x=>x[1]).length,ns=nextStep(),ws=weekSug(),s=stats();
+ const top=`<div class="hq"><button class="pri hqb" onclick="quickEv()">📷 شاهد سريع</button><span class="sm">صوّر أو اختر صوراً، ويقترح الموقع البند والتقرير المناسب.</span></div>
+ ${done<4?`<div class="card stp"><b>🚀 خطوات البداية (${done} من 4)</b><div class="stpg">${sp.map(x=>`<a href="${x[2]}" class="${x[1]?"ok":""}">${x[1]?"✓":"○"} ${x[0]}${x[3]&&!x[1]?`<small>${x[3]}</small>`:""}</a>`).join("")}</div></div>`:""}
+ ${ns?`<a class="nxt" href="#e${ns.it.n}-${ns.j}-0">👉 الخطوة التالية: أكمل «${esc(ns.e[0])}» في البند ${ns.it.n} (${esc(ns.it.name)})</a>`:""}
+ ${ws?`<div class="wks">📅 الأسبوع ${ws.w}: <b>${esc(ws.l[2])}</b> – فرصة مناسبة لتوثيق استراتيجية «${esc(ws.t[0])}» (البند 4). <button class="ab" onclick="wkStart()">ابدأ</button> <button class="ab" onclick="S.meta._wkSkip=${ws.w};touch();rr()">ليس الآن</button></div>`:""}`;
+ h=h.replace(/(<div class="card"><b>البيانات الأساسية<\/b>)/,top+"$1");if(h.indexOf('class="hq"')<0)h=h.replace(/(<div class="[^"]*card[^"]*")/,top+"$1");
+ h=h.replace(/<div><b>(\d+)%<\/b>جاهزية الملف<\/div>/,`<div class="ringc">${ring(s.pct)}<span>جاهزية الملف</span></div>`);
+ h=h.replace(/<div><b>\d+<\/b>بنود الأداء<\/div><div><b>100%<\/b>الأوزان<\/div>/,"");
+ [["inc","يحتاج بيانات"],["rev",ST.rev],["rdy",ST.rdy],["ok",ST.ok]].forEach(([st,lb])=>{h=h.replace(new RegExp(`<div>(<b>\\d+</b>${lb})</div>`),`<div class="clk" onclick="stList('${st}')">$1<small>عرض ←</small></div>`)});return h};
+
+/* ---------- (40) صفحة النسخ الاحتياطي ---------- */
+function bkInfo(){let imgs=0,pend=0,bytes=0;Object.values(S.ev).flat().forEach(en=>(en&&en.att||[]).forEach(a=>{if(/image/.test(a.type||"")){imgs++;if(!a.path&&a.data)pend++}}));try{bytes=new Blob([JSON.stringify(S)]).size}catch(e){}return{imgs,pend,kb:Math.round(bytes/1024)}}
+async function bkSnap(){try{const k="snaps",L=JSON.parse(localStorage.getItem(k)||"[]"),d=new Date().toISOString().slice(0,10);if(L[0]&&L[0].d===d)return;L.unshift({d,s:JSON.stringify(S)});while(L.length>7)L.pop();localStorage.setItem(k,JSON.stringify(L))}catch(e){}}
+function bkList(){try{return JSON.parse(localStorage.getItem("snaps")||"[]")}catch(e){return[]}}
+function bkRestore(i){const L=bkList(),x=L[i];if(!x)return;let N;try{N=JSON.parse(x.s)}catch(e){return}const cnt=Object.values(N.ev||{}).flat().length;if(!confirm(`ستُستعاد نسخة ${x.d} (${cnt} تقرير) وتحل محل بياناتك الحالية. ستُحفظ نسخة من الوضع الحالي أولاً لتتمكن من التراجع. متابعة؟`))return;
+ try{const L2=bkList();L2.unshift({d:"قبل الاستعادة "+new Date().toLocaleString("ar-SA"),s:JSON.stringify(S)});localStorage.setItem("snaps",JSON.stringify(L2.slice(0,8)))}catch(e){}S=N;touch();rr();toast("✓ استُعيدت النسخة")}
+setTimeout(bkSnap,8000);
+const _admin18f=admin;
+admin=function(id){let h=_admin18f(id);if(id!=="admin-backup")return h;const b=bkInfo(),L=bkList(),last=localStorage.getItem("bk_full")||"";const old=!last||Date.now()-+last>30*864e5;
+ const top=`<div class="ac2"><h3>🛡 حالة بياناتك</h3><div class="bkst"><span>✓ يُحفظ عملك تلقائياً في حسابك، ويمكنك فتحه من أي جهاز.</span><span>🖼 الصور: <b>${b.imgs}</b>${b.pend?` · <b class="w">${b.pend} بانتظار الرفع</b>`:" · كلها في السحابة"}</span><span>💾 حجم البيانات: ${b.kb} كيلوبايت</span></div>${old?`<p class="sm">💡 يُنصح بتنزيل نسخة كاملة شهرياً.</p>`:""}</div>
+ <div class="ac2"><h3>🕘 النسخ اليومية التلقائية (على هذا الجهاز)</h3><p class="sm">يحتفظ الموقع بنسخة يومية لآخر ٧ أيام. إن حذفت تقريراً بالخطأ يمكنك استعادة نسخة أمس.</p>${L.length?L.map((x,i)=>`<div class="hor"><span>${esc(x.d)}</span><button class="ab" onclick="bkRestore(${i})">استعادة</button></div>`).join(""):"<p class='sm'>ستظهر النسخ هنا بعد أول يوم.</p>"}</div>`;
+ h=h.replace(/(<div class="ac2"><h3>[^<]*بيانات الملف)/,top+"$1").replace("يتم الحفظ تلقائياً في المتصفح وفي حسابك عند فتح النسخة المنشورة.","يُحفظ عملك تلقائياً في حسابك، ويمكنك فتحه من أي جهاز.");if(h.indexOf("bkst")<0)h=top+h;return h};
+const _backup18f=typeof backup==="function"?backup:null;if(_backup18f)backup=async function(){const r=await _backup18f.apply(this,arguments);try{localStorage.setItem("bk_full",String(Date.now()))}catch(e){}return r};
 
 </script>
 <script src="js/config.js"></script>
