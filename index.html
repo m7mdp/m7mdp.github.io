@@ -482,7 +482,7 @@ button.pri{background-color:#1f6f8b}
 .eye12{font-size:.75em;padding:2px 8px;min-height:0;margin-inline-start:4px}
 .hid12{text-align:center;color:#6b7a80;margin:8px 0}
 .ocrchk{cursor:pointer;user-select:none}
-.ocrchk input{width:20px;height:20px;cursor:pointer;flex:none}
+
 .vadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.vadd span{font-weight:600;margin-inline-end:auto}
 .attps{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.attps figure{margin:0;text-align:center}.attps img{width:100%;max-height:95mm;object-fit:contain;border:1px solid #d6e0e4;border-radius:2mm}.attps figcaption{font-size:9.5pt;margin-top:1mm}
 .linkn{background:#eef6f8;border:1px solid #bcd9e1;border-radius:10px;padding:8px 12px;margin:6px 0;color:#1f4f5c}
@@ -569,6 +569,17 @@ body:has(#cbar) .sv{display:none!important}
 .st .ringc{display:flex;flex-direction:column;align-items:center}.st .clk{cursor:pointer}.st .clk small{display:block;font-size:.7em;color:var(--g1)}
 .bkst{display:flex;flex-direction:column;gap:4px}.bkst .w{color:#a35a00}
 @media(max-width:600px){.stp .stpg{grid-template-columns:1fr 1fr}}
+.chk:has(input:checked){border-color:var(--pr);background:#eef7f5}.chk:has(input:checked)::before{background:var(--pr);border-color:var(--pr);box-shadow:inset 0 0 0 3px #fff}
+.chks.rad .chk:has(input:checked)::before{border-radius:50%}
+.adm{align-content:start}
+.crsr .durn{max-width:70px!important;width:70px!important}.crsr .rw{display:flex;gap:6px;align-items:center}.crsr .rw select{max-width:110px}
+.crshint{background:#fff8e6;border:1px solid #f0d79a;border-radius:8px;padding:6px 10px;font-size:.85em;margin:6px 0}
+.fst{font-size:.78em;border-radius:20px;padding:2px 10px;white-space:nowrap;margin-inline-start:auto}.fst.e{background:#f1f3f4;color:#667}.fst.w{background:#fff4dc;color:#8a5a00}.fst.g{background:#e3f4ea;color:#1f6b3d}
+.frow{display:flex;align-items:center;gap:10px}
+.tlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.tli{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid #d6e0e4;border-radius:10px;padding:12px 8px;text-decoration:none;color:inherit;background:#fbfdfd}.tli span{font-size:1.8em}.tli small{color:#667}.tli:hover{border-color:var(--g1)}
+.dropz{border:2px dashed #9fbfc9;border-radius:12px;padding:18px;text-align:center;color:#46646e;margin:8px 0;background:#f7fbfc}.dropz.on{background:#e3f3f6;border-color:var(--g1)}
+.impq{display:block;color:#a35a00;font-size:.8em}.impgr{display:block;font-size:.8em;color:#285d6c}.impgr .lk,.impsum .lk{background:none;border:0;color:var(--g1);text-decoration:underline;cursor:pointer;font-size:1em;padding:0 4px}
+.impsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#eaf6ef;border:1px solid #a9d8bd;border-radius:10px;padding:8px 12px;margin:8px 0}.impsum a{background:#fff;border:1px solid #a9d8bd;border-radius:20px;padding:2px 10px;text-decoration:none;color:#1f5c3a}.impsum a span{font-weight:700}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2532,7 +2543,7 @@ const _impAdd18=typeof impAdd==="function"?impAdd:null;
 if(_impAdd18)impAdd=async function(blob,name,src,extra){const it=await _impAdd18.apply(this,arguments);try{if(it&&blob)it.dt=await exifDate(blob)}catch(e){}return it};
 const _simpApply18=simpApply;
 simpApply=async function(){const by={};(SIMP.items||[]).forEach(it=>{if(it.inc&&it.dt&&it.dest&&it.dest!=="none")by[it.dest]=by[it.dest]&&by[it.dest]<it.dt?by[it.dest]:it.dt});const r=await _simpApply18.apply(this,arguments);
- Object.keys(by).forEach(d=>{const p=d.split("#"),k=p[0];const a=S.ev[k];if(!a||!a.length)return;const en=p[1]?a.find(e=>e.title===p[1]):a[a.length-1];if(en&&dateFromAtt(en,by[d]))touch()});return r};
+ Object.keys(by).forEach(d=>{const p=d.split("#"),k=p[0];const a=S.ev[k];if(!a||!a.length)return;const en=p[1]?a.find(e=>e.title===p[1]||e.ps===p[1]):a[0];if(en&&dateFromAtt(en,by[d]))touch()});return r};
 document.addEventListener("change",async e=>{const t=e.target;if(!t||t.type!=="file"||!t.files||!t.files.length)return;if(!/^#e\d+-\d+/.test(location.hash))return;const f=[...t.files].find(x=>/image/.test(x.type));if(!f)return;const d=await exifDate(f);if(!d)return;setTimeout(()=>{const en=curEn();if(en&&dateFromAtt(en,d)){touch();rr();toast("📷 أُخذ تاريخ التنفيذ من تاريخ الصورة")}},1500)},true);
 
 /* ---------- (39) الصفحة الرئيسية الذكية ---------- */
@@ -2569,6 +2580,66 @@ admin=function(id){let h=_admin18f(id);if(id!=="admin-backup")return h;const b=b
  <div class="ac2"><h3>🕘 النسخ اليومية التلقائية (على هذا الجهاز)</h3><p class="sm">يحتفظ الموقع بنسخة يومية لآخر ٧ أيام. إن حذفت تقريراً بالخطأ يمكنك استعادة نسخة أمس.</p>${L.length?L.map((x,i)=>`<div class="hor"><span>${esc(x.d)}</span><button class="ab" onclick="bkRestore(${i})">استعادة</button></div>`).join(""):"<p class='sm'>ستظهر النسخ هنا بعد أول يوم.</p>"}</div>`;
  h=h.replace(/(<div class="ac2"><h3>[^<]*بيانات الملف)/,top+"$1").replace("يتم الحفظ تلقائياً في المتصفح وفي حسابك عند فتح النسخة المنشورة.","يُحفظ عملك تلقائياً في حسابك، ويمكنك فتحه من أي جهاز.");if(h.indexOf("bkst")<0)h=top+h;return h};
 const _backup18f=typeof backup==="function"?backup:null;if(_backup18f)backup=async function(){const r=await _backup18f.apply(this,arguments);try{localStorage.setItem("bk_full",String(Date.now()))}catch(e){}return r};
+
+/* ===== v18g – البيانات الأساسية (36)، صفحة النماذج (42)، إضافات التعبئة الذكية (45) ===== */
+/* ---------- (36) الدورات: الدور حسب نوع المشاركة، اقتراح الأسماء، الفصل الدراسي ---------- */
+const ROLEK={"دورة تدريبية":["متدرب","مدرب","منظم"],"ورشة عمل":["متدرب","مقدّم","منظم"],"برنامج تدريبي":["متدرب","مدرب","منظم"],"لقاء مهني":["حاضر","مقدّم","منظم"],"ندوة":["حاضر","متحدث","منظم"],"مؤتمر":["حاضر","متحدث","مشارك بورقة عمل","منظم"]};
+const CRSN=["استراتيجيات التعلم النشط","التقويم من أجل التعلم","التعلم التعاوني","إدارة الصف الفعالة","التعلم الرقمي ومنصة مدرستي","مهارات التفكير العليا","بناء الاختبارات التحصيلية","تحليل نتائج الطلاب","الفروق الفردية والتعليم المتمايز","التعامل مع صعوبات التعلم","تنمية مهارات القراءة","مجتمعات التعلم المهنية","الدرس التطبيقي","التخطيط للتدريس","التحفيز وتعزيز السلوك الإيجابي","الذكاء الاصطناعي في التعليم","تعليم القرآن الكريم وتجويده","السلامة المدرسية"];
+function rolesFor(k){return ROLEK[k]||lst("crole")}
+const _crsSet18g=crsSet;
+crsSet=function(i,k,v){_crsSet18g(i,k,v);if(k!=="kind")return;const c=crs()[i];if(!c)return;const R=rolesFor(v);if(R.indexOf(c.role)<0){c.role=R[0];touch();rr()}};
+const _crsCard18g=crsCard;
+crsCard=function(){let h=_crsCard18g();const L=crs();
+ L.forEach((c,i)=>{const R=rolesFor(c.kind);if(c.role&&R.indexOf(c.role)<0)R.push(c.role);
+  h=h.replace(`<input list="crolel" value="${esc(c.role)}" oninput="crsSet(${i},'role',this.value)">`,`<select onchange="crsSet(${i},'role',this.value);rr()">${R.map(r=>`<option${c.role===r?" selected":""}>${esc(r)}</option>`).join("")}</select>`);
+  h=h.replace(`<input value="${esc(c.name)}" oninput="crsSet(${i},'name',this.value)" placeholder="مثال: استراتيجيات التعلم النشط">`,`<input list="crsnl" value="${esc(c.name)}" oninput="crsSet(${i},'name',this.value)" placeholder="اكتب أو اختر">`);
+});
+ h=h.replace(/style="max-width:90px"/g,'class="durn"').replace(/placeholder="مثال: إدارة التعليم بالمنطقة الشرقية"/g,'placeholder="مثال: إدارة التعليم"');
+ let k=0;h=h.replace(/<div class="crscert">/g,m=>{const c=L[k++];return(c&&/مقدّم|مدرب|متحدث|ورقة/.test(c.role||"")?`<p class="crshint">💡 قدّمتَ هذه ${esc(c.kind)}؛ يمكن توثيقها أيضاً شاهداً في البند 2 (المجتمعات المهنية / تبادل الخبرات). <a href="#e2-2">فتح البند 2 ←</a></p>`:"")+m});
+ return h.replace("</datalist>",`</datalist><datalist id="crsnl">${CRSN.map(n=>`<option value="${n}">`).join("")}</datalist>`)};
+const _settings18g=settings;
+settings=function(){let h=_settings18g();
+ h=h.replace(/<div class="card g2">\s*<label>العام الدراسي[\s\S]*?<\/div>(?=\s*<div class="card)/,"");
+ return h};
+
+/* ---------- (42) صفحة النماذج: تجميع، حالة، أيقونات، أدوات للطباعة ---------- */
+function fmStatus(n,j){const a=entries(n,j)||[];if(!a.length)return`<span class="fst e">لم يبدأ</span>`;const ok=a.filter(e=>["rdy","ok"].indexOf(e.st)>=0).length;return ok?`<span class="fst g">✓ ${ok===a.length?"جاهز":ok+" من "+a.length+" جاهز"}</span>`:`<span class="fst w">قيد العمل (${a.length})</span>`}
+function toolsCard(){const T=[["🎫","بطاقات الخروج","٤ بطاقات في الصفحة","#e11-1",""],["📋","كشف المتابعة الفصلي (فارغ)","للتعبئة اليدوية","#e9-1",""],["📜","ملصق قوانين الفصل","بالتصميم الذي اخترته","#e9-2",""],["🏅","شهادات الشكر","بأسماء المكرَّمين وأسبابهم","#e5-2",""],["📐","سلّم تقدير المشاريع","معايير التقييم","#e11-3",""]];
+ return`<div class="ac2"><h3>🖨️ أدوات جاهزة للطباعة</h3><p class="sm">افتح التقرير ثم استخدم زر الطباعة داخل صفحته.</p><div class="tlg">${T.map(t=>`<a class="tli" href="${t[3]}"><span>${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join("")}</div></div>`}
+const _admin18g=admin;
+admin=function(id){let h=_admin18g(id);if(id!=="admin-forms")return h;
+ h=h.replace(/<a class="ab" href="#e(\d+)-(\d+)">فتح ←<\/a>/g,(a,n,j)=>`${fmStatus(+n,+j)}${a}`).replace('<a class="ab" href="#i1">فتح ←</a>',`${(S.meta.sched||S.ev.e1_0||[]).length?'<span class="fst g">✓ مُدخل</span>':'<span class="fst e">لم يبدأ</span>'}<a class="ab" href="#i1">فتح ←</a>`);
+ h=h.replace("<h3>النماذج التفاعلية</h3>","<h3>📑 النماذج التفاعلية</h3>").replace("لكل نموذج بياناته وإعداداته المستقلة. إيقاف النموذج يخفيه من صفحة الإدخال والطباعة دون حذف بياناته.","إيقاف أي نموذج يخفيه من الإدخال والطباعة فقط، ولا تُحذف بياناته. الحالة بجانب كل نموذج تبيّن ما أنجزته.");
+ const i=h.lastIndexOf("</main>");return i>0?h.slice(0,i)+toolsCard()+h.slice(i):h+toolsCard()};
+
+/* ---------- (45) التعبئة الذكية: سحب وإفلات، جودة الصورة، تجميع بالوقت، تقرير جديد، ملخص ---------- */
+async function imgQual(url){return new Promise(res=>{const im=new Image();im.onload=()=>{try{const w=64,h=Math.max(8,Math.round(64*im.height/im.width)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let s=0,e=0;const L=[];
+  for(let i=0;i<d.length;i+=4){const l=d[i]*.3+d[i+1]*.59+d[i+2]*.11;L.push(l);s+=l}for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const k=y*w+X;e+=Math.abs(4*L[k]-L[k-1]-L[k+1]-L[k-w]-L[k+w])}const av=s/L.length,sh=e/((w-2)*(h-2));
+  res(av<55?"مظلمة":av>235?"شديدة الإضاءة":sh<4?"غير واضحة":"")}catch(er){res("")}};im.onerror=()=>res("");im.src=url})}
+const _impAdd18g=typeof impAdd==="function"?impAdd:null;
+if(_impAdd18g)impAdd=async function(blob,name){const it=await _impAdd18g.apply(this,arguments);try{if(it){it.tm=blob&&blob.lastModified||0;it.q=await imgQual(it.thumb)}}catch(e){}return it};
+function impGroups(){const L=(SIMP.items||[]).filter(x=>x.tm).sort((a,b)=>a.tm-b.tm);let g=0,last=0;L.forEach(it=>{if(!last||it.tm-last>20*60e3)g++;it.grp=g;last=it.tm});const cnt={};L.forEach(it=>cnt[it.grp]=(cnt[it.grp]||0)+1);(SIMP.items||[]).forEach(it=>{if(!it.tm||cnt[it.grp]<2)it.grp=0});return cnt}
+function impGrpApply(id){const it=SIMP.items.find(x=>x.id===id);if(!it||!it.grp)return;let n=0;SIMP.items.forEach(x=>{if(x.grp===it.grp&&x!==it){x.dest=it.dest;x.cap=capForDest(it.dest)||x.cap;x.why="من نفس المجموعة الزمنية";n++}});toast(`طُبّق القسم على ${n} صورة من نفس المجموعة`);rr()}
+function impGrpNew(id){const it=SIMP.items.find(x=>x.id===id);if(!it||!it.grp||!/^e\d+_\d+/.test(it.dest||""))return;const kk=it.dest.split("#")[0],m=kk.match(/^e(\d+)_(\d+)$/),n=+m[1],j=+m[2];const a=S.ev[kk]=S.ev[kk]||[];
+ const d=new Date(it.tm),t=`نشاط ${d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"})}${a.some(e=>(e.title||"").indexOf("نشاط "+d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}))===0)?" ("+(a.length+1)+")":""}`;
+ const en=newEntry(I[n-1],j);en.title=t;a.push(en);touch();SIMP.items.forEach(x=>{if(x.grp===it.grp){x.dest=kk+"#"+t;x.why="تقرير جديد لهذه المجموعة"}});toast("✓ أُنشئ تقرير جديد: "+t);rr()}
+const _destSel18g=destSel;
+destSel=function(cur,on,attr){let h=_destSel18g(cur,on,attr);if(cur&&cur.indexOf("#")>0&&h.indexOf(`value="${esc(cur)}"`)<0)h=h.replace(/(<select[^>]*>)/,`$1<option value="${esc(cur)}" selected>${esc(cur.split("#")[1])} (جديد)</option>`);return h};
+const _simpApply18g=simpApply;
+simpApply=async function(){const L=(SIMP.items||[]).filter(x=>x.inc),sum={};L.forEach(it=>{const k=it.dest||"none";sum[k]=(sum[k]||0)+1});const r=await _simpApply18g.apply(this,arguments);
+ if(!SIMP.items.length&&L.length)SIMP.sum=Object.keys(sum).map(k=>({k,n:sum[k],l:k==="none"?"صور تحتاج إلى تصنيف":k==="crs"?"شهادات الدورات":(k.indexOf("#")>0?k.split("#")[1]:destLabel(k))}));rr();return r};
+function sumHref(k){const m=/^e(\d+)_(\d+)(?:#(.*))?$/.exec(k);if(!m)return k==="crs"?"#settings":"#admin-import";const a=S.ev["e"+m[1]+"_"+m[2]]||[],i=m[3]?a.findIndex(e=>e.title===m[3]||e.ps===m[3]):0;return`#e${m[1]}-${m[2]}-${Math.max(0,i)}`}
+const _importPage18g=importPage;
+importPage=function(){const cnt=impGroups();let h=_importPage18g();
+ h=h.replace(/<p class="sm">من الجوال: [^<]*<\/p>/,`<p class="sm">من الجوال يمكنك الاختيار من المعرض أو من تطبيقات التخزين (Google Drive وغيرها) المثبتة على جهازك.</p>`);
+ h=h.replace('<div class="impbtns">',`<div class="dropz" id="dropz">⬇️ اسحب الصور أو ملف PDF وأفلتها هنا</div><div class="impbtns">`);
+ (SIMP.items||[]).forEach(it=>{const tag=(it.q?`<span class="impq">⚠️ الصورة ${it.q}</span>`:"")+(it.grp?`<span class="impgr">🕘 مجموعة ${it.grp} (${cnt[it.grp]} صور)<button class="lk" onclick="impGrpApply('${it.id}')">طبّق القسم على المجموعة</button>${/^e\d+_\d+$/.test(it.dest||"")?`<button class="lk" onclick="impGrpNew('${it.id}')">تقرير جديد للمجموعة</button>`:""}</span>`:"");
+  if(tag)h=h.replace(`<small class="sm">${esc(it.name)}</small>`,`<small class="sm">${esc(it.name)}</small>${tag}`)});
+ if(SIMP.sum&&SIMP.sum.length&&!(SIMP.items||[]).length){const tot=SIMP.sum.reduce((s,x)=>s+x.n,0);h=h.replace('<div id="impmsg"',`<div class="impsum"><b>✓ ملخص الحفظ (${tot})</b>${SIMP.sum.map(x=>`<a href="${sumHref(x.k)}">${esc(x.l)} <span>${x.n}</span></a>`).join("")}<button class="lk" onclick="SIMP.sum=null;rr()">إخفاء</button></div><div id="impmsg"`)}
+ return h};
+document.addEventListener("dragover",e=>{if(location.hash==="#admin-import"&&e.dataTransfer&&[...e.dataTransfer.types].indexOf("Files")>=0){e.preventDefault();const z=$("#dropz");if(z)z.classList.add("on")}});
+document.addEventListener("dragleave",e=>{const z=$("#dropz");if(z&&e.target===z)z.classList.remove("on")});
+document.addEventListener("drop",e=>{if(location.hash!=="#admin-import"||!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();const z=$("#dropz");if(z)z.classList.remove("on");impFiles(e.dataTransfer.files)});
 
 </script>
 <script src="js/config.js"></script>
