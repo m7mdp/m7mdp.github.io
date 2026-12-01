@@ -13,6 +13,8 @@
   C.secretKey = secretKey;
 
   var sb = null, USER = null, PROF = null, GATE = null, OFFLINE_MODE = false;
+  var VIEW = (function () { try { var v = new URLSearchParams(location.search).get("view") || ""; return /^[0-9a-f-]{36}$/i.test(v) ? v : ""; } catch (e) { return ""; } })(), VIEW_OK = false;
+  function OID() { return VIEW_OK ? VIEW : USER.id; }
   var SYNC = { pf: null, st: null, rp: {}, ver: { pf: 0, rp: {} }, hasPf: false, known: {}, busy: false, again: false, retry: 0, timer: 0, gen: 0, themeJ: "" };
   var qs = function (s) { return document.querySelector(s); };
   var E = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -28,7 +30,7 @@
     del: function (k) { return this.open().then(function (d) { return new Promise(function (ok) { var tx = d.transaction("kv", "readwrite"); tx.objectStore("kv").delete(k); tx.oncomplete = function () { ok(true); }; tx.onerror = function () { ok(false); }; }); }).catch(function () { return false; }); }
   };
   function themeJson() { return JSON.stringify(Object.assign({}, TS, { cur: SV.cur, tpl: SV.tpl })); }
-  function cacheWrite(isDirty) { if (!USER) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "" }); }
+  function cacheWrite(isDirty) { if (!USER || VIEW_OK) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "" }); }
 
   /* ---------- تحميل مكتبة Supabase ---------- */
   function loadOne(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = function () { window.supabase && window.supabase.createClient ? ok() : no(new Error("lib")); }; s.onerror = function () { s.remove(); no(new Error("lib")); }; document.head.appendChild(s); }); }
@@ -66,9 +68,12 @@
     if (r.error || !r.data) { GATE = { v: "error", msg: "تعذر قراءة بيانات الحساب. أعد المحاولة لاحقاً." }; drawGate(); return; }
     PROF = r.data;
     if (PROF.status !== "approved") { GATE = { v: "status" }; drawGate(); return; }
+    VIEW_OK = !!(VIEW && PROF.role === "super_admin");
+    if (VIEW_OK) { try { await sb.rpc("admin_log_view", { target: VIEW }); } catch (e) {} document.body.classList.add("viewonly"); }
     try { await loadAll(); } catch (e) { console.warn(e); return openOfflineCopy("تعذر تحميل بياناتك من الخادم."); }
     GATE = null; loaded = true; render(); userBar(); setSt(dirty ? "dirty" : "saved");
     refreshUrls().then(function () { if (!GATE) rr0(); });
+    if (VIEW_OK) { var vb = document.createElement("div"); vb.className = "viewbar"; vb.innerHTML = "👁 عرض ملف المعلم <b>" + E((S.meta && S.meta.tname) || "") + "</b> للاطلاع فقط – لا يمكن التعديل. <a href=\"admin.html\">العودة للوحة المدير</a>"; document.body.insertBefore(vb, document.body.firstChild); return; }
     if (dirty) window.save();
     offerLegacy();
   }
@@ -76,10 +81,10 @@
   /* ---------- قراءة البيانات من الخادم ---------- */
   async function fetchServer() {
     var q = await Promise.all([
-      sb.from("portfolios").select("data,version").eq("owner_id", USER.id).maybeSingle(),
-      sb.from("reports").select("id,ev_key,pos,data,version").eq("owner_id", USER.id).order("pos"),
-      sb.from("user_settings").select("theme").eq("owner_id", USER.id).maybeSingle(),
-      sb.from("evidence").select("path").eq("owner_id", USER.id)
+      sb.from("portfolios").select("data,version").eq("owner_id", OID()).maybeSingle(),
+      sb.from("reports").select("id,ev_key,pos,data,version").eq("owner_id", OID()).order("pos"),
+      sb.from("user_settings").select("theme").eq("owner_id", OID()).maybeSingle(),
+      sb.from("evidence").select("path").eq("owner_id", OID())
     ]);
     q.forEach(function (x) { if (x.error) throw x.error; });
     return { pf: q[0].data, rp: q[1].data || [], st: q[2].data, ev: q[3].data || [] };
@@ -101,7 +106,7 @@
     var S2 = buildState(sv);
     var th = sv.st && sv.st.theme && Object.keys(sv.st.theme).length ? sv.st.theme : null;
     SYNC.st = th ? hash(JSON.stringify(th)) : null;
-    var cache = await IDB.get("u:" + USER.id);
+    var cache = VIEW_OK ? null : await IDB.get("u:" + USER.id);
     if (cache && cache.dirty && cache.S) {      // تعديلات محلية لم تُرفع بعد: تُعتمد وتُرفع
       S = Object.assign({ meta: {}, ev: {} }, JSON.parse(cache.S)); dirty = true;
       try { var t = JSON.parse(cache.T); TS = normTs(t); TH = TS.cur; } catch (e) {}
@@ -114,7 +119,7 @@
   }
 
   /* ---------- مزامنة من أجهزة أخرى ---------- */
-  async function pull() {
+  async function pull() { if (VIEW_OK) return;
     if (!sb || !USER || GATE || dirty || SYNC.busy || OFFLINE_MODE || document.body.classList.contains("printing")) return;
     try {
       var q = await Promise.all([sb.from("portfolios").select("version").eq("owner_id", USER.id).maybeSingle(), sb.from("reports").select("id,version").eq("owner_id", USER.id)]);
@@ -137,7 +142,7 @@
 
   function hookGlobals() {
     var T0 = window.touch; window.touch = function () { SYNC.gen++; return T0.apply(this, arguments); };
-    window.save = async function () { clearTimeout(tm); clearTimeout(SYNC.timer); if (!USER) return; await cacheWrite(true); if (OFFLINE_MODE || !navigator.onLine) { setSt("offline"); return; } await flush(); };
+    window.save = async function () { clearTimeout(tm); clearTimeout(SYNC.timer); if (!USER || VIEW_OK) return; await cacheWrite(true); if (OFFLINE_MODE || !navigator.onLine) { setSt("offline"); return; } await flush(); };
     window.persist = async function () { SYNC.themeJ = themeJson(); dirty = true; SYNC.gen++; await cacheWrite(true); clearTimeout(tm); tm = setTimeout(window.save, 800); };
     var ST_TXT = { saved: "✔ محفوظ سحابياً", dirty: "● تعديلات بانتظار الحفظ", saving: "… جارٍ الحفظ في السحابة", offline: "⚠ غير متصل — محفوظ على هذا الجهاز وسيُرفع تلقائياً", error: "✕ تعذّر الحفظ — ستتم إعادة المحاولة", conflict: "⚠ تعارض مع جهاز آخر" };
     window.setSt = function (s) { state = s; var e = qs("#sv"); if (e) { e.textContent = ST_TXT[s] || s; e.className = "sv " + s; } var b = qs("#cbst"); if (b) { b.textContent = ST_TXT[s] || s; b.className = "cbst " + s; } };
@@ -416,7 +421,7 @@
       + ".ag-err{display:none;background:#fdecea;color:#9b2c22;border:1px solid #f3c2bc;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.92em}.ag-ann{background:#eef7f5;border:1px solid #bfe3d8;border-radius:10px;padding:8px 10px;margin-bottom:8px}"
       + ".ag-type{display:flex;gap:8px;align-items:center;margin:10px 0}.ag-type>span{font-size:.92em;color:#294a52;flex:none}.ag-type .opt{flex:1;margin:0}"
       + ".ag-st{text-align:center;padding:16px 10px;border-radius:14px;background:#f5f9fa;border:1px solid #dbe6e9;margin:8px 0}.ag-st .ic{font-size:2.2em}.ag-st b{display:block;font-size:1.1em;margin:6px 0;color:#0f3d4a}.ag-st.rejected{background:#fdf1ef;border-color:#f1c9c3}.ag-st.suspended{background:#fff8ec;border-color:#f0d9a8}.ag-st .rs{color:#9b2c22;font-weight:600}.ag-c{justify-content:center}.ag-load{text-align:center;padding:30px;color:#5b7270}"
-      + "#cbar{position:relative;z-index:5;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:6px auto 0;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:4px 8px 4px 12px;font-size:13px;box-sizing:border-box}#cbar .who{font-weight:700;color:#0f3d4a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbar .cbsp{flex:1}#cbar button,#cbar a{margin:0;min-height:32px;padding:3px 12px;border-radius:999px;font-size:13px}#cbar .adm-l{background:#0f3d4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center}"
+      + ".viewbar{position:sticky;top:0;z-index:50;background:#fff4d6;border-bottom:2px solid #e0b84a;padding:8px 14px;text-align:center;font-size:14px}.viewbar a{margin-inline-start:10px}body.viewonly .card input,body.viewonly .card textarea,body.viewonly .card select,body.viewonly .smart button,body.viewonly .card button.d{pointer-events:none}#cbar{position:relative;z-index:5;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:6px auto 0;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:4px 8px 4px 12px;font-size:13px;box-sizing:border-box}#cbar .who{font-weight:700;color:#0f3d4a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbar .cbsp{flex:1}#cbar button,#cbar a{margin:0;min-height:32px;padding:3px 12px;border-radius:999px;font-size:13px}#cbar .adm-l{background:#0f3d4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center}"
 
       + ".cbst{font-size:12px;color:#1b8a4b}.cbst.offline,.cbst.conflict{color:#a86400}.cbst.error{color:#b3392f}.cbst.saving,.cbst.dirty{color:#5b7270}.sv.offline,.sv.conflict{color:#a86400}.sv.error{color:#b3392f}"
       + "body.printing #cbar{display:none}@media print{#cbar{display:none!important}}@media (max-width:600px){.ag-g2{grid-template-columns:1fr}#cbar{margin:4px 6px 0;padding:4px 6px 4px 10px}#cbar .who{max-width:130px}#cbar button,#cbar a{padding:3px 10px;font-size:12px}}";
