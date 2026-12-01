@@ -492,6 +492,24 @@ button.pri{background-color:#1f6f8b}
 .sugb{margin-top:8px;background:#fff8e6;border:1px solid #f0d79a;border-radius:8px;padding:6px 10px}
 .prt{margin-top:3mm}
 body:has(#cbar) .sv{display:none!important}
+.smart{border-inline-start:4px solid #2f7a8f}
+.cnote{background:#fff8e6;border:1px solid #f0d79a;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:.92em}.cnote.ok{background:#eaf6ef;border-color:#a9d8bd;color:#1f5c3a}
+.ant input.sc{width:80px}.lvb{font-weight:700}
+.anst{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.anst span{background:#f1f6f7;border-radius:8px;padding:5px 10px}
+.skb{margin:10px 0}.skr{display:flex;gap:6px;align-items:center;margin:4px 0}.skr span{flex:1}.skr input{width:130px}
+.bsv{max-width:520px;display:block;margin:6px auto}.an2{display:flex;gap:4mm}.an2>div{flex:1}.anp{font-size:10.5pt;line-height:1.7}
+.lsr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid #dbe6e9;border-radius:8px;padding:8px;margin:6px 0}.lsm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px}.lsm .chk{width:auto}
+.rpx input{width:70px}.rpx select{max-width:220px}.sugt{font-size:.75em;background:#fff1d6;border-radius:6px;padding:1px 5px}.thr{width:60px!important}
+.rr.m{color:#3b6d11}.rr.i{color:#185fa5}.rr.f{color:#a32d2d}
+.obw{overflow-x:auto}.obc{text-align:center;cursor:pointer;font-weight:700;user-select:none;min-width:48px}.obc.o2{color:#0f6e56}.obc.o1{color:#b07a12}.obc.o0{color:#a32d2d}
+.obg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.obg>div{background:#f8fafb;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px}.obg em{font-style:normal;font-size:.85em;color:#44535a}
+.obg.pr{gap:3mm;font-size:9.5pt}.obd{display:flex;align-items:center;gap:4mm;font-size:10pt}
+.exg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;height:270mm;padding:6mm;box-sizing:border-box}.exg.one{height:auto;grid-template-columns:1fr;max-width:95mm;margin:auto}
+.exc{border:2px dashed #9fb3ba;border-radius:4mm;padding:3mm;display:flex;flex-direction:column;gap:2mm;font-size:11pt}
+.exh{background:#2f7a8f;color:#fff;border-radius:2mm;text-align:center;padding:1.5mm}.exh b{display:block;font-size:14pt}.exh span{font-size:9.5pt}
+.exn{display:flex;gap:4mm}.exn span{flex:1;border-bottom:1px dotted #9fb3ba}.exb{border-radius:2mm;padding:2mm;flex:1}.exb i{display:block;border-bottom:1px dotted #8aa;height:6mm}.b1{background:#e6f1fb}.b2{background:#faeeda}.b3{background:#e1f5ee;flex:.6}.exf{text-align:center;font-size:10pt}.exf span{display:block;font-size:20pt;letter-spacing:6mm}
+.sheet.exs{padding:0}
+.idxl{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:4px}.grp tr.y{background:#fff8e1}.grp tr.r td:last-child{background:#fde8e8}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -1971,6 +1989,193 @@ entrySheet=function(it,j,en,k,tot){let h=_entrySheet18b(it,j,en,k,tot);const kk=
  if(kk==="e3_3"&&grpMtg(en))h=h.replace("عدد المشاركين","عدد أولياء الأمور الحاضرين");return h};
 FKL.parts=FKL.parts||"المعلمون المشاركون";
 const _fkList18b=fkList;fkList=function(kk){const l=_fkList18b(kk);return kk==="e2_2"&&l.indexOf("parts")<0?l.concat(["parts"]):l};
+
+const CURR_G5ISL={"الفصل الدراسي الأول": [["القرآن الكريم – التجويد", "الوحدة 1", "آداب التعامل مع المصحف الشريف"], ["القرآن الكريم – التلاوة", "الوحدة 1", "تلاوة سورة الدخان من الآية (1) إلى الآية (42)"], ["القرآن الكريم – التجويد", "الوحدة 2", "معنى التجويد وفضله"], ["القرآن الكريم – التلاوة", "الوحدة 2", "تلاوة من الآية (43) من سورة الدخان إلى الآية (18) من سورة الزخرف"], ["القرآن الكريم – التجويد", "الوحدة 3", "أحكام النون الساكنة والتنوين"], ["القرآن الكريم – التلاوة", "الوحدة 3", "تلاوة سورة الزخرف من الآية (19) إلى الآية (45)"], ["القرآن الكريم – التجويد", "الوحدة 4", "الإظهار"], ["القرآن الكريم – التلاوة", "الوحدة 4", "تلاوة سورة الزخرف من الآية (46) إلى الآية (80)"], ["القرآن الكريم – الحفظ", "الوحدة 5", "حفظ سورة المعارج من الآية (1) إلى الآية (25)"], ["القرآن الكريم – التجويد", "الوحدة 6", "الإدغام"], ["القرآن الكريم – التلاوة", "الوحدة 6", "تلاوة من الآية (81) من سورة الزخرف إلى الآية (12) من سورة الشورى"], ["القرآن الكريم – التجويد", "الوحدة 7", "الإدغام بغنة"], ["القرآن الكريم – التلاوة", "الوحدة 7", "تلاوة سورة الشورى من الآية (13) إلى الآية (23)"], ["القرآن الكريم – التجويد", "الوحدة 8", "الإدغام بغير غنة"], ["القرآن الكريم – التلاوة", "الوحدة 8", "تلاوة سورة الشورى من الآية (24) إلى الآية (46)"], ["القرآن الكريم – التجويد", "الوحدة 9", "الإقلاب"], ["القرآن الكريم – التلاوة", "الوحدة 9", "تلاوة من الآية (47) من سورة الشورى إلى الآية (8) من سورة فصلت"], ["القرآن الكريم – التجويد", "الوحدة 10", "الإخفاء"], ["القرآن الكريم – التلاوة", "الوحدة 10", "تلاوة سورة فصلت من الآية (9) إلى الآية (24)"], ["القرآن الكريم – الحفظ", "الوحدة 11", "حفظ سورة المعارج من الآية (26) إلى نهاية السورة"], ["القرآن الكريم – التجويد", "الوحدة 12", "حروف الإخفاء"], ["القرآن الكريم – التلاوة", "الوحدة 12", "تلاوة سورة فصلت من الآية (25) إلى الآية (40)"], ["القرآن الكريم – التجويد", "الوحدة 13", "حروف الإخفاء"], ["القرآن الكريم – التلاوة", "الوحدة 13", "تلاوة سورة فصلت من الآية (41) إلى نهاية السورة"], ["التوحيد", "الوحدة الأولى: العلم", "فضل العلم وأهميته"], ["التوحيد", "الوحدة الأولى: العلم", "العلم الذي يجب على كل مسلم تعلمه"], ["التوحيد", "الوحدة الأولى: العلم", "العمل بالعلم الشرعي"], ["التوحيد", "الوحدة الأولى: العلم", "الحنيفية السمحة"], ["التوحيد", "الوحدة الثانية: معرفة العبد ربه", "معرفة الرب"], ["التوحيد", "الوحدة الثانية: معرفة العبد ربه", "دلائل معرفة الرب عز وجل"], ["التوحيد", "الوحدة الثالثة: العبادة", "استحقاق الله للعبادة"], ["التوحيد", "الوحدة الثالثة: العبادة", "الدعاء والاستغاثة"], ["التوحيد", "الوحدة الثالثة: العبادة", "الاستعاذة والاستعانة"], ["التوحيد", "الوحدة الثالثة: العبادة", "الخوف والرجاء"], ["التوحيد", "الوحدة الثالثة: العبادة", "التوكل"], ["التوحيد", "الوحدة الثالثة: العبادة", "الخشوع والإنابة"], ["التوحيد", "الوحدة الثالثة: العبادة", "الذبح لله"], ["الحديث والسيرة", "الوحدة الأولى: النبي ﷺ في طهارته", "هديه ﷺ في الطهارة"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في الصلاة"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في يوم الجمعة"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في العيد"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في الزكاة والصدقة"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في الصيام"], ["الحديث والسيرة", "الوحدة الثانية: النبي ﷺ في صلاته وزكاته وصيامه وحجه", "هديه ﷺ في الحج"], ["الحديث والسيرة", "الوحدة الثالثة: تعبد النبي ﷺ", "هديه ﷺ في العبادة"], ["الحديث والسيرة", "الوحدة الرابعة: النبي ﷺ والقرآن", "هديه ﷺ في قراءة القرآن"], ["الحديث والسيرة", "الوحدة الرابعة: النبي ﷺ والقرآن", "فضل تلاوة القرآن الكريم"], ["الحديث والسيرة", "الوحدة الخامسة: ذكر النبي ﷺ لربه", "هديه ﷺ في الذكر"], ["الحديث والسيرة", "الوحدة الخامسة: ذكر النبي ﷺ لربه", "فضل الذكر"], ["الحديث والسيرة", "الوحدة السادسة: مكانة المسجد عند النبي ﷺ", "مكانة المسجد عند النبي ﷺ"], ["الحديث والسيرة", "الوحدة السادسة: مكانة المسجد عند النبي ﷺ", "فضل بناء المساجد"], ["الحديث والسيرة", "الوحدة السادسة: مكانة المسجد عند النبي ﷺ", "تحية المسجد"], ["الفقه", "الوحدة الأولى: الأذان والإقامة", "الأذان"], ["الفقه", "الوحدة الأولى: الأذان والإقامة", "سنن الأذان"], ["الفقه", "الوحدة الأولى: الأذان والإقامة", "معاني جمل الأذان"], ["الفقه", "الوحدة الأولى: الأذان والإقامة", "الإقامة"], ["الفقه", "الوحدة الثانية: آداب المشي إلى الصلاة وانتظارها", "آداب المشي إلى الصلاة"], ["الفقه", "الوحدة الثانية: آداب المشي إلى الصلاة وانتظارها", "آداب انتظار الصلاة"], ["الفقه", "الوحدة الثالثة: مكانة الصلاة وحكمها", "مكانة الصلاة"], ["الفقه", "الوحدة الثالثة: مكانة الصلاة وحكمها", "فرضية الصلاة"], ["الفقه", "الوحدة الرابعة: صفة الصلاة", "صفة الصلاة (1)"], ["الفقه", "الوحدة الرابعة: صفة الصلاة", "صفة الصلاة (2)"], ["الفقه", "الوحدة الرابعة: صفة الصلاة", "صفة الصلاة (3)"], ["الفقه", "الوحدة الخامسة: سنن الصلاة ومكروهاتها", "سنن الصلاة"], ["الفقه", "الوحدة الخامسة: سنن الصلاة ومكروهاتها", "مكروهات الصلاة"], ["الفقه", "الوحدة الخامسة: سنن الصلاة ومكروهاتها", "الخشوع في الصلاة"]], "الفصل الدراسي الثاني": [["القرآن الكريم – التجويد", "الوحدة 1", "آداب تلاوة القرآن الكريم والاستماع إليه"], ["القرآن الكريم – التلاوة", "الوحدة 1", "تلاوة سورة غافر من الآية (1) إلى الآية (17)"], ["القرآن الكريم – التجويد", "الوحدة 2", "أحكام الميم الساكنة"], ["القرآن الكريم – التلاوة", "الوحدة 2", "تلاوة سورة غافر من الآية (18) إلى الآية (31)"], ["القرآن الكريم – التجويد", "الوحدة 3", "الإخفاء الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 3", "تلاوة سورة غافر من الآية (32) إلى الآية (46)"], ["القرآن الكريم – التجويد", "الوحدة 4", "إدغام المثلين الصغير"], ["القرآن الكريم – التلاوة", "الوحدة 4", "تلاوة سورة غافر من الآية (47) إلى الآية (63)"], ["القرآن الكريم – الحفظ", "الوحدة 5", "حفظ سورة الحاقة من الآية (1) إلى الآية (24)"], ["القرآن الكريم – التجويد", "الوحدة 6", "الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 6", "تلاوة سورة غافر من الآية (64) إلى الآية (81)"], ["القرآن الكريم – التجويد", "الوحدة 7", "حروف الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 7", "تلاوة من الآية (82) من سورة غافر إلى الآية (7) من سورة الزمر"], ["القرآن الكريم – التجويد", "الوحدة 8", "حروف الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 8", "تلاوة سورة الزمر من الآية (8) إلى الآية (22)"], ["القرآن الكريم – التجويد", "الوحدة 9", "حروف الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 9", "تلاوة سورة الزمر من الآية (23) إلى الآية (37)"], ["القرآن الكريم – التجويد", "الوحدة 10", "حروف الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 10", "تلاوة سورة الزمر من الآية (38) إلى الآية (48)"], ["القرآن الكريم – الحفظ", "الوحدة 11", "حفظ سورة الحاقة من الآية (25) إلى نهاية السورة"], ["القرآن الكريم – التجويد", "الوحدة 12", "حروف الإظهار الشفوي"], ["القرآن الكريم – التلاوة", "الوحدة 12", "تلاوة سورة الزمر من الآية (49) إلى الآية (64)"], ["القرآن الكريم – التجويد", "الوحدة 13", "النون والميم المشددتان"], ["القرآن الكريم – التلاوة", "الوحدة 13", "تلاوة سورة الزمر من الآية (65) إلى نهاية السورة"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "معرفة الدين ومراتبه"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "المرتبة الأولى: الإسلام"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "شهادة أن لا إله إلا الله"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "شهادة أن محمداً رسول الله ﷺ"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "المرتبة الثانية: الإيمان"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "معاني أركان الإيمان"], ["التوحيد", "الوحدة الأولى: معرفة الدين", "المرتبة الثالثة: الإحسان"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "النبي ﷺ في مكة"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "بعثته ونبوته ﷺ"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "النبي ﷺ في المدينة"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "حجة الوداع، ووفاة النبي ﷺ"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "صفات النبي ﷺ"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "كمال رسالة النبي ﷺ وشمولها"], ["التوحيد", "الوحدة الثانية: معرفة النبي ﷺ", "عموم رسالة النبي ﷺ"], ["الحديث والسيرة", "الوحدة الأولى: الصادق الأمين", "صدق النبي ﷺ"], ["الحديث والسيرة", "الوحدة الأولى: الصادق الأمين", "منزلة الصدق"], ["الحديث والسيرة", "الوحدة الأولى: الصادق الأمين", "أمانة النبي ﷺ"], ["الحديث والسيرة", "الوحدة الثانية: الشجاع الكريم", "شجاعة النبي ﷺ"], ["الحديث والسيرة", "الوحدة الثانية: الشجاع الكريم", "المؤمن القوي"], ["الحديث والسيرة", "الوحدة الثانية: الشجاع الكريم", "كرم النبي ﷺ"], ["الحديث والسيرة", "الوحدة الثانية: الشجاع الكريم", "إكرام الضيف"], ["الحديث والسيرة", "الوحدة الثالثة: الصابر الحليم", "صبر النبي ﷺ"], ["الحديث والسيرة", "الوحدة الثالثة: الصابر الحليم", "حلم النبي ﷺ"], ["الحديث والسيرة", "الوحدة الثالثة: الصابر الحليم", "الرفق"], ["الحديث والسيرة", "الوحدة الرابعة: المتواضع الرحيم", "تواضع النبي ﷺ"], ["الحديث والسيرة", "الوحدة الرابعة: المتواضع الرحيم", "رحمة النبي ﷺ"], ["الحديث والسيرة", "الوحدة الرابعة: المتواضع الرحيم", "الرحمة"], ["الحديث والسيرة", "الوحدة الخامسة: الحياء", "حياء النبي ﷺ"], ["الحديث والسيرة", "الوحدة الخامسة: الحياء", "فضل الحياء"], ["الفقه", "الوحدة الأولى: صلاة الجماعة", "فضل صلاة الجماعة وحكمها"], ["الفقه", "الوحدة الأولى: صلاة الجماعة", "أحكام صلاة الجماعة"], ["الفقه", "الوحدة الثانية: سجود السهو", "سجود السهو حكمه وصفته"], ["الفقه", "الوحدة الثانية: سجود السهو", "أسباب سجود السهو"], ["الفقه", "الوحدة الثالثة: صلاة أهل الأعذار", "أحكام صلاة أهل الأعذار"], ["الفقه", "الوحدة الثالثة: صلاة أهل الأعذار", "صلاة المريض"], ["الفقه", "الوحدة الثالثة: صلاة أهل الأعذار", "صلاة المسافر"], ["الفقه", "الوحدة الرابعة: الإمامة والائتمام", "أحكام الإمامة في الصلاة والائتمام"], ["الفقه", "الوحدة الرابعة: الإمامة والائتمام", "موقف إمام الصلاة والمأمومين"], ["الفقه", "الوحدة الرابعة: الإمامة والائتمام", "حالات المأموم مع الإمام في الصلاة"], ["الفقه", "الوحدة الرابعة: الإمامة والائتمام", "أحكام المسبوق في الصلاة"], ["الفقه", "الوحدة الخامسة: صلاة التطوع وأوقات النهي", "صلاة التطوع"], ["الفقه", "الوحدة الخامسة: صلاة التطوع وأوقات النهي", "أوقات النهي عن الصلاة"]]};
+/* ===== v18c – المرحلة الثالثة: بيانات الطلاب الذكية ===== */
+/* ---------- المهارات حسب المادة والصف، ومنهج الصف الخامس من الكتاب ---------- */
+const SKG=[
+ [/قرآن|إسلام|توحيد|فقه|حديث|تفسير/,["التلاوة الصحيحة","مخارج الحروف","أحكام التجويد","الحفظ والاستظهار","فهم معاني الآيات","مسائل التوحيد","أحكام العبادات (الفقه)","حفظ الأحاديث وفهمها","السيرة والآداب"]],
+ [/لغتي|عربي/,["القراءة الجهرية","الفهم القرائي","الإملاء","الخط","التعبير الكتابي","الأساليب اللغوية","الصنف اللغوي"]],
+ [/رياض/,["الأعداد والقيمة المنزلية","الجمع والطرح","الضرب والقسمة","الحقائق الأساسية","الكسور والكسور العشرية","الهندسة","القياس","الإحصاء والتمثيل البياني","حل المسائل اللفظية"]],
+ [/علوم/,["المفاهيم العلمية","مهارات الاستقصاء","التجريب والملاحظة","تفسير الظواهر","قراءة الأشكال والرسوم"]],
+ [/اجتماع|وطني|تاريخ|جغراف/,["المفاهيم الجغرافية","الأحداث التاريخية","قراءة الخرائط","قيم المواطنة"]],
+ [/إنجليز|english/i,["Reading","Vocabulary","Grammar","Writing","Listening","Speaking"]],
+ [/رقمي|حاسب|تقني/,["البرمجة بالكتل","برامج الإنتاجية","التصميم الرقمي","الأمن والمواطنة الرقمية"]]];
+function subjNow(){return String(S.meta.sub||((S.meta.subs||[])[0]||{}).name||"")}
+function semNow(){return /ثان/.test(S.meta.term||"")?"الفصل الدراسي الثاني":"الفصل الدراسي الأول"}
+function currOf(){const c=S.meta.curr;if(c&&c[semNow()]&&c[semNow()].length)return c[semNow()];
+ if(/خامس/.test(S.meta.gr||"")&&/قرآن|إسلام/.test(subjNow()))return CURR_G5ISL[semNow()];return null}
+function skillList(){const c=currOf();if(c)return c.map(x=>x[2]);const g=SKG.find(x=>x[0].test(subjNow()));return g?g[1].slice():SKG[0][1].slice()}
+function skillOpts(v){const c=currOf();if(c){const by={};c.forEach(x=>{(by[x[0]]=by[x[0]]||[]).push(x[2])});return Object.keys(by).map(b=>`<optgroup label="${esc(b)}">${by[b].map(l=>`<option ${l===v?"selected":""}>${esc(l)}</option>`).join("")}</optgroup>`).join("")}
+ return skillList().map(l=>`<option ${l===v?"selected":""}>${esc(l)}</option>`).join("")}
+function currNote(){if(currOf()&&!(S.meta.curr&&S.meta.curr._gen===false))return S.meta.curr?`<div class="cnote ok">✓ المهارات مطابقة لكتابك</div>`:`<div class="cnote ok">✓ المهارات مطابقة لكتاب الصف الخامس (${esc(semNow())})</div>`;
+ return`<div class="cnote">💡 <b>المهارات المعروضة حالياً عامة لمادتك.</b> لتصبح مطابقة لكتابك بدروسه ووحداته، ارفع <b>صور صفحات الفهرس فقط</b>، ولا حاجة لرفع الكتاب كاملاً. <button type="button" class="ab" onclick="idxPick()">📷 رفع صور الفهرس</button></div>`}
+function idxPick(){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>idxRead([...f.files]);f.click()}
+async function idxRead(files){if(!files.length)return;toast("جارٍ قراءة صور الفهرس…");let txt="";
+ try{for(const f of files){txt+="\n"+(await impOCR(f))}}catch(e){toast("تعذّرت قراءة الصور. تأكد من الاتصال وحاول مرة أخرى.");return}
+ const out=[];let br="عام",un="";
+ normAr(txt).split(/\n+/).map(x=>x.replace(/[.…·]{2,}.*$/,"").replace(/\s+\d+\s*$/,"").trim()).filter(Boolean).forEach(l=>{
+  if(/^(التوحيد|الفقه|الحديث|السيرة|الحديث والسيرة|القرآن|التجويد|التلاوة)$/.test(l)){br=l;return}
+  if(/الوحدة/.test(l)&&!/الدرس/.test(l)){un=l;return}
+  const m=/الدرس[^:：]*[:：]\s*(.+)$/.exec(l)||/(?:التجويد|التلاوة|الحفظ)\s*[:：]\s*(.+)$/.exec(l);if(m&&m[1].length>2)out.push([br,un,m[1].trim()])});
+ if(!out.length){toast("لم يُعثر على دروس في الصور. صوّر صفحات الفهرس بوضوح.");return}
+ IDXP={rows:out};modal(`<h3>مراجعة دروس الفهرس (${out.length})</h3><p class="sm">صحّح أي اسم قُرئ خطأ، ثم اعتمد.</p><div class="idxl">${out.map((r,i)=>`<label>${esc(r[0])}<input value="${esc(r[2])}" oninput="IDXP.rows[${i}][2]=this.value"></label>`).join("")}</div><div class="bar"><button class="pri" onclick="idxSave()">✓ اعتماد</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
+let IDXP=null;
+function idxSave(){const c=S.meta.curr=S.meta.curr||{};c[semNow()]=IDXP.rows.filter(r=>r[2].trim());touch();mClose();rr();toast("✓ أصبحت المهارات مطابقة لكتابك")}
+
+/* ---------- الطلاب والدرجات ---------- */
+const LVL=[[90,"متقدم","#3b6d11"],[75,"متمكن","#185fa5"],[60,"متوسط","#b07a12"],[0,"يحتاج دعماً","#a32d2d"]];
+const lvlOf=p=>LVL.find(l=>p>=l[0]);
+function grpOpts(v){const G=spGroups();return Object.keys(G).length?gSort(Object.keys(G)).map(k=>`<option value="${esc(k)}" ${k===v?"selected":""}>${esc(grpLabel(k))} (${G[k].length})</option>`).join(""):""}
+function stuOf(gk){return(spGroups()[gk]||[])}
+const sid=s=>s.id||s.n;
+function noRoster(){return`<div class="cnote">👥 ارفع كشف طلابك أولاً لتُعبّأ الجداول تلقائياً. <a class="ab" href="#home">رفع كشف الطلاب</a></div>`}
+function barSvg(labels,series,max){const n=labels.length,w=Math.max(260,n*46),h=150,bw=Math.min(16,(w-30)/n/series.length-2);let g="";
+ labels.forEach((l,i)=>{series.forEach((s,k)=>{const v=+s.v[i]||0,bh=v/max*100,x=20+i*(w-30)/n+k*(bw+2);g+=`<rect x="${x}" y="${120-bh}" width="${bw}" height="${bh}" fill="${s.c}" rx="2"/><text x="${x+bw/2}" y="${116-bh}" font-size="8" text-anchor="middle">${Math.round(v)}</text>`});
+  g+=`<text x="${20+i*(w-30)/n+((bw+2)*series.length)/2}" y="134" font-size="8" text-anchor="middle">${esc(String(l).slice(0,14))}</text>`});
+ const lg=series.map((s,k)=>`<rect x="${w-90}" y="${4+k*11}" width="8" height="8" fill="${s.c}"/><text x="${w-78}" y="${11+k*11}" font-size="8">${esc(s.n)}</text>`).join("");
+ return`<svg class="bsv" viewBox="0 0 ${w} ${h}" width="100%" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="120" x2="${w-6}" y2="120" stroke="#9aa"/>${g}${lg}</svg>`}
+function donutSvg(parts){const t=parts.reduce((a,p)=>a+p.v,0)||1,r=36,C2=2*Math.PI*r;let off=0;
+ const segs=parts.map(p=>{const l=p.v/t*C2,s=`<circle r="${r}" fill="none" stroke="${p.c}" stroke-width="16" stroke-dasharray="${l} ${C2}" stroke-dashoffset="${-off}" transform="rotate(-90)"/>`;off+=l;return s}).join("");
+ return`<svg viewBox="-50 -50 100 100" width="110" height="110" xmlns="http://www.w3.org/2000/svg">${segs}<text text-anchor="middle" y="5" font-size="14">${t}</text></svg>`}
+
+/* ---------- (27) تحليل النتائج الشامل – البند 10 ---------- */
+function anOf(en){if(!en.an)en.an={gk:"",type:"اختبار قصير",max:10,scores:{},sk:[]};return en.an}
+function anStats(en){const A=anOf(en),L=stuOf(A.gk),rows=L.map(s=>{const v=A.scores[sid(s)];const p=v===undefined||v===""?null:Math.round(+v/(+A.max||1)*100);return{s,v,p}}).filter(r=>r.p!==null);
+ const ps=rows.map(r=>r.p),avg=ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):0,cnt=LVL.map(l=>rows.filter(r=>lvlOf(r.p)===l).length);
+ return{rows,avg,hi:ps.length?Math.max(...ps):0,lo:ps.length?Math.min(...ps):0,pass:ps.length?Math.round(ps.filter(p=>p>=50).length/ps.length*100):0,cnt,n:rows.length}}
+function anSet(k,v){const A=anOf(cur());A[k]=k==="max"?+v||10:v;touch();rr()}
+function anScore(id,v){const A=anOf(cur());if(v==="")delete A.scores[id];else A.scores[id]=Math.max(0,Math.min(+A.max||10,+v));touch();anLive()}
+function anLive(){const b=$("#anstat");if(b)b.innerHTML=anStatHtml(cur())}
+function anSkAdd(){const A=anOf(cur()),v=$("#ansk").value;if(v&&!A.sk.some(x=>x.s===v))A.sk.push({s:v,p:""});touch();rr()}
+function anSkSet(i,v){anOf(cur()).sk[i].p=v===""?"":Math.max(0,Math.min(100,+v));touch();anLive()}
+function anSkDel(i){anOf(cur()).sk.splice(i,1);touch();rr()}
+function anText(en){const st=anStats(en),A=anOf(en);if(!st.n)return"";const sk=A.sk.filter(x=>x.p!=="");
+ const strong=sk.filter(x=>x.p>=75).map(x=>x.s),weak=sk.filter(x=>x.p<60).map(x=>x.s),dec=[];
+ if(st.cnt[3])dec.push(`إعداد خطة علاجية لـ ${st.cnt[3]} طالب${weak.length?" في "+weak.join("، "):""}`);
+ if(st.cnt[0])dec.push(`تقديم أنشطة إثرائية لـ ${st.cnt[0]} طالب متقدم`);
+ weak.forEach(w=>{const x=sk.find(y=>y.s===w);if(x&&x.p<60)dec.push(`إعادة تدريس مهارة «${w}» للفصل لأن نسبة إتقانها ${x.p}%`)});
+ return{sum:`بلغ متوسط الطلاب ${st.avg}%، ونسبة النجاح ${st.pass}%. توزّع الطلاب: ${LVL.map((l,i)=>l[1]+" "+st.cnt[i]).join("، ")}.`,strong,weak,dec}}
+function anStatHtml(en){const st=anStats(en);if(!st.n)return`<p class="sm">أدخل الدرجات لتظهر الإحصاءات والرسم والقرارات.</p>`;const t=anText(en);
+ return`<div class="anst"><span>المتوسط <b>${st.avg}%</b></span><span>الأعلى <b>${st.hi}%</b></span><span>الأدنى <b>${st.lo}%</b></span><span>النجاح <b>${st.pass}%</b></span></div>
+ ${barSvg(LVL.map(l=>l[1]),[{n:"عدد الطلاب",c:"#2f7a8f",v:st.cnt}],Math.max(...st.cnt,1))}
+ <p><b>الاستدلال:</b> ${esc(t.sum)}</p>${t.strong.length?`<p><b>نقاط القوة:</b> ${t.strong.map(esc).join("، ")}</p>`:""}${t.weak.length?`<p><b>نقاط الضعف:</b> ${t.weak.map(esc).join("، ")}</p>`:""}${t.dec.length?`<p><b>القرارات المقترحة:</b></p><ul>${t.dec.map(d=>`<li>${esc(d)}</li>`).join("")}</ul><button type="button" class="ab" onclick="anToRes()">↧ نسخ الاستدلال والقرارات إلى «النتائج المسجلة»</button>`:""}`}
+function anToRes(){const en=cur(),t=anText(en);if(!t)return;const txt=[t.sum].concat(t.dec.map(d=>"• "+d)).join("\n");if(String(en.res||"").trim()&&!confirm("استبدال النتائج المكتوبة حالياً؟"))return;en.res=txt;touch();rr()}
+function anPanel(en){const A=anOf(en),G=spGroups();if(!Object.keys(G).length)return`<div class="card smart"><b>📊 درجات الطلاب وتحليلها</b>${noRoster()}</div>`;if(!A.gk)A.gk=gSort(Object.keys(G))[0];
+ const L=stuOf(A.gk);return`<div class="card smart"><b>📊 درجات الطلاب وتحليلها</b><div class="g2">
+ <label>الفصل<select onchange="anSet('gk',this.value)">${grpOpts(A.gk)}</select></label>
+ <label>نوع الاختبار<select onchange="anSet('type',this.value)">${["اختبار تشخيصي","اختبار قصير","اختبار فتري","اختبار نهائي","تدريب على نافس"].map(x=>`<option ${x===A.type?"selected":""}>${x}</option>`).join("")}</select></label>
+ <label>الدرجة الكاملة<input type="number" min="1" value="${A.max}" onchange="anSet('max',this.value)"></label>
+ <label>&nbsp;<button type="button" class="ab" onclick="grImp()">📥 استيراد الدرجات (Excel / Word / PDF / صورة)</button></label></div>
+ <table class="ct ant"><tr><th>م</th><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>المستوى</th></tr>${L.map((s,i)=>{const v=A.scores[sid(s)],p=v===undefined?null:Math.round(+v/(+A.max||1)*100),l=p===null?null:lvlOf(p);
+  return`<tr><td>${i+1}</td><td>${esc(s.n)}</td><td><input class="sc" type="number" min="0" max="${A.max}" value="${v===undefined?"":v}" onchange="anScore('${esc(sid(s))}',this.value)"></td><td>${p===null?"":p+"%"}</td><td>${l?`<span class="lvb" style="color:${l[2]}">${l[1]}</span>`:""}</td></tr>`}).join("")}</table>
+ <div class="skb"><b>تحليل المهارات</b>${currNote()}<div class="padd"><select id="ansk">${skillOpts("")}</select><button type="button" class="ab" onclick="anSkAdd()">➕ إضافة مهارة</button></div>
+ ${A.sk.map((x,i)=>`<div class="skr"><span>${esc(x.s)}</span><input type="number" min="0" max="100" placeholder="نسبة الإتقان %" value="${x.p}" onchange="anSkSet(${i},this.value)"><button type="button" class="ab d" onclick="anSkDel(${i})">✕</button></div>`).join("")}</div>
+ <div id="anstat">${anStatHtml(en)}</div></div>`}
+function anSheet(n,en){const st=anStats(en);if(!st.n)return"";const A=anOf(en),t=anText(en);
+ const rows=st.rows.map((r,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(r.s.n)}</td><td class="c">${r.v}/${A.max}</td><td class="c">${r.p}%</td><td class="c">${lvlOf(r.p)[1]}</td></tr>`).join("");
+ const sk=A.sk.filter(x=>x.p!=="");
+ return sheet(`<table class="ct fmi"><tr><th>الفصل</th><td>${esc(grpLabel(A.gk))}</td><th>نوع الاختبار</th><td>${esc(A.type)}</td></tr><tr><th>المتوسط</th><td>${st.avg}%</td><th>نسبة النجاح</th><td>${st.pass}%</td></tr></table>
+ <div class="an2"><div>${barSvg(LVL.map(l=>l[1]),[{n:"عدد الطلاب",c:"#2f7a8f",v:st.cnt}],Math.max(...st.cnt,1))}</div>${sk.length?`<div>${barSvg(sk.map(x=>x.s),[{n:"نسبة الإتقان",c:"#3fae8a",v:sk.map(x=>x.p)}],100)}</div>`:""}</div>
+ <p class="anp"><b>الاستدلال:</b> ${esc(t.sum)}${t.strong.length?" <b>نقاط القوة:</b> "+t.strong.map(esc).join("، ")+".":""}${t.weak.length?" <b>نقاط الضعف:</b> "+t.weak.map(esc).join("، ")+".":""}</p>
+ <table class="ct fmr"><tr><th class="c n">م</th><th>الطالب</th><th class="c">الدرجة</th><th class="c">النسبة</th><th class="c">المستوى</th></tr>${rows}</table>`,"تحليل نتائج الطلاب","البند "+n+": "+I[n-1].name)}
+function lastAn(){const a=S.ev.e10_0||[];for(let i=a.length-1;i>=0;i--){if(a[i].an&&anStats(a[i]).n)return a[i]}return null}
+
+/* ---------- (17/19) استيراد الدرجات من Excel/Word/PDF/صورة ---------- */
+function grImp(){const f=document.createElement("input");f.type="file";f.accept=".xlsx,.docx,.csv,.pdf,image/*";f.onchange=()=>grRead(f.files[0]);f.click()}
+function nrm(s){return normAr(String(s||"")).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
+function nameMatch(name,L){const a=nrm(name);if(!a)return null;let best=null,bs=0;L.forEach(s=>{const b=nrm(s.n),ta=a.split(" "),tb=b.split(" ");const c=ta.filter(x=>tb.indexOf(x)>=0).length/Math.max(ta.length,tb.length);if(c>bs){bs=c;best=s}});return bs>=.5?best:null}
+async function grRows(file){const buf=await file.arrayBuffer(),n=file.name.toLowerCase();
+ if(/\.xlsx$/.test(n))return(await readXlsx(buf)).map(r=>r.map(String));if(/\.docx$/.test(n))return(await readDocx(buf)).map(r=>r.map(String));
+ if(/\.csv$/.test(n))return new TextDecoder().decode(buf).split(/\r?\n/).map(l=>l.split(/[,;\t]/));
+ let txt="";if(/\.pdf$/.test(n)){const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(buf)}).promise;for(let i=1;i<=Math.min(pdf.numPages,10);i++){const pg=await pdf.getPage(i);txt+="\n"+pdfText((await pg.getTextContent()).items)}}
+ else txt=await impOCR(file);
+ return normAr(txt).split(/\n+/).map(l=>{const m=/^(.*?)[\s|:]+([\d٠-٩]+(?:[.,][\d٠-٩]+)?)\s*$/.exec(l.trim());return m?[m[1],m[2]]:[l]})}
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(",",".");
+let GRP=null;
+async function grRead(file){if(!file)return;const en=cur(),A=anOf(en),L=stuOf(A.gk);toast("جارٍ قراءة الملف…");let rows;try{rows=await grRows(file)}catch(e){toast("تعذّرت قراءة الملف.");return}
+ const out=[];rows.forEach(r=>{const cells=r.map(c=>String(c||"").trim()).filter(Boolean);if(cells.length<2)return;const num=cells.map(toEn).map(Number);const ni=num.findIndex((v,i)=>!isNaN(v)&&cells[i].length<7);if(ni<0)return;const name=cells.filter((c,i)=>i!==ni&&isNaN(num[i])).sort((a,b)=>b.length-a.length)[0];if(!name)return;const s=nameMatch(name,L);out.push({name,v:num[ni],s:s?sid(s):"",sn:s?s.n:""})});
+ if(!out.length){toast("لم يُعثر على أسماء ودرجات في الملف.");return}GRP=out;
+ modal(`<h3>مراجعة الدرجات قبل الحفظ (${out.length})</h3><p class="sm">🟡 اسم غير مطابق: اختر الطالب. 🔴 درجة خارج المدى.</p><table class="ct grp"><tr><th>في الملف</th><th>الطالب</th><th>الدرجة</th></tr>${out.map((o,i)=>`<tr class="${o.s?"":"y"} ${o.v>A.max||o.v<0?"r":""}"><td>${esc(o.name)}</td><td><select onchange="GRP[${i}].s=this.value"><option value="">— تجاهل —</option>${L.map(s=>`<option value="${esc(sid(s))}" ${sid(s)===o.s?"selected":""}>${esc(s.n)}</option>`).join("")}</select></td><td><input type="number" value="${o.v}" onchange="GRP[${i}].v=+this.value"></td></tr>`).join("")}</table><div class="bar"><button class="pri" onclick="grSave()">💾 حفظ الدرجات</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
+function grSave(){const A=anOf(cur());let ch=0;const old=GRP.filter(o=>o.s&&A.scores[o.s]!==undefined&&+A.scores[o.s]!==+o.v);if(old.length&&!confirm(`سيتم تغيير ${old.length} درجة موجودة سابقاً. متابعة؟`))return;
+ GRP.forEach(o=>{if(o.s&&o.v>=0&&o.v<=A.max){A.scores[o.s]=o.v;ch++}});touch();mClose();rr();toast(`✓ حُفظت ${ch} درجة`)}
+
+/* ---------- (28) سجل معالجة الفاقد التعليمي – البند 10 ---------- */
+const LMETH=["إعادة شرح","نشاطات تعليمية","تجارب","عرض مرئي/مسموع","تعلم تعاوني","أخرى"];
+function lossOf(en){if(!Array.isArray(en.ls))en.ls=[];return en.ls}
+function lossSug(){const a=lastAn();if(!a)return[];return anOf(a).sk.filter(x=>x.p!==""&&x.p<60)}
+function lossAddSug(){const L=lossOf(cur());lossSug().forEach(x=>{if(!L.some(r=>r.s===x.s))L.push({u:"",s:x.s,m:["إعادة شرح"],b:x.p,a:""})});touch();rr()}
+function lossAdd(){lossOf(cur()).push({u:"",s:skillList()[0],m:[],b:"",a:""});touch();rr()}
+function lossSetv(i,k,v){const r=lossOf(cur())[i];r[k]=(k==="b"||k==="a")?(v===""?"":+v):v;touch()}
+function lossTogM(i,m,on){const r=lossOf(cur())[i];const x=r.m.indexOf(m);if(on&&x<0)r.m.push(m);if(!on&&x>=0)r.m.splice(x,1);touch()}
+function lossDel(i){lossOf(cur()).splice(i,1);touch();rr()}
+function lossText(en){const L=lossOf(en).filter(r=>r.b!==""&&r.a!=="");if(!L.length)return"";const b=Math.round(L.reduce((s,r)=>s+r.b,0)/L.length),a=Math.round(L.reduce((s,r)=>s+r.a,0)/L.length),need=L.filter(r=>r.a<60).length;
+ return`عولجت ${L.length} مهارة، وارتفع متوسط إتقانها من ${b}% إلى ${a}%${need?`، وتحتاج ${need} مهارة متابعة إضافية`:""}.`}
+function lossPanel(en){const L=lossOf(en),sug=lossSug().filter(x=>!L.some(r=>r.s===x.s));
+ return`<div class="card smart"><b>📉 جدول معالجة الفاقد التعليمي</b>${currNote()}${sug.length?`<div class="sugb">من تحليل النتائج: ${sug.length} مهارة نسبة إتقانها أقل من 60% (${sug.map(x=>esc(x.s)).join("، ")}). <button type="button" class="ab" onclick="lossAddSug()">إضافتها</button></div>`:""}
+ ${L.map((r,i)=>`<div class="lsr"><label>الوحدة أو الدرس<input value="${esc(r.u)}" onchange="lossSetv(${i},'u',this.value)"></label><label>المهارة<select onchange="lossSetv(${i},'s',this.value)">${skillOpts(r.s)}</select></label>
+ <div class="lsm">${LMETH.map(m=>`<label class="chk"><input type="checkbox" ${r.m.indexOf(m)>=0?"checked":""} onchange="lossTogM(${i},'${m}',this.checked)"> ${m}</label>`).join("")}</div>
+ <label>الإتقان قبل %<input type="number" value="${r.b}" onchange="lossSetv(${i},'b',this.value)"></label><label>الإتقان بعد %<input type="number" value="${r.a}" onchange="lossSetv(${i},'a',this.value)"></label><button type="button" class="ab d" onclick="lossDel(${i})">✕</button></div>`).join("")}
+ <button type="button" class="ab" onclick="lossAdd()">➕ إضافة مهارة</button>${lossText(en)?`<p><b>الأثر:</b> ${esc(lossText(en))}</p>`:""}</div>`}
+function lossSheet(n,en){const L=lossOf(en);if(!L.length)return"";const done=L.filter(r=>r.b!==""&&r.a!=="");
+ return sheet(`<table class="ct fmr"><tr><th>الوحدة / الدرس</th><th>المهارة</th><th>طرق المعالجة</th><th class="c">قبل</th><th class="c">بعد</th></tr>${L.map(r=>`<tr><td>${esc(r.u)}</td><td>${esc(r.s)}</td><td>${r.m.map(esc).join("، ")}</td><td class="c">${r.b===""?"":r.b+"%"}</td><td class="c">${r.a===""?"":r.a+"%"}</td></tr>`).join("")}</table>
+ ${done.length?barSvg(done.map(r=>r.s),[{n:"قبل",c:"#c98b4a",v:done.map(r=>r.b)},{n:"بعد",c:"#2f7a8f",v:done.map(r=>r.a)}],100)+`<p class="anp"><b>الأثر:</b> ${esc(lossText(en))}</p>`:""}
+ <table class="ct fmi"><tr><th>اعتماد قائد المدرسة</th><td>${FIX.pr}</td></tr></table>`,"سجل معالجة الفاقد التعليمي","البند "+n+": "+I[n-1].name)}
+
+/* ---------- (16) الخطة العلاجية الذكية – البند 5 ---------- */
+const RPREC={m:"إتقان المهارة؛ ينقل الطالب إلى أنشطة إثرائية مع متابعة خفيفة.",i:"استمرار التدريب على المهارة مع تعزيز التقدم ومتابعة منزلية.",f:"تكثيف المعالجة الفردية وتنويع الأساليب ومتابعة ولي الأمر."};
+function rpRes(r){if(r.b===undefined||r.b===""||r.af===undefined||r.af==="")return"";const b=+r.b,a=+r.af;return a>=90?"m":a>b?"i":"f"}
+const RPRL={m:"أتقن",i:"تحسّن",f:"يحتاج متابعة"};
+function rpSug(){const a=lastAn();if(!a)return[];const thr=+(S.meta.rpThr||60);return anStats(a).rows.filter(r=>r.p<thr)}
+function rpAddSug(){const R=rpOf(cur()),thr=+(S.meta.rpThr||60);rpSug().forEach(x=>{if(R.rows.some(r=>(r.n||"").trim()===x.s.n))return;const e=R.rows.find(r=>!(r.n||"").trim());const row=e||rpRow();row.n=x.s.n;row.b=x.p;row.sug=x.p;if(!e)R.rows.push(row)});touch();rr()}
+function rpSetv(i,k,v){const r=rpOf(cur()).rows[i];r[k]=(k==="b"||k==="af")?(v===""?"":+v):v;const x=rpRes(r);if(x)r.res=x;touch();rr()}
+function rpPanel(en){const R=rpOf(en),used=R.rows.filter(r=>(r.n||"").trim()),sug=rpSug().filter(x=>!used.some(r=>r.n.trim()===x.s.n));
+ return`<div class="card smart"><b>🎯 المهارات والدرجات (قبل وبعد)</b>${currNote()}
+ ${sug.length?`<div class="sugb">🔗 من تحليل النتائج (البند 10): ${sug.length} طالب درجاتهم أقل من <input type="number" class="thr" value="${S.meta.rpThr||60}" onchange="S.meta.rpThr=+this.value;touch();rr()">%: ${sug.slice(0,8).map(x=>esc(x.s.n)+" ("+x.p+"%)").join("، ")}${sug.length>8?"…":""} <button type="button" class="ab" onclick="rpAddSug()">إضافتهم للخطة</button></div>`:""}
+ ${used.length?`<table class="ct rpx"><tr><th>الطالب</th><th>المهارة الضعيفة</th><th>قبل %</th><th>بعد %</th><th>التحسّن</th><th>النتيجة</th></tr>${R.rows.map((r,i)=>(r.n||"").trim()?`<tr><td>${esc(r.n)}${r.sug!==undefined?` <span class="sugt">مقترح ${r.sug}%</span>`:""}</td><td><select onchange="rpSetv(${i},'sk',this.value)"><option value="">—</option>${skillOpts(r.sk)}</select></td><td><input type="number" value="${r.b??""}" onchange="rpSetv(${i},'b',this.value)"></td><td><input type="number" value="${r.af??""}" onchange="rpSetv(${i},'af',this.value)"></td><td>${rpRes(r)&&+r.b?Math.round((r.af-r.b)/r.b*100)+"%":""}</td><td>${rpRes(r)?`<b class="rr ${rpRes(r)}">${RPRL[rpRes(r)]}</b>`:""}</td></tr>`:"").join("")}</table>`:`<p class="sm">أضف أسماء الطلاب في الجدول أدناه، أو من اقتراح تحليل النتائج.</p>`}</div>`}
+function rpSum(n,en){const R=rpOf(en),L=R.rows.filter(r=>(r.n||"").trim()&&rpRes(r));if(!L.length)return"";const c={m:0,i:0,f:0};L.forEach(r=>c[rpRes(r)]++);
+ const b=Math.round(L.reduce((s,r)=>s+ +r.b,0)/L.length),a=Math.round(L.reduce((s,r)=>s+ +r.af,0)/L.length);
+ return sheet(`<p class="anp"><b>النتائج:</b> شملت الخطة ${L.length} طالب. أتقن ${c.m} المهارة، وتحسّن ${c.i}، ويحتاج ${c.f} متابعة إضافية. ارتفع متوسط الدرجات من ${b}% إلى ${a}%.</p>
+ ${barSvg(L.map(r=>r.n.split(" ")[0]),[{n:"قبل",c:"#c98b4a",v:L.map(r=>+r.b)},{n:"بعد",c:"#2f7a8f",v:L.map(r=>+r.af)}],100)}
+ <table class="ct fmr"><tr><th>الطالب</th><th>المهارة</th><th class="c">قبل</th><th class="c">بعد</th><th class="c">النتيجة</th><th>التوصية</th></tr>${L.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.sk||"")}</td><td class="c">${r.b}%</td><td class="c">${r.af}%</td><td class="c">${RPRL[rpRes(r)]}</td><td>${RPREC[rpRes(r)]}</td></tr>`).join("")}</table>`,"ملخّص نتائج الخطة العلاجية","البند "+n+": "+I[n-1].name)}
+
+/* ---------- (34) بطاقة الملاحظة: معايير ومجموعات وطرق تعليم ---------- */
+function obCrit(){return /قرآن|إسلام/.test(subjNow())?["التلاوة","التجويد","الحفظ","الفهم","المشاركة"]:/رياض/.test(subjNow())?["الحقائق الأساسية","حل المسائل","الفهم","الدقة","المشاركة"]:["الفهم","التطبيق","المهارة الأساسية","التعبير","المشاركة"]}
+const OBG=[["متقدمون","#3b6d11","أنشطة إثرائية، وقيادة المجموعات، وتعليم الأقران"],["متوسطون","#b07a12","تعلم تعاوني، وتدريب موجّه، وبطاقات ملوّنة"],["يحتاجون دعماً","#a32d2d","تعليم فردي، وتلقين ومحاكاة، وتكرار التدريب"]];
+function obOf(en){if(!en.ob)en.ob={gk:"",cr:obCrit(),m:{}};return en.ob}
+function obGrp(row,n){const v=Object.values(row||{});if(!v.length)return-1;const sc=v.reduce((a,x)=>a+(x===2?1:x===1?.5:0),0)/n;return sc>=.8?0:sc>=.5?1:2}
+function obTog(id,c){const O=obOf(cur()),r=O.m[id]=O.m[id]||{};r[c]=r[c]===undefined?2:r[c]===2?1:r[c]===1?0:2;touch();rr()}
+function obAll(c){const O=obOf(cur());stuOf(O.gk).forEach(s=>{const r=O.m[sid(s)]=O.m[sid(s)]||{};r[c]=2});touch();rr()}
+function obSet(k,v){obOf(cur())[k]=v;touch();rr()}
+const OBS=["✓","◐","✗"],obSym=x=>x===2?"✓":x===1?"◐":x===0?"✗":"";
+function obGroups(en){const O=obOf(en),L=stuOf(O.gk),g=[[],[],[]];L.forEach(s=>{const x=obGrp(O.m[sid(s)],O.cr.length);if(x>=0)g[x].push(s.n)});return g}
+function obPanel(en){const O=obOf(en),G=spGroups();if(!Object.keys(G).length)return`<div class="card smart"><b>🗒️ بطاقة الملاحظة التفاعلية</b>${noRoster()}</div>`;if(!O.gk)O.gk=gSort(Object.keys(G))[0];
+ const L=stuOf(O.gk),g=obGroups(en);return`<div class="card smart"><b>🗒️ بطاقة الملاحظة التفاعلية</b><label>الفصل<select onchange="obSet('gk',this.value)">${grpOpts(O.gk)}</select></label>
+ <p class="sm">اضغط على الخانة: ✓ متقن ← ◐ جزئياً ← ✗ يحتاج دعماً.</p><div class="obw"><table class="ct obt"><tr><th>الطالب</th>${O.cr.map((c,i)=>`<th>${esc(c)}<br><button type="button" class="ab" onclick="obAll(${i})">الكل ✓</button></th>`).join("")}</tr>
+ ${L.map(s=>`<tr><td>${esc(s.n)}</td>${O.cr.map((c,i)=>`<td class="obc o${(O.m[sid(s)]||{})[i]}" onclick="obTog('${esc(sid(s))}',${i})">${obSym((O.m[sid(s)]||{})[i])}</td>`).join("")}</tr>`).join("")}</table></div>
+ <div class="obg">${OBG.map((x,i)=>`<div style="border-top:4px solid ${x[1]}"><b>${x[0]} (${g[i].length})</b><small>${g[i].slice(0,6).map(esc).join("، ")}${g[i].length>6?"…":""}</small><em>${x[2]}</em></div>`).join("")}</div></div>`}
+function obSheet(n,en){const O=obOf(en),L=stuOf(O.gk).filter(s=>O.m[sid(s)]);if(!L.length)return"";const g=obGroups(en);
+ return sheet(`<table class="ct fmr obp"><tr><th>الطالب</th>${O.cr.map(c=>`<th class="c">${esc(c)}</th>`).join("")}<th class="c">المجموعة</th></tr>${L.map(s=>{const x=obGrp(O.m[sid(s)],O.cr.length);return`<tr><td>${esc(s.n)}</td>${O.cr.map((c,i)=>`<td class="c">${obSym(O.m[sid(s)][i])}</td>`).join("")}<td class="c" style="color:${OBG[x][1]}">${OBG[x][0]}</td></tr>`}).join("")}</table>
+ <div class="obg pr">${OBG.map((x,i)=>`<div style="border-top:4px solid ${x[1]}"><b>${x[0]} (${g[i].length})</b><small>${g[i].map(esc).join("، ")}</small><em>طريقة التعليم: ${x[2]}</em></div>`).join("")}</div>
+ <div class="obd">${donutSvg(OBG.map((x,i)=>({v:g[i].length,c:x[1]})))}<p>أظهرت الملاحظة ${g[0].length} طالباً متقدماً، و${g[1].length} متوسطاً، و${g[2].length} يحتاجون دعماً؛ فنُوّعت طرق التعليم وفق احتياج كل مجموعة، ورُشّح طلاب الدعم للخطة العلاجية.</p></div>`,"بطاقة الملاحظة والمجموعات","البند "+n+": "+I[n-1].name)}
+
+/* ---------- (33) بطاقات الخروج – التقويم التكويني ---------- */
+function exOf(en){if(!en.ex)en.ex={l:(currOf()||[])[0]?.[2]||"",q:""};return en.ex}
+function exCard(E){return`<div class="exc"><div class="exh"><b>بطاقة الخروج</b><span>${esc(E.l||"")}</span></div><div class="exn"><span>الاسم:</span><span>التاريخ:</span></div><div class="exb b1"><b>📘 تعلّمتُ اليوم:</b><i></i><i></i></div><div class="exb b2"><b>✏️ سؤال المعلم:</b>${E.q?`<p>${esc(E.q)}</p>`:"<i></i>"}<i></i></div><div class="exb b3"><b>❓ سؤال عندي:</b><i></i></div><div class="exf">كيف فهمتُ الدرس؟ ضع دائرة <span>😊 😐 ☹️</span></div></div>`}
+function exPage(E){return`<div class="exg">${exCard(E)+exCard(E)+exCard(E)+exCard(E)}</div>`}
+function exPanel(en){const E=exOf(en);return`<div class="card smart"><b>🎫 بطاقة الخروج</b><div class="g2"><label>الدرس<select onchange="exOf(cur()).l=this.value;touch()">${skillOpts(E.l)}</select></label><label>سؤال المعلم (اختياري، يُطبع في كل البطاقات)<input value="${esc(E.q)}" onchange="exOf(cur()).q=this.value;touch()"></label></div>
+ <div class="bar"><button type="button" class="pri" onclick="exPrint()">🖨 طباعة بطاقات الخروج</button><label>عدد الصفحات <input type="number" id="exn" min="1" value="${Math.max(1,Math.ceil((ros().length||36)/4))}" style="width:70px"></label></div><p class="sm">٤ بطاقات في كل صفحة. تُرفق بطاقة نموذجية في شواهد التقرير تلقائياً، وصور البطاقات المعبّأة التي ترفعها تظهر قبلها.</p></div>`}
+function exPrint(){const E=exOf(cur()),n=+($("#exn")||{}).value||1;doPrint(Array.from({length:n},()=>`<section class="sheet exs">${exPage(E)}</section>`).join(""),1)}
+function exSheet(n,en){const E=exOf(en);return sheet(`<p class="sm">أداة التقويم: بطاقة الخروج (نموذج)</p><div class="exg one">${exCard(E)}</div>`,"أداة التقويم: بطاقة الخروج","البند "+n+": "+I[n-1].name)}
+
+/* ---------- ربط الألواح بالصفحات والطباعة ---------- */
+const _entryPage18c=entryPage;
+entryPage=function(n,j,k){let h=_entryPage18c(n,j,k);const kk=key(n,j),en=curEn();if(!en)return h;const add=x=>{const i=h.lastIndexOf('<div class="bar">');h=i>0?h.slice(0,i)+x+h.slice(i):h+x};
+ if(kk==="e10_0")add(anPanel(en));if(kk==="e10_1")add(lossPanel(en));if(kk==="e5_0")add(rpPanel(en));if(kk==="e11_2")add(obPanel(en));if(kk==="e11_1")add(exPanel(en));if(kk==="e11_0")add(`<div class="card smart"><b>🧩 المهارات التي قاسها الاختبار التشخيصي</b>${currNote()}<p class="sm">أدخل درجات الاختبار التشخيصي في «تقرير تحليل نتائج الطلاب» (البند 10) باختيار نوع «اختبار تشخيصي»، فيظهر ملخّصه هنا وفي الطباعة.</p>${(()=>{const a=(S.ev.e10_0||[]).find(e=>e.an&&e.an.type==="اختبار تشخيصي"&&anStats(e).n);return a?`<p><b>ملخّص:</b> ${esc(anText(a).sum)}</p>`:""})()}</div>`);
+ return h};
+const _extraA18=extraA;
+extraA=function(n,j,en){const a=_extraA18(n,j,en),kk=key(n,j),push=s=>{if(s)a.push(s)};if(!en)return a;
+ if(kk==="e10_0"||kk==="e5_1")push(anSheet(n,en));if(kk==="e10_1")push(lossSheet(n,en));if(kk==="e5_0")push(rpSum(n,en));if(kk==="e11_2")push(obSheet(n,en));if(kk==="e11_1")push(exSheet(n,en));return a};
 
 </script>
 <script src="js/config.js"></script>
