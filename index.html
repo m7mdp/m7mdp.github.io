@@ -472,6 +472,18 @@ details.cust[open] summary{margin-bottom:8px}
 .chk{display:flex;align-items:center;gap:6px}.chk input{width:auto}
 .gencard{margin-top:8px}
 
+/* v18: قيم افتراضية للألوان حتى لا تختفي الأزرار قبل تحميل القالب (شاشة الدخول) */
+:root{--g1:#1f6f8b;--g2:#2a9d8f;--ac:#d9951f;--pr:#16967c}
+button.pri{background-color:#1f6f8b}
+.imgbad{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;text-align:center;min-height:90px;padding:10px;border:1.5px dashed #d9a441;border-radius:10px;background:#fff8ea;color:#7a4f06;font-size:.85em}
+.imgbad b{font-weight:600}
+.sheet .btw .crd{font-weight:300!important;letter-spacing:.2px}
+.opt12{display:inline-block;font-size:.72em;background:#eef1f3;color:#55636a;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.eye12{font-size:.75em;padding:2px 8px;min-height:0;margin-inline-start:4px}
+.hid12{text-align:center;color:#6b7a80;margin:8px 0}
+.ocrchk{cursor:pointer;user-select:none}
+.ocrchk input{width:20px;height:20px;cursor:pointer;flex:none}
+
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
 const T="طلاب الصف الخامس الابتدائي",PA="أولياء أمور طلاب الصف الخامس",M="معلمو المدرسة",E=(...a)=>a;
@@ -749,7 +761,7 @@ function methodF(n,j,en){const lk=MK[key(n,j)],v=en.method||"";if(!lk)return`<la
 function setMeth(el,lk){const en=cur(),v=el.value,m=$("#mtx");if(v==="m"){if(m){m.style.display="";m.focus()}en.method=m?m.value:""}else if(v!=="x"&&v!==""){en.method=lst(lk)[+v];if(m){m.style.display="none";m.value=""}}touch()}
 /* school schedule page (item 1) */
 function schedCard(){if(!C("sched"))return"";const s=S.meta.sched;return`<div class="card"><b>🗓️ الجدول المدرسي – جدول الحصص المدرسية</b><p class="sm">تظهر صفحة الجدول في بداية تقارير هذا البند عند رفع صورته، ولا تظهر صفحة فارغة إن لم تُرفع.</p>${s?`<img src="${s.url}" class="schi" alt="" onclick="zoomImg(this.src)">`:"<div class=em>لم تُرفع صورة الجدول بعد</div>"}<div class="bar"><button class="pri" onclick="upSched()">${s?"🔁 استبدال الصورة":"📷 رفع صورة الجدول"}</button>${s?'<button onclick="delSched()">🗑️ حذف الصورة</button>':""}</div><input type="file" id="sf" hidden accept="image/*"></div>`}
-function upSched(){const f=$("#sf");f.onchange=async()=>{const r=f.files[0]&&await up(f.files[0]);if(r){S.meta.sched={id:r.id,url:r.url};touch();rr()}f.value=""};f.click()}
+function upSched(){const f=$("#sf");f.onchange=async()=>{const r=f.files[0]&&await up(f.files[0]);if(r){S.meta.sched={id:r.id,url:r.url,path:r.path};touch();rr()}f.value=""};f.click()}
 function delSched(){if(!confirm("حذف صورة الجدول المدرسي؟"))return;S.meta.sched=null;touch();rr()}
 function schedSheet(){const s=S.meta.sched;if(!s||!C("sched"))return"";return sheet(`<div class="schd"><img src="${s.data||s.url}" alt=""></div>`,"الجدول المدرسي – جدول الحصص المدرسية","البند 1: أداء الواجبات الوظيفية")}
 /* ---------- learning styles ---------- */
@@ -855,7 +867,7 @@ async function svgToImg(root){const svs=[].slice.call(root.querySelectorAll("svg
 function homeData(){const m=S.meta,i=(k,l)=>`<label>${l}<input data-m="${k}" value="${esc(m[k]||"")}"></label>`,lic=C("showLic")&&(m.lic||m.licExp||m.licImg);return`<div class="card"><b>البيانات الأساسية</b><div class="g2">${i("tname","اسم المعلم")}${i("pname","اسم مدير المدرسة")}${i("sch","اسم المدرسة")}${i("edu","الإدارة التعليمية")}${utSel()}</div>${lic?`<div class="lic">🎓 الرخصة المهنية: <b>${esc(m.lic||"—")}</b>${m.licExp?` · تاريخ الرخصة: <b>${esc(m.licExp)}</b>`:""}${m.licImg?`<img src="${m.licImg.url}" class="licth" alt="صورة الرخصة المهنية" onclick="zoomImg(this.src)">`:""}</div>`:""}</div>`}
 function utSel(){const m=S.meta,v=m.tg==="f"&&m.sg==="f"?"f":m.tg!=="f"&&m.sg!=="f"?"m":"x";return`<label>نوع المستخدم<!--nog--><select onchange="if(this.value!=='x')setUT(this.value)"><option value="m"${v==="m"?" selected":""}>معلم وطلاب</option><option value="f"${v==="f"?" selected":""}>معلمة وطالبات</option>${v==="x"?'<option value="x" selected>مخصص</option>':""}</select><!--/nog--></label>`}
 function grSel(attr){const v=S.meta.gr||"",has=GRADES.indexOf(v)>=0;return`<label>الصف<select ${attr}><option value=""${v?"":" selected"}>— اختر الصف —</option>${GRADES.map(g=>`<option${g===v?" selected":""}>${g}</option>`).join("")}${v&&!has?`<option selected>${esc(v)}</option>`:""}</select></label>`}
-function upLic(){const f=$("#lif");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;if(!/^image\//.test(file.type)){toast("اختر ملف صورة");return}const r=await up(file,true);if(r){S.meta.licImg={id:r.id,url:r.url};touch();save();rr();toast("تم حفظ صورة الرخصة المهنية")}};f.click()}
+function upLic(){const f=$("#lif");f.onchange=async()=>{const file=f.files[0];f.value="";if(!file)return;if(!/^image\//.test(file.type)){toast("اختر ملف صورة");return}const r=await up(file,true);if(r){S.meta.licImg={id:r.id,url:r.url,path:r.path};touch();save();rr();toast("تم حفظ صورة الرخصة المهنية")}};f.click()}
 function delLic(){if(!confirm("حذف صورة الرخصة المهنية؟"))return;S.meta.licImg=null;touch();rr()}
 function setRN(v){const en=cur();v=(v||"").trim();if(!v||v===S.meta.tname)delete en.respName;else en.respName=v;touch()}
 /* ===================== v12: field visibility, dropdowns, remedial page ===================== */
@@ -1002,11 +1014,11 @@ function addEntry(n,j){const a=S.ev[key(n,j)];a.push(newEntry(I[n-1],j));touch()
 function delEntry(n,j,k){if(!confirm("حذف هذا التقرير؟"))return;S.ev[key(n,j)].splice(k,1);touch();location.hash=`e${n}-${j}-0`;render()}
 function shrink(file,hq){return new Promise(r=>{if(!file.type.startsWith("image/")){if(file.size>1.2e6){toast("الملف كبير (الحد 1.2MB دون اتصال)");return r(null)}const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(file);return}const im=new Image();im.onerror=()=>r(null);im.onload=()=>{const k=Math.min(1,(hq?2400:1000)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",hq?.92:.7))};im.src=URL.createObjectURL(file)})}
 async function up(file,hq){if(!assets){const u=await shrink(file,hq);return u?{id:"",url:u}:null}try{const r=await assets.upload(file);return r}catch(e){toast("تعذر رفع الملف");return null}}
-function pick(cb){const f=$("#fl");f.onchange=async()=>{for(const file of f.files){const r=await up(file);if(r)cb({id:r.id,url:r.url,name:file.name,type:file.type,desc:"",date:new Date().toLocaleDateString("ar-SA")})}f.value="";touch();render()};f.click()}
+function pick(cb){const f=$("#fl");f.onchange=async()=>{for(const file of f.files){const r=await up(file);if(r)cb({id:r.id,url:r.url,path:r.path,name:file.name,type:file.type,desc:"",date:new Date().toLocaleDateString("ar-SA")})}f.value="";touch();render()};f.click()}
 function addAtt(){const en=cur();pick(x=>en.att.push(x))}
 function repAtt(y){const en=cur(),f=$("#fl");f.onchange=async()=>{const file=f.files[0];const r=file&&await up(file);if(r){en.att[y]={...en.att[y],id:r.id,url:r.url,name:file.name,type:file.type,date:new Date().toLocaleDateString("ar-SA")};touch();render()}};f.click()}
 function delAtt(y){cur().att.splice(y,1);touch();render()}
-function upLogo(){const f=$("#lf");f.onchange=async()=>{const r=f.files[0]&&await up(f.files[0]);if(r){S.meta.logo={id:r.id,url:r.url};touch();render()}};f.click()}
+function upLogo(){const f=$("#lf");f.onchange=async()=>{const r=f.files[0]&&await up(f.files[0]);if(r){S.meta.logo={id:r.id,url:r.url,path:r.path};touch();render()}};f.click()}
 const docCss=()=>`body{font-family:Arial;direction:rtl}table{border-collapse:collapse;width:100%}th,td{border:1px solid ${TH.bdr};padding:4px}th{background:${TH.thR}}.hd td{color:#fff;border:none;padding:8px}.ft td{border:none;border-top:1px solid ${TH.bdr}}.rib{background:${TH.rib1};color:#fff;text-align:center;font-weight:bold;font-size:15pt;padding:6px}.sub{text-align:center;color:#555}.sec{background:${TH.rib2};color:#fff;padding:3px 8px;margin-top:8px}.f,.bx{border:1px solid ${TH.bdr};padding:5px;margin:4px 0}.lb,.t2{color:${TH.lab};font-weight:bold}.sheet{page-break-after:always}.ai{display:inline-block;width:30%}.fmr td.rk{text-align:center;font-weight:bold;font-size:14pt}.c{text-align:center}.fmn{color:#555}img{max-width:200px;max-height:200px}.lg1{height:60px}.bt{height:10px;background:${TH.rib2}}`;
 /* ===================== Theme system (Design Tokens) ===================== */
 const TD={ffH:"sys",ffB:"sys",ffT:"sys",fsBody:16,fsH1:22,fsNav:15,fsBtn:15,rRib:18,rTxt:12,rLab:12,rHd:12,rTbl:12,rFt:12,sbg:"#ffffff",fwB:400,fwH:700,fwRH:500,fwRL:500,fwRT:500,rfH:"kufi",rfB:"kufi",rfT:"kufi",hdc:"#14294a",bxbg:"#ffffff",rgap:6,rbp:5,ral:"right",wm:true,stripe:true,wmOp:.07,wmSat:100,rowAlt:"#f6faf9",land:false,wmSz:110,wmX:50,wmY:50,lh:1.7,rlh:1.7,ls:0,rls:0,
@@ -1128,7 +1140,7 @@ document.addEventListener("focusin",e=>{const t=e.target;if(t&&/^(INPUT|TEXTAREA
 window.__boot=function(){if(window.__booted)return;window.__booted=1;if(window.CLOUD&&CLOUD.enabled())CLOUD.boot();else init()};</script>
 <script>
 /* ===== v16: design system (templates, colors, header, fonts, credit) ===== */
-const CREDIT="إعداد وتصميم الأستاذ محمد العصيمي";
+const CREDIT="إعداد وتصميم أ / محمد بادي العصيمي";
 TPLS.push(
  [4,"الإطار المزدوج","إطار مزدوج حول الصفحة، ترويسة بيضاء وعنوان بخط مزدوج"],
  [5,"الشريط الجانبي","شريط ملوّن عمودي على جانب الصفحة وعنوان على شكل لسان"],
@@ -1401,7 +1413,7 @@ const _admin16=admin;admin=function(id){let h=_admin16(id);if(id==="admin-vis"){
  if(id==="admin-lists")h=h.replace('<div class="ac2"><h3>الفئة المستهدفة</h3>',listEd("edu","الإدارات التعليمية","القائمة الرسمية لإدارات التعليم (16 إدارة)، ويمكنك تعديلها أو الإضافة إليها.")+'<div class="ac2"><h3>الفئة المستهدفة</h3>');return h};
 
 /* ===== v17: 24 complete designs (layout + palette), white background, color/BW output, unified credit ===== */
-const CREDIT17="تصميم الأستاذ محمد العصيمي";
+const CREDIT17="تصميم أ / محمد بادي العصيمي";
 function c17h(h){h=String(h||"#000").replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h.slice(0,6),16)||0;return[n>>16&255,n>>8&255,n&255]}
 function c17x(r){return"#"+r.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("")}
 function c17m(a,b,t){const A=c17h(a),B=c17h(b);return c17x(A.map((v,i)=>v+(B[i]-v)*t))}
@@ -1462,7 +1474,7 @@ const _exportDocx17=exportDocx;
 exportDocx=async function(){const keep=TH;if(isBW())TH=greyTheme(keep);try{return await _exportDocx17.apply(this,arguments)}finally{TH=keep}};
 const _wSheet16=wSheet;
 wSheet=function(sh){const m=sh.className.match(/\bd(\d+)\b/),d=m?DSN[+m[1]]:null;if(d){sh.classList.remove("t"+d.lay);sh.classList.add("t"+(({1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:1,12:1,13:1,14:7,15:1,16:4,17:2,18:4,19:2,20:1,21:6,22:7,23:6,24:4})[d.id]||1))}
- let o=_wSheet16(sh);return o.replace("إعداد وتصميم الأستاذ محمد العصيمي",CREDIT17)};
+ let o=_wSheet16(sh);return o.replace("إعداد وتصميم أ / محمد بادي العصيمي",CREDIT17)};
 /* choose a design: layout + its own palette, keeping fonts, sizes, logos and watermark */
 function designApply(id){if(!DSN[id])return;const p=mkPal(id);TS.tpl=id;TS.cur={...TS.cur,...p};TH=TS.cur;TS.act="";applyTheme();tsTouch();
  document.querySelectorAll(".tcard").forEach(c=>c.classList.toggle("act",+c.dataset.t===id));const pv=$("#pvs");if(pv)pv.innerHTML=G(SAMP());setTimeout(fitPv,0);rr0v()}
@@ -1785,12 +1797,56 @@ async function genCard(){const en=cur(),kk=curKey();if(!en)return;const W=1600,H
  const g=lines(en.goals).slice(0,4);x.fillStyle=t.hc;x.font="700 44px Tajawal, Cairo, Arial";x.fillText("الأهداف",W-80,320);x.fillStyle="#1f2a30";x.font="400 36px Tajawal, Cairo, Arial";g.forEach((s,i)=>{const y=400+i*95;x.fillStyle=t.g1;x.beginPath();x.arc(W-95,y-12,14,0,Math.PI*2);x.fill();x.fillStyle="#1f2a30";x.fillText(String(s).slice(0,62),W-130,y)});
  x.strokeStyle=t.g2;x.lineWidth=6;x.strokeRect(20,20,W-40,H-40);
  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const r=await up(new File([blob],"illustration.png",{type:"image/png"}));if(!r)return;en.att=en.att||[];en.att.push({id:r.id,url:r.url,path:r.path,type:"image/png",name:"بطاقة توضيحية",desc:"بطاقة توضيحية لأهداف "+(en.title||"التقرير"),src:"gen"});touch();rr();toast("أُضيفت بطاقة توضيحية (رسم وليس صورة فوتوغرافية)")}
-const _attEditor17e=attEditor;attEditor=function(en){return _attEditor17e(en)+`<div class="sm gencard"><button class="ab" onclick="genCard()">🎨 توليد بطاقة توضيحية للتقرير</button> رسم توضيحي يلخص أهداف التقرير، وليس توثيقاً فوتوغرافياً.</div>`};
+const _attEditor17e=attEditor;attEditor=function(en){return _attEditor17e(en)};
 
 /* rebuild Arabic text from a PDF text layer: group glyphs into lines, order right-to-left, normalize shaped letters */
 function pdfText(items){const it=items.filter(i=>i.str!==undefined).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,h:Math.abs(i.transform[3])||10}));const lines=[];
  it.forEach(i=>{let l=lines.find(L=>Math.abs(L.y-i.y)<i.h*.5);if(!l){l={y:i.y,a:[]};lines.push(l)}l.a.push(i)});lines.sort((a,b)=>b.y-a.y);
  return lines.map(l=>{l.a.sort((a,b)=>b.x-a.x);let s="",prev=null;l.a.forEach(i=>{if(prev&&prev.x-(i.x+i.w)>i.h*.25)s+=" ";s+=i.s.trim()?i.s:" ";prev=i});return normAr(s).replace(/\s+/g," ").replace(/(\S) ([يةىه])(?=\s|$)/g,"$1$2").trim()}).filter(Boolean).join("\n")}
+
+/* ===== v18 – المرحلة الأولى: إصلاحات عاجلة ===== */
+
+/* (8) أي صورة يتعذر تحميلها تُعرض بدلها رسالة واضحة بدل علامة الاستفهام */
+document.addEventListener("error",function(e){const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.bad)return;
+ const src=im.getAttribute("src")||"";if(!src||src.indexOf("data:")===0)return;im.dataset.bad="1";
+ const box=document.createElement("div");box.className="imgbad";box.innerHTML='<b>⚠️ تعذّر تحميل الصورة</b><span>قد تكون حُذفت من التخزين. أعد رفعها من «استبدال».</span>';
+ if(im.parentNode&&!im.closest(".sheet"))im.parentNode.insertBefore(box,im);im.style.display="none"},true);
+
+/* (3) مستوى الرخصة المهنية قائمة منسدلة · (2) تاريخ الرخصة تقويم تفاعلي · (4) حذف حقل الدورات القديم بعد ترحيله */
+const LICLV=["معلم","معلم ممارس","معلم متقدم","معلم خبير"];
+function licCal(){const m=S.meta,t=new Date();t.setHours(12,0,0,0);CAL={c:m.licD_c||"h",v:fromIso(m.licD)||t,o:m,k:"licD",ck:"licD_c",inp:"licExpIn"};calDraw()}
+const _calPick18=calPick;
+calPick=function(i){const o=CAL&&CAL.o,k=CAL&&CAL.k,c=CAL&&CAL.ck;_calPick18(i);if(o===S.meta&&k==="licD"){S.meta.licExp=fmtDate(S.meta.licD,S.meta[c]);touch()}};
+function licMatch(v){v=String(v||"").trim();if(!v)return"";const f=LICLV.slice().reverse().find(l=>v.indexOf(l)>=0);return f||v}
+function migCourses(){const m=S.meta;if(m._crsMig18||!String(m.courses||"").trim())return;
+ const L=String(m.courses).split(/\n+/).map(x=>x.trim()).filter(Boolean),list=crs();
+ L.forEach(line=>{const p=line.split(/\s*[–\-|،,]\s*/);const name=p[0];if(!name||list.some(c=>c.name===name))return;
+  list.push({id:"c"+Math.random().toString(36).slice(2,9),kind:"دورة تدريبية",name:name,dtxt:p[1]||"",dur:/يومان/.test(p[2]||"")?"2":/أسبوعان/.test(p[2]||"")?"2":(p[2]||"").replace(/\D+/g,""),unit:/يوم|أيام/.test(p[2]||"")?"أيام":/أسبوع|أسابيع/.test(p[2]||"")?"أسابيع":"ساعات",org:p[3]||"",role:"متدرب",fromOld:1})});
+ m._crsMig18=1;touch()}
+const _settings18=settings;
+settings=function(){const m=S.meta;migCourses();if(m.lic&&LICLV.indexOf(m.lic)<0){const g=licMatch(m.lic);if(LICLV.indexOf(g)>=0)m.lic=g}
+ let h=_settings18();
+ const cur=m.lic||"",opts=['<option value="">— اختر —</option>'].concat(LICLV.map(l=>`<option ${l===cur?"selected":""}>${l}</option>`));if(cur&&LICLV.indexOf(cur)<0)opts.push(`<option selected>${esc(cur)}</option>`);
+ h=h.replace(/<label>مستوى الرخصة المهنية<input[^>]*><\/label>/,`<label>مستوى الرخصة المهنية<select data-m="lic">${opts.join("")}</select></label>`);
+ const shown=m.licD?fmtDate(m.licD,m.licD_c):(m.licExp||"");
+ h=h.replace(/<label>تاريخ الرخصة المهنية<input[^>]*><\/label>/,`<label>تاريخ الرخصة المهنية<input id="licExpIn" readonly onclick="licCal()" value="${esc(shown)}" placeholder="اضغط لاختيار التاريخ"></label>`);
+ h=h.replace(/<div class="card"><label>الدورات والورش المهنية \(سطر لكل دورة[\s\S]*?<\/textarea><\/label><\/div>/,"");
+ return h};
+
+/* (38) البند 12 اختياري: شارة ومفتاح إظهار/إخفاء في الجدول الرئيسي */
+function tog12(on){cfgSet("i12",on);sync12();rr()}
+const _home18=home;
+home=function(){let h=_home18();const on=C("i12")!==false;
+ if(on)h=h.replace(/(<td>12<\/td><td>)([^<]*)/,`$1$2 <span class="opt12">اختياري – غير رسمي</span> <button class="eye12" title="إخفاء البند 12" onclick="tog12(false)">👁 إخفاء</button>`);
+ else h=h.replace(/<\/table>/,`</table><p class="hid12">البند 12 (الأنشطة المدرسية) مخفي – <button class="ab" onclick="tog12(true)">إظهار</button></p>`);
+ return h};
+
+/* (1ج) مربع قراءة النصوص مفعّل افتراضياً ويستجيب للضغط على المربع أو النص */
+if(typeof SIMP!=="undefined")SIMP.ocr=true;
+function simpOcr(v){SIMP.ocr=!!v;const c=document.getElementById("simpocr");if(c)c.checked=SIMP.ocr}
+const _importPage18=importPage;
+importPage=function(){return _importPage18().replace(/<label class="chk"><input type="checkbox" ([^>]*)onchange="SIMP\.ocr=this\.checked"> ([^<]*)<\/label>/,
+ (a,attr,txt)=>`<label class="chk ocrchk" for="simpocr"><input type="checkbox" id="simpocr" ${SIMP.ocr?"checked":""} onclick="event.stopPropagation()" onchange="simpOcr(this.checked)"> <span>${txt}</span></label>`)};
 
 </script>
 <script src="js/config.js"></script>

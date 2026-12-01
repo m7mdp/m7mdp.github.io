@@ -165,7 +165,7 @@
       var tj = SYNC.themeJ || themeJson(), th = hash(tj);
       if (th !== SYNC.st) { var s2 = await sb.from("user_settings").upsert({ owner_id: USER.id, theme: JSON.parse(tj) }); if (s2.error) throw s2.error; SYNC.st = th; }
       // 3) التقارير
-      var seen = {};
+      fixPaths(); var seen = {};
       for (var key in S.ev) {
         var arr = S.ev[key] || [];
         for (var i = 0; i < arr.length; i++) {
@@ -258,7 +258,7 @@
     if (list.length) setTimeout(rr0, 0);
   }
   async function refreshUrls() {
-    if (!sb || !USER) return; var objs = []; walkFiles(S, function (o) { if (o.path) objs.push(o); });
+    if (!sb || !USER) return; fixPaths(); var objs = []; walkFiles(S, function (o) { if (o.path) objs.push(o); });
     for (var i = 0; i < objs.length; i += 100) {
       var part = objs.slice(i, i + 100), r = await sb.storage.from(BUCKET).createSignedUrls(part.map(function (o) { return o.path; }), SIGN_TTL);
       if (r.error || !r.data) continue;
@@ -266,8 +266,10 @@
       part.forEach(function (o) { if (map[o.path]) o.url = map[o.path]; });
     }
   }
+  function fixPaths() { walkFiles(S, function (o) { if (!o.path && typeof o.id === "string" && /^[0-9a-f-]{36}\/.+\..+$/i.test(o.id)) o.path = o.id; if (!o.path && typeof o.url === "string") { var m = /\/object\/sign\/evidence\/([^?]+)/.exec(o.url); if (m) o.path = decodeURIComponent(m[1]); } }); }
   async function cleanupFiles() {
-    var ref = {}; walkFiles(S, function (o) { if (o.path) ref[o.path] = 1; });
+    fixPaths();
+    var ref = {}; walkFiles(S, function (o) { if (o.path) ref[o.path] = 1; if (typeof o.id === "string") ref[o.id] = 1; });
     var drop = Object.keys(SYNC.known).filter(function (p) { return !ref[p]; });
     if (!drop.length) return;
     var r = await sb.storage.from(BUCKET).remove(drop);
