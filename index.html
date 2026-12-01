@@ -610,6 +610,17 @@ body:has(#cbar) .sv{display:none!important}
 .hqb2{padding:10px 14px}.fcg{margin:8px 0}.fcg a{display:block;padding:4px 8px;border-bottom:1px solid #eee;text-decoration:none;color:inherit}.fcg a:hover{background:#f3f8f9}
 .nump{display:flex;gap:8px;flex-wrap:wrap}.nump .chk{width:auto}
 .sheet .tocl{color:inherit;text-decoration:none}h1.dvt{font-size:inherit;margin:0;font-weight:inherit}
+.hint2{background:#f3f8f9;border:1px dashed #9fbfc9;border-radius:8px;padding:6px 10px;font-size:.88em}
+.lspv{max-height:55vh;overflow:auto}.lspv>div{display:flex;gap:8px;align-items:center;padding:4px;border-bottom:1px solid #eee}.lspv>div span{flex:1}.lspv .nm span{background:#fff4c2}.lspv .chk{width:auto;min-height:0;padding:3px 8px}
+.aidg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px;margin:6px 0}.aidg small{display:block;color:#667;font-size:.8em}
+.sheet.aids{padding:10mm}.aidc{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:62mm;gap:4mm}.aidc>div{border:2px dashed #888;border-radius:6mm;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24pt;font-weight:700;padding:4mm;color:#123}
+.aidc.tf>div{flex-direction:column;font-size:17pt}.aidc.tf span{display:inline-block;width:14mm;height:14mm;border:2px solid #555;border-radius:50%;margin:2mm 4mm;line-height:14mm;font-size:16pt}
+.aidm{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:40mm;gap:4mm}.aidm>div{border:2px dashed #888;border-radius:4mm;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18pt;padding:3mm}.aidm>div:nth-child(odd){background:#eef6fb}
+.aidmap{position:relative;width:180mm;height:180mm;margin:20mm auto}.aidmap svg{position:absolute;inset:0;width:100%;height:100%}.amc,.amb{position:absolute;transform:translate(-50%,-50%);border:2.5px solid #2a7fc1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;font-weight:700}
+.amc{left:50%;top:50%;width:52mm;height:52mm;font-size:18pt}.amb{width:40mm;height:40mm;border-style:dashed;font-size:13pt;border-color:#2fae8c}
+.pjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pji{border:1px solid #d6e0e4;border-radius:10px;padding:6px;text-align:center}.pji.st{border-color:#e0a800;background:#fffbe8}.pji img{width:100%;height:100px;object-fit:cover;border-radius:6px}.pji .ab{font-size:.78em;padding:3px 6px;margin:2px}
+.sheet .ai.star,.sheet .ai.pfc{position:relative}.sheet .aist{position:absolute;top:1mm;right:1mm;background:#fff8d6;border:1px solid #e0b000;border-radius:3mm;padding:0 2mm;font-size:8pt;z-index:2}.sheet .ai.star{outline:2px solid #e0b000}
+.sheet.aids{display:flex;flex-direction:column}.sheet.aids>.aidc,.sheet.aids>.aidm,.sheet.aids>.aidmap{flex:0 0 auto}.sheet.aids>.btw{margin-top:auto}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2710,6 +2721,65 @@ const _fuPanel18h=fuPanel;
 fuPanel=function(){return _fuPanel18h.apply(this,arguments).replace(/<input type="date" value="([^"]*)" onchange="S\.meta\.termStart=this\.value;touch\(\);rr\(\)">/,(a,v)=>`<input id="termst" readonly onclick="termCal()" value="${esc(v?fmtDate(v,S.meta.termStartC||"h"):"")}" placeholder="اضغط لاختيار التاريخ">`)};
 const _calPick18h=calPick;
 calPick=function(i){const k=CAL&&CAL.k;_calPick18h(i);if(k==="termStart")rr()};
+
+/* ===== v18i – أسماء تبويبات التقارير (15)، استيراد أنماط التعلم (18)، قوالب الوسائل (24)، معرض المشاريع (35) ===== */
+/* ---------- (15) التبويبات باسم نوع التقرير، ونوع النشاط يتبع الاختيار ---------- */
+function tabName(en,x){const t=String(en&&(en.kind||en.title)||"").trim();return t?(t.length>24?t.slice(0,23)+"…":t):"تقرير "+(x+1)}
+const _entryPage18i=entryPage;
+entryPage=function(n,j,k){let h=_entryPage18i(n,j,k);const a=entries(n,j)||[];a.forEach((en,x)=>{h=h.replace(new RegExp(`(<a class="(?:on)?" href="#e${n}-${j}-${x}")>تقرير ${x+1}</a>`),`$1 title="${esc(en.title||"")}">${esc(tabName(en,x))}</a>`)});
+ const kk=key(n,j),en=curEn();if(!en)return h;const add=x=>{const i=h.lastIndexOf('<div class="bar">');h=i>0?h.slice(0,i)+x+h.slice(i):h+x};
+ if(kk==="e7_1")add(aidPanel());if(kk==="e11_3")add(pjPanel(en));if(kk==="e5_2")add(`<p class="hint2">💡 لإخفاء وجوه الطلاب في صور التكريم: اضغط ✏️ على الصورة ثم «تمويه الوجوه تلقائياً».</p>`);return h};
+function typeSync(kk,en,v){if(!en||!v)return;const t=String(en.type||"").trim();if(kk==="e4_0"){if(!t||/^تطبيق استراتيجية/.test(t))en.type="تطبيق استراتيجية "+v}else if(!t)en.type=v}
+const _bankSet18i=bankSet;
+bankSet=function(kk,v){_bankSet18i(kk,v);const en=curEn();if(en&&en.kind){typeSync(kk,en,en.kind);touch();rr()}};
+const _wkStart18i=wkStart;
+wkStart=function(){_wkStart18i();const a=S.ev.e4_0||[],en=a[a.length-1];if(en){typeSync("e4_0",en,en.kind);touch();rr()}};
+
+/* ---------- (18) استيراد تصنيف أنماط التعلم وتعبئة الطلاب من الكشف ---------- */
+const LSW=[/سمع|auditory|aural/i,/بصر|visual/i,/حرك|kinesthetic|tactile/i,/قرائ|كتاب|read|writ/i];
+function lsStyle(s){for(let i=0;i<4;i++)if(LSW[i].test(s))return i;return -1}
+async function lsRows(file){const n=file.name.toLowerCase();if(/\.(xlsx|docx|csv)$/.test(n))return grRows(file);const buf=await file.arrayBuffer();let txt="";
+ if(/\.pdf$/.test(n)){const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(buf)}).promise;for(let i=1;i<=Math.min(pdf.numPages,10);i++){const pg=await pdf.getPage(i);txt+="\n"+pdfText((await pg.getTextContent()).items)}}else txt=await impOCR(file);
+ return normAr(txt).split(/\n+/).map(l=>[l])}
+let LSP=null;
+function lsImp(){const f=document.createElement("input");f.type="file";f.accept=".xlsx,.docx,.csv,.pdf,image/*";f.onchange=()=>lsRead(f.files[0]);f.click()}
+async function lsRead(file){if(!file)return;toast("جارٍ قراءة الملف…");let rows;try{rows=await lsRows(file)}catch(e){toast("تعذّرت قراءة الملف.");return}const R=ros(),out=[];
+ rows.forEach(r=>{const cells=r.map(c=>String(c||"").trim()).filter(Boolean);if(!cells.length)return;const all=cells.join(" "),s=lsStyle(all);if(s<0)return;
+  let name=cells.length>1?cells.filter(c=>lsStyle(c)<0&&!/^[\d٠-٩.\s]+$/.test(c)).sort((a,b)=>b.length-a.length)[0]:all.replace(/(سمعي|بصري|حركي|قرائي|كتابي|\/|[\d٠-٩.]+|[-–:|])/g," ").replace(/\s+/g," ").trim();
+  if(!name||name.length<3)return;const m=nameMatch(name,R);out.push({name:m?m.n:name,raw:name,s,ok:!!m,id:m?sid(m):""})});
+ if(!out.length){toast("لم يُعثر على أسماء مع أنماط (سمعي/بصري/حركي/قرائي) في الملف.");return}LSP=out;
+ modal(`<h3>مراجعة التصنيف قبل الحفظ (${dg(out.length)})</h3><p class="sm">🟡 اسم غير موجود في كشف الطلاب: سيُضاف كما هو.</p><div class="lspv">${out.map((o,i)=>`<div class="${o.ok?"":"nm"}"><span>${esc(o.name)}</span><select onchange="LSP[${i}].s=+this.value">${LSN.map((x,k)=>`<option value="${k}"${o.s===k?" selected":""}>${x}</option>`).join("")}</select><label class="chk"><input type="checkbox" checked onchange="LSP[${i}].off=!this.checked"> تضمين</label></div>`).join("")}</div><div class="bar"><button class="pri" onclick="lsSave()">💾 حفظ</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
+function lsSave(){const L=lsOf(cur());L.rows=L.rows.filter(r=>(r.n||"").trim()||+r.s>=0);let a=0,u=0;
+ LSP.filter(o=>!o.off).forEach(o=>{const ex=L.rows.find(r=>nrm(r.n)===nrm(o.name))||(nameMatch(o.name,L.rows.filter(r=>(r.n||"").trim()).map(r=>({n:r.n,r})))||{}).r;if(ex){ex.s=o.s;u++}else{L.rows.push({n:o.name,s:o.s});a++}const st=o.id&&ros().find(x=>sid(x)===o.id);if(st)st.ls=o.s});
+ if(!L.rows.length)L.rows.push({n:"",s:-1});LSP=null;touch();mClose();rr();toast(`✓ أُضيف ${a} وحُدّث ${u}`)}
+function lsFromRoster(){const G=spGroups(),ks=Object.keys(G);if(!ks.length){toast("ارفع كشف الطلاب أولاً من الصفحة الرئيسية");return}
+ const go=gk=>{const L=lsOf(cur());L.rows=L.rows.filter(r=>(r.n||"").trim()||+r.s>=0);let n=0;(gk?G[gk]:ks.flatMap(k=>G[k])).forEach(s=>{if(!L.rows.some(r=>nrm(r.n)===nrm(s.n))){L.rows.push({n:s.n,s:typeof s.ls==="number"?s.ls:-1});n++}});if(!L.rows.length)L.rows.push({n:"",s:-1});touch();mClose();rr();toast(`✓ أُضيف ${n} طالباً`)};
+ if(ks.length===1){go(ks[0]);return}window.__lsGo=go;modal(`<h3>اختر الفصل</h3><div class="bar">${ks.sort(gSort).map(k=>`<button class="ab" onclick="__lsGo('${esc(k)}')">${esc(grpLabel(k))}</button>`).join("")}<button class="pri" onclick="__lsGo('')">جميع الفصول</button></div>`)}
+const _lsForm18i=lsForm;
+lsForm=function(en){return _lsForm18i(en).replace(`<button onclick="lsAddRow()">+ صف جديد</button>`,`<button class="ab" onclick="lsFromRoster()">📋 من كشف الطلاب</button><button class="ab" onclick="lsImp()">📥 استيراد التصنيف (Excel / Word / PDF / صورة)</button>$&`)};
+
+/* ---------- (24) قوالب وسائل تعليمية جاهزة للطباعة ---------- */
+const AIDT=[["cards","بطاقات كلمات / آيات","٨ بطاقات كبيرة في الصفحة للعرض أو التعليق"],["tf","بطاقات صح وخطأ","عبارة في كل بطاقة مع ✓ و ✗ للطالب"],["match","بطاقات المطابقة","سؤال | جواب، تُقص وتُطابق"],["map","خريطة مفاهيم فارغة","مفهوم في المنتصف وستة فروع"]];
+function aidPanel(){const t=S.meta.aidT||"cards";return`<div class="card smart"><b>🖨️ قوالب وسائل جاهزة للطباعة</b><p class="sm">اكتب المحتوى سطراً لكل بطاقة، ثم اطبع. (للمطابقة: السؤال | الجواب)</p>
+ <div class="aidg">${AIDT.map(a=>`<label class="chk${t===a[0]?" on":""}"><input type="radio" name="aidt" ${t===a[0]?"checked":""} onchange="S.meta.aidT='${a[0]}';touch();rr()"> <span><b>${a[1]}</b><small>${a[2]}</small></span></label>`).join("")}</div>
+ <textarea id="aidx" rows="5" placeholder="${t==="match"?"أركان الإسلام | خمسة":t==="map"?"المفهوم في السطر الأول ثم الفروع":"سطر لكل بطاقة"}">${esc(S.meta.aidX||"")}</textarea><div class="bar"><button class="pri" onclick="S.meta.aidX=$('#aidx').value;touch();aidPrint()">🖨️ طباعة</button></div></div>`}
+function aidPrint(){const t=S.meta.aidT||"cards",L=String(S.meta.aidX||"").split(/\n/).map(x=>x.trim()).filter(Boolean);if(!L.length){toast("اكتب المحتوى أولاً");return}const pg=(inner,cls)=>`<section class="sheet aids ${cls}">${inner}${crdBox()}</section>`;let out="";
+ if(t==="cards")out=chunk(L,8).map(c=>pg(`<div class="aidc">${c.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`,"a8")).join("");
+ else if(t==="tf")out=chunk(L,8).map(c=>pg(`<div class="aidc tf">${c.map(x=>`<div><p>${esc(x)}</p><span>✓</span><span>✗</span></div>`).join("")}</div>`,"a8")).join("");
+ else if(t==="match")out=chunk(L,6).map(c=>pg(`<div class="aidm">${c.map(x=>{const p=x.split("|");return`<div>${esc((p[0]||"").trim())}</div><div>${esc((p[1]||"").trim())}</div>`}).join("")}</div>`,"am")).join("");
+ else{const c=L[0],b=L.slice(1,7);while(b.length<6)b.push("");out=pg(`<div class="aidmap"><svg viewBox="0 0 200 200">${b.map((x,i)=>{const a=i*Math.PI/3-Math.PI/2,X=100+70*Math.cos(a),Y=100+70*Math.sin(a);return`<line x1="100" y1="100" x2="${X}" y2="${Y}" stroke="#999" stroke-width="1"/>`}).join("")}</svg><div class="amc">${esc(c)}</div>${b.map((x,i)=>{const a=i*Math.PI/3-Math.PI/2;return`<div class="amb" style="left:${50+35*Math.cos(a)}%;top:${50+35*Math.sin(a)}%">${esc(x)}</div>`}).join("")}</div>`,"amap")}
+ doPrint(out)}
+
+/* ---------- (35) معرض المشاريع: ⭐ عمل متميز وأغلفة ملفات الإنجاز ---------- */
+function pjPanel(en){const A=(en.att||[]).map((a,i)=>[a,i]).filter(x=>/image/.test(x[0].type||"")),pf=A.filter(x=>x[0].pf).length;
+ return`<div class="card smart"><b>🖼️ معرض المشاريع</b><p class="sm">اضغط ⭐ على أفضل الأعمال لتظهر أولاً بعلامة «عمل متميز». ويكفي صورة أو صورتان لأغلفة ملفات إنجاز الطلاب.</p>
+ ${A.length?`<div class="pjg">${A.map(([a,i])=>`<div class="pji${a.star?" st":""}"><img src="${a.data||a.url}" alt=""><div><button class="ab" onclick="pjTog(${i},'star')">${a.star?"⭐ متميز":"☆ تمييز"}</button><button class="ab" onclick="pjTog(${i},'pf')">${a.pf?"📁 غلاف ملف":"غلاف ملف؟"}</button></div></div>`).join("")}</div>`:"<p class='sm'>أضف صور المشاريع من قسم المرفقات أولاً.</p>"}
+ <div class="bar"><button class="ab" ${pf>=2?"disabled":""} onclick="pjCover()">📁 إضافة صورة غلاف ملف إنجاز (${dg(pf)} من ٢)</button></div></div>`}
+function pjTog(i,k){const en=cur(),a=en.att[i];if(!a)return;if(k==="pf"&&!a.pf&&en.att.filter(x=>x.pf).length>=2){toast("يكفي صورتان لأغلفة ملفات الإنجاز");return}a[k]=!a[k];if(k==="pf"&&a.pf&&!a.desc)a.desc="غلاف ملف إنجاز طالب";touch();rr()}
+function pjCover(){const f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=async()=>{const file=f.files[0];if(!file)return;const r=await up(file);if(!r)return;const en=cur();en.att=en.att||[];const a={id:r.id,url:r.url,path:r.path,type:file.type,name:file.name,desc:"غلاف ملف إنجاز طالب",pf:true};if(!r.path)delete a.path;en.att.push(a);touch();rr()};f.click()}
+const _attHtml18i=attHtml;
+attHtml=function(a){if(!Array.isArray(a)||!a.some(x=>x.star||x.pf))return _attHtml18i(a);const s=[...a.filter(x=>x.star),...a.filter(x=>!x.star&&!x.pf),...a.filter(x=>x.pf&&!x.star)];let h=_attHtml18i(s);
+ s.forEach(x=>{const src=x.data||x.url;if(!src||!(x.star||x.pf))return;const tag=`<span class="aist">${x.star?"⭐ عمل متميز":"📁 غلاف ملف إنجاز"}</span>`,cl=x.star?"star":"pfc";h=h.replace(`<div class="ai"><div class="aim"><img src="${src}"`,`<div class="ai ${cl}">${tag}<div class="aim"><img src="${src}"`).replace(`<div class="ai"><img src="${src}"`,`<div class="ai ${cl}">${tag}<img src="${src}"`)});return h};
 
 </script>
 <script src="js/config.js"></script>
