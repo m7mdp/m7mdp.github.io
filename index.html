@@ -510,6 +510,18 @@ body:has(#cbar) .sv{display:none!important}
 .exn{display:flex;gap:4mm}.exn span{flex:1;border-bottom:1px dotted #9fb3ba}.exb{border-radius:2mm;padding:2mm;flex:1}.exb i{display:block;border-bottom:1px dotted #8aa;height:6mm}.b1{background:#e6f1fb}.b2{background:#faeeda}.b3{background:#e1f5ee;flex:.6}.exf{text-align:center;font-size:10pt}.exf span{display:block;font-size:20pt;letter-spacing:6mm}
 .sheet.exs{padding:0}
 .idxl{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:4px}.grp tr.y{background:#fff8e1}.grp tr.r td:last-child{background:#fde8e8}
+.fut{font-size:.85em}.fuc{text-align:center;cursor:pointer;min-width:30px;font-weight:700;user-select:none}.cw{background:#fff6dd}.fut th .ab{min-height:0;padding:0 5px;font-size:.8em}
+.sheet.fuland{width:297mm;min-height:210mm}.fup{font-size:8pt}.fup td,.fup th{padding:1mm .6mm}.fuk{font-size:8.5pt;text-align:center}
+@media print{.sheet.fuland{page:land}}@page land{size:A4 landscape}
+.rposter{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;padding:12mm 10mm;box-sizing:border-box}.rpt{background:#e0a82e;color:#fff;font-size:48pt;font-weight:700;border-radius:999px;padding:2mm 14mm;line-height:1.3}.rpw{width:175mm}.rpf{font-size:16pt;color:#1f3a4a}
+.sheet.rps{display:flex}.rprev{max-width:340px;margin:8px auto;border:1px solid #dbe6e9;border-radius:8px;transform-origin:top;aspect-ratio:1/1.414;overflow:hidden}.rprev .rpt{font-size:24pt}.rprev .rpf{font-size:11pt}.rprev .rpw{width:90%}
+.hor{display:flex;gap:6px;align-items:center;margin:4px 0}.hor span{flex:1}.fair{background:#f1f3f5;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:.9em;color:#444}
+.sheet.cert{width:297mm;min-height:210mm;padding:12mm}.certb{border:3mm double #b8912a;height:100%;min-height:180mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3mm;position:relative;font-size:15pt}
+.ct1{font-size:34pt;font-weight:700;color:#1f4f5c}.ct2{font-size:30pt;font-weight:700;color:#b8912a}.ct3{font-size:12pt;color:#55636a}.ct4{display:flex;justify-content:space-between;width:80%;margin-top:8mm;font-size:13pt}.crd0{position:absolute;bottom:3mm;left:6mm;font-size:8pt;font-weight:300;color:#7a8a90}
+.infog{display:flex;gap:3mm;margin:3mm 0;flex-wrap:wrap}.infog>div{flex:1;min-width:28mm;background:#f2f7f8;border-radius:3mm;padding:2mm;text-align:center;display:flex;flex-direction:column}.infog span{font-size:14pt}.infog b{font-size:15pt;color:#1f4f5c}.infog small{font-size:8.5pt;color:#55636a}
+.rub td,.rub th{font-size:9.5pt}
+.fup{table-layout:fixed;width:100%}.fup th:nth-child(1),.fup td:nth-child(1){width:6mm}.fup th:nth-child(2),.fup td:nth-child(2){width:38mm}.fup th:nth-last-child(-n+3),.fup td:nth-last-child(-n+3){width:13mm}
+.sheet.rps{flex-direction:column}.sheet.rps .rposter{flex:1}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2176,6 +2188,161 @@ entryPage=function(n,j,k){let h=_entryPage18c(n,j,k);const kk=key(n,j),en=curEn(
 const _extraA18=extraA;
 extraA=function(n,j,en){const a=_extraA18(n,j,en),kk=key(n,j),push=s=>{if(s)a.push(s)};if(!en)return a;
  if(kk==="e10_0"||kk==="e5_1")push(anSheet(n,en));if(kk==="e10_1")push(lossSheet(n,en));if(kk==="e5_0")push(rpSum(n,en));if(kk==="e11_2")push(obSheet(n,en));if(kk==="e11_1")push(exSheet(n,en));return a};
+
+/* ===== v18d – المرحلة الرابعة ===== */
+/* ---------- (15/23/24/25/35) نوع النشاط قائمة منسدلة تقود التعبئة، حسب المادة ---------- */
+const SB=(n,goals,axes,res)=>[n,goals,axes,res];
+const BANKS={
+ e4_0:{label:"الاستراتيجية",gen:[
+  SB("العصف الذهني",["تنمية التفكير الإبداعي وتوليد الأفكار.","تشجيع الطلاب على المشاركة دون خوف.","تقبّل الآراء المتنوعة."],["طرح سؤال مفتوح مرتبط بالدرس.","جمع الأفكار دون نقد.","تصنيف الأفكار واختيار الأنسب."],"شارك معظم الطلاب بأفكار متنوعة، وظهر أثر الاستراتيجية في فهم الدرس."),
+  SB("التعلم التعاوني",["تنمية العمل الجماعي.","تبادل الخبرات بين الطلاب.","تحمّل المسؤولية داخل المجموعة."],["تقسيم الطلاب إلى مجموعات بأدوار محددة.","تنفيذ مهمة مشتركة.","عرض نتائج المجموعات وتقويمها."],"تعاونت المجموعات بفاعلية وأنجزت المهام في الوقت المحدد."),
+  SB("استراتيجية الدقيقة الواحدة",["تلخيص أهم ما تعلّمه الطالب.","تنمية مهارة التعبير المختصر.","التقويم السريع للفهم."],["إعطاء الطلاب دقيقة لكتابة أهم فكرة.","قراءة نماذج من الإجابات.","معالجة الأخطاء الشائعة."],"كشفت الاستراتيجية مستوى الفهم وساعدت على معالجة الأخطاء مباشرة."),
+  SB("فكّر – زاوج – شارك",["تنمية التفكير الفردي.","تبادل الأفكار بين الزملاء.","زيادة مشاركة جميع الطلاب."],["تفكير فردي في السؤال.","مناقشة ثنائية مع الزميل.","مشاركة الإجابات مع الفصل."],"ارتفعت نسبة مشاركة الطلاب، وتحسّنت جودة الإجابات."),
+  SB("الرؤوس المرقمة",["ضمان مشاركة جميع أفراد المجموعة.","تنمية المسؤولية الفردية.","تعزيز التعلم التعاوني."],["ترقيم أفراد كل مجموعة.","طرح السؤال ومناقشته جماعياً.","استدعاء رقم عشوائي للإجابة."],"شارك جميع الطلاب، وتحسّن تركيزهم أثناء العمل الجماعي."),
+  SB("الخرائط الذهنية",["تنظيم المعلومات وربطها.","تنمية التفكير البصري.","تسهيل المراجعة والتذكر."],["تحديد الفكرة المركزية.","تفريع الأفكار الرئيسة والفرعية.","استخدام الألوان والرموز."],"أنتج الطلاب خرائط منظّمة ساعدتهم على استيعاب الدرس."),
+  SB("لعب الأدوار",["تمثيل المواقف وفهمها.","تنمية مهارات التواصل.","ربط التعلم بالحياة."],["توزيع الأدوار.","تمثيل الموقف.","مناقشة الدروس المستفادة."],"تفاعل الطلاب مع الموقف واستنتجوا القيم المستهدفة."),
+  SB("التعلم بالاكتشاف",["تنمية مهارات البحث والاستنتاج.","زيادة دافعية التعلم.","بناء المعرفة ذاتياً."],["طرح موقف أو مشكلة.","توجيه الطلاب للاستكشاف.","الوصول إلى القاعدة أو المفهوم."],"توصّل الطلاب إلى المفهوم بأنفسهم بتوجيه المعلم.")],
+  sub:[[/قرآن|إسلام/,[SB("النمذجة والمحاكاة (التلقين)",["إتقان التلاوة الصحيحة.","تصحيح مخارج الحروف.","تطبيق أحكام التجويد."],["قراءة المعلم النموذجية.","ترديد الطلاب خلف المعلم.","القراءة الفردية والتصحيح."],"تحسّنت تلاوة الطلاب وقلّت الأخطاء في المخارج والأحكام."),SB("التسميع التبادلي",["تثبيت الحفظ.","تنمية التعاون بين الطلاب.","تعزيز الثقة بالنفس."],["توزيع الطلاب ثنائيات.","تسميع كل طالب لزميله.","متابعة المعلم وتصحيحه."],"ارتفع مستوى الحفظ وزادت مشاركة الطلاب في التسميع.")]],
+       [/رياض/,[SB("التعلم بالمحسوسات",["تبسيط المفاهيم المجردة.","ربط المحسوس بالمجرد.","زيادة الفهم."],["عرض المحسوسات.","تطبيق الطلاب العملي.","الانتقال إلى التمثيل المجرد."],"فهم الطلاب المفهوم عبر المحسوسات وطبّقوه بنجاح.")]]]},
+ e7_0:{label:"البرنامج أو التقنية",who:1,gen:[
+  SB("السبورة الذكية",["عرض المحتوى بصورة واضحة وجذابة.","زيادة تفاعل الطلاب.","توظيف الوسائط المتعددة."],["إعداد عرض الدرس على السبورة.","استخدام أدوات التظليل والسحب.","تكليف الطلاب بأنشطة تفاعلية عليها."],"ارتفع تفاعل الطلاب ووضحت المفاهيم بصرياً."),
+  SB("قنوات عين",["إثراء الدرس بمحتوى مرئي موثوق.","مراعاة أنماط التعلم.","دعم التعلم الذاتي."],["اختيار المقطع المناسب للدرس.","عرضه ومناقشته.","ربطه بأهداف الدرس."],"أسهم المحتوى المرئي في تثبيت المفاهيم."),
+  SB("عرض فيديو إثرائي",["إثراء الدرس.","جذب انتباه الطلاب.","ربط التعلم بالواقع."],["اختيار فيديو قصير مناسب.","عرضه مع أسئلة موجهة.","مناقشة ما تعلّمه الطلاب."],"زاد انتباه الطلاب وتفاعلهم مع موضوع الدرس."),
+  SB("العروض التقديمية",["تنظيم عرض الدرس.","توضيح المفاهيم بالصور والرسوم.","تسهيل المراجعة."],["إعداد شرائح منظمة.","عرض الدرس مرحلياً.","تلخيص في الشريحة الأخيرة."],"ساعد العرض المنظّم على وضوح الدرس وتسلسله."),
+  SB("منصة مدرستي",["توظيف المنصة في التعلم.","متابعة الواجبات والاختبارات.","التواصل مع الطلاب."],["نشر الواجبات والمحتوى.","تنفيذ اختبارات قصيرة.","متابعة الإنجاز."],"انتظم الطلاب في إنجاز الواجبات عبر المنصة."),
+  SB("الاختبارات الإلكترونية",["التقويم السريع والدقيق.","التغذية الراجعة الفورية.","زيادة دافعية الطلاب."],["إعداد أسئلة قصيرة.","تطبيق الاختبار في الحصة.","تحليل النتائج فوراً."],"أظهرت النتائج مستوى الطلاب فوراً وسهّلت المعالجة."),
+  SB("الألعاب التعليمية الإلكترونية",["التعلم بالمتعة.","تثبيت المعلومات.","التنافس الإيجابي."],["اختيار لعبة مرتبطة بالدرس.","تنفيذها في مجموعات.","مناقشة النتائج."],"ارتفعت دافعية الطلاب وتثبّتت المعلومات.")],
+  sub:[[/قرآن|إسلام/,[SB("المصحف الإلكتروني وتطبيقات التلاوة",["الاستماع للتلاوة الصحيحة.","تصحيح التلاوة.","تيسير المراجعة."],["تشغيل التلاوة النموذجية.","ترديد الطلاب.","التسجيل والمقارنة."],"تحسّنت تلاوة الطلاب بالاستماع والمحاكاة."),SB("التسميع الصوتي المسجّل",["متابعة الحفظ خارج الحصة.","تنمية الثقة بالنفس.","توثيق التقدم."],["تسجيل الطلاب للتسميع.","استماع المعلم وتقويمه.","تقديم التغذية الراجعة."],"تابع المعلم حفظ الطلاب وقدّم تغذية راجعة مستمرة.")]],
+       [/رقمي|حاسب|تقني/,[SB("البرمجة بالكتل (Scratch)",["تنمية التفكير الحاسوبي.","إنتاج مشروع برمجي بسيط.","حل المشكلات."],["شرح الكتل البرمجية.","تصميم الطلاب لمشروع.","عرض المشاريع."],"صمّم الطلاب مشاريع برمجية بسيطة بأنفسهم.")]]]},
+ e7_1:{label:"نوع الوسيلة",src:1,gen:[
+  SB("لوحات وبطاقات تعليمية",["تبسيط المفاهيم بوسائل محسوسة.","جذب انتباه الطلاب.","تثبيت المعلومات."],["إعداد اللوحات والبطاقات.","توظيفها أثناء الشرح.","إشراك الطلاب في استخدامها."],"أسهمت الوسائل في تبسيط المفاهيم وجذب انتباه الطلاب."),
+  SB("مجسمات ونماذج",["تقريب المفاهيم المجردة.","التعلم بالمشاهدة واللمس.","زيادة الفهم."],["عرض المجسم.","تفحّص الطلاب له.","ربطه بالدرس."],"فهم الطلاب المفهوم من خلال المجسم."),
+  SB("خرائط ذهنية مصوّرة",["تنظيم المعلومات بصرياً.","تسهيل المراجعة.","ربط الأفكار."],["إعداد الخريطة.","عرضها وشرحها.","تكليف الطلاب بإكمالها."],"ساعدت الخرائط على تنظيم المعلومات وتذكرها."),
+  SB("وسائل من خامات البيئة",["الاستفادة من خامات البيئة.","تنمية الإبداع.","ترشيد التكلفة."],["جمع الخامات.","إنتاج الوسيلة مع الطلاب.","توظيفها في الدرس."],"أنتج الطلاب وسائل مبتكرة من خامات البيئة.")],
+  sub:[[/قرآن|إسلام/,[SB("لوحات أحكام التجويد",["توضيح أحكام التجويد.","تمييز الأحكام بالألوان.","تطبيقها في التلاوة."],["عرض اللوحة.","تحديد الأحكام في الآيات.","التطبيق العملي."],"ميّز الطلاب الأحكام وطبّقوها في تلاوتهم."),SB("نماذج صفة الوضوء والصلاة",["توضيح الصفة الصحيحة.","التطبيق العملي.","تصحيح الأخطاء الشائعة."],["عرض النموذج.","تطبيق الطلاب.","التصحيح."],"أتقن الطلاب الصفة الصحيحة بالتطبيق العملي.")]],
+       [/رياض/,[SB("المكعبات وعيدان العد ولوحة المئة",["تبسيط مفاهيم الأعداد.","التعلم بالمحسوسات.","بناء الفهم."],["استخدام المحسوسات.","حل التمارين بها.","الانتقال للمجرد."],"فهم الطلاب المفاهيم العددية بالمحسوسات.")]]]},
+ e8_0:{label:"أساليب التحفيز",gen:[
+  SB("تحفيز معنوي ومادي متوازن",["تعزيز دافعية الطلاب نحو التعلم.","تشجيع التميز والإبداع.","تنمية المنافسة الإيجابية."],["التعزيز اللفظي والثناء.","لوحة الشرف والنجوم.","جوائز رمزية للمتميزين."],"ارتفعت دافعية الطلاب ومشاركتهم، وظهر التنافس الإيجابي."),
+  SB("نظام لوحة النجوم",["تحفيز مستمر طوال الفصل.","متابعة السلوك والإنجاز.","تعزيز الإيجابي."],["لوحة نجوم بأسماء الطلاب.","منح النجوم وفق معايير واضحة.","تكريم المتصدرين دورياً."],"حافظ النظام على دافعية مستمرة للطلاب."),
+  SB("المجموعات المتنافسة",["تعزيز روح الفريق.","التنافس الإيجابي.","تحسين الانضباط."],["تقسيم الفصل إلى مجموعات.","احتساب النقاط.","تكريم المجموعة الفائزة."],"تحسّن الانضباط والتعاون داخل المجموعات.")]},
+ e11_3:{label:"نوع المشروع",gen:[
+  SB("مطوية",["تنظيم المعلومات وتلخيصها.","تنمية الإبداع في الإخراج.","التعلم الذاتي."],["تحديد موضوع المطوية.","جمع المعلومات وتنظيمها.","الإخراج والعرض."],"أنجز الطلاب مطويات منظمة وجميلة الإخراج."),
+  SB("لوحة جدارية",["عرض المعرفة بصرياً.","العمل الجماعي.","الإبداع."],["اختيار الموضوع.","تصميم اللوحة.","عرضها في الفصل."],"أنتج الطلاب لوحات معبّرة عرضت في الفصل."),
+  SB("خريطة ذهنية",["ربط المفاهيم.","التلخيص البصري.","المراجعة."],["تحديد المحور.","تفريع الأفكار.","الإخراج."],"لخّص الطلاب الوحدة في خرائط منظّمة."),
+  SB("بحث مصغّر",["تنمية مهارات البحث.","توثيق المصادر.","التعلم الذاتي."],["تحديد السؤال.","جمع المعلومات.","كتابة البحث وعرضه."],"أنجز الطلاب بحوثاً مصغّرة بمصادر موثوقة.")],
+  sub:[[/قرآن|إسلام/,[SB("تسجيل صوتي لحفظ سورة",["تثبيت الحفظ.","تحسين الأداء الصوتي.","توثيق الإنجاز."],["اختيار السورة.","التدريب والتسجيل.","الاستماع والتقويم."],"سجّل الطلاب حفظهم بأداء متقن.")]]]}};
+function bankOf(kk){const B=BANKS[kk];if(!B)return null;const s=(B.sub||[]).filter(x=>x[0].test(subjNow())).flatMap(x=>x[1]);return s.concat(B.gen)}
+function bankBox(kk,en){const L=bankOf(kk);if(!L||!en)return"";const B=BANKS[kk],v=en.kind||"";
+ return`<div class="smartb"><label>${B.label}<select onchange="bankSet('${kk}',this.value)"><option value="">— اختر —</option>${L.map(x=>`<option ${x[0]===v?"selected":""}>${esc(x[0])}</option>`).join("")}${v&&!L.some(x=>x[0]===v)?`<option selected>${esc(v)}</option>`:""}<option value="__o">➕ نوع آخر…</option></select></label>
+ ${B.who?`<label>من استخدم التقنية؟<select onchange="cur().who=this.value;touch()">${["المعلم","الطلاب","المعلم والطلاب"].map(x=>`<option ${x===(en.who||(/رقمي|حاسب/.test(subjNow())?"الطلاب":"المعلم"))?"selected":""}>${x}</option>`).join("")}</select></label>`:""}
+ ${B.src?`<label>مصدر الوسيلة<select onchange="cur().src=this.value;touch()">${["من إعداد المعلم","من إنتاج الطلاب","جاهزة","من خامات البيئة"].map(x=>`<option ${x===(en.src||"من إعداد المعلم")?"selected":""}>${x}</option>`).join("")}</select></label>`:""}
+ ${en._sug?`<div class="sugb">اقتراح جاهز لـ«${esc(en._sug)}». <button type="button" class="ab" onclick="bankApply('${kk}',1)">تطبيق</button> <button type="button" class="ab" onclick="bankApply('${kk}',0)">تجاهل</button></div>`:""}</div>`}
+function bankSet(kk,v){const en=curEn();if(!en)return;if(v==="__o"){v=(prompt("اكتب النوع:","")||"").trim();if(!v){rr();return}}en.kind=v;const x=(bankOf(kk)||[]).find(b=>b[0]===v);
+ if(x){if(!String(en.title||"").trim()||/^(تقرير|نماذج|صور|عمليات)/.test(en.title))en.title=v;const full=["goals","axes","res"].every(k=>String(en[k]||"").trim());if(full)en._sug=v;else fillFrom(en,x[1],x[2],x[3],0)}touch();rr()}
+function bankApply(kk,ok){const en=curEn();const x=(bankOf(kk)||[]).find(b=>b[0]===en._sug);if(ok&&x)fillFrom(en,x[1],x[2],x[3],1);delete en._sug;touch();rr()}
+
+/* ---------- (22) التحضير: الحقول المختصرة ---------- */
+FVD.e6_2=Array.from(new Set((FVD.e6_2||[]).concat(["type","method","field","target","resp","axes","cnt","date"])));
+
+/* ---------- (35) سلّم التقدير للمشاريع + العمل المتميز ---------- */
+const RUB=["صحة المحتوى","الإخراج والتنظيم","الإبداع","الالتزام بالوقت"],RUBL=["ممتاز","جيد جداً","جيد","يحتاج تحسيناً"];
+const RUBD=[["المعلومات صحيحة وشاملة","صحيحة مع نقص بسيط","صحيحة جزئياً","أخطاء واضحة"],["منظّم وجذاب","منظّم","مقبول","غير منظّم"],["فكرة مبتكرة","فيها لمسة إبداعية","تقليدي","منقول"],["في الموعد","تأخير يوم","تأخير يومين","تأخير أكثر"]];
+function rubSheet(n,en){return sheet(`<table class="ct rub"><tr><th>المعيار</th>${RUBL.map(l=>`<th class="c">${l}</th>`).join("")}</tr>${RUB.map((r,i)=>`<tr><th>${r}</th>${RUBD[i].map(d=>`<td class="c">${d}</td>`).join("")}</tr>`).join("")}</table>`,"سلّم التقدير اللفظي – "+(en.kind||en.title||"المشروع"),"البند "+n+": "+I[n-1].name)}
+
+/* ---------- (30) الإدارة الصفية: كشف المتابعة الفصلي التفاعلي ---------- */
+const FUW=18,FUSYM=["","✓","★","غ","ت"];
+function fuOf(){const m=S.meta;if(!m.fu)m.fu={};return m.fu}
+function fuKey(gk,sem){return sem+"|"+gk}
+function fuSel(){const G=Object.keys(spGroups());const sel=S.meta.fuSel=S.meta.fuSel||{gk:gSort(G)[0]||"",sem:semNow()};if(!sel.gk&&G.length)sel.gk=gSort(G)[0];return sel}
+function fuData(gk,sem){const F=fuOf(),k=fuKey(gk,sem);return F[k]=F[k]||{}}
+function fuTog(id,w){const s=fuSel(),D=fuData(s.gk,s.sem),r=D[id]=D[id]||{};const c=r[w]||"";let x=FUSYM.indexOf(c.replace(/\d+/,""));x=(x+1)%FUSYM.length;let v=FUSYM[x];if(v==="غ"){const d=prompt("كم يوماً غاب الطالب في هذا الأسبوع؟ (1-5)","1");v="غ"+Math.max(1,Math.min(5,+d||1))}r[w]=v;touch();rr()}
+function fuAll(w){const s=fuSel(),D=fuData(s.gk,s.sem);stuOf(s.gk).forEach(st=>{const r=D[sid(st)]=D[sid(st)]||{};if(!r[w])r[w]="✓"});touch();rr()}
+function fuWeek(){const d=S.meta.termStart?fromIso(S.meta.termStart):null;if(!d)return 0;return Math.max(1,Math.min(FUW,Math.floor((Date.now()-d)/(7*864e5))+1))}
+function fuSums(gk,sem){const D=fuData(gk,sem),L=stuOf(gk);return L.map(s=>{const r=D[sid(s)]||{};let ab=0,lt=0,st=0;for(let w=1;w<=FUW;w++){const v=r[w]||"";if(v[0]==="غ")ab+=+(v.slice(1))||1;if(v==="ت")lt++;if(v==="★")st++}return{s,ab,lt,st,lvl:st>=6?"ممتاز":st>=3?"جيد":"يحتاج تشجيعاً"}})}
+function fuWeekly(gk,sem){const D=fuData(gk,sem),L=stuOf(gk),att=[],star=[];for(let w=1;w<=FUW;w++){let f=0,ab=0,st=0;L.forEach(s=>{const v=(D[sid(s)]||{})[w]||"";if(v){f++;if(v[0]==="غ")ab+=(+(v.slice(1))||1)/5;if(v==="★")st++}});att.push(f?Math.round((1-ab/f)*100):null);star.push(f?st:null)}return{att,star}}
+function fuPanel(){const G=spGroups();if(!Object.keys(G).length)return`<div class="card smart"><b>📋 كشف المتابعة الفصلي</b>${noRoster()}</div>`;const s=fuSel(),D=fuData(s.gk,s.sem),L=stuOf(s.gk),cw=fuWeek(),sums=fuSums(s.gk,s.sem),wk=fuWeekly(s.gk,s.sem),used=wk.att.map((v,i)=>[i+1,v]).filter(x=>x[1]!==null);
+ return`<div class="card smart"><b>📋 كشف المتابعة الفصلي (تفاعلي)</b><div class="g2"><label>الفصل الدراسي<select onchange="fuSel().sem=this.value;touch();rr()">${["الفصل الدراسي الأول","الفصل الدراسي الثاني"].map(x=>`<option ${x===s.sem?"selected":""}>${x}</option>`).join("")}</select></label><label>الفصل<select onchange="fuSel().gk=this.value;touch();rr()">${grpOpts(s.gk)}</select></label>
+ <label>تاريخ بداية الفصل الدراسي (لتحديد الأسبوع الحالي)<input type="date" value="${esc(S.meta.termStart||"")}" onchange="S.meta.termStart=this.value;touch();rr()"></label></div>
+ <p class="sm">اضغط على الخانة: ✓ منتظم ← ★ مشاركة متميزة ← غ غياب (مع عدد الأيام) ← ت تأخر ← فارغ.</p>
+ <div class="obw"><table class="ct fut"><tr><th>الطالب</th>${Array.from({length:FUW},(_,i)=>`<th class="${i+1===cw?"cw":""}">${i+1}<br><button type="button" class="ab" title="الكل منتظم" onclick="fuAll(${i+1})">✓</button></th>`).join("")}<th>غياب</th><th>تأخر</th><th>المشاركة</th></tr>
+ ${L.map((st,x)=>{const r=D[sid(st)]||{},sm=sums[x];return`<tr><td>${esc(st.n)}</td>${Array.from({length:FUW},(_,i)=>`<td class="fuc ${i+1===cw?"cw":""}" onclick="fuTog('${esc(sid(st))}',${i+1})">${r[i+1]||""}</td>`).join("")}<td class="c">${sm.ab}</td><td class="c">${sm.lt}</td><td class="c">${sm.lvl}</td></tr>`}).join("")}</table></div>
+ ${used.length?`<div class="an2"><div>${barSvg(used.map(x=>"أ"+x[0]),[{n:"نسبة الحضور %",c:"#2f7a8f",v:used.map(x=>x[1])}],100)}</div><div>${barSvg(used.map(x=>"أ"+x[0]),[{n:"مشاركات متميزة",c:"#d9951f",v:used.map(x=>wk.star[x[0]-1])}],Math.max(...wk.star.filter(v=>v!==null),1))}</div></div><p>${esc(fuText(s.gk,s.sem))}</p>`:""}
+ <div class="bar"><button type="button" class="ab" onclick="fuPrintBlank()">🖨 طباعة الكشف فارغاً للتعبئة بالقلم</button></div></div>`}
+function fuText(gk,sem){const wk=fuWeekly(gk,sem),a=wk.att.filter(v=>v!==null);if(!a.length)return"";const avg=Math.round(a.reduce((x,y)=>x+y,0)/a.length),st=wk.star.filter(v=>v!==null),sums=fuSums(gk,sem),hi=sums.filter(x=>x.ab>=5).length;
+ return`بلغ متوسط الحضور ${avg}% خلال ${sem}، وتراوحت المشاركات المتميزة بين ${Math.min(...st)} و${Math.max(...st)} طالباً أسبوعياً.${hi?` ويحتاج ${hi} طالب متابعة في الغياب.`:""}`}
+function fuTable(gk,sem,blank){const D=fuData(gk,sem),L=stuOf(gk),sums=fuSums(gk,sem);return`<table class="ct fup"><tr><th class="c">م</th><th>اسم الطالب</th>${Array.from({length:FUW},(_,i)=>`<th class="c">${i+1}</th>`).join("")}<th class="c">غياب</th><th class="c">تأخر</th><th class="c">المشاركة</th></tr>${L.map((s,x)=>{const r=blank?{}:(D[sid(s)]||{});return`<tr><td class="c">${dg(x+1)}</td><td>${esc(s.n)}</td>${Array.from({length:FUW},(_,i)=>`<td class="c">${r[i+1]||""}</td>`).join("")}<td class="c">${blank?"":sums[x].ab}</td><td class="c">${blank?"":sums[x].lt}</td><td class="c">${blank?"":sums[x].lvl}</td></tr>`}).join("")}</table><p class="fuk">✓ منتظم · ★ مشاركة متميزة · غ غياب (عدد الأيام) · ت متأخر</p>`}
+function fuPrintBlank(){const s=fuSel();doPrint(`<section class="sheet fuland">${hd()}<div class="rib">كشف متابعة الطلاب – ${esc(s.sem)} – ${esc(grpLabel(s.gk))}</div><div class="pg">${fuTable(s.gk,s.sem,1)}</div>${ft()}</section>`,1)}
+function fuSheets(n){const out=[];const F=fuOf();Object.keys(F).forEach(k=>{const p=k.split("|"),sem=p[0],gk=p.slice(1).join("|");if(!Object.keys(F[k]).length||!stuOf(gk).length)return;const wk=fuWeekly(gk,sem),used=wk.att.map((v,i)=>[i+1,v]).filter(x=>x[1]!==null);
+ out.push(`<section class="sheet fuland">${hd()}<div class="rib">كشف متابعة الطلاب – ${esc(sem)} – ${esc(grpLabel(gk))}</div><div class="pg">${fuTable(gk,sem,0)}${used.length?`<div class="an2"><div>${barSvg(used.map(x=>"أ"+x[0]),[{n:"الحضور %",c:"#2f7a8f",v:used.map(x=>x[1])}],100)}</div><div>${barSvg(used.map(x=>"أ"+x[0]),[{n:"مشاركات متميزة",c:"#d9951f",v:used.map(x=>wk.star[x[0]-1])}],Math.max(...wk.star.filter(v=>v!==null),1))}</div></div><p class="anp">${esc(fuText(gk,sem))}</p>`:""}</div>${ft()}</section>`)});return out}
+
+/* ---------- (30) لوحة قوانين الفصل (العجلة) بخط كبير، مرفقة تلقائياً ---------- */
+const RULES=["أرفع يدي","أُحضر أدواتي","نظافة فصلي","أتعاون مع زملائي","أحترم معلمي","أستأذن للخروج"];
+function rulesOf(){const m=S.meta;if(!Array.isArray(m.rules))m.rules=RULES.slice();return m.rules}
+function wheelSvg(R){R=R.slice(0,6);const n=R.length,cols=["#2f7a8f","#d9951f","#c84f26","#534ab7","#0f7a5c","#b8406a"];let g="";
+ const P=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r];R.forEach((t,i)=>{const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,[x0,y0]=P(a0,155),[x1,y1]=P(a1,155),am=(a0+a1)/2,[tx,ty]=P(am,100);
+  g+=`<path d="M0 0 L${x0} ${y0} A155 155 0 0 1 ${x1} ${y1} Z" fill="${cols[i%6]}" stroke="#fff" stroke-width="4"/>`;const w=t.split(" "),l1=w.slice(0,Math.ceil(w.length/2)).join(" "),l2=w.slice(Math.ceil(w.length/2)).join(" ");
+  g+=`<text x="${tx}" y="${ty-4}" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">${esc(l1)}</text>${l2?`<text x="${tx}" y="${ty+19}" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">${esc(l2)}</text>`:""}`});
+ return`<svg viewBox="-160 -160 320 320" width="100%" xmlns="http://www.w3.org/2000/svg">${g}<circle r="54" fill="#fff"/><circle r="47" fill="#fff" stroke="#1f3a4a" stroke-width="5"/><line x1="0" y1="-4" x2="0" y2="-27" stroke="#1f3a4a" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="-4" x2="16" y2="4" stroke="#c84f26" stroke-width="3.5" stroke-linecap="round"/><circle cy="-4" r="4" fill="#1f3a4a"/><text y="23" font-size="14" font-weight="700" fill="#1f3a4a" text-anchor="middle">ألتزم بالوقت</text></svg>`}
+function rulesPoster(){return`<div class="rposter"><div class="rpt">قوانين فصلنا</div><div class="rpw">${wheelSvg(rulesOf())}</div><div class="rpf">معلم المادة / ${esc(S.meta.tname||"")}</div></div>`}
+function rulesPanel(){const R=rulesOf();return`<div class="card smart"><b>📜 لوحة قوانين الفصل (مرفقة تلقائياً بالتقرير)</b><p class="sm">٤ إلى ٦ قوانين قصيرة (كلمتان إلى أربع) ليبقى الخط كبيراً.</p>${R.map((r,i)=>`<div class="skr"><input value="${esc(r)}" maxlength="22" onchange="rulesOf()[${i}]=this.value;touch();rr()"><button type="button" class="ab d" onclick="rulesOf().splice(${i},1);touch();rr()">✕</button></div>`).join("")}${R.length<6?`<button type="button" class="ab" onclick="rulesOf().push('قانون جديد');touch();rr()">➕ قانون</button>`:""}
+ <div class="rprev">${rulesPoster()}</div><div class="bar"><button type="button" class="pri" onclick="doPrint('<section class=&quot;sheet rps&quot;>'+rulesPoster()+crdBox()+'</section>',1)">🖨 طباعة اللوحة A4</button></div></div>`}
+
+/* ---------- (21) تكريم الطلاب: المكرمون وأسبابهم + اقتراح ذكي + شهادات الشكر ---------- */
+const HREAS=["التفوق الدراسي","التحسّن الملحوظ","الحفظ المتميز","إتقان التلاوة","السلوك المتميز","المشاركة الفاعلة","المبادرة"];
+const HLEV=["فصلي","مدرسي","خارجي"];
+function hoOf(en){if(!Array.isArray(en.ho))en.ho=[];return en.ho}
+function hoSug(en){const out=[],have=hoOf(en).map(h=>h.n),a=lastAn();if(a)anStats(a).rows.filter(r=>r.p>=95).forEach(r=>out.push([r.s.n,"التفوق الدراسي"]));
+ (S.ev.e5_0||[]).forEach(e=>(rpOf(e).rows||[]).forEach(r=>{if(rpRes(r)==="i"&&+r.af-+r.b>=20)out.push([r.n,"التحسّن الملحوظ"])}));
+ const F=fuOf();Object.keys(F).forEach(k=>{const p=k.split("|");fuSums(p.slice(1).join("|"),p[0]).filter(x=>x.st>=6).forEach(x=>out.push([x.s.n,"المشاركة الفاعلة"]))});
+ return out.filter((x,i)=>have.indexOf(x[0])<0&&out.findIndex(y=>y[0]===x[0])===i)}
+function hoAddSug(){const en=cur();hoSug(en).forEach(x=>hoOf(en).push({n:x[0],r:x[1],l:"فصلي"}));hoSync(en);touch();rr()}
+function hoAdd(){const v=($("#hoin")||{}).value;if(!v)return;const en=cur();hoOf(en).push({n:v.trim(),r:HREAS[0],l:"فصلي"});hoSync(en);touch();rr()}
+function hoSet(i,k,v){hoOf(cur())[i][k]=v;hoSync(cur());touch();rr()}
+function hoDel(i){hoOf(cur()).splice(i,1);hoSync(cur());touch();rr()}
+function hoSync(en){en.cnt=hoOf(en).length;const R=Array.from(new Set(hoOf(en).map(h=>h.r)));if(R.length)en.crit="معايير التكريم: "+R.map(r=>r==="التفوق الدراسي"?"الحصول على 95% فأكثر":r==="التحسّن الملحوظ"?"تحسّن 20% فأكثر في الخطة العلاجية":r).join("، ")}
+function hoFair(en){const prev={};(S.ev.e5_2||[]).forEach(e=>{if(e!==en)hoOf(e).forEach(h=>prev[h.n]=1)});const rep=hoOf(en).filter(h=>prev[h.n]).length;return rep>=3?`<div class="fair">ℹ️ ${rep} من المكرَّمين كُرّموا سابقاً هذا الفصل. هل تريد إشراك غيرهم؟</div>`:""}
+function hoPanel(en){const L=hoOf(en),sug=hoSug(en),names=ros().map(s=>s.n);
+ return`<div class="card smart"><b>🏅 المكرَّمون (${L.length})</b>${sug.length?`<div class="sugb">💡 اقتراح: ${sug.slice(0,6).map(x=>esc(x[0])+" ("+x[1]+")").join("، ")} <button type="button" class="ab" onclick="hoAddSug()">إضافتهم</button></div>`:""}${hoFair(en)}
+ ${L.map((h,i)=>`<div class="hor"><span>${esc(h.n)}</span><select onchange="hoSet(${i},'r',this.value)">${HREAS.map(r=>`<option ${r===h.r?"selected":""}>${r}</option>`).join("")}</select><select onchange="hoSet(${i},'l',this.value)">${HLEV.map(r=>`<option ${r===h.l?"selected":""}>${r}</option>`).join("")}</select><button type="button" class="ab d" onclick="hoDel(${i})">✕</button></div>`).join("")}
+ <div class="padd"><input id="hoin" list="hol" placeholder="اسم الطالب"><datalist id="hol">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist><button type="button" class="ab" onclick="hoAdd()">➕ إضافة</button></div>
+ <div class="bar"><button type="button" class="pri" onclick="certPrint()" ${L.length?"":"disabled"}>🖨 طباعة شهادات المكرَّمين</button></div></div>`}
+const CERTT={"التفوق الدراسي":"لتفوقه الدراسي","التحسّن الملحوظ":"لتحسّنه الملحوظ في مستواه","الحفظ المتميز":"لتميزه في الحفظ","إتقان التلاوة":"لإتقانه التلاوة","السلوك المتميز":"لسلوكه المتميز","المشاركة الفاعلة":"لمشاركته الفاعلة","المبادرة":"لروح المبادرة لديه"};
+function certPrint(){const en=cur(),m=S.meta;doPrint(hoOf(en).map(h=>`<section class="sheet cert"><div class="certb"><div class="ct1">شهادة شكر وتقدير</div><p>يسرّ معلم مادة ${esc(m.sub||"")} أن يقدّم الشكر والتقدير للطالب</p><div class="ct2">${esc(h.n)}</div><p>${CERTT[h.r]||esc(h.r)}، متمنياً له دوام التوفيق والنجاح</p><p class="ct3">${esc(m.gr||"")} · ${esc(m.sch||"")} · ${esc(m.year||"1448هـ")}</p><div class="ct4"><span>المعلم<br>${esc(m.tname||"")}</span><span>مدير المدرسة<br>${esc(m.pname||"")}</span></div><div class="crd0">تصميم أ / محمد بادي العصيمي</div></div></section>`).join(""),1)}
+function hoTable(en){const L=hoOf(en);if(!L.length)return"";return`<table class="ct hot"><tr><th class="c n">م</th><th>الطالب</th><th>سبب التكريم</th><th class="c">المستوى</th></tr>${L.map((h,i)=>`<tr><td class="c">${i+1}</td><td>${esc(h.n)}</td><td>${esc(h.r)}</td><td class="c">${esc(h.l)}</td></tr>`).join("")}</table>${en.crit?`<p class="anp">${esc(en.crit)}</p>`:""}`}
+
+/* ---------- (20) خطة الأنشطة الصفية واللاصفية ---------- */
+const ACTB={gen:[["مسابقة ثقافية","لاصفي"],["إذاعة مدرسية","لاصفي"],["ركن تعليمي في الفصل","صفي"],["نشاط جماعي تعاوني","صفي"],["زيارة المكتبة","لاصفي"]],
+ isl:[["مسابقة تلاوة","صفي"],["تحدي الحفظ بين المجموعات","صفي"],["بطاقات التجويد","صفي"],["لعب أدوار في السيرة","صفي"],["تطبيق صفة الصلاة في المصلى","لاصفي"],["حلقة تحفيظ","لاصفي"],["ركن القرآن في الفصل","صفي"],["مسابقة السيرة النبوية","لاصفي"]],
+ math:[["مسابقة الحساب الذهني","صفي"],["تحدي جدول الضرب","صفي"],["السوق الرياضي","صفي"],["قياس أبعاد المدرسة","لاصفي"],["اليوم العالمي للرياضيات","لاصفي"]]};
+function apOf(en){if(!Array.isArray(en.ap))en.ap=[];return en.ap}
+function apBank(){return(/قرآن|إسلام/.test(subjNow())?ACTB.isl:/رياض/.test(subjNow())?ACTB.math:[]).concat(ACTB.gen)}
+function apAdd(v){if(!v)return;const x=apBank().find(b=>b[0]===v)||[v,"صفي"];apOf(cur()).push({n:x[0],t:x[1],w:"",d:0});touch();rr()}
+function apSet(i,k,v){apOf(cur())[i][k]=v;touch();rr()}
+function apDist(){const L=apOf(cur());L.forEach((a,i)=>a.w=String(Math.max(1,Math.round((i+1)*FUW/(L.length+1)))));touch();rr()}
+function apPanel(en){const L=apOf(en),d=L.filter(a=>a.d).length;return`<div class="card smart"><b>🗓 جدول خطة الأنشطة</b><div class="padd"><select id="apb"><option value="">— بنك الأنشطة حسب مادتك —</option>${apBank().map(b=>`<option>${esc(b[0])}</option>`).join("")}</select><button type="button" class="ab" onclick="apAdd($('#apb').value)">➕ إضافة</button><button type="button" class="ab" onclick="apAdd(prompt('اسم النشاط:'))">نشاط من عندي</button><button type="button" class="ab" onclick="apDist()">توزيع تلقائي على الأسابيع</button></div>
+ ${L.length?`<table class="ct apt"><tr><th>النشاط</th><th>النوع</th><th>الأسبوع</th><th>نُفّذ</th><th></th></tr>${L.map((a,i)=>`<tr><td>${esc(a.n)}</td><td><select onchange="apSet(${i},'t',this.value)">${["صفي","لاصفي"].map(x=>`<option ${x===a.t?"selected":""}>${x}</option>`).join("")}</select></td><td><input type="number" min="1" max="${FUW}" value="${a.w}" onchange="apSet(${i},'w',this.value)" style="width:70px"></td><td><input type="checkbox" ${a.d?"checked":""} onchange="apSet(${i},'d',this.checked?1:0)"></td><td><button type="button" class="ab d" onclick="apOf(cur()).splice(${i},1);touch();rr()">✕</button></td></tr>`).join("")}</table><p>مؤشر إنجاز الخطة: <b>نُفّذ ${d} من ${L.length} (${Math.round(d/L.length*100)}%)</b></p>`:""}</div>`}
+function apTable(en){const L=apOf(en);if(!L.length)return"";const d=L.filter(a=>a.d),c=d.filter(a=>a.t==="صفي").length;return`<table class="ct apt"><tr><th class="c n">م</th><th>النشاط</th><th class="c">النوع</th><th class="c">الأسبوع</th><th class="c">الحالة</th></tr>${L.slice().sort((a,b)=>(+a.w||99)-(+b.w||99)).map((a,i)=>`<tr><td class="c">${i+1}</td><td>${esc(a.n)}</td><td class="c">${a.t}</td><td class="c">${a.w||""}</td><td class="c">${a.d?"منفّذ ✓":"مخطط"}</td></tr>`).join("")}</table><p class="anp">نُفّذ ${Math.round(d.length/L.length*100)}% من الأنشطة المخططة، منها ${c} صفية و${d.length-c} لاصفية.</p>`}
+
+/* ---------- (26) بطاقة الإنفوجرافيك في آخر كل تقرير قبل الصور ---------- */
+function infoCard(kk,en){const lines=k=>String(en[k]||"").split("\n").filter(x=>x.trim()).length,items=[];
+ if(+en.cnt)items.push(["👥",en.cnt,"مشارك"]);if(lines("goals"))items.push(["🎯",lines("goals"),"أهداف"]);if(lines("axes"))items.push(["🧭",lines("axes"),"محاور"]);
+ const im=(en.att||[]).filter(a=>/image/.test(a.type||"")).length;if(im)items.push(["📷",im,"شواهد مصوّرة"]);if(en.kind)items.push(["⭐",esc(en.kind),""]);
+ if(items.length<2||hidP(kk,"info"))return"";return`<div class="infog">${items.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>`}
+FKL.info=FKL.info||"بطاقة الإنفوجرافيك";
+
+/* ---------- ربط الصفحات والطباعة ---------- */
+const _entryPage18d=entryPage;
+entryPage=function(n,j,k){let h=_entryPage18d(n,j,k);const kk=key(n,j),en=curEn();if(!en)return h;
+ if(BANKS[kk])h=h.replace('<div class="card">','<div class="card">'+bankBox(kk,en));
+ const add=x=>{const i=h.lastIndexOf('<div class="bar">');h=i>0?h.slice(0,i)+x+h.slice(i):h+x};
+ if(kk==="e9_1")add(fuPanel());if(kk==="e9_2")add(rulesPanel());if(kk==="e5_2")add(hoPanel(en));if(kk==="e6_3")add(apPanel(en));return h};
+const _entrySheet18d=entrySheet;
+entrySheet=function(it,j,en,k,tot){let h=_entrySheet18d(it,j,en,k,tot);const kk=key(it.n,j);if(!en)return h;
+ let ins="";if(kk==="e5_2")ins+=hoTable(en);if(kk==="e6_3")ins+=apTable(en);ins+=infoCard(kk,en);
+ if(ins){let a=h.indexOf('<div class="t2">الشواهد والمرفقات</div>');if(a<0)a=h.indexOf('<div class="ft">');if(a>0)h=h.slice(0,a)+ins+h.slice(a)}return h};
+const _extraA18d=extraA;
+extraA=function(n,j,en){const a=_extraA18d(n,j,en),kk=key(n,j);
+ if(kk==="e9_1")fuSheets(n).forEach(s=>a.push(s));if(kk==="e9_2")a.unshift(`<section class="sheet rps">${rulesPoster()}${crdBox()}</section>`);if(kk==="e11_3"&&en)a.push(rubSheet(n,en));return a};
 
 </script>
 <script src="js/config.js"></script>
