@@ -483,6 +483,15 @@ button.pri{background-color:#1f6f8b}
 .hid12{text-align:center;color:#6b7a80;margin:8px 0}
 .ocrchk{cursor:pointer;user-select:none}
 .ocrchk input{width:20px;height:20px;cursor:pointer;flex:none}
+.vadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.vadd span{font-weight:600;margin-inline-end:auto}
+.attps{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.attps figure{margin:0;text-align:center}.attps img{width:100%;max-height:95mm;object-fit:contain;border:1px solid #d6e0e4;border-radius:2mm}.attps figcaption{font-size:9.5pt;margin-top:1mm}
+.linkn{background:#eef6f8;border:1px solid #bcd9e1;border-radius:10px;padding:8px 12px;margin:6px 0;color:#1f4f5c}
+.partsb,.smartb{background:#f7fafb;border:1px solid #dbe6e9;border-radius:10px;padding:10px;margin-bottom:10px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pchip{background:#fff;border:1px solid #c9d6db;border-radius:999px;padding:3px 10px;display:inline-flex;gap:6px;align-items:center}.pchip.me{background:#e6f3ef;border-color:#9fcfbe}.pchip button{min-height:0;padding:0 4px;border:0;background:none;color:#a33}
+.padd{display:flex;gap:6px}.padd input{flex:1}
+.sugb{margin-top:8px;background:#fff8e6;border:1px solid #f0d79a;border-radius:8px;padding:6px 10px}
+.prt{margin-top:3mm}
+body:has(#cbar) .sv{display:none!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -1847,6 +1856,121 @@ function simpOcr(v){SIMP.ocr=!!v;const c=document.getElementById("simpocr");if(c
 const _importPage18=importPage;
 importPage=function(){return _importPage18().replace(/<label class="chk"><input type="checkbox" ([^>]*)onchange="SIMP\.ocr=this\.checked"> ([^<]*)<\/label>/,
  (a,attr,txt)=>`<label class="chk ocrchk" for="simpocr"><input type="checkbox" id="simpocr" ${SIMP.ocr?"checked":""} onclick="event.stopPropagation()" onchange="simpOcr(this.checked)"> <span>${txt}</span></label>`)};
+
+/* ===== v18b – المرحلة الثانية ===== */
+function curEn(){try{return cur()}catch(e){return null}}
+let __EN18=null;
+const _entrySheet18=entrySheet;
+entrySheet=function(it,j,en,k,tot){__EN18=en;try{return _entrySheet18(it,j,en,k,tot)}finally{__EN18=null}};
+
+/* (5) تبادل الزيارات: الشواهد ظاهرة افتراضياً + قائمة الحقول الفعلية + زر إضافة زيارة أخرى */
+FVD.e2_0=(FVD.e2_0||[]).filter(f=>f!=="att");
+const VFK={visited:"المعلم المُزار",cls:"الصف",subj:"المادة",vdate:"تاريخ الزيارة",vtype:"نوع الزيارة",topic:"موضوع الدرس",goal:"الهدف من الزيارة",att:"الشواهد (الصور والمرفقات)"};
+Object.keys(VFK).forEach(k=>{if(!FKL[k])FKL[k]=VFK[k]});
+const _fkList18=fkList;
+fkList=function(kk){if(kk==="e2_0"&&C("fVisit"))return Object.keys(VFK);if(kk==="e2_4"&&C("fRefl"))return["att"];return _fkList18(kk).concat(FKL.att?[]:[])};
+FKL.att=FKL.att||"الشواهد (الصور والمرفقات)";
+const _visitEditor18=visitEditor;
+visitEditor=function(en){let h=_visitEditor18(en);
+ const lab={visited:"المعلم المُزار",cls:"الصف",subj:"المادة",vdate:"تاريخ الزيارة",vtype:"نوع الزيارة",topic:"موضوع الدرس",goal:"الهدف من الزيارة"};
+ for(const k in lab)if(hidS("e2_0",k))h=h.replace(new RegExp("<label>"+lab[k]+"[\\s\\S]*?</label>"),"");
+ const a=S.ev.e2_0||[],i=a.indexOf(en)+1;
+ const top=`<div class="vadd"><span>الزيارة ${i} من ${a.length}</span><button class="pri" type="button" onclick="addEntry(2,0)">➕ إضافة زيارة أخرى</button>${a.length>1?`<button type="button" class="ab d" onclick="visitDel(${i-1})">🗑 حذف هذه الزيارة</button>`:""}</div>`;
+ const att=hidS("e2_0","att")?"":`<div class="card"><b>📷 الشواهد (صور الزيارة)</b><p class="sm">تظهر في آخر تقرير الزيارة عند الطباعة.</p>${attEditor(en)}</div>`;
+ return top+h+att};
+function visitDel(x){const a=S.ev.e2_0||[];if(a.length<2)return;if(!confirm("حذف الزيارة رقم "+(x+1)+"؟ لا يمكن التراجع."))return;a.splice(x,1);touch();location.hash="e2-0-"+Math.max(0,x-1)}
+function attSheetFor(n,j,en,title){const im=(en.att||[]).filter(a=>/image/.test(a.type||"")||/\.(jpe?g|png|webp|gif)$/i.test(a.name||""));if(!im.length)return"";
+ return sheet(`<div class="attps">${im.map(a=>`<figure><img src="${a.url||a.data||""}" alt="">${a.desc?`<figcaption>${esc(a.desc)}</figcaption>`:""}</figure>`).join("")}</div>`,title,"الشواهد")}
+const _fmSheetsA18=fmSheetsA;
+fmSheetsA=function(n,j,en){const r=_fmSheetsA18(n,j,en),kk=key(n,j);
+ if(kk==="e2_0"&&en&&C("fVisit")&&!hidP("e2_0","att")){const s=attSheetFor(n,j,en,"شواهد تبادل الزيارات");if(s)r.push(s)}
+ if(kk==="e2_0"&&en&&C("fVisit")){r[0]=visitHide(r[0])}return r};
+function visitHide(h){const rows={visited:"المعلم المُزار",cls:"الصف",subj:"المادة",vdate:"تاريخ الزيارة",vtype:"نوع الزيارة"};
+ for(const k in rows)if(hidP("e2_0",k))h=h.replace(new RegExp("<th>"+rows[k]+"</th><td>[\\s\\S]*?</td>"),`<th></th><td></td>`);
+ if(hidP("e2_0","topic"))h=h.replace(/<tr><th>موضوع الدرس<\/th>[\s\S]*?<\/tr>/,"");
+ if(hidP("e2_0","goal"))h=h.replace(/<tr><th>الهدف من الزيارة<\/th>[\s\S]*?<\/tr>/,"");return h}
+
+/* (6) ربط «تحليل نتائج الاختبار» (البند 5) بـ«تقرير تحليل نتائج الطلاب» (البند 10) */
+function link510(){const a=S.ev.e5_1,b=S.ev.e10_0=S.ev.e10_0||[];if(S.meta._l510||!a||!a.length){S.meta._l510=1;return}
+ const empty=en=>!String(en.res||"").trim()&&!(en.att||[]).length&&!(en.fm&&Object.keys(en.fm).length);
+ a.forEach(en=>{if(!empty(en)||!b.length){en.title=en.title||"تقرير تحليل نتائج الطلاب";b.push(en)}});S.ev.e5_1=[];S.meta._l510=1;touch()}
+const _entries18=entries;
+entries=function(i,j){if(i===5&&j===1){link510();return _entries18(10,0)}return _entries18(i,j)};
+const _entryPage18=entryPage;
+entryPage=function(n,j,k){if(n===5&&j===1){link510();setTimeout(()=>{location.hash="e10-0-"+(k||0)},0);return`<div class="card linkn">🔗 هذا الشاهد مرتبط بالبند 10 «تقرير تحليل نتائج الطلاب»… جارٍ فتحه.</div>`}
+ let h=_entryPage18(n,j,k);const kk=key(n,j);
+ if(kk==="e10_0")h=h.replace('<div class="card">','<div class="linkn">🔗 هذا التقرير يظهر تلقائياً أيضاً في البند 5 «تحليل نتائج الاختبار»، وأي تعديل هنا ينعكس هناك.</div><div class="card">');
+ if(kk==="e2_2")h=h.replace('<div class="card">','<div class="card">'+partsEditor(curEn()));
+ if(kk==="e2_1"||kk.indexOf("e12_")===0)h=h.replace('<div class="card">','<div class="card">'+topicBox(kk,curEn()));
+ if(kk==="e3_3")h=h.replace('<div class="card">','<div class="card">'+reasonBox(curEn()));
+ return h};
+
+/* (12) مجتمعات التعلم المهنية: قائمة المعلمين المشاركين، واسم صاحب الحساب أولاً تلقائياً */
+function parts(en){if(!en)return[];if(!Array.isArray(en.parts))en.parts=[];return en.parts}
+function partsAll(en){const me=S.meta.tname||"";return(me?[me]:[]).concat(parts(en).filter(x=>x&&x!==me))}
+function partsSync(en){en.cnt=partsAll(en).length;const b=S.meta.peerBank=Array.isArray(S.meta.peerBank)?S.meta.peerBank:[];parts(en).forEach(x=>{if(x&&b.indexOf(x)<0)b.push(x)})}
+function partAdd(){const en=curEn(),i=$("#partin"),v=(i&&i.value||"").trim();if(!v)return;if(partsAll(en).indexOf(v)<0)parts(en).push(v);partsSync(en);touch();rr()}
+function partDel(x){const en=curEn();parts(en).splice(x,1);partsSync(en);touch();rr()}
+function partsEditor(en){if(!en)return"";partsSync(en);const me=S.meta.tname||"",L=parts(en).filter(x=>x!==me),bank=(S.meta.peerBank||[]).filter(x=>partsAll(en).indexOf(x)<0);
+ return`<div class="partsb"><b>👥 المعلمون المشاركون (${partsAll(en).length})</b><div class="pchips">${me?`<span class="pchip me">${esc(me)} <small>(صاحب الحساب)</small></span>`:""}${L.map((x)=>`<span class="pchip">${esc(x)} <button type="button" title="حذف" onclick="partDel(${parts(en).indexOf(x)})">✕</button></span>`).join("")}</div>
+ <div class="padd"><input id="partin" list="peerl" placeholder="اسم المعلم المشارك" onkeydown="if(event.key==='Enter'){event.preventDefault();partAdd()}"><datalist id="peerl">${bank.map(x=>`<option value="${esc(x)}">`).join("")}</datalist><button type="button" class="ab" onclick="partAdd()">➕ إضافة</button></div><small class="sm">عدد المشاركين يُحسب تلقائياً من القائمة.</small></div>`}
+function partsTable(en){const L=partsAll(en);if(!L.length)return"";return`<table class="ct prt"><tr><th class="c n">م</th><th>المعلمون المشاركون</th></tr>${L.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${esc(x)}</td></tr>`).join("")}</table>`}
+
+/* (13) المبادرات والأنشطة: التعرف على الموضوع والنطاق من العنوان، وتعبئة الأهداف والمحاور والنتائج */
+const TOPICS=[
+ ["قراءة",/قراء|مكتب|كتاب|مطالع/,["تعزيز حب القراءة لدى الطلاب.","تنمية مهارات الفهم القرائي.","غرس عادة الاطلاع المستمر."],["تخصيص وقت للقراءة الحرة.","مسابقة أفضل قارئ وملخّص.","ركن القراءة وتبادل الكتب."],"ارتفع إقبال الطلاب على القراءة، وأنجز عدد منهم ملخصات لكتب متنوعة."],
+ ["نظافة وبيئة",/نظاف|بيئ|تشجير|زراع|تدوير/,["غرس قيمة النظافة والمحافظة على البيئة.","تنمية المسؤولية تجاه المرافق.","تعزيز العمل التطوعي."],["حملة تنظيف وتنظيم.","توعية بأهمية النظافة.","توزيع المهام على الطلاب."],"ظهر أثر المبادرة في نظافة المكان والتزام الطلاب بالمحافظة عليه."],
+ ["صحة",/صح|غذاء|تغذي|رياض|نوم|أسنان/,["نشر الوعي الصحي بين الطلاب.","تعزيز العادات الصحية السليمة.","ربط التعلم بالحياة اليومية."],["عرض توعوي مبسّط.","نشاط عملي عن الغذاء الصحي.","مطويات وملصقات توعوية."],"أبدى الطلاب وعياً أكبر بالعادات الصحية، وشاركوا في الأنشطة بفاعلية."],
+ ["سلامة مرورية",/مرور|سلام|طريق/,["تعريف الطلاب بقواعد السلامة المرورية.","تعزيز السلوك الآمن في الطريق.","نشر الوعي المروري في المجتمع المدرسي."],["عرض إشارات المرور ومعانيها.","تمثيل مواقف السلامة.","مسابقة مرورية."],"تعرّف الطلاب على قواعد السلامة وطبّقوها في المواقف المقترحة."],
+ ["قيم وسلوك",/قيم|سلوك|أخلاق|احترام|صدق|أمان|تسامح|بر/,["غرس القيم الإسلامية والأخلاق الحميدة.","تعديل السلوكيات غير المرغوبة.","تعزيز القدوة الحسنة."],["قصص ومواقف هادفة.","لوحة القيم الأسبوعية.","تكريم أصحاب السلوك المتميز."],"لوحظ تحسن في سلوك الطلاب وتمثّلهم للقيم المستهدفة."],
+ ["قرآن كريم",/قرآن|حفظ|تلاو|تجويد|تسميع/,["تشجيع الطلاب على حفظ القرآن الكريم وتلاوته.","تحسين التلاوة وتطبيق أحكام التجويد.","ربط الطلاب بكتاب الله."],["حلقات تسميع ومراجعة.","مسابقة حفظ وتلاوة.","متابعة الحفظ مع أولياء الأمور."],"تحسنت تلاوة الطلاب وارتفع مستوى الحفظ لدى المشاركين."],
+ ["مناسبة وطنية",/وطن|يوم التأسيس|علم|توحيد المملكة/,["تعزيز الانتماء الوطني.","التعريف بتاريخ المملكة ومنجزاتها.","غرس قيم المواطنة."],["فقرات وطنية وأناشيد.","معرض صور ومعلومات.","مسابقة ثقافية وطنية."],"أظهر الطلاب اعتزازاً بوطنهم ومشاركة فاعلة في فقرات المناسبة."],
+ ["مناسبة دينية",/رمضان|عيد|حج|هجر|عاشوراء/,["التعريف بفضل المناسبة وأحكامها.","تعزيز القيم المرتبطة بها.","ربط الطلاب بشعائر الدين."],["عرض مبسّط عن المناسبة.","نشاط تطبيقي مرتبط بها.","مسابقة معلومات."],"تعرّف الطلاب على المناسبة وأحكامها وشاركوا في أنشطتها."],
+ ["لغة عربية",/عربي|خط|إملاء|لغة/,["تعزيز الاعتزاز باللغة العربية.","تنمية مهارات القراءة والكتابة.","تحسين الخط والإملاء."],["مسابقة الخط والإملاء.","أنشطة لغوية تفاعلية.","ركن الكلمة الجميلة."],"تحسن أداء الطلاب في المهارات اللغوية المستهدفة."],
+ ["تقنية",/تقني|رقم|برمج|حاسب|إلكترون/,["تنمية المهارات الرقمية.","الاستخدام الآمن والمسؤول للتقنية.","توظيف التقنية في التعلم."],["تدريب عملي على أداة رقمية.","توعية بالأمن الرقمي.","إنتاج عمل رقمي بسيط."],"اكتسب الطلاب مهارات رقمية جديدة ووظّفوها في التعلم."],
+ ["تحفيز وتكريم",/تحفيز|تكريم|تميز|تفوق/,["تحفيز الطلاب على التميز.","تعزيز الدافعية للتعلم.","الاحتفاء بالإنجازات."],["معايير واضحة للتميز.","لوحة الشرف.","تكريم المتميزين."],"ارتفعت دافعية الطلاب وتنافسهم الإيجابي."],
+ ["تطوع ومسؤولية",/تطوع|مساعد|خدم|صدق|إحسان/,["غرس قيمة العمل التطوعي.","تنمية المسؤولية الاجتماعية.","تعزيز روح الفريق."],["تنظيم فرق تطوعية.","تنفيذ أعمال خدمية.","توثيق الأثر."],"شارك الطلاب في العمل التطوعي وظهر أثره في المجتمع المدرسي."]];
+function topicOf(t){t=String(t||"");const x=TOPICS.find(p=>p[1].test(t));return x?x[0]:""}
+function scopeOf(t){t=String(t||"");return /مدرس|ميدان|طابور|إذاعة|ساحة/.test(t)?"school":/صف|فصل|حصة/.test(t)?"class":""}
+function topicBox(kk,en){if(!en)return"";const cur=en.topic||topicOf(en.title),opts=['<option value="">— اختر موضوع المبادرة —</option>'].concat(TOPICS.map(p=>`<option ${p[0]===cur?"selected":""}>${p[0]}</option>`)).join("");
+ const hint=cur?"":`<small class="sm">💡 اكتب اسم المبادرة في العنوان (مثل: مبادرة القراءة في الصف) أو اختر موضوعها من القائمة.</small>`;
+ return`<div class="smartb"><label>موضوع المبادرة (للتعبئة فقط، لا يظهر في الطباعة)<select onchange="topicSet(this.value)">${opts}</select></label>${hint}${en._sug?`<div class="sugb">اقتراح جاهز للأهداف والمحاور والنتائج لموضوع «${esc(en._sug)}». <button type="button" class="ab" onclick="topicApply(1)">تطبيق</button> <button type="button" class="ab" onclick="topicApply(0)">تجاهل</button></div>`:""}</div>`}
+function fillFrom(en,goals,axes,res,force){let any=0;const put=(k,v)=>{if(force||!String(en[k]||"").trim()){en[k]=v;any=1}};put("goals",goals.join("\n"));put("axes",axes.join("\n"));put("res",res);return any}
+function topicSet(v){const en=curEn();if(!en)return;en.topic=v;const p=TOPICS.find(x=>x[0]===v);if(p){const sc=scopeOf(en.title);if(sc&&!String(en.method||"").trim())en.method=sc==="school"?"تنفيذ ميداني":"تنفيذ صفي";
+ const full=["goals","axes","res"].every(k=>String(en[k]||"").trim());if(full)en._sug=v;else{fillFrom(en,p[2],p[3],p[4],0);delete en._sug}}touch();rr()}
+function topicApply(ok){const en=curEn();if(!en)return;const p=TOPICS.find(x=>x[0]===en._sug);if(ok&&p)fillFrom(en,p[2],p[3],p[4],1);delete en._sug;touch();rr()}
+
+/* (14) اجتماع ولي الأمر: تعبئة حسب سبب الاجتماع، وإخفاء عدد المشاركين في الاجتماع الفردي */
+const REASONS=[
+ ["تدني المستوى التحصيلي",/تدن|ضعف|تحصيل|مستوى/,["الوقوف على أسباب تدني المستوى.","الاتفاق على خطة لرفع التحصيل.","إشراك ولي الأمر في المتابعة المنزلية."],["عرض مستوى الطالب ونتائجه.","مناقشة الأسباب المحتملة.","الاتفاق على إجراءات المتابعة."],"تم الاتفاق على خطة متابعة مشتركة لرفع مستوى الطالب."],
+ ["تميز الطالب وتحفيزه",/تميز|تفوق|متميز/,["إطلاع ولي الأمر على تميز الطالب.","تعزيز دافعية الطالب.","توجيه الطالب لبرامج إثرائية."],["عرض إنجازات الطالب.","مناقشة سبل الإثراء.","الاتفاق على تحفيز مستمر."],"عُزز تميز الطالب واتُّفق على دعمه ببرامج إثرائية."],
+ ["الغياب المتكرر",/غياب/,["معرفة أسباب الغياب.","توضيح أثر الغياب على التحصيل.","الاتفاق على متابعة الحضور."],["عرض سجل الغياب.","مناقشة الأسباب.","الاتفاق على المتابعة اليومية."],"تم الاتفاق على متابعة حضور الطالب والتواصل المستمر."],
+ ["التأخر الصباحي",/تأخر|تأخير/,["معرفة أسباب التأخر.","التأكيد على أهمية الحضور المبكر.","الاتفاق على حلول عملية."],["عرض سجل التأخر.","مناقشة الأسباب.","الاتفاق على الحلول."],"التزم ولي الأمر بمتابعة حضور الطالب مبكراً."],
+ ["ملاحظات سلوكية",/سلوك|مشاغب|انضباط/,["الوقوف على السلوك الملاحظ وأسبابه.","توحيد أسلوب التعامل بين البيت والمدرسة.","تعزيز السلوك الإيجابي."],["عرض الملاحظات السلوكية.","مناقشة الأسباب.","الاتفاق على أسلوب التعزيز والمتابعة."],"اتُّفق على خطة مشتركة لتعديل السلوك وتعزيز الإيجابي منه."],
+ ["عدم أداء الواجبات",/واجب/,["معرفة أسباب عدم أداء الواجبات.","تنظيم وقت الطالب في المنزل.","إشراك ولي الأمر في المتابعة."],["عرض سجل الواجبات.","مناقشة الأسباب.","الاتفاق على المتابعة اليومية."],"التزم ولي الأمر بمتابعة واجبات الطالب يومياً."],
+ ["ضعف القراءة أو الكتابة",/قراء|كتاب|إملاء/,["تحديد جوانب الضعف في القراءة والكتابة.","الاتفاق على تدريبات منزلية.","متابعة التقدم دورياً."],["عرض نماذج من أداء الطالب.","توضيح التدريبات المقترحة.","الاتفاق على مواعيد المتابعة."],"تم الاتفاق على تدريبات منزلية ومتابعة دورية للتقدم."],
+ ["متابعة خطة علاجية",/علاج|خطة/,["إطلاع ولي الأمر على الخطة العلاجية.","توضيح دوره في تنفيذها.","متابعة تقدم الطالب."],["عرض الخطة والإجراءات.","توزيع الأدوار.","تحديد مواعيد المتابعة."],"تفهّم ولي الأمر الخطة والتزم بدوره في تنفيذها."],
+ ["حالة صحية أو اجتماعية",/صح|مرض|اجتماع|ظرف/,["فهم ظروف الطالب.","تقديم الدعم المناسب.","التنسيق مع الموجه الطلابي."],["الاستماع لولي الأمر.","تحديد الدعم المناسب.","التنسيق مع الجهات المختصة."],"تم التنسيق لتقديم الدعم المناسب للطالب."],
+ ["متابعة دورية",/دوري|متابعة/,["إطلاع ولي الأمر على مستوى الطالب.","تعزيز الشراكة بين البيت والمدرسة.","تبادل الملاحظات."],["عرض مستوى الطالب.","تبادل الملاحظات.","الاتفاق على أوجه الدعم."],"تحققت المتابعة وتبادل الملاحظات بما يخدم مصلحة الطالب."]];
+function reasonBox(en){if(!en)return"";const cur=en.reason||"",grp=/جماع/.test(en.type||"");
+ return`<div class="smartb"><label>سبب الاجتماع (يعبّئ الأهداف والمحاور والنتائج)<select onchange="reasonSet(this.value)"><option value="">— اختر —</option>${REASONS.map(r=>`<option ${r[0]===cur?"selected":""}>${r[0]}</option>`).join("")}<option ${cur&&!REASONS.some(r=>r[0]===cur)?"selected":""}>أخرى</option></select></label>
+ <label>نوع الاجتماع<select onchange="mtgType(this.value)"><option ${grp?"":"selected"}>اجتماع فردي مع ولي الأمر</option><option ${grp?"selected":""}>اجتماع جماعي مع أولياء الأمور</option></select></label>${en._sug?`<div class="sugb">اقتراح جاهز لسبب «${esc(en._sug)}». <button type="button" class="ab" onclick="reasonApply(1)">تطبيق</button> <button type="button" class="ab" onclick="reasonApply(0)">تجاهل</button></div>`:""}</div>`}
+function reasonSet(v){const en=curEn();if(!en)return;en.reason=v;const r=REASONS.find(x=>x[0]===v);if(r){const full=["goals","axes","res"].every(k=>String(en[k]||"").trim());if(full)en._sug=v;else fillFrom(en,r[2],r[3],r[4],0)}touch();rr()}
+function reasonApply(ok){const en=curEn();if(!en)return;const r=REASONS.find(x=>x[0]===en._sug);if(ok&&r)fillFrom(en,r[2],r[3],r[4],1);delete en._sug;touch();rr()}
+function mtgType(v){const en=curEn();if(!en)return;en.type=v;touch();rr()}
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return;const h=location.hash;
+ if(t.dataset.f==="title"&&(/^#e2-1/.test(h)||/^#e12-/.test(h))){const en=curEn();if(en&&!en.topic){const tp=topicOf(t.value);if(tp)topicSet(tp)}}
+ if(t.dataset.f==="title"&&/^#e3-3/.test(h)){const en=curEn();if(en&&!en.reason){const r=REASONS.find(x=>x[1].test(t.value));if(r)reasonSet(r[0])}}});
+function grpMtg(en){return !!en&&/جماع/.test(en.type||"")}
+const _fvGet18=fvGet;
+fvGet=function(kk,f){const v=_fvGet18(kk,f);if(kk==="e3_3"&&f==="cnt"&&!grpMtg(__EN18||curEn()))return{s:true,p:true};return v};
+/* print: participants table for professional communities */
+const _entrySheet18b=entrySheet;
+entrySheet=function(it,j,en,k,tot){let h=_entrySheet18b(it,j,en,k,tot);const kk=key(it.n,j);
+ if(kk==="e2_2"&&en&&!hidP(kk,"parts")){const t=partsTable(en);if(t){const i=h.indexOf('<div class="ft">');if(i>0)h=h.slice(0,i)+t+h.slice(i)}}
+ if(kk==="e3_3"&&grpMtg(en))h=h.replace("عدد المشاركين","عدد أولياء الأمور الحاضرين");return h};
+FKL.parts=FKL.parts||"المعلمون المشاركون";
+const _fkList18b=fkList;fkList=function(kk){const l=_fkList18b(kk);return kk==="e2_2"&&l.indexOf("parts")<0?l.concat(["parts"]):l};
 
 </script>
 <script src="js/config.js"></script>
