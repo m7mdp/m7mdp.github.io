@@ -522,6 +522,44 @@ body:has(#cbar) .sv{display:none!important}
 .rub td,.rub th{font-size:9.5pt}
 .fup{table-layout:fixed;width:100%}.fup th:nth-child(1),.fup td:nth-child(1){width:6mm}.fup th:nth-child(2),.fup td:nth-child(2){width:38mm}.fup th:nth-last-child(-n+3),.fup td:nth-last-child(-n+3){width:13mm}
 .sheet.rps{flex-direction:column}.sheet.rps .rposter{flex:1}
+/* الأغلفة */
+.sheet.cvx{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.cvx svg{position:absolute;pointer-events:none}.cvtop{top:0;left:0;width:100%;height:30%}.cvbot{bottom:0;left:0;width:100%;height:42%}.cvfull{inset:0;width:100%;height:100%}.cvside{top:0;right:0;width:24%;height:100%}.cvstar{top:9%;left:50%;width:62%;height:44%;transform:translateX(-50%)}.cvlamp{top:8%;left:50%;width:44%;height:30%;transform:translateX(-50%)}
+.cvb{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20mm 16mm;gap:4mm}
+.cvy{font-size:14pt;color:var(--ac);letter-spacing:1px}.cvt{font-size:36pt;font-weight:700;line-height:1.35;color:var(--g1)}.cvl{width:40mm;height:1.2mm;border-radius:1mm;background:var(--ac)}.cvn{font-size:22pt;font-weight:700;margin-top:10mm}.cvs{font-size:13pt;line-height:1.8;color:#3d4b52}
+.cvb.low{justify-content:flex-end;padding-bottom:30mm}.cvb.top{justify-content:flex-start;padding-top:28mm}.cvb.top .cvn,.cvb.top .cvs{color:#fff;margin-top:auto}.cv2 .cvb.top .cvn,.cv26 .cvb.top .cvn{margin-top:auto}
+.cvb.side{align-items:flex-start;text-align:right;padding-right:34%}.cv3 .sbar{position:absolute;top:0;right:0;width:24%;height:100%}.cvb.star .cvt{margin-top:62mm;font-size:30pt}.cvb.lamp .cvt{margin-top:70mm;font-size:30pt}.cvb.ring .cvt{margin-top:0}
+.cvb.split{justify-content:space-between}.cvb.split .cvn,.cvb.split .cvs{color:#fff}
+.cv12 .cvb .cvn,.cv12 .cvb .cvs{position:relative}
+.ck-frame2 .cvb{margin:8mm;border:4px double var(--g1)}.ck-minimal .cvt{font-size:42pt}.ck-minimal .cvl{height:.4mm;width:70mm}
+.ck-infocv .cvb::before{content:"";position:absolute;inset:12mm;border-radius:8mm;background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 10%,#fff),#fff)}
+.ck-ornframe .cvb{margin:7mm;border:6mm solid transparent;border-image:repeating-linear-gradient(45deg,var(--g1) 0 4mm,var(--ac) 4mm 6mm,#fff 6mm 8mm) 12}
+.ck-badge .cvb .cvn{border:2px solid var(--g1);border-radius:50%;padding:14mm 10mm;background:color-mix(in srgb,var(--g1) 8%,#fff)}
+.ck-oval .cvb{margin:16mm 22mm;border-radius:50%;border:2px solid var(--g1);outline:1px solid var(--g1);outline-offset:3mm}
+.ck-goldthin .cvb{margin:10mm;border:1px solid var(--ac);outline:1px solid var(--ac);outline-offset:-4mm}
+.soft .cvt{font-weight:600}.cvx .btw{position:relative;z-index:3}
+.cvgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.cvth{display:flex;flex-direction:column;gap:4px;padding:6px;border:2px solid #dbe6e9;border-radius:10px;background:#fff;min-height:0}.cvth.on{border-color:var(--g1);box-shadow:0 0 0 3px color-mix(in srgb,var(--g1) 25%,transparent)}.cvth span{font-size:.8em}
+.cvsc{height:170px;overflow:hidden;position:relative}.cvsc .sheet{transform:scale(.152);transform-origin:top right;position:absolute;top:0;right:0;margin:0!important;box-shadow:none}
+/* البطاقة التعريفية والفهرس والملخّص */
+.tcard{display:flex;flex-direction:column;align-items:center;gap:4mm}.tct{width:100%}.tct th{width:42mm;text-align:right}
+.toc td,.toc th{font-size:11pt;padding:2mm}
+.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 0}.sumg>div{background:color-mix(in srgb,var(--g1) 9%,#fff);border-radius:4mm;padding:4mm;text-align:center;display:flex;flex-direction:column;gap:1mm}.sumg span{font-size:18pt}.sumg b{font-size:22pt;color:var(--g1)}.sumg small{font-size:9.5pt}
+/* الفواصل */
+.sheet.dvx{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:18mm}
+.dvn{position:absolute;font-size:220pt;font-weight:800;color:var(--g1);opacity:.09;top:-10mm;left:8mm;line-height:1}.dvi{font-size:44pt}.dvt{font-size:30pt;font-weight:700;color:var(--g1);margin:3mm 0}.dvw{display:inline-block;align-self:flex-start;background:var(--ac);color:#fff;border-radius:999px;padding:1.5mm 6mm;font-size:12pt}
+.dvc{margin-top:8mm;font-size:12pt;line-height:1.8}.dvc ol,.dvc ul{margin:2mm 0 5mm}
+.dv1 .dvn{left:auto;right:8mm;opacity:.12;color:var(--ac)}.dv2{border-right:14mm solid var(--g1)}.dv3::before{content:"";position:absolute;top:0;left:0;right:0;height:38mm;background:linear-gradient(90deg,var(--g1),var(--g2))}.dv3 .dvi{margin-top:20mm}.dv4 .dvn{opacity:.18;font-size:160pt;top:auto;bottom:10mm}
+.soft.dvx .dvt{font-weight:600}
+.prp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prp button{display:flex;flex-direction:column;gap:3px;padding:10px;min-height:0}.prp small{font-size:.8em;color:#55636a}
+.pri2{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}.pri2 a{padding:6px 8px;border-radius:6px;background:#fff8e6;text-decoration:none;color:inherit}
+
+.cvb.low{justify-content:flex-end;padding-top:120mm}.cv8 .cvb.low,.cv13 .cvb.low{padding-top:130mm}
+.cvx .btw{position:absolute;bottom:0;left:0;right:0}.cvx .btw .bt{opacity:0}
+.cv12 .cvb.split .cvy,.cv12 .cvb.split .cvt{margin-bottom:auto}
+
+.ck-infocv .cvb::before{z-index:-1}
+.cv8 .cvb.low{padding-top:185mm}.cvb.star .cvt{margin-top:82mm}.cvstar{height:40%}
+.cvb.ring{justify-content:flex-start;padding-top:150mm}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2343,6 +2381,91 @@ entrySheet=function(it,j,en,k,tot){let h=_entrySheet18d(it,j,en,k,tot);const kk=
 const _extraA18d=extraA;
 extraA=function(n,j,en){const a=_extraA18d(n,j,en),kk=key(n,j);
  if(kk==="e9_1")fuSheets(n).forEach(s=>a.push(s));if(kk==="e9_2")a.unshift(`<section class="sheet rps">${rulesPoster()}${crdBox()}</section>`);if(kk==="e11_3"&&en)a.push(rubSheet(n,en));return a};
+
+/* ===== v18e – المرحلة الخامسة: الغلاف (30)، البطاقة التعريفية، الفهرس، ملخّص الإنجاز، الفواصل، التنبيه قبل الطباعة ===== */
+const CVN=["الرسمي الكلاسيكي","الهندسي الإسلامي","المنحني","الشريط الجانبي","المبسّط الأنيق","الإنفوجرافيك","النباتي الناعم","القوس","المائل","الدوائر المتداخلة","النجمة الثمانية","الإطار الزخرفي","الكتلة السفلية","الخطوط المتوازية","الشارة",
+ "الزهرة الهندسية","الأغصان","الإطار البيضاوي","الألوان المائية","الدانتيل","الأقواس المتتالية","الموجات الناعمة","الإطار الذهبي الرفيع","الأوراق المتساقطة","المشكاة","التدرج الناعم","النقوش الأندلسية","الدوائر الناعمة","الشريط الحريري","الحديقة"];
+function cvId(){return Math.max(0,Math.min(29,+(TS.cv||0)))}
+function cvSet(i){TS.cv=+i;tsTouch&&tsTouch();touch();rr()}
+const CVC=()=>({a:"var(--g1)",b:"var(--g2)",c:"var(--ac)"});
+function cvData(){const m=S.meta;return{t:"ملف شواهد الأداء الوظيفي",y:m.year||"1448هـ",n:m.tname||"",s:(m.subs&&m.subs.length?m.subs.map(x=>x.name).join(" · "):m.sub)||"",g:m.gr||"",sc:m.sch||""}}
+/* زخارف SVG قابلة لإعادة الاستخدام */
+const ORN={
+ geo:c=>`<pattern id="og" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 0L14 8L22 11L14 14L11 22L8 14L0 11L8 8Z" fill="none" stroke="${c}" stroke-width=".8" opacity=".8"/><circle cx="11" cy="11" r="2.6" fill="none" stroke="${c}" stroke-width=".5"/></pattern>`,
+ star:(c,r)=>{let p="";for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.62:r;p+=(i?"L":"M")+(Math.sin(a)*rr).toFixed(1)+" "+(-Math.cos(a)*rr).toFixed(1)}return`<path d="${p}Z" fill="none" stroke="${c}" stroke-width="2"/><path d="${p}Z" fill="none" stroke="${c}" stroke-width=".8" transform="rotate(22.5) scale(.82)"/>`},
+ leaf:(c,x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="3" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`,
+ flower:(c,x,y,s)=>{let p="";for(let i=0;i<8;i++)p+=`<ellipse cx="${x}" cy="${y-6*s}" rx="${2.4*s}" ry="${6*s}" fill="none" stroke="${c}" stroke-width=".9" transform="rotate(${i*45} ${x} ${y})"/>`;return p+`<circle cx="${x}" cy="${y}" r="${2*s}" fill="${c}"/>`}};
+function cvBody(D,al){return`<div class="cvb ${al||""}"><div class="cvy">${esc(D.y)}</div><div class="cvt">${D.t.replace(" الأداء"," <br>الأداء")}</div><div class="cvl"></div><div class="cvn">${esc(D.n)}</div><div class="cvs">${[D.s,D.g,D.sc].filter(Boolean).map(esc).join("<br>")}</div></div>`}
+function coverHtml(i){const D=cvData(),C=CVC(),svg=(vb,inner,cls)=>`<svg class="${cls||"cvsvg"}" viewBox="${vb}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>${ORN.geo(C.c)}</defs>${inner}</svg>`;let deco="",al="",cls="";
+ const k=i%15,soft=i>=15;
+ switch(i){
+ case 0:cls="ck-frame2";break;
+ case 1:deco=svg("0 0 100 40",`<rect width="100" height="40" fill="${C.a}"/><rect width="100" height="40" fill="url(#og)"/>`,"cvtop");al="low";break;
+ case 2:deco=svg("0 0 100 50",`<path d="M0 18C30 0 60 36 100 10L100 50L0 50Z" fill="${C.b}"/><path d="M0 28C35 12 70 44 100 22L100 50L0 50Z" fill="${C.a}"/>`,"cvbot");al="top";break;
+ case 3:deco=`<div class="sbar" style="background:${C.a}"></div>`;al="side";break;
+ case 4:cls="ck-minimal";break;
+ case 5:cls="ck-infocv";break;
+ case 6:deco=svg("0 0 100 140",`${[[8,8],[92,8],[8,132],[92,132]].map(p=>ORN.flower(C.c,p[0],p[1],1)).join("")}`,"cvfull");break;
+ case 7:deco=svg("0 0 100 140",`<path d="M18 130V58Q18 18 50 12Q82 18 82 58V130" fill="none" stroke="${C.a}" stroke-width="2.4"/><path d="M24 130V60Q24 25 50 19Q76 25 76 60V130" fill="none" stroke="${C.c}" stroke-width=".8"/>`,"cvfull");break;
+ case 8:deco=svg("0 0 100 140",`<path d="M0 0H100V38L0 78Z" fill="${C.a}"/><path d="M0 78L100 38V44L0 84Z" fill="${C.c}"/>`,"cvfull");al="low";break;
+ case 9:deco=svg("0 0 100 140",`<circle cx="92" cy="12" r="34" fill="${C.a}" opacity=".85"/><circle cx="70" cy="2" r="22" fill="${C.b}" opacity=".7"/><circle cx="8" cy="135" r="20" fill="${C.c}" opacity=".6"/>`,"cvfull");break;
+ case 10:deco=svg("-60 -60 120 120",ORN.star(C.a,48),"cvstar");al="star";break;
+ case 11:cls="ck-ornframe";break;
+ case 12:deco=svg("0 0 100 70",`<rect y="10" width="100" height="60" fill="${C.a}"/><rect y="8" width="100" height="2" fill="${C.c}"/>`,"cvbot");al="split";break;
+ case 13:deco=svg("0 0 100 140",Array.from({length:9},(_,x)=>`<line x1="0" y1="${30+x*3}" x2="100" y2="${30+x*3}" stroke="${x%2?C.c:C.a}" stroke-width="${.4+x*.1}"/>`).join(""),"cvfull");al="low";break;
+ case 14:cls="ck-badge";break;
+ case 15:deco=svg("-50 -50 100 100",Array.from({length:12},(_,x)=>`<ellipse rx="10" ry="34" fill="none" stroke="${x%2?C.a:C.c}" stroke-width=".9" transform="rotate(${x*15})"/>`).join(""),"cvstar");al="star";break;
+ case 16:deco=svg("0 0 30 140",`<path d="M18 0C10 30 24 50 14 80C6 105 20 120 15 140" fill="none" stroke="${C.a}" stroke-width="1.2"/>${[[11,18,-30],[22,34,30],[12,56,-25],[21,72,35],[9,96,-30],[20,112,30]].map(p=>ORN.leaf(C.b,p[0],p[1],p[2])).join("")}${[[16,44],[14,86],[17,128]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="${C.c}"/>`).join("")}`,"cvside");al="side";break;
+ case 17:cls="ck-oval";break;
+ case 18:deco=svg("0 0 100 140",`<circle cx="80" cy="16" r="26" fill="${C.a}" opacity=".18"/><circle cx="64" cy="8" r="18" fill="${C.c}" opacity=".18"/><circle cx="92" cy="34" r="16" fill="${C.b}" opacity=".2"/>`,"cvfull");break;
+ case 19:deco=svg("0 0 100 140",[6,134].map(y=>Array.from({length:20},(_,x)=>`<circle cx="${2.5+x*5}" cy="${y}" r="2.2" fill="none" stroke="${C.c}" stroke-width=".6"/>`).join("")).join(""),"cvfull");break;
+ case 20:deco=svg("0 0 100 140",Array.from({length:7},(_,x)=>`<path d="M${x*14.3} 14Q${x*14.3+7.1} 0 ${x*14.3+14.3} 14" fill="none" stroke="${C.a}" stroke-width="1.4"/>`).join(""),"cvfull");break;
+ case 21:deco=svg("0 0 100 140",Array.from({length:5},(_,x)=>`<path d="M0 ${110+x*5}C25 ${100+x*5} 50 ${120+x*5} 100 ${106+x*5}" fill="none" stroke="${x%2?C.c:C.a}" stroke-width="1"/>`).join(""),"cvfull");break;
+ case 22:cls="ck-goldthin";break;
+ case 23:deco=svg("0 0 100 140",Array.from({length:10},(_,x)=>ORN.leaf(x%2?C.b:C.c,6+(x%3)*6,10+x*13,x*37)).join(""),"cvfull");break;
+ case 24:deco=svg("0 0 80 100",`<path d="M40 4v8" stroke="${C.c}" stroke-width="1.2"/><circle cx="40" cy="14" r="2.5" fill="${C.c}"/><path d="M24 30Q40 14 56 30Z" fill="${C.a}"/><path d="M20 32h40l-4 46q-16 10-32 0Z" fill="none" stroke="${C.a}" stroke-width="1.5"/><path d="M40 46c-5 6-5 12 0 16c5-4 5-10 0-16Z" fill="${C.c}"/><path d="M26 82h28l-3 6H29Z" fill="${C.a}"/>`,"cvlamp");al="lamp";break;
+ case 25:deco=svg("0 0 100 60",`<path d="M0 0H100V44Q50 60 0 44Z" fill="${C.a}" opacity=".9"/>`,"cvtop");al="low";break;
+ case 26:deco=svg("0 0 100 30",`<rect width="100" height="30" fill="${C.a}"/><rect width="100" height="30" fill="url(#og)" opacity=".9"/>`,"cvbot");al="top";break;
+ case 27:deco=svg("0 0 100 140",[22,30,38].map((r,x)=>`<circle cx="50" cy="44" r="${r}" fill="none" stroke="${x===1?C.c:C.a}" stroke-width=".8"/>`).join(""),"cvfull");al="ring";break;
+ case 28:deco=svg("0 0 100 140",`<path d="M-5 112C20 92 50 132 105 100L105 108C50 140 20 102 -5 120Z" fill="${C.a}" opacity=".9"/>`,"cvfull");break;
+ case 29:deco=svg("0 0 100 140",[[8,8],[92,8],[8,132],[92,132]].map(p=>ORN.flower(C.a,p[0],p[1],1.3)+ORN.leaf(C.c,p[0]+(p[0]<50?10:-10),p[1],45)+ORN.leaf(C.b,p[0],p[1]+(p[1]<70?10:-10),-45)).join(""),"cvfull");break}
+ return`<section class="sheet cvx cv${i} ${cls} ${soft?"soft":"hard"}">${deco}${cvBody(D,al)}${crdBox()}</section>`}
+cover=function(){return coverHtml(cvId())+teacherCard()+(C("intro")?"":"")+tocSheet()+summarySheet()};
+/* البطاقة التعريفية للمعلم (بلا صورة) */
+function teacherCard(){const m=S.meta,c=(crs?crs():[]),row=(l,v)=>v?`<tr><th>${l}</th><td>${esc(v)}</td></tr>`:"";
+ const rows=row("الاسم",m.tname)+row("المسمى الوظيفي",m.job||"معلم")+row("رتبة الرخصة المهنية",m.lic)+row("تاريخ الرخصة",m.licExp)+row("المؤهل والتخصص",m.qual)+row("سنوات الخبرة",m.exp)+row("المدرسة",m.sch)+row("الإدارة التعليمية",m.edu)+row("مدير المدرسة",m.pname)+row("المواد",(m.subs&&m.subs.length?m.subs.map(x=>x.name).join("، "):m.sub))+row("الصف",m.gr)+row("العام الدراسي",m.year||"1448هـ");
+ const cr=c.length?`<div class="t2">الدورات والورش (${c.length})</div><div class="bx">${c.slice(0,6).map(x=>`<div>• ${esc(x.name||"")}${x.org?" – "+esc(x.org):""}</div>`).join("")}${c.length>6?"<div>…</div>":""}</div>`:"";
+ const ph=m.phil?`<div class="t2">رؤيتي في التعليم</div><div class="bx">${ml(m.phil)}</div>`:"";
+ return sheet(`<div class="tcard"><svg viewBox="-30 -30 60 60" width="70" height="70" xmlns="http://www.w3.org/2000/svg">${ORN.star("var(--g1)",26)}</svg><table class="ct tct">${rows}</table>${cr}${ph}</div>`,"البطاقة التعريفية للمعلم")}
+/* الفهرس بأرقام الصفحات */
+function tocSheet(){let p=4;const rows=I.map(it=>{const h=itemSheets(it),n=(h.match(/<section class="sheet/g)||[]).length,r=`<tr><td class="c">${it.n}</td><td>${esc(it.name)}</td><td class="c">${it.w}%</td><td class="c">${p}</td></tr>`;p+=n;return r}).join("");
+ return sheet(`<table class="ct toc"><tr><th class="c">م</th><th>البند</th><th class="c">الوزن</th><th class="c">الصفحة</th></tr>${rows}</table>`,"الفهرس")}
+/* ملخّص الإنجاز */
+function summarySheet(){const s=stats(),cnt=(k)=>(S.ev[k]||[]).length,imgs=Object.values(S.ev).flat().reduce((a,e)=>a+((e&&e.att)||[]).filter(x=>/image/.test(x.type||"")).length,0);
+ const strat=(S.ev.e4_0||[]).map(e=>e.kind||e.title).filter(Boolean),rp=(S.ev.e5_0||[]).flatMap(e=>(rpOf(e).rows||[]).filter(r=>(r.n||"").trim())),rpi=rp.filter(r=>rpRes(r)&&rpRes(r)!=="f").length,ho=(S.ev.e5_2||[]).reduce((a,e)=>a+hoOf(e).length,0),cr=(crs?crs().length:0);
+ const K=[["📂",s.pct+"%","اكتمال الملف"],["🧩",strat.length,"استراتيجية تدريس"],["📷",imgs,"شاهد مصوّر"],["🎓",cr,"دورة وورشة"],["🎯",rp.length,"طالب في الخطة العلاجية"],["📈",rpi,"طالب تحسّن"],["🏅",ho,"طالب مكرَّم"],["🤝",cnt("e2_0"),"زيارة متبادلة"]];
+ return sheet(`<div class="sumg">${K.map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div>${strat.length?`<div class="t2">الاستراتيجيات المطبّقة</div><div class="bx">${strat.map(esc).join(" · ")}</div>`:""}`,"ملخّص الإنجاز")}
+/* فواصل البنود الإبداعية */
+const ICN=["📋","🤝","👨‍👩‍👦","🧩","📈","🗓","💻","🌱","🏫","📊","📝","🎉"];
+itemCover=function(it){if(TH.cover===false)return"";const v=cvId()%5,ev=it.ev.map((e,j)=>{const a=entries(it.n,j);return`<li>${esc(e[0])}${a&&a.length>1?` <small>(${a.length})</small>`:""}</li>`}).join("");
+ return`<section class="sheet dvx dv${v} ${cvId()>=15?"soft":"hard"}"><div class="dvn">${it.n}</div><div class="dvi">${ICN[(it.n-1)%12]}</div><div class="dvt">${esc(it.name)}</div><div class="dvw">${it.w?`الوزن النسبي ${it.w}%`:"اختياري"}</div><div class="dvc"><b>عناصر التقييم</b><ul>${it.ex.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><b>الشواهد</b><ol>${ev}</ol></div>${crdBox()}</section>`};
+/* اختيار الغلاف في صفحة القوالب */
+function cvGallery(){const cur0=cvId();return`<div class="ac2"><h3>الغلاف (${CVN.length} تصميماً)</h3><p class="sm">يُكتب فيه تلقائياً: العنوان، والعام الدراسي، واسم المعلم، والمادة، والصف، والمدرسة. والفواصل تتبع نمط الغلاف.</p><div class="cvgal">${CVN.map((n,i)=>`<button type="button" class="cvth${i===cur0?" on":""}" onclick="cvSet(${i})"><div class="cvsc">${coverHtml(i)}</div><span>${i+1}. ${n}</span></button>`).join("")}</div></div>`}
+const _admin18e=admin;
+admin=function(id){let h=_admin18e(id);if(id==="admin-tpl")h=h.replace(/(<div class="ac2">)/,cvGallery()+"$1");if(id==="admin-print")h=h.replace(/(<div class="ac2">)/,prPresets()+"$1");return h};
+/* أنماط الطباعة الجاهزة */
+function prPresets(){return`<div class="ac2"><h3>أنماط طباعة جاهزة</h3><div class="prp"><button type="button" class="ab" onclick="prPreset('o')">🖨 للتسليم الرسمي<small>غلاف وفهرس وفواصل، دون حالة الشواهد</small></button><button type="button" class="ab" onclick="prPreset('e')">💧 اقتصادي<small>أبيض وأسود، دون فواصل البنود</small></button><button type="button" class="ab" onclick="prPreset('r')">👁 مراجعة شخصية<small>مع حالة الشواهد</small></button></div></div>`}
+function prPreset(t){if(t==="o"){TH.cover=true;cfgSet("stPrint",false);setOut&&setOut("color")}if(t==="e"){TH.cover=false;cfgSet("stPrint",false);setOut&&setOut("bw")}if(t==="r"){TH.cover=true;cfgSet("stPrint",true)}tsTouch&&tsTouch();touch();rr();toast("✓ طُبّق النمط")}
+/* (41) التنبيه على النواقص قبل الطباعة */
+function prIssues(h){const out=[],seen={};I.forEach(it=>it.ev.forEach((e,j)=>{const kk=key(it.n,j),a=entries(it.n,j)||[];a.forEach((en,k)=>{if(h&&h.indexOf(en.title||"\u0000")<0&&h.length<2e6)return;
+  const miss=(typeof stMissing==="function"?stMissing(en,kk):[])||[];const img=(en.att||[]).some(x=>/image/.test(x.type||""));
+  if(!img&&!hidP(kk,"att"))out.push(["📷","بلا صور",`البند ${it.n} – ${en.title||e[0]}`,`#e${it.n}-${j}-${k}`]);
+  const m=miss.filter(x=>!/صورة|مرفق/.test(x));if(m.length)out.push(["✏️","بيانات ناقصة",`البند ${it.n} – ${en.title||e[0]} (${m.slice(0,3).join("، ")})`,`#e${it.n}-${j}-${k}`])})}));
+ ["tname","pname","sch"].forEach(k=>{if(!String(S.meta[k]||"").trim()&&!seen[k]){seen[k]=1;out.push(["🪪","البيانات الأساسية",{tname:"اسم المعلم",pname:"اسم المدير",sch:"اسم المدرسة"}[k],"#settings"])}});
+ return out}
+const _doPrint18e=doPrint;
+doPrint=function(h,prev){if(prev||window.__prOK||window.__noPrChk||!/class="sheet/.test(h||"")){window.__prOK=0;return _doPrint18e(h,prev)}const L=prIssues(h);if(!L.length){toast("✓ الملف مكتمل");return _doPrint18e(h,prev)}
+ window.__prH=h;modal(`<h3>⚠️ قبل الطباعة: وُجدت ${L.length} ملاحظة</h3><div class="pri2">${L.slice(0,25).map(x=>`<a href="${x[3]}" onclick="mClose()">${x[0]} <b>${x[1]}:</b> ${esc(x[2])}</a>`).join("")}${L.length>25?`<p class="sm">و${L.length-25} ملاحظة أخرى…</p>`:""}</div><div class="bar"><button class="ab" onclick="mClose()">إصلاح الآن</button><button class="pri" onclick="mClose();window.__prOK=1;doPrint(window.__prH)">طباعة على أي حال</button></div>`)};
 
 </script>
 <script src="js/config.js"></script>
