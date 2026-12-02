@@ -1270,6 +1270,14 @@ body.aui.wide .ihero{padding:20px}
 body.aui.wide #mnav .snf button{flex-direction:row!important;gap:10px!important}
 body.aui.wide #mnav .snf button svg{width:18px;height:18px}
 @media (max-width:1299px){body.aui.wide .mfile{grid-template-columns:minmax(0,1fr) 290px}body.aui.wide .mfile>.mlist{grid-template-columns:minmax(0,1fr)}body.aui.wide .mfile>.mlist.mcards2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* المساعد على الشاشات العريضة: المحادثة تملأ الطول وصندوق الكتابة ملتصق بالأسفل */
+body.aui.wide .app.chat{display:flex;flex-direction:column;min-height:calc(100vh - 36px)}
+body.aui.wide .app.chat>.chl{flex:1;min-height:0;padding-top:14px}
+body.aui.wide .app.chat>.chq{padding-top:10px}
+body.aui.wide .app.chat>.chin{bottom:16px;margin-bottom:4px}
+body.aui.wide .msg .bub{max-width:72%}
+/* الطباعة والوضع موجودان في الشريط الجانبي فلا نكررهما في الرأس */
+body.aui.wide .aph .apib[aria-label="الطباعة"],body.aui.wide .aph .apib[aria-label="الوضع الفاتح"],body.aui.wide .aph .apib[aria-label="الوضع الداكن"]{display:none}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3757,7 +3765,7 @@ function chatSave(){try{localStorage.setItem("chat",JSON.stringify(CHAT.slice(-4
 function chatAdd(who,html,acts){chatLoad().push({w:who,h:html,a:acts||[],t:Date.now()});chatSave();const L=$("#chl");if(L){L.insertAdjacentHTML("beforeend",msgHtml(CHAT[CHAT.length-1],CHAT.length-1));L.lastElementChild.scrollIntoView({behavior:"smooth",block:"end"})}}
 function msgHtml(m,i){return`<div class="msg ${m.w}"><div class="bub">${m.h}${m.a&&m.a.length?`<div class="macts">${m.a.map(a=>`<button onclick="${a[1]}">${a[0]}</button>`).join("")}</div>`:""}</div></div>`}
 function welcome(){const T=taskList(),left=T.filter(t=>t.st!=="done"),ph=T.filter(t=>t.st==="photo"),s=stats(),first=ph[0]||left[0];
- return`<div class="msg bot"><div class="bub">${greet()}${S.meta.tname?` أ. ${esc(String(S.meta.tname).split(" ")[0])}`:""} 👋 ملفك ${dg(s.pct)}٪${left.length?`، وبقي ${dg(left.length)} شاهداً.`:" ومكتمل! 🎉"}${first?`<br>أسرع شيء الآن: <b>${esc(first.nm)}</b>.<div class="macts"><button class="pri" onclick="tkGo(${first.it.n},${first.j},'${first.st}')">${first.st==="photo"?"📷 التقط":"✏️ ابدأ"}</button></div>`:""}</div></div>`}
+ return`<div class="msg bot"><div class="bub">${greet()}${S.meta.tname?` أ. ${esc(String(S.meta.tname).split(" ")[0])}`:""} 👋 ملفك ${dg(s.pct)}٪${left.length?`، وبقي ${dg(left.length)} شاهداً.`:" ومكتمل! 🎉"}${first?`<br>أسرع شيء الآن: <b>${esc(first.nm)}</b>.<div class="macts"><button class="pri" onclick="tkGo(${first.it.n},${first.j},'${first.st}')">${first.st==="photo"?"📷 صوّر الآن":"✏️ ابدأ"}</button></div>`:""}</div></div>`}
 function assistant(){const L=chatLoad();return`<div class="app chat">${apHead("المساعد",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span> · ملفك ${dg(stats().pct)}٪`)}
  ${apSeg("chat")}<div id="chl" class="chl">${welcome()}${L.map(msgHtml).join("")}</div>
  <div class="chq">${["ماذا ينقصني؟","اطبع ملفي","رصد الحضور","دليل لقطات مدرستي"].map(q=>`<button onclick="chatSend('${q}')">${q}</button>`).join("")}</div>
