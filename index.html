@@ -909,10 +909,12 @@ body.aui.dk input.ro1,body.aui.dk .ro1{background:var(--a-card2)!important;color
 body.aui.dk .bdg,body.aui.dk .tag{filter:brightness(.95)}
 .pkl i svg,.camgo i svg{width:20px;height:20px;display:block}
 body.aui .acr i svg{width:18px;height:18px;display:block}
-.sgc{width:100%;height:auto;aspect-ratio:640/280;background:#fff;border:2px dashed #b8c4cc;border-radius:14px;touch-action:none;display:block}
+.sgc{width:100%;height:min(46vh,440px);background:#fff;border:2px dashed #b8c4cc;border-radius:14px;touch-action:none;display:block}
 .fms .fsig{height:11mm;max-width:34mm;object-fit:contain;vertical-align:middle;mix-blend-mode:multiply;margin-inline-start:2mm}
 body.aui.dk .crsr{background:var(--a-card2);border-color:var(--a-line);color:var(--a-tx)}
 body.aui.dk .crshint{background:#3A2E18;border-color:#7A5A26;color:#F5D9A0}
+#md.sigm .mdb{width:min(96vw,1000px);max-width:none;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:600px){.sgc{height:62vh}#md.sigm .mdb{max-height:98vh}.sigw h3{margin:0}.sigw p{display:none}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3706,8 +3708,8 @@ function sigFms(h){const s=typeof sigSrc==="function"?sigSrc():"";if(!s||String(
   const ix=ths.findIndex(x=>/^(المعلم الزائر|معلم المادة|المعلم|المعلم المنفذ|اسم المعلم)$/.test(x));if(ix<0)return t;
   const rows=t.split("<tr>");const last=rows.length-1;let n=-1;rows[last]=rows[last].replace(/<td>التوقيع:<\/td>/g,m=>{n++;return n===ix?`<td>التوقيع: <img class="tsig fsig" src="${s}" alt=""></td>`:m});return rows.join("<tr>")})}
 if(typeof G==="function"){const _G18o=G;G=function(h){return sigFms(_G18o.apply(this,arguments))}}
-function sigPad(){modal(`<h3>✍️ ارسم توقيعك</h3><p class="sm">وقّع بإصبعك داخل المربع، ثم احفظ.</p><canvas id="sgc" class="sgc" width="640" height="280"></canvas><div class="bar"><button class="pri" onclick="sigPadSave()">💾 حفظ التوقيع</button><button class="ab" onclick="sigPadClr()">مسح</button><button class="ab" onclick="mClose()">إلغاء</button></div>`);setTimeout(sigPadBind,30)}
-function sigPadBind(){const c=$("#sgc");if(!c)return;const x=c.getContext("2d");x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0b2a5b";c._n=0;let on=false,lx=0,ly=0;
+function sigPad(){modal(`<div class="sigw"><h3>✍️ ارسم توقيعك</h3><p class="sm">وقّع بإصبعك داخل المساحة البيضاء، ثم احفظ. (لمساحة أعرض: أدر الجوال أفقياً)</p><canvas id="sgc" class="sgc"></canvas><div class="bar"><button class="pri" onclick="sigPadSave()">💾 حفظ التوقيع</button><button class="ab" onclick="sigPadClr()">مسح</button><button class="ab" onclick="mClose()">إلغاء</button></div></div>`);const m=$("#md");if(m)m.classList.add("sigm");setTimeout(sigPadBind,30)}
+function sigPadBind(){const c=$("#sgc");if(!c)return;const R=c.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(R.width*dp);c.height=Math.round(R.height*dp);const x=c.getContext("2d");x.scale(1,1);x.lineWidth=Math.max(4,Math.round(c.width/130));x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0b2a5b";c._n=0;let on=false,lx=0,ly=0;
  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.addEventListener("pointerdown",e=>{on=true;[lx,ly]=pt(e);c.setPointerCapture&&c.setPointerCapture(e.pointerId);e.preventDefault()});
  c.addEventListener("pointermove",e=>{if(!on)return;const[a,b]=pt(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();lx=a;ly=b;c._n++;e.preventDefault()});
