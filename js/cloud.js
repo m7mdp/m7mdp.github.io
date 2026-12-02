@@ -14,6 +14,9 @@
 
   var sb = null, USER = null, PROF = null, GATE = null, OFFLINE_MODE = false;
   var VIEW = (function () { try { var v = new URLSearchParams(location.search).get("view") || ""; return /^[0-9a-f-]{36}$/i.test(v) ? v : ""; } catch (e) { return ""; } })(), VIEW_OK = false;
+  /* رابط مشاركة للاطلاع فقط: ?s=<رمز من 64 خانة> */
+  var SHARE = (function () { try { var v = new URLSearchParams(location.search).get("s") || ""; return /^[0-9a-f]{64}$/.test(v) ? v : ""; } catch (e) { return ""; } })();
+  C.isShare = !!SHARE;
   function OID() { return VIEW_OK ? VIEW : USER.id; }
   var SYNC = { pf: null, st: null, rp: {}, ver: { pf: 0, rp: {} }, hasPf: false, known: {}, busy: false, again: false, retry: 0, timer: 0, gen: 0, themeJ: "" };
   var qs = function (s) { return document.querySelector(s); };
@@ -43,6 +46,7 @@
     hookGlobals();
     if (secretKey(CFG.SUPABASE_ANON_KEY)) { GATE = { v: "error", msg: "تم إيقاف الموقع للحماية: المفتاح المكتوب في js/config.js مفتاح سري (Secret / service_role) لا يجوز نشره. استبدله فوراً بالمفتاح العام Publishable، ثم من لوحة Supabase أنشئ مفتاحاً سرياً جديداً وألغِ القديم." }; drawGate(); return; }
     GATE = { v: "loading" }; drawGate();
+    if (SHARE) { bootShare(); return; }
     loadLib().then(function () {
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       C.sb = sb;
@@ -299,6 +303,25 @@
   C.snapGet = async function (day) { var r = await sb.from("snapshots").select("data").eq("owner_id", USER.id).eq("day", day).single(); return r.error ? null : r.data.data; };
   C.refreshUrls = function () { return refreshUrls(); };
   /* دوال Supabase (مثل المساعد الذكي): المفتاح السري على الخادم فقط */
+  /* ---------- عرض ملف بالرابط (للزائر) ---------- */
+  async function bootShare() {
+    var d = null, st = 0;
+    try { var res = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/share-view", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }, body: JSON.stringify({ t: SHARE }) }); st = res.status; d = await res.json(); } catch (e) { d = null; }
+    if (!d || d.error) { GATE = { v: "error", msg: st === 410 ? "انتهت صلاحية هذا الرابط. اطلب من المعلم رابطاً جديداً." : st ? "هذا الرابط غير صالح أو أُوقف من صاحبه." : "تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); return; }
+    VIEW_OK = true;
+    S = buildState({ pf: { data: d.data || {}, version: 0 }, rp: d.reports || [], ev: [] });
+    try { TS = normTs(d.theme || {}); TH = TS.cur; } catch (e) {}
+    try { migrate(); } catch (e) {} applyTheme();
+    walkFiles(S, function (o) { if (o.path) { if (d.urls && d.urls[o.path]) { o.url = d.urls[o.path]; delete o.missing; } else o.missing = true; } });
+    window.SHARE_OPTS = d.opts || {}; GATE = null; loaded = true;
+    window.render = function () { if (window.shareView) window.shareView(); };
+    window.render();
+  }
+  /* ---------- إدارة روابط المشاركة (للمعلم) ---------- */
+  C.shareList = async function () { if (!sb || !USER || VIEW_OK) return null; var r = await sb.from("share_links").select("id,token,label,hide_incomplete,hide_students,expires_at,revoked,views,last_view_at,created_at").eq("owner_id", USER.id).order("created_at", { ascending: false }); return r.error ? null : r.data; };
+  C.shareCreate = async function (o) { if (!sb || !USER || VIEW_OK) return null; var r = await sb.from("share_links").insert({ label: String(o.label || "").slice(0, 80), hide_incomplete: !!o.hide_incomplete, hide_students: o.hide_students !== false, expires_at: o.expires_at || null }).select("id,token"); if (r.error) return null; return Array.isArray(r.data) ? r.data[0] : r.data; };
+  C.shareSet = async function (id, patch) { if (!sb || !USER) return false; var p = {}; ["label", "hide_incomplete", "hide_students", "expires_at", "revoked"].forEach(function (k) { if (k in patch) p[k] = patch[k]; }); var r = await sb.from("share_links").update(p).eq("id", id); return !r.error; };
+  C.shareDel = async function (id) { if (!sb || !USER) return false; var r = await sb.from("share_links").delete().eq("id", id); return !r.error; };
   C.fn = async function (name, body) {
     if (!sb || !USER || OFFLINE_MODE || VIEW_OK) return null;
     try { var r = await sb.functions.invoke(name, { body: body }); if (r.error) return null; return r.data && !r.data.error ? r.data : null; } catch (e) { return null; }

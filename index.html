@@ -1130,6 +1130,18 @@ body.aui.dk .mck{filter:brightness(1.25)}
 @media (pointer:coarse) and (min-width:701px){.mlist.mcards2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (pointer:coarse) and (min-width:1000px) and (orientation:landscape){.mlist.mcards2{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .aprs{flex-wrap:wrap}
+/* المشاركة */
+.shbtn{width:100%;margin:-4px 0 12px;padding:10px!important;border-radius:14px!important;border:1.5px dashed var(--a-line,#d6e0e4)!important;background:none!important;color:var(--a-acc,#2f6fd0)!important;font-weight:600}
+.shn{background:var(--a-card2,#f4f6f8);border-radius:16px;padding:10px 12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}.shn label{font-size:.88em}.shn input:not([type=checkbox]){width:100%;box-sizing:border-box;margin-top:3px}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.shd>span{font-size:.88em}
+.shgo{width:100%;padding:11px!important;border-radius:14px!important}
+.shl{display:flex;flex-direction:column;gap:8px}.shr{border:1px solid var(--a-line,#e1e7ea);border-radius:14px;padding:9px 11px}.shr.off{opacity:.6}
+.shrt b{display:block}.shrt small{font-size:.78em}.shra{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.shra button{padding:5px 10px!important;border-radius:10px!important;font-size:.82em!important}.shra .dng{color:#B42318!important}
+.shw{margin-top:10px}.shqr{width:min(280px,80vw);image-rendering:pixelated;border-radius:12px;background:#fff;padding:6px}
+body.shared #mnav,body.shared #cbar,body.shared .viewbar,body.shared #app{display:none!important}
+body.shared #pr .ptb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.shared .shb{flex:1;min-width:180px}.shb b{display:block;font-size:1.05em}.shb small{color:inherit;opacity:.8;font-size:.8em}
+body.shared .shro{font-size:.78em;color:#5f6b73;background:#eef2f4;border-radius:10px;padding:3px 9px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3951,6 +3963,46 @@ if(typeof sigCard==="function"){const _sigCard18o=sigCard;sigCard=function(){let
  h=h.replace("صورة لتوقيعك على ورقة بيضاء، تظهر بجانب اسمك في تذييل كل تقرير.","ارسم توقيعك بإصبعك أو ارفع صورته على ورقة بيضاء، ويظهر في تذييل كل تقرير وفي كل خانة لتوقيع المعلم داخل النماذج (مثل استمارة تبادل الزيارات).");
  h=h.replace('<button class="pri" onclick="sigUp()">📷 رفع صورة التوقيع</button>','<div class="bar"><button class="pri" onclick="sigPad()">✍️ ارسم توقيعك</button><button class="ab" onclick="sigUp()">📷 رفع صورة التوقيع</button></div>');
  return h.replace('<button class="ab" onclick="sigUp()">استبدال</button>','<button class="ab" onclick="sigPad()">✍️ إعادة الرسم</button><button class="ab" onclick="sigUp()">رفع صورة</button>')}}
+
+/* ---------- مشاركة الملف برابط للاطلاع فقط ---------- */
+/* بنود البند دون القوالب الفارغة */
+function itemSheetsF(it){let h=itemCover(it)+(it.n===1?schedSheet():"");it.ev.forEach((_,j)=>{const a=entries(it.n,j)||[];a.forEach((en,k)=>h+=grp([entrySheet(it,j,en,k,a.length)].concat(extraA(it.n,j,en))))});return h}
+function shareView(){const o=window.SHARE_OPTS||{},hide=!!o.hide_incomplete;document.body.classList.add("shared");document.body.classList.remove("aui","dk","apppg");
+ const its=visItems().filter(it=>!hide||it.ev.some((_,j)=>(entries(it.n,j)||[]).length));
+ let h=cover()+(C("intro")?intro():"");its.forEach(it=>{h+=hide?itemSheetsF(it):itemSheets(it)});if(C("intro"))h+=concl();
+ $("#app").innerHTML="";window.__prOK=1;doPrint(h,1);
+ const tb=document.querySelector("#pr .ptb");if(tb){const nav=tb.querySelector(".pnav");tb.innerHTML=`<div class="shb"><b>ملف الأداء الوظيفي</b><small>${esc([S.meta.tname,S.meta.sch,S.meta.year].filter(Boolean).join(" · "))}</small></div>`;if(nav)tb.appendChild(nav);tb.insertAdjacentHTML("beforeend",`<button class="pp" onclick="prNow()">🖨️ طباعة / PDF</button><span class="shro">👁 للاطلاع فقط</span>`)}
+ try{document.title="ملف الأداء الوظيفي – "+(S.meta.tname||"")}catch(e){}}
+if(typeof prClose==="function"){const _prClose18o=prClose;prClose=function(){if(document.body.classList.contains("shared"))return;return _prClose18o.apply(this,arguments)}}
+function shareUrl(t){return location.origin+location.pathname+"?s="+t}
+const SHDUR=[["7","أسبوع"],["30","شهر"],["90","٣ أشهر"],["0","بدون انتهاء"]];
+async function shareOpen(){if(!window.CLOUD||!CLOUD.shareList){toast("المشاركة تحتاج حساباً سحابياً");return}
+ modal(`<div class="shm"><h3>🔗 مشاركة ملفي للاطلاع</h3><p class="c sm">جارٍ التحميل…</p></div>`);const L=await CLOUD.shareList();if(L===null){modal(`<h3>🔗 مشاركة ملفي</h3><p>تعذر تحميل الروابط. تحقق من الاتصال ثم أعد المحاولة.</p><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`);return}
+ const now=Date.now(),act=L.filter(x=>!x.revoked&&(!x.expires_at||new Date(x.expires_at).getTime()>now));
+ const row=x=>{const ex=x.expires_at?new Date(x.expires_at):null,dead=x.revoked||(ex&&ex.getTime()<=now);return`<div class="shr${dead?" off":""}"><div class="shrt"><b>${esc(x.label||"رابط بدون اسم")}</b><small>${dead?(x.revoked?"⛔ موقوف":"⌛ منتهي"):ex?"ينتهي "+esc(ex.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"})):"بدون انتهاء"} · 👁 ${dg(x.views||0)} مشاهدة${x.hide_students?" · أسماء الطلاب مخفية":""}</small></div>
+  <div class="shra">${dead?`<button onclick="shareDel('${x.id}')">🗑️ حذف</button>`:`<button class="pri" onclick="shareSend('${x.token}')">📤 إرسال</button><button onclick="shareCopy('${x.token}')">📋 نسخ</button><button onclick="shareQr('${x.token}')">▦ QR</button><button class="dng" onclick="shareStop('${x.id}')">⛔ إيقاف</button>`}</div></div>`};
+ modal(`<div class="shm"><h3>🔗 مشاركة ملفي للاطلاع</h3><p class="sm">رابط يفتح ملفك كاملاً جاهزاً (الغلاف والبنود والشواهد بالصور) دون تسجيل دخول ودون إمكانية التعديل. يتحدّث تلقائياً بكل ما تضيفه.</p>
+ <div class="shn"><label>لمن الرابط؟ (اختياري)<input id="shl" maxlength="80" placeholder="مثال: مدير المدرسة، المشرف التربوي"></label>
+ <div class="shd"><span>المدة</span><div class="aprs" id="shdur">${SHDUR.map((d,i)=>`<button class="${i===1?"on":""}" data-v="${d[0]}" onclick="[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${d[1]}</button>`).join("")}</div></div>
+ <label class="chk"><input type="checkbox" id="shst" checked> إخفاء أسماء الطلاب (يُستبدل كل اسم بكلمة «طالب»)</label>
+ <label class="chk"><input type="checkbox" id="shin" checked> إخفاء الشواهد الفارغة التي لم تُعبّأ بعد</label>
+ <button class="pri shgo" onclick="shareNew()">＋ إنشاء رابط جديد</button></div>
+ ${L.length?`<div class="msec"><b>روابطك</b><small>${dg(act.length)} فعّال</small></div><div class="shl">${L.map(row).join("")}</div>`:""}
+ <p class="sm shw">⚠️ أي شخص يملك الرابط يستطيع رؤية ملفك ما دام فعّالاً، فأرسله لمن تريد فقط، وأوقفه متى شئت. الصور داخل الشواهد تظهر كما هي.</p>
+ <div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div></div>`)}
+async function shareNew(){const d=+($("#shdur .on")||{dataset:{v:"30"}}).dataset.v,o={label:$("#shl").value.trim(),hide_students:$("#shst").checked,hide_incomplete:$("#shin").checked,expires_at:d?new Date(Date.now()+d*864e5).toISOString():null};
+ const r=await CLOUD.shareCreate(o);if(!r){toast("تعذر إنشاء الرابط. حاول مرة أخرى");return}await shareOpen();shareSend(r.token,1)}
+async function shareSend(t,fresh){const u=shareUrl(t),txt="ملف الأداء الوظيفي – "+(S.meta.tname||"")+" (للاطلاع فقط)";if(navigator.share){try{await navigator.share({title:txt,text:txt,url:u});return}catch(e){if(e&&e.name==="AbortError")return}}shareCopy(t,fresh)}
+async function shareCopy(t,fresh){const u=shareUrl(t);try{await navigator.clipboard.writeText(u);toast(fresh?"✓ أُنشئ الرابط ونُسخ، الصقه في الواتساب":"✓ نُسخ الرابط")}catch(e){prompt("انسخ الرابط:",u)}}
+async function shareStop(id){if(!confirm("إيقاف هذا الرابط؟ لن يستطيع أحد فتحه بعد الآن."))return;if(await CLOUD.shareSet(id,{revoked:true}))toast("⛔ أُوقف الرابط");shareOpen()}
+async function shareDel(id){if(await CLOUD.shareDel(id))toast("حُذف الرابط");shareOpen()}
+let QRL=null;function qrLib(){if(window.qrcode)return Promise.resolve(window.qrcode);if(QRL)return QRL;QRL=new Promise((ok,no)=>{const src=["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js","https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"];let i=0;const nx=()=>{if(i>=src.length){QRL=null;no(new Error("x"));return}const s=document.createElement("script");s.src=src[i++];s.onload=()=>window.qrcode?ok(window.qrcode):nx();s.onerror=nx;document.head.appendChild(s)};nx()});return QRL}
+async function shareQr(t){const u=shareUrl(t);let q;try{q=await qrLib()}catch(e){toast("تعذر تحميل مولّد QR؛ تحقق من الاتصال");return}const c=q(0,"M");c.addData(u);c.make();const url=c.createDataURL(10,4);
+ modal(`<div class="c"><h3>▦ رمز QR لملفك</h3><p class="sm">اطبعه على غلاف ملفك الورقي؛ من يمسحه بالجوال يرى النسخة الرقمية بالصور.</p><img src="${url}" alt="رمز QR" class="shqr"><div class="bar"><a class="ab pri" href="${url}" download="QR-ملف-الأداء.png">⬇️ تنزيل الصورة</a><button class="ab" onclick="shareOpen()">رجوع</button></div></div>`)}
+/* نقاط الدخول: قائمة الطباعة، حسابي، ملفي */
+if(typeof mPrint==="function"){const _mPrint18o=mPrint;mPrint=function(){_mPrint18o.apply(this,arguments);const m=document.querySelector("#md .msheet");if(m&&window.CLOUD&&CLOUD.shareList)m.insertAdjacentHTML("afterbegin",`<button onclick="mClose();shareOpen()">🔗 مشاركة ملفي برابط (للاطلاع فقط)</button>`)}}
+{const _acc18o3=accountPage;accountPage=function(){const h=_acc18o3.apply(this,arguments);return window.CLOUD&&CLOUD.shareList?h.replace('<div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">',`<div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl"><a class="acr" href="javascript:shareOpen()"><span>🔗</span><b>مشاركة ملفي برابط للاطلاع</b><i>${CHV()}</i></a>`):h}}
+{const _all18o=allPage;allPage=function(){const h=_all18o.apply(this,arguments);return window.CLOUD&&CLOUD.shareList?h.replace('<div class="msec"><b>البنود</b>',`<button class="shbtn" onclick="shareOpen()">🔗 شارك ملفك برابط للاطلاع</button><div class="msec"><b>البنود</b>`):h}}
 
 </script>
 <script src="js/config.js"></script>
