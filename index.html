@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><title>ملف شواهد الأداء الوظيفي</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1f6f8b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ملف الأداء"><title>ملف شواهد الأداء الوظيفي</title>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
@@ -621,6 +621,38 @@ body:has(#cbar) .sv{display:none!important}
 .pjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pji{border:1px solid #d6e0e4;border-radius:10px;padding:6px;text-align:center}.pji.st{border-color:#e0a800;background:#fffbe8}.pji img{width:100%;height:100px;object-fit:cover;border-radius:6px}.pji .ab{font-size:.78em;padding:3px 6px;margin:2px}
 .sheet .ai.star,.sheet .ai.pfc{position:relative}.sheet .aist{position:absolute;top:1mm;right:1mm;background:#fff8d6;border:1px solid #e0b000;border-radius:3mm;padding:0 2mm;font-size:8pt;z-index:2}.sheet .ai.star{outline:2px solid #e0b000}
 .sheet.aids{display:flex;flex-direction:column}.sheet.aids>.aidc,.sheet.aids>.aidm,.sheet.aids>.aidmap{flex:0 0 auto}.sheet.aids>.btw{margin-top:auto}
+/* ===== تطبيق الجوال ===== */
+.mapp,#mnav,.minst{display:none}
+.msheet{display:flex;flex-direction:column;gap:6px;margin:8px 0}.msheet a,.msheet button{display:block;text-align:right;padding:12px 14px;border:1px solid #d6e0e4;border-radius:12px;background:#fff;color:inherit;text-decoration:none;font:inherit;font-size:1em;cursor:pointer}
+.qcth{display:flex;gap:6px;overflow-x:auto;margin:6px 0}.qcth img{height:84px;border-radius:8px;border:1px solid #ddd}
+.qcsug{background:#eaf6ef;border:1px solid #a9d8bd;border-radius:10px;padding:8px 12px;margin:8px 0}.qcsug small{display:block;color:#3c6b51}.qcsug b{color:#1f5c3a}
+.inst{padding-inline-start:20px;line-height:2}
+@media (max-width:700px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ body.printing{padding-bottom:0}body.printing #mnav{display:none!important}
+ #app>.nv>a{display:none}#app>.nv{justify-content:space-between;margin-bottom:8px}#app>.nv::before{content:"ملف الأداء";font-weight:700}
+ #app>table.hd,#app>.c,#app>.hq,#app>.st,#app>.nxt,#app>.hbasic,#app>.hexp,#app>.tbw,#app>#q,#app>#res{display:none!important}
+ body.msrch #app>#q,body.msrch #app>#res{display:block!important}
+ .mapp{display:block}
+ .mhero{background:linear-gradient(135deg,var(--g1,#1f6f8b),var(--g2,#2a9d8f));color:#fff;border-radius:16px;padding:14px 16px;margin:4px 0 10px}.mhero b{font-size:1.15em;display:block}.mhero small{opacity:.92;font-size:.82em}
+ .minst{display:block;width:100%;margin:0 0 10px;padding:10px;border-radius:12px;border:1.5px dashed var(--g1,#1f6f8b);background:#eef6f8;color:var(--g1,#1f6f8b);font:inherit;font-weight:600}
+ .mring{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #d6e0e4;border-radius:16px;padding:8px 12px;margin-bottom:10px}.mring svg{width:72px;height:72px;flex:none}.mring b{display:block}.mring small{color:#5b6670;font-size:.82em}
+ .mmis{display:block;background:#fff6e5;border:1px solid #f0c77a;border-radius:14px;padding:10px 12px;margin-bottom:10px;color:#6b4508;text-decoration:none}.mmis p{margin:3px 0 8px;font-size:.92em}.mmis div{display:flex;gap:8px}.mmis button{padding:6px 16px}
+ .mbasic{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d6e0e4;border-radius:12px;padding:9px 12px;margin-bottom:10px;color:inherit;text-decoration:none;font-size:.9em}
+ .mchips{display:flex;gap:6px;align-items:center;margin-bottom:8px;overflow-x:auto}.mchip{flex:none;border:1px solid #c9d6db;background:#fff;border-radius:20px;padding:5px 12px;font:inherit;font-size:.85em;color:inherit}.mchip.on{background:var(--g1,#1f6f8b);border-color:var(--g1,#1f6f8b);color:#fff}.mchip.ic{margin-inline-start:auto}
+ #mcards{display:flex;flex-direction:column;gap:8px}
+ .mcard{display:block;background:#fff;border:1px solid #d6e0e4;border-radius:14px;padding:10px 12px;color:inherit;text-decoration:none;cursor:pointer}.mcard.ok{background:#e9f6ef;border-color:#9fd4b6;color:#1f5c3a}
+ .mct{display:flex;justify-content:space-between;align-items:center;gap:8px}.mct b{color:var(--g1,#1f6f8b);margin-inline-end:4px}.mct .opt{font-style:normal;font-size:.7em;background:#f1f3f4;border-radius:8px;padding:0 6px;color:#667}
+ .mca{display:flex;gap:4px;flex:none}.mca button{width:34px;height:34px;border-radius:50%;border:1px solid #d6e0e4;background:#f7fafb;font-size:1.05em;line-height:1;color:var(--g1,#1f6f8b);padding:0}
+ .mbar{height:6px;background:#e6ecef;border-radius:4px;margin:8px 0 5px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:4px}.mbar i.g{background:#1d9e75}.mbar i.w{background:#ef9f27}
+ .mcs{display:flex;justify-content:space-between;gap:8px;font-size:.78em;color:#8a5a00}.mcs span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mcs span:last-child{color:#5b6670;flex:none}.mcard.ok small{font-size:.8em}
+ #mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid #d6e0e4;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ #mnav a,#mnav button{display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;font-size:.7em;color:#5b6670;text-decoration:none;background:none;border:0;padding:2px 0}#mnav span{font-size:1.5em;line-height:1.2}#mnav a.on{color:var(--g1,#1f6f8b);font-weight:700}
+ #mnav .mcam span{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-top:-24px;border-radius:50%;background:var(--g1,#1f6f8b);color:#fff;font-size:1.5em;box-shadow:0 3px 10px rgba(31,111,139,.4);border:3px solid #fff}
+ #md .mdb{max-height:88vh;overflow:auto}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (display-mode:standalone){.minst{display:none!important}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2792,6 +2824,77 @@ async function snapRestore(day){toast("جارٍ جلب النسخة…");const N
 const _admin18j=admin;
 admin=function(id){let h=_admin18j(id);if(id!=="admin-backup")return h;
  h=h.replace('<div class="ac2"><h3>🕘 النسخ اليومية التلقائية (على هذا الجهاز)</h3>',`<div class="ac2"><h3>☁️ النسخ اليومية في حسابك (آخر ٧ أيام)</h3><p class="sm">تُحفظ نسخة كل يوم تلقائياً في حسابك، ويمكنك استعادتها من أي جهاز، وتبقى صورها محفوظة طوال مدة النسخة.</p><div id="snapc"><p class="sm">جارٍ التحميل…</p></div></div>$&`);setTimeout(snapFill,0);return h};
+
+/* ===== v18k – تطبيق الجوال: الواجهة، الشريط السفلي، الالتقاط الذكي، التثبيت ===== */
+const isMob=()=>matchMedia("(max-width:700px)").matches;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let MF="all";
+/* ---------- حساب حالة البنود ---------- */
+function itState(it){const ev=it.ev.map((e,j)=>{const a=entries(it.n,j)||[],rd=a.filter(en=>["rdy","ok"].indexOf(en.st)>=0).length,img=a.some(en=>(en.att||[]).some(x=>/image/.test(x.type||"")));return{j,name:String(e[0]).replace(/\.$/,""),n:a.length,rd,img}});
+ const done=ev.filter(x=>x.rd>0).length,miss=ev.filter(x=>!x.rd);let hint="";
+ if(miss.length){const noImg=miss.find(x=>x.n&&!x.img);hint=noImg?`📷 ينقصه: صور «${noImg.name}»`:`✏️ ينقصه: ${miss.slice(0,2).map(x=>x.name).join("، ")}${miss.length>2?` و${dg(miss.length-2)} أخرى`:""}`}
+ return{ev,done,tot:ev.length,pct:ev.length?Math.round(done/ev.length*100):0,hint,first:miss[0]}}
+function greet(){const h=new Date().getHours();return h<12?"صباح الخير":"مساء الخير"}
+function weekInfo(){const w=typeof fuWeek==="function"?fuWeek():0;if(!w||!S.meta.termStart)return"";const end=new Date(String(S.meta.termStart).slice(0,10)+"T12:00:00");if(isNaN(end))return`الأسبوع ${dg(w)}`;end.setDate(end.getDate()+FUW*7);const d=Math.ceil((end-new Date())/864e5);return`الأسبوع ${dg(w)} · الفصل ${S.meta.term||""}${d>0&&d<200?` · ${dg(d)} يوماً على نهاية الفصل`:""}`}
+function weekDelta(p){const w=(typeof fuWeek==="function"&&fuWeek())||Math.floor(Date.now()/6048e5);const k=S.meta._pwk;if(!k||k.w!==w){S.meta._pwk={w,b:p};return 0}return p-k.b}
+function mCards(){const L=I.map(it=>[it,itState(it)]).filter(([it,s])=>MF==="all"||(MF==="miss"?s.pct<100:s.pct===100));
+ return L.map(([it,s])=>s.pct===100?`<a class="mcard ok" href="#i${it.n}"><div class="mct"><span><b>${dg(it.n)}</b> ${esc(it.name)}</span><span>✓</span></div><small>مكتمل · ${dg(s.ev.reduce((a,x)=>a+x.n,0))} تقرير</small></a>`
+  :`<div class="mcard" onclick="location.hash='i${it.n}'"><div class="mct"><span><b>${dg(it.n)}</b> ${esc(it.name)}${it.w?"":` <i class="opt">اختياري</i>`}</span><span class="mca"><button aria-label="إضافة تقرير" onclick="event.stopPropagation();mAdd(${it.n})">＋</button><button aria-label="خيارات" onclick="event.stopPropagation();mMore(${it.n})">⋯</button></span></div>
+  <div class="mbar"><i style="width:${s.pct}%" class="${s.pct>=50?"g":"w"}"></i></div><div class="mcs"><span>${s.hint}</span><span>${dg(s.done)} من ${dg(s.tot)}</span></div></div>`).join("")||`<p class="sm c">لا توجد بنود في هذا التصنيف.</p>`}
+function mFilter(v){MF=v;const c=$("#mcards");if(c)c.innerHTML=mCards();document.querySelectorAll(".mchip").forEach(b=>b.classList.toggle("on",b.dataset.f===v))}
+function mAdd(n){const it=I[n-1],s=itState(it),j=s.first?s.first.j:0;S.ev[key(n,j)]=S.ev[key(n,j)]||[];addEntry(n,j)}
+function mMore(n){const it=I[n-1];modal(`<h3>${dg(n)}. ${esc(it.name)}</h3><div class="msheet"><a href="#i${n}" onclick="mClose()">📂 فتح البند</a><button onclick="mClose();doPrint(itemSheets(I[${n-1}]))">🖨️ طباعة البند / حفظ PDF</button><button onclick="mClose();exportDocx(itemSheets(I[${n-1}]),'بند-${n}')">📄 تصدير Word</button></div><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
+function mission(){const ws=typeof weekSug==="function"?weekSug():null;if(ws)return`<div class="mmis"><b>✨ مهمة اليوم</b><p>درس «${esc(ws.l[2])}» هذا الأسبوع: وثّق استراتيجية «${esc(ws.t[0])}» (البند ٤)</p><div><button class="pri" onclick="wkStart()">ابدأ</button><button class="ab" onclick="S.meta._wkSkip=${ws.w};touch();rr()">ليس الآن</button></div></div>`;
+ const ns=typeof nextStep==="function"?nextStep():null;return ns?`<a class="mmis" href="#e${ns.it.n}-${ns.j}-0"><b>✨ مهمة اليوم</b><p>أكمل «${esc(ns.e[0])}» في البند ${dg(ns.it.n)}</p></a>`:""}
+function mHome(){const s=stats(),m=S.meta,p=s.pct,d=weekDelta(p),tot=I.reduce((a,it)=>a+it.ev.length,0),dn=I.reduce((a,it)=>a+itState(it).done,0),cnt={miss:I.filter(it=>itState(it).pct<100).length};cnt.done=I.length-cnt.miss;
+ return`<div class="mapp"><div class="mhero"><div><b>${greet()}${m.tname?`، أ. ${esc(String(m.tname).split(" ")[0])}`:""}</b><small>${weekInfo()||esc(m.sch||"")}</small></div></div>
+ ${!isApp()?`<button class="minst" onclick="appInstall()">📲 ثبّت التطبيق على الشاشة الرئيسية</button>`:""}
+ <div class="mring">${ring(p)}<div><b>جاهزية ملفك</b><small>${d>0?`+${dg(d)}٪ هذا الأسبوع · `:""}${dg(dn)} من ${dg(tot)} شاهداً</small></div></div>
+ ${mission()}<a class="mbasic" href="#settings">🪪 ${esc(m.tname||"أكمل بياناتك الأساسية")}${m.sch?` · ${esc(m.sch)}`:""}<span>✎</span></a>
+ <div class="mchips"><button class="mchip${MF==="all"?" on":""}" data-f="all" onclick="mFilter('all')">الكل ${dg(I.length)}</button><button class="mchip${MF==="miss"?" on":""}" data-f="miss" onclick="mFilter('miss')">ينقصها شيء ${dg(cnt.miss)}</button><button class="mchip${MF==="done"?" on":""}" data-f="done" onclick="mFilter('done')">مكتملة ${dg(cnt.done)}</button><button class="mchip ic" aria-label="بحث" onclick="document.body.classList.toggle('msrch');const q=$('#q');if(q)q.focus()">🔍</button></div>
+ <div id="mcards">${mCards()}</div></div>`}
+const _home18k=home;
+home=function(){let h=_home18k();h=h.replace('<div class="card"><b>البيانات الأساسية</b>','<div class="card hbasic"><b>البيانات الأساسية</b>').replace('<div class="bar"><button onclick="doPrint(fullHtml())">','<div class="bar hexp"><button onclick="doPrint(fullHtml())">');return mHome()+h};
+
+/* ---------- الشريط السفلي ---------- */
+function mNav(){if($("#mnav"))return mNavOn();const n=document.createElement("nav");n.id="mnav";n.innerHTML=`<a data-h="home" href="#home"><span>🏠</span>الرئيسية</a><a data-h="items" href="#home" onclick="setTimeout(()=>{const c=$('#mcards');if(c)c.scrollIntoView({behavior:'smooth'})},120)"><span>📋</span>البنود</a><button class="mcam" onclick="qcStart()"><span>📷</span>شاهد سريع</button><button onclick="mPrint()"><span>🖨️</span>الطباعة</button><button onclick="mMenu()"><span>☰</span>المزيد</button>`;document.body.appendChild(n);mNavOn()}
+function mNavOn(){const h=(location.hash||"#home").slice(1);document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h==="home"&&(h==="home"||h==="")))}
+function mPrint(){modal(`<h3>🖨️ الطباعة والتصدير</h3><div class="msheet"><button onclick="mClose();doPrint(fullHtml(),1)">👁️ معاينة كامل الملف</button><button onclick="mClose();doPrint(fullHtml())">🖨️ طباعة كامل الملف / حفظ PDF</button><button onclick="mClose();exportDocx(fullHtml(),'ملف-شواهد-الأداء')">📄 تصدير Word</button><button onclick="mClose();fileCheck()">🔎 فحص الملف قبل الطباعة</button><a href="#admin-print" onclick="mClose()">⚙️ إعدادات الطباعة</a></div><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
+function mMenu(){modal(`<h3>☰ المزيد</h3><div class="msheet"><a href="#settings" onclick="mClose()">🪪 البيانات الأساسية والدورات</a><a href="#intro" onclick="mClose()">📖 المقدمة</a><a href="#admin-tpl" onclick="mClose()">🎨 القوالب والأغلفة</a><a href="#admin-import" onclick="mClose()">📥 التعبئة الذكية لعدة صور أو PDF</a><a href="#admin-backup" onclick="mClose()">💾 النسخ الاحتياطي</a><a href="#admin" onclick="mClose()">⚙️ لوحة التحكم</a>${!isApp()?`<button onclick="mClose();appInstall()">📲 تثبيت التطبيق</button>`:""}${window.CLOUD&&CLOUD.logout?`<button onclick="mClose();CLOUD.logout()">🚪 تسجيل الخروج</button>`:""}</div><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
+const _render18k=render;
+render=function(){const r=_render18k.apply(this,arguments);try{mNav()}catch(e){}return r};
+addEventListener("hashchange",()=>{try{mNavOn()}catch(e){}});
+
+/* ---------- الالتقاط الذكي: اقتراح التقرير المناسب ---------- */
+let QC=null;
+function qcStart(){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>qcFiles(f.files);f.click()}
+function qcHere(){const m=/^#e(\d+)-(\d+)-(\d+)/.exec(location.hash);if(!m)return"";const a=entries(+m[1],+m[2])||[];return a[+m[3]]?`e${m[1]}_${m[2]}|${m[3]}`:""}
+function qcOpts(sel){return I.map(it=>`<optgroup label="${dg(it.n)}. ${esc(it.name)}">${it.ev.map((e,j)=>{const kk=key(it.n,j),a=entries(it.n,j)||[];return a.map((en,k)=>`<option value="${kk}|${k}"${sel===kk+"|"+k?" selected":""}>${esc(en.title||e[0])}</option>`).join("")+`<option value="${kk}|new"${sel===kk+"|new"?" selected":""}>➕ تقرير جديد: ${esc(String(e[0]).replace(/\.$/,""))}</option>`}).join("")}</optgroup>`).join("")+`<option value="none"${sel==="none"?" selected":""}>🗂️ صور تحتاج إلى تصنيف</option>`}
+function qcLabel(v){if(v==="none")return"صور تحتاج إلى تصنيف";const[kk,k]=v.split("|"),m=/^e(\d+)_(\d+)$/.exec(kk);if(!m)return v;const it=I[m[1]-1],e=it.ev[m[2]],a=S.ev[kk]||[];return`البند ${dg(it.n)} – ${k==="new"?"تقرير جديد: "+String(e[0]).replace(/\.$/,""):(a[k]&&a[k].title)||e[0]}`}
+function qcFromDest(d){if(!d||d==="none"||d==="crs")return"";const[kk,ps]=d.split("#"),a=S.ev[kk]||[];if(!/^e\d+_\d+$/.test(kk))return"";const k=ps?a.findIndex(e=>e.title===ps||e.ps===ps):(a.length?0:-1);return k>=0?`${kk}|${k}`:`${kk}|new`}
+async function qcFiles(files){files=[...(files||[])].filter(f=>/image/.test(f.type||"")||/\.(jpe?g|png|heic|webp)$/i.test(f.name));if(!files.length)return;
+ modal(`<h3>📷 جارٍ قراءة ${dg(files.length)} صورة…</h3><p class="sm">يحدد الموقع التقرير المناسب.</p>`);const keep=SIMP.items.slice(),its=[];
+ for(const f of files){try{const it=await impAdd(f,f.name,"img");if(it){try{await impClassify(it)}catch(e){}its.push(it)}}catch(e){}}SIMP.items=keep;if(!its.length){mClose();toast("تعذّرت قراءة الصور");return}
+ const here=qcHere(),cls=its.map(x=>qcFromDest(x.dest)).find(Boolean),last=S.meta.qcLast&&qcLabel(S.meta.qcLast)?S.meta.qcLast:"";
+ const sug=here||cls||last||"none",why=here?"لأنك داخل هذا التقرير الآن":cls?("حسب محتوى الصورة"+(its[0].why?`: ${its[0].why}`:"")):last?"آخر تقرير أضفت إليه":"لم يتعرف الموقع على محتوى الصورة";
+ QC={its,v:sug};modal(`<h3>📷 أين تضيف ${its.length>1?`هذه الصور (${dg(its.length)})`:"هذه الصورة"}؟</h3><div class="qcth">${its.slice(0,6).map(x=>`<img src="${x.thumb}" alt="">`).join("")}</div>
+ ${its.some(x=>x.q)?`<p class="impq">⚠️ ${esc(its.find(x=>x.q).q==="مظلمة"?"إحدى الصور مظلمة":"إحدى الصور غير واضحة")}، يمكنك تحسينها بعد الإضافة بزر ✏️.</p>`:""}
+ ${sug!=="none"?`<div class="qcsug"><small>الاقتراح (${esc(why)})</small><b>${esc(qcLabel(sug))}</b></div><div class="bar"><button class="pri" onclick="qcSave(QC.v)">✓ نعم، أضفها هنا</button></div>`:`<p class="sm">${why}، اختر التقرير المناسب:</p>`}
+ <label>${sug!=="none"?"أو اختر تقريراً آخر":"التقرير"}<select id="qcsel" onchange="QC.v=this.value">${qcOpts(sug)}</select></label><div class="bar">${sug==="none"?`<button class="pri" onclick="qcSave($('#qcsel').value)">💾 إضافة</button>`:`<button class="ab" onclick="qcSave($('#qcsel').value)">إضافة إلى المختار</button>`}<button class="ab" onclick="QC=null;mClose()">إلغاء</button></div>`)}
+async function qcSave(v){if(!QC)return;const its=QC.its;QC=null;modal(`<h3>جارٍ الحفظ…</h3>`);let en=null,kk="",k=-1;
+ if(v!=="none"){const p=v.split("|");kk=p[0];const m=/^e(\d+)_(\d+)$/.exec(kk);S.ev[kk]=S.ev[kk]||[];if(p[1]==="new"){en=newEntry(I[m[1]-1],+m[2]);S.ev[kk].push(en)}else en=S.ev[kk][+p[1]];k=S.ev[kk].indexOf(en);if(en)en.att=en.att||[]}
+ let ok=0;for(const it of its){const f=new File([it.blob],(it.name||"img").replace(/\.\w+$/,"")+".jpg",{type:it.blob.type||"image/jpeg"});const r=await up(f);if(!r)continue;const a={id:r.id,url:r.url,path:r.path,type:f.type,name:it.name,desc:"",src:"camera"};if(!r.path)delete a.path;
+  if(en){en.att.push(a);en.auto=1;if(it.dt&&typeof dateFromAtt==="function")dateFromAtt(en,it.dt)}else{(S.meta.unc=S.meta.unc||[]).push(a)}ok++}
+ if(v!=="none")S.meta.qcLast=v.replace("|new","|"+k);touch();mClose();
+ if(en){const m=/^e(\d+)_(\d+)$/.exec(kk);location.hash=`e${m[1]}-${m[2]}-${k}`;toast(`✓ أُضيفت ${dg(ok)} صورة إلى التقرير`)}else{rr();toast(`✓ حُفظت ${dg(ok)} صورة في «صور تحتاج إلى تصنيف»`)}}
+quickEv=qcStart;
+
+/* ---------- تثبيت التطبيق ---------- */
+let BIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e});
+addEventListener("appinstalled",()=>{BIP=null;toast("✓ ثُبّت التطبيق على جهازك");try{rr()}catch(e){}});
+function appInstall(){if(BIP){BIP.prompt();BIP.userChoice.finally(()=>{BIP=null});return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ modal(`<h3>📲 تثبيت التطبيق</h3>${ios?`<ol class="inst"><li>افتح الموقع في <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol>`:`<ol class="inst"><li>افتح قائمة المتصفح <b>⋮</b> أعلى الشاشة.</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li></ol>`}<p class="sm">ستظهر أيقونة «ملف الأداء» على شاشتك ويفتح كتطبيق مستقل، ويعمل حتى دون إنترنت ثم يحفظ عملك عند عودة الاتصال.</p><div class="bar"><button class="pri" onclick="mClose()">حسناً</button></div>`)}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
 </script>
 <script src="js/config.js"></script>
