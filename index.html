@@ -1186,6 +1186,29 @@ body.aui .cz>*,body.aui .am>*{min-width:0}
 .sheet.pcov.dk .pcf{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .pcoff{width:100%;margin-top:8px}
 @media print{.sheet.pcov{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* المجموعة الفاخرة */
+.lxh{margin:14px 0 6px;font-size:1em}.lxboth{width:100%;margin-top:10px;font-weight:600}
+.sheet.lxcov{position:relative;padding:0!important;overflow:hidden;background:#fff}
+.sheet.lxcov .pcbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.lxbox{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--la)}
+.lxlogo{height:15mm;width:auto;margin-bottom:5mm}
+.lxt{display:flex;flex-direction:column;line-height:1.15;font-weight:800}.lxt span:first-child{font-size:17mm}.lxt span:last-child{font-size:19mm;color:var(--la)}
+.lxl{width:42%;height:1.2mm;border-radius:2mm;background:linear-gradient(90deg,transparent,var(--lc),transparent);margin:5mm 0 7mm}
+.lxfs{width:88%;display:flex;flex-direction:column;gap:4.5mm}
+.lxr{display:flex;align-items:center;gap:2.5mm;border-bottom:.35mm dashed color-mix(in srgb,var(--la) 45%,transparent);padding-bottom:1.6mm;white-space:nowrap;overflow:hidden}
+.lxr i{width:7.5mm;height:7.5mm;flex:none;color:var(--lc)}.lxr i svg{width:100%;height:100%}
+.lxr b{font-size:4.6mm;color:var(--la);flex:none}.lxr span{color:#22303a;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lxy{margin-top:8mm;display:inline-flex;align-items:center;gap:3mm;border:.5mm solid var(--lc);border-radius:4mm;padding:2.5mm 6mm;color:var(--la)}.lxy svg{width:8mm;height:8mm;color:var(--lc)}.lxy span{display:flex;flex-direction:column;font-size:3.8mm;line-height:1.3}.lxy b{font-size:6mm}
+.sheet.lxcov.dk .lxbox,.sheet.lxcov.dk .lxt span:last-child,.sheet.lxcov.dk .lxr b,.sheet.lxcov.dk .lxy{color:#fff}.sheet.lxcov.dk .lxr span{color:#f3f3f3}.sheet.lxcov.dk .lxr{border-color:rgba(255,255,255,.4)}.sheet.lxcov.dk .lxlogo{filter:brightness(0) invert(1)}
+.lxff{position:absolute;left:34%;width:49%;height:4.4%;display:flex;align-items:center;justify-content:flex-start;color:#2b3a33;font-weight:700;white-space:nowrap;overflow:hidden}
+/* قوالب التقارير المطابقة: خلفية بزخارف الغلاف */
+@media print{.sheet.lxcov,.sheet.lxpg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.sheet.lxcov::before,.sheet.lxcov::after,.sheet.pcov::before,.sheet.pcov::after{display:none!important}
+.sheet.lxcov:not(.dk) .lxlogo{filter:brightness(0);opacity:.82}
+.lxr b{font-size:5.2mm}
+.sheet.lxcov .btw{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:8mm;z-index:3}
+.sheet.lxcov .btw .bt{display:none!important}
+.sheet.lxcov .btw .crd{color:#4a5560!important}.sheet.lxcov.dk .btw .crd{color:rgba(255,255,255,.8)!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4065,11 +4088,11 @@ function picker(k){const L=pkItems(k),cur=pkCur(k),cats=k==="cv"?CVCAT.map(c=>c[
  <div class="pktr" id="pktr-${k}" onscroll="pkScroll('${k}')">${L.map(x=>`<div class="pksl${x.id===cur?" cur":""}" data-id="${x.id}" onclick="pkFull('${k}',${x.id})">${x.id===cur?`<em>الحالي</em>`:""}${pkPic(k,x.id)}</div>`).join("")}</div>
  <div class="pkn" id="pkn-${k}"></div><small class="pkh">اسحب للتنقل · اضغط على التصميم لمعاينته بالحجم الكامل</small>
  <div class="pkst">${L.map(x=>`<button data-id="${x.id}" class="${x.id===cur?"cur":""}" onclick="pkGo('${k}',${x.id})" aria-label="${esc(pkName(k,x.id))}"><span class="pkmini">${pkPic(k,x.id)}</span></button>`).join("")}</div>
- <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="tpl"?"القالب":"الغلاف"}</button></div>`}
+ <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="tpl"||k==="lt"?"القالب":"الغلاف"}</button></div>`}
 function pkAt(k){const t=document.getElementById("pktr-"+k);if(!t)return null;const r=t.getBoundingClientRect(),cx=r.left+r.width/2;let best=null,bd=1e9;t.querySelectorAll(".pksl").forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=s}});return best}
 function pkScroll(k){clearTimeout(pkScroll["t"+k]);pkScroll["t"+k]=setTimeout(()=>pkSync(k),60)}
 function pkSync(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id,cur=pkCur(k);document.querySelectorAll(`#pktr-${k} .pksl`).forEach(x=>x.classList.toggle("on",x===s));
- const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="tpl"?"القالب":"الغلاف"}`;b.classList.toggle("done",id===cur)}
+ const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="tpl"||k==="lt"?"القالب":"الغلاف"}`;b.classList.toggle("done",id===cur)}
  document.querySelectorAll(`.pkr[data-k="${k}"] .pkst button`).forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
 function pkGo(k,id,inst){const t=document.getElementById("pktr-"+k);if(!t)return;let s=t.querySelector(`.pksl[data-id="${id}"]`);if(!s){PKS[k]="all";rr();setTimeout(()=>pkGo(k,id,1),60);return}const go=b=>{const tr=t.getBoundingClientRect(),sr=s.getBoundingClientRect(),d=(sr.left+sr.width/2)-(tr.left+tr.width/2);if(Math.abs(d)>2)t.scrollBy({left:d,behavior:b})};t.style.scrollSnapType="none";go(inst?"auto":"smooth");setTimeout(()=>{go("auto");t.style.scrollSnapType="";pkSync(k)},inst?60:450)}
 function pkApply(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id;if(k==="cv")cvSet(id);else{setTpl(id);rr()}toast(`✓ اعتُمد ${k==="cv"?"الغلاف":"القالب"}: ${pkName(k,id)}`);setTimeout(()=>pkGo(k,id,1),80)}
@@ -4109,6 +4132,62 @@ function pcSection(){if(PKS.pc==="all"&&!pcSection.init){pcSection.init=1;PKS.pc
  return`<div class="ac2 pcsec"><h3>🖼️ أغلفة مصوّرة (${PCV.length} تصميماً)</h3><p class="sm">يُكتب عليها تلقائياً: الاسم، والتخصص، والمدرسة. اعتماد أحدها يحل محل الغلاف المرسوم.${cur!=null?` <a href="javascript:pcSet(null)">الرجوع إلى الغلاف المرسوم</a>`:""}</p><div class="cvgal">${PCV.map((c,i)=>`<button type="button" class="cvth${i===cur?" on":""}" onclick="pcSet(${i})"><div class="cvsc">${pcoverHtml(i)}</div><span>${i+1}. ${c.n} <small>(${c.g==="f"?"للمعلمة":"للمعلم"})</small></span></button>`).join("")}</div></div>`}
 {const _cvGal18o2=cvGallery;cvGallery=function(){return pcSection()+_cvGal18o2.apply(this,arguments)}}
 {const _render18o3=render;render=function(){const r=_render18o3.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>{const t=document.getElementById("pktr-pc");if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo("pc",+c.dataset.id,1)},40);return r}}
+
+/* ---------- مجموعة «الفاخرة»: أغلفة بدقة عالية + قوالب تقارير بنفس الألوان (قسم مستقل) ---------- */
+/* b: صندوق النص على الغلاف [يسار، أعلى، عرض، ارتفاع] بالنسبة المئوية؛ dk: نص فاتح؛ c: [أساسي، ثانوي، تمييز] */
+const LUX=[
+ {n:"هندسي زمردي كحلي",c:["#1F5C55","#16324F","#C9A24A"],b:[12,11,70,56]},
+ {n:"زهري موف ذهبي",c:["#8E5A7E","#D38FB0","#C9A24A"],b:[22,9,64,52]},
+ {n:"مكتبي كحلي تيل",c:["#1B3A5C","#1F8A8A","#C9A24A"],b:[28,11,62,50]},
+ {n:"نباتي سيج وردي",c:["#5F8466","#D49AA0","#C9A24A"],b:[33,11,62,28],f:[47,55.6,63.8,72]},
+ {n:"الرياض كحلي ذهبي",c:["#14284B","#2E4A73","#C9A24A"],b:[41,9,54,48],dk:1},
+ {n:"هندسي أزرق تركوازي",c:["#1E3F73","#1597A8","#C9A24A"],b:[15,13,70,52]},
+ {n:"موجات سيج وردي",c:["#6F8C6C","#D9A2A8","#C9A24A"],b:[15,11,70,50]},
+ {n:"موجات كحلي ذهبي",c:["#172E52","#3B5C86","#C9A24A"],b:[15,13,70,48]},
+ {n:"زهور موف وردي",c:["#7E4E7C","#D996B6","#C9A24A"],b:[17,15,62,48]},
+ {n:"رخام زمردي ذهبي",c:["#145A4A","#2E7D66","#C9A24A"],b:[17,13,66,60]},
+ {n:"مكتبي كحلي",c:["#1A355E","#2F5E8F","#C9A24A"],b:[12,12,70,50]}];
+const LUXID=101;  /* أرقام قوالب المجموعة: 101..111 */
+LUX.forEach((x,i)=>{DSN[LUXID+i]={id:LUXID+i,n:"الفاخر – "+x.n,d:"قالب بزخارف الغلاف «"+x.n+"» وألوانه",lay:6,b:"line",c:x.c,lux:i}});
+function luxN(){return String(S.meta.tg==="f"?"المعلمة":"المعلم")}
+function lxSrc(i){return"covers/lx"+String(i+1).padStart(2,"0")+".jpg"}
+function lpSrc(i){return"covers/lp"+String(i+1).padStart(2,"0")+".jpg"}
+function lxId(){const v=TS.lxv;return v!=null&&v!==""&&+v>=0&&+v<LUX.length?+v:null}
+function lxSet(i){TS.lxv=i==null?null:+i;if(i!=null)TS.pcv=null;tsTouch&&tsTouch();touch();rr()}
+function lxCoverHtml(i){const x=LUX[i],D=cvData(),[a,b2,ac]=x.c,t=luxN(),sub=D.s||S.meta.sub||"";
+ const ic={n:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8c.8-3.6 3.6-6 7-6s6.2 2.4 7 6z"/>',s:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',c:'<path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/>',y:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'};
+ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+ const sz=v=>String(v||"").length>32?"4mm":String(v||"").length>22?"4.6mm":"5.4mm";
+ const head=`<img class="lxlogo" src="${LOGO}" alt=""><div class="lxt"><span>ملف إنجاز</span><span>${t}</span></div><div class="lxl"></div>`;
+ let body;
+ if(x.f){body=`<div class="lxbox" style="left:${x.b[0]}%;top:${x.b[1]}%;width:${x.b[2]}%;height:${x.b[3]}%">${head}</div>`+[D.n,sub,D.sc,D.y].map((v,k)=>`<div class="lxff" style="top:${x.f[k]-2.2}%"><span style="font-size:${sz(v)}">${esc(v||"")}</span></div>`).join("")}
+ else body=`<div class="lxbox" style="left:${x.b[0]}%;top:${x.b[1]}%;width:${x.b[2]}%;height:${x.b[3]}%">${head}<div class="lxfs">${[["n","اسم "+t,D.n],["s","التخصص",sub],["c","المدرسة",D.sc]].map(r=>`<div class="lxr"><i>${svg(r[0])}</i><b>${r[1]}:</b><span style="font-size:${sz(r[2])}">${esc(r[2]||"")}</span></div>`).join("")}</div><div class="lxy">${svg("y")}<span>العام الدراسي<b>${esc(D.y)}</b></span></div></div>`;
+ return`<section class="sheet lxcov${x.dk?" dk":""}" style="--la:${a};--lb:${b2};--lc:${ac}"><img class="pcbg" src="${lxSrc(i)}" alt="">${body}${crdBox()}</section>`}
+/* الغلاف الفعّال: الفاخر ← المصوّر ← المرسوم */
+cover=function(){const l=lxId(),p=pcId();return(l!=null?lxCoverHtml(l):p!=null?pcoverHtml(p):coverHtml(cvId()))+teacherCard()+tocSheet()+summarySheet()};
+{const _pcSet18o=pcSet;pcSet=function(i){if(i!=null)TS.lxv=null;return _pcSet18o.apply(this,arguments)}}
+{const _cvSet18o2=cvSet;cvSet=function(){TS.lxv=null;return _cvSet18o2.apply(this,arguments)}}
+/* خلفية صفحات التقارير بزخارف الغلاف */
+function lxCss(){let s=document.getElementById("lxcss");if(!s){s=document.createElement("style");s.id="lxcss";document.head.appendChild(s)}
+ s.textContent=LUX.map((x,i)=>`.sheet.d${LUXID+i}{background:#fff url(${lpSrc(i)}) center/100% 100% no-repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}`).join("\n")}
+try{lxCss()}catch(e){}
+/* المنتقي: قسم مستقل للأغلفة الفاخرة وقسم مستقل لقوالبها */
+{const _pkItems=pkItems;pkItems=function(k){if(k==="lx"||k==="lt")return LUX.map((x,i)=>({id:k==="lt"?LUXID+i:i,n:x.n}));return _pkItems(k)}}
+{const _pkCur=pkCur;pkCur=function(k){if(k==="lx")return lxId();if(k==="lt")return TS.tpl>=LUXID?TS.tpl:-1;if((k==="cv"||k==="pc")&&lxId()!=null)return -1;if(k==="tpl"&&TS.tpl>=LUXID)return -1;return _pkCur(k)}}
+{const _pkSug=pkSug;pkSug=function(k){if(k==="lx"||k==="lt")return[];return _pkSug(k)}}
+{const _pkPic=pkPic;pkPic=function(k,id){if(k==="lx")return`<div class="pksc">${lxCoverHtml(id)}</div>`;if(k==="lt")return`<div class="pksc" style="${palVars(id)}">${withTpl(id,SAMP)}</div>`;return _pkPic(k,id)}}
+{const _pkName=pkName;pkName=function(k,id){if(k==="lx")return`${id+1}. ${LUX[id].n}`;if(k==="lt")return`${id-LUXID+1}. ${LUX[id-LUXID].n}`;return _pkName(k,id)}}
+{const _pkApply=pkApply;pkApply=function(k){if(k!=="lx"&&k!=="lt")return _pkApply(k);const s=pkAt(k);if(!s)return;const id=+s.dataset.id;if(k==="lx"){lxSet(id);toast("✓ اعتُمد الغلاف الفاخر: "+LUX[id].n)}else{setTpl(id);rr();toast("✓ اعتُمد القالب: "+LUX[id-LUXID].n)}setTimeout(()=>pkGo(k,id,1),80)}}
+function luxSection(){const both=`<button class="ab lxboth" onclick="lxBoth()">✨ طبّق الغلاف والقالب المتطابقين معاً</button>`;
+ if(isAppUI())return`<div class="ac2 lxsec"><h3>💎 المجموعة الفاخرة (${LUX.length} تصميماً)</h3><p class="sm">أغلفة بدقة طباعة عالية، ولكل غلاف قالب تقارير بنفس ألوانه وزخارفه. يُكتب على الغلاف تلقائياً اسمك وتخصصك ومدرستك والعام الدراسي.</p>
+  <h4 class="lxh">الأغلفة</h4>${picker("lx").replace(/<div class="pkc">[\s\S]*?<\/div>/,"")}${lxId()!=null?`<button class="ab pcoff" onclick="lxSet(null)">↩︎ الرجوع إلى الغلاف المرسوم</button>`:""}
+  <h4 class="lxh">قوالب التقارير المطابقة</h4>${picker("lt").replace(/<div class="pkc">[\s\S]*?<\/div>/,"")}${both}</div>`;
+ const cur=lxId();return`<div class="ac2 lxsec"><h3>💎 المجموعة الفاخرة (${LUX.length} تصميماً)</h3><p class="sm">أغلفة بدقة طباعة عالية، ولكل غلاف قالب تقارير بنفس ألوانه وزخارفه.${cur!=null?` <a href="javascript:lxSet(null)">الرجوع إلى الغلاف المرسوم</a>`:""}</p>
+  <h4 class="lxh">الأغلفة</h4><div class="cvgal">${LUX.map((x,i)=>`<button type="button" class="cvth${i===cur?" on":""}" onclick="lxSet(${i})"><div class="cvsc">${lxCoverHtml(i)}</div><span>${i+1}. ${x.n}</span></button>`).join("")}</div>
+  <h4 class="lxh">قوالب التقارير المطابقة</h4><div class="tpg tpg10">${LUX.map((x,i)=>`<div class="tcard${TS.tpl===LUXID+i?" act":""}" data-t="${LUXID+i}" onclick="setTpl(${LUXID+i});rr()" role="button" tabindex="0"><div class="thb" style="${palVars(LUXID+i)}">${withTpl(LUXID+i,SAMP)}</div><b>${i+1}. ${x.n}</b></div>`).join("")}</div>${both}</div>`}
+function lxBoth(){let i=lxId();if(i==null&&TS.tpl>=LUXID)i=TS.tpl-LUXID;if(isAppUI()){const s=pkAt("lx");if(s)i=+s.dataset.id}if(i==null)i=0;TS.lxv=i;TS.pcv=null;setTpl(LUXID+i);rr();toast("✓ طُبّق «"+LUX[i].n+"» على الغلاف والتقارير")}
+{const _cvGal=cvGallery;cvGallery=function(){return luxSection()+_cvGal.apply(this,arguments)}}
+{const _render=render;render=function(){const r=_render.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>["lx","lt"].forEach(k=>{const t=document.getElementById("pktr-"+k);if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo(k,+c.dataset.id,1)}),50);return r}}
 
 </script>
 <script src="js/config.js"></script>
