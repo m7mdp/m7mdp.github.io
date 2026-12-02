@@ -4154,7 +4154,7 @@ accountPage=function(){const a=aprGet(),adm=!!document.querySelector("#cbar .adm
  const tabs=(typeof ATABS!=="undefined"?ATABS:[]).filter(t=>["admin","admin-import","admin-backup"].indexOf(t[0])<0);
  return`<div class="app acc">${apHead(esc(S.meta.tname||"حسابي"),esc([S.meta.sch,S.meta.gr].filter(Boolean).join(" · ")))}
  <div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div>${!matchMedia("(pointer:coarse)").matches?`<div><span>الواجهة</span><div class="aprs"><button class="on">📱 التطبيق (الحالية)</button><button onclick="uiSet('classic')">🖥️ الكلاسيكية</button></div></div>`:""}<div><span>شكل البنود</span>${seg("s",[["cards","🗂️ بطاقات"],["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${a.s==="art"||a.s==="cards"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div>
- <div class="msec"><b>بياناتي وطلابي</b></div><div class="acl">${it("🪪","البيانات الأساسية والدورات والتوقيع",'href="#settings"')}${it("👥","كشوف الطلاب",'href="#home" onclick="homeV(\'chat\');setTimeout(()=>{const r=document.querySelector(\'.roster\');if(r)r.scrollIntoView()},300)"')}${it("🗓️","أسبوعي (الجدول)",'href="#week"')}${it("✓","الرصد السريع",'href="#roll"')}${it("🃏","الفرز والاستيراد الذكي",'href="#sort"')}</div>
+ <div class="msec"><b>بياناتي وطلابي</b></div><div class="acl">${it("🪪","البيانات الأساسية والدورات والتوقيع",'href="#settings"')}${it("👥","كشوف الطلاب",'href="#roster"')}${it("🗓️","أسبوعي (الجدول)",'href="#week"')}${it("✓","الرصد السريع",'href="#roll"')}${it("🃏","الفرز والاستيراد الذكي",'href="#sort"')}</div>
  <div class="msec"><b>التصميم والطباعة</b></div><div class="acl">${tabs.map(t=>it(t[1],t[2],`href="#${t[0]}"`)).join("")}</div>
  <div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">${it("💾","النسخ الاحتياطي",'href="#admin-backup"')}${it("📘","دليل لقطات مدرستي",'href="javascript:mGuide()"')}${!isApp()?it("📲","تثبيت التطبيق",'href="javascript:appInstall()"'):""}</div>
  <div class="msec"><b>الحساب</b></div><div class="acl">${adm?it("🛡️","لوحة مدير النظام",'href="admin.html"'):""}${window.CLOUD&&CLOUD.changePw?it("🔑","تغيير كلمة المرور",'href="javascript:CLOUD.changePw()"'):""}${window.CLOUD&&CLOUD.logout?`<a class="acr out" href="javascript:CLOUD.logout()"><span>🚪</span><b>تسجيل الخروج</b></a>`:""}</div></div>`};
@@ -4167,14 +4167,15 @@ if(typeof settings==="function"){const _settings18o=settings;settings=function()
 const _render18o=render;
 render=function(){let id=location.hash.slice(1)||"home";
  /* الواجهة الكلاسيكية لا تعرض صفحات التطبيق نصف منسّقة: نحوّلها لما يقابلها */
- if(S.setupV&&!isAppUI()&&!(window.CLOUD&&CLOUD.isShare)){const M={account:"admin",all:"home",tasks:"home",week:"home",stats:"home"};if(M[id]){id=M[id];history.replaceState(null,"","#"+id)}}
+ if(S.setupV&&!isAppUI()&&!(window.CLOUD&&CLOUD.isShare)){const M={account:"admin",all:"home",tasks:"home",week:"home",stats:"home",roster:"home"};if(M[id]){id=M[id];history.replaceState(null,"","#"+id)}}
 try{aprApply()}catch(e){}if(id==="all")homeV("all");const r=_render18o.apply(this,arguments);if(!S.setupV)return r;
  try{aprApply()}catch(e){}
  if(id==="sort"){$("#app").innerHTML=G(sortPage());document.body.classList.add("apppg");setTimeout(sortBind,0)}
+ if(id==="roster"&&isAppUI()){$("#app").innerHTML=G(rosterPage());document.body.classList.add("apppg")}
  if(id==="stats"&&isAppUI()){if(document.body.classList.contains("wide")){history.replaceState(null,"","#all");id="all";$("#app").innerHTML=G(allPage())}else $("#app").innerHTML=G(statsPage());document.body.classList.add("apppg")}
  try{if(isAppUI())mNav2()}catch(e){}return r};
-addEventListener("hashchange",()=>{if(!S.setupV)return;if((location.hash==="#sort"||location.hash==="#stats")&&!isAppUI())render()});
-mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="home"&&homeVGet()==="all")h="all";if(/^[ie]\d+$/.test(h)||h==="tasks"||h==="stats")h="all";if(h==="week"||h==="roll"||h==="settings"||h.indexOf("admin")===0)h="account";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h))};
+addEventListener("hashchange",()=>{if(!S.setupV)return;if((location.hash==="#sort"||location.hash==="#stats"||location.hash==="#roster")&&!isAppUI())render()});
+mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="home"&&homeVGet()==="all")h="all";if(/^[ie]\d+$/.test(h)||h==="tasks"||h==="stats")h="all";if(h==="week"||h==="roll"||h==="roster"||h==="settings"||h.indexOf("admin")===0)h="account";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h))};
 try{aprApply()}catch(e){}
 
 /* ---------- توقيع المعلم: يُرسم أو يُرفع، ويوضع في كل خانة لتوقيع المعلم ---------- */
@@ -4432,6 +4433,9 @@ function statsPage(){const D=statsData();return`<div class="app mstp">${apHead("
   const al=[D.chk.length&&`⚠️ ${dg(D.chk.length)} ${D.chk.length===1?"تنبيه":"تنبيهات"}`,D.pend&&`🖼️ ${dg(D.pend)} ${D.pend===1?"صورة":"صور"} بانتظار التوزيع`].filter(Boolean);
   return`${sum}<div class="mstl"><a class="mstb" href="#stats">${IC2("target")} الإحصائيات ‹</a>${shb}</div>${al.length?`<a class="malert" href="#stats">${al.join(" · ")}<span>‹</span></a>`:""}`});
  return h}}
+
+/* كشوف الطلاب في واجهة التطبيق: صفحة مستقلة من «حسابي» (كانت تُفتح بالخطأ على المساعد) */
+function rosterPage(){return`<div class="app rosp">${apHead("كشوف الطلاب","أسماء طلابك لكل صف وفصل",`<a class="apib" href="#account" aria-label="رجوع إلى حسابي">${IC.back}</a>`)}${rosterCard()}</div>`}
 
 </script>
 <script src="js/config.js"></script>
