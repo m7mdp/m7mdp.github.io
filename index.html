@@ -1142,6 +1142,10 @@ body.shared #mnav,body.shared #cbar,body.shared .viewbar,body.shared #app{displa
 body.shared #pr .ptb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body.shared .shb{flex:1;min-width:180px}.shb b{display:block;font-size:1.05em}.shb small{color:inherit;opacity:.8;font-size:.8em}
 body.shared .shro{font-size:.78em;color:#5f6b73;background:#eef2f4;border-radius:10px;padding:3px 9px}
+/* شاشات الدخول والرسائل تبقى فاتحة وواضحة مهما كان وضع الجهاز */
+body .ag{--bg:#f3f6f8;--cd:#fff;--tx:#1a2e35;--mu:#5f6b73;--cbd:#d6e0e4;--bdr:#d6e0e4;--hc:#1a2e35;--a-card:#fff;--a-card2:#f4f6f8;--a-line:#d6e0e4;--a-tx:#1a2e35;--a-sub:#5f6b73;color:#1a2e35;color-scheme:light}
+body .ag input,body .ag select,body .ag textarea{background:#fff;color:#1a2e35;border-color:#d6e0e4}
+body .ag label,body .ag p,body .ag small{color:#3c4a52}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3762,7 +3766,7 @@ function itemIcon(n){return SVG(ICN2[(n-1)%ICN2.length])}
 /* ---------- المظهر: الوضع + شكل البنود ---------- */
 function aprGet(){let a={};try{a=JSON.parse(localStorage.getItem("apr")||"{}")||{}}catch(e){}if(a.m!=="dark"&&a.m!=="light")a.m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(["art","icon","num","cards"].indexOf(a.s)<0)a.s="art";return a}
 function aprSet(k,v){const a=aprGet();a[k]=v;try{localStorage.setItem("apr",JSON.stringify(a))}catch(e){}aprApply();rr()}
-function aprApply(){const a=aprGet(),ui=isAppUI(),b=document.body;if(!b)return;b.classList.toggle("aui",ui);b.classList.toggle("dk",ui&&a.m==="dark");b.dataset.ist=a.s;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=ui?(a.m==="dark"?"#1C1C1F":"#F4F5F8"):"#1f6f8b";aprPin()}
+function aprApply(){const a=aprGet(),b=document.body;if(!b)return;const ui=isAppUI()&&!(window.CLOUD&&CLOUD.isShare)&&!b.classList.contains("shared");b.classList.toggle("aui",ui);b.classList.toggle("dk",ui&&a.m==="dark");b.dataset.ist=a.s;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=ui?(a.m==="dark"?"#1C1C1F":"#F4F5F8"):"#1f6f8b";aprPin()}
 /* صفحات التقارير (A4) تبقى بألوانها الرسمية حتى في الوضع الداكن */
 function aprPin(){let s=document.getElementById("dkpin");if(!s){s=document.createElement("style");s.id="dkpin";document.head.appendChild(s)}const T=typeof TH==="object"&&TH?TH:{};const v=(k,d)=>T[k]||d;
  s.textContent=`body.aui .sheet,body.aui #pr,body.aui .pvb,body.aui .lg,body.aui .pv{--g1:${v("g1","#1f6f8b")};--g2:${v("g2","#2a9d8f")};--pr:${v("pr","#16967c")};--ac:${v("ac","#d9951f")};--bg:${v("bg","#f6f8f9")};--tx:${v("tx","#1a2e35")};--mu:${v("mu","#5f6b73")};--cd:${v("cd","#fff")};--cbd:${v("cbd","#d6e0e4")};--bdr:${v("bdr","#d6e0e4")};--hc:${v("hc","#1a2e35")};color:var(--tx)}`}

@@ -307,7 +307,7 @@
   async function bootShare() {
     var d = null, st = 0;
     try { var res = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/share-view", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY }, body: JSON.stringify({ t: SHARE }) }); st = res.status; d = await res.json(); } catch (e) { d = null; }
-    if (!d || d.error) { GATE = { v: "error", msg: st === 410 ? "انتهت صلاحية هذا الرابط. اطلب من المعلم رابطاً جديداً." : st ? "هذا الرابط غير صالح أو أُوقف من صاحبه." : "تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); return; }
+    if (!d || d.error) { GATE = { v: "error", msg: st === 410 ? "انتهت صلاحية هذا الرابط. اطلب من المعلم رابطاً جديداً." : st === 404 ? "هذا الرابط غير صالح أو أُوقف من صاحبه." : st ? "تعذر فتح الملف الآن. أعد المحاولة بعد قليل." : "تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); return; }
     VIEW_OK = true;
     S = buildState({ pf: { data: d.data || {}, version: 0 }, rp: d.reports || [], ev: [] });
     try { TS = normTs(d.theme || {}); TH = TS.cur; } catch (e) {}
