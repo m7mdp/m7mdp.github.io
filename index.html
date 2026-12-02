@@ -816,7 +816,7 @@ body.aui .apseg{background:var(--a-card2)}body.aui .apseg a{color:var(--a-sub)}b
 .mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px;border-top:1px solid var(--a-line,#e6e8ee);cursor:pointer;-webkit-tap-highlight-color:transparent}.mrow:first-child{border-top:0}.mrow:active{background:var(--a-card2,#f1f2f6)}
 .mrb b{display:block;font-weight:600;font-size:.98em;line-height:1.45}.mrb small{font-size:.76em;color:var(--a-sub,#6b6b76)}
 .mpb{height:5px;background:var(--a-line,#e6e8ee);border-radius:4px;margin:6px 0 3px;overflow:hidden}.mpb i{display:block;height:100%;border-radius:4px;background:var(--c,#46A758)}
-.mchv{color:var(--a-sub,#6b6b76);font-size:1.4em;line-height:1}
+.mchv{color:var(--a-sub,#6b6b76);display:flex}.mchv svg{width:20px;height:20px}
 .mchk{grid-column:2/4;justify-self:start;display:inline-flex!important;align-items:center;gap:6px;border:0!important;border-radius:20px!important;padding:5px 12px!important;font:inherit;font-size:.8em!important;font-weight:600;background:color-mix(in srgb,var(--c) 15%,transparent)!important;color:var(--c)!important;cursor:pointer;max-width:100%;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mchk svg{width:15px;height:15px;flex:none}.mchk.ok{background:none!important;color:#46A758!important;padding:0!important}
 body.aui.dk .mchk{filter:brightness(1.25)}
@@ -907,6 +907,8 @@ body.aui.dk .st17h small{color:var(--a-sub)}
 body.aui.dk .cnote{background:#3A2E18;border-color:#7A5A26;color:#F5D9A0}
 body.aui.dk input.ro1,body.aui.dk .ro1{background:var(--a-card2)!important;color:var(--a-sub)!important}
 body.aui.dk .bdg,body.aui.dk .tag{filter:brightness(.95)}
+.pkl i svg,.camgo i svg{width:20px;height:20px;display:block}
+body.aui .acr i svg{width:18px;height:18px;display:block}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3475,6 +3477,7 @@ render=function(){const id=(location.hash.slice(1)||"home");const r=_render18n.a
 addEventListener("hashchange",()=>{const id=location.hash.slice(1)||"home";if(!S.setupV)return;if(["tasks","week","account","roll","all"].indexOf(id)>=0||(isAppUI()&&id==="home")||isAppUI())render()});
 
 /* ===== v18o: الهوية الجديدة (داكن/فاتح)، ملفي، الفرز، من ورقة، زر الكاميرا ===== */
+const CHV=()=>SVG('<path d="M15 5l-7 7 7 7"/>');
 const ITC=["#E5484D","#46A758","#3E8BE8","#E8A23A","#D6409F","#12A594","#8E4EC6","#F76B15","#05A2C2","#5B5BD6","#A18072","#6E56CF"];
 function itc(n){return ITC[(n-1)%ITC.length]}
 Object.assign(IC,{
@@ -3485,6 +3488,7 @@ Object.assign(IC,{
  pen:SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
  sun:SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>'),
  moon:SVG('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+ folder:SVG('<path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 10.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.4z"/>'),
  back:SVG('<path d="M9 5l7 7-7 7"/>'),
  pdf:SVG('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M8.5 16v-4h1.5a1.3 1.3 0 0 1 0 2.6H8.5M13 12v4h1a2 2 0 0 0 0-4z"/>'),
  box:SVG('<path d="M3.5 8l8.5-4 8.5 4v8.5L12 20.5l-8.5-4z"/><path d="M3.5 8l8.5 4 8.5-4M12 12v8.5"/>'),
@@ -3540,7 +3544,9 @@ apHead=function(t,sub,extra){const dk=aprGet().m==="dark";return`<div class="aph
 
 /* ---------- الشريط السفلي: الكاميرا في الوسط والفرز بدل أسبوعي ---------- */
 mNav2=function(){let n=$("#mnav");if(!n){n=document.createElement("nav");n.id="mnav";document.body.appendChild(n)}const left=taskList().filter(t=>t.st!=="done").length,srt=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none").length;
- n.innerHTML=`<a data-h="home" href="#home" onclick="return navHome(event)"><i>${IC.chat}</i><span>المساعد</span></a><a data-h="tasks" href="#tasks"><i>${IC.tasks}${left?`<em>${dg(left)}</em>`:""}</i><span>المهام</span></a><button class="mcam" aria-label="إضافة شاهد" onclick="addSheet()"><i>${IC.cam}</i><span>إضافة</span></button><a data-h="sort" href="#sort"><i>${IC.cards}${srt?`<em>${dg(srt)}</em>`:""}</i><span>الفرز</span></a><a data-h="account" href="#account"><i>${IC.user}</i><span>حسابي</span></a>`;mNavOn()};
+ n.innerHTML=`<a data-h="home" href="#home" onclick="homeV('chat');if(location.hash==='#home'||!location.hash){event.preventDefault();rr()}"><i>${IC.chat}</i><span>المساعد</span></a><a data-h="all" href="#all" onclick="homeV('all')"><i>${IC.folder}${left?`<em>${dg(left)}</em>`:""}</i><span>ملفي</span></a><button class="mcam" aria-label="إضافة شاهد" onclick="addSheet()"><i>${IC.cam}</i><span>إضافة</span></button><a data-h="sort" href="#sort"><i>${IC.cards}${srt?`<em>${dg(srt)}</em>`:""}</i><span>الفرز</span></a><a data-h="account" href="#account"><i>${IC.user}</i><span>حسابي</span></a>`;mNavOn()};
+/* لا يوجد مفتاح «المساعد | ملفي» بعد الآن: لكل منهما زر في الشريط السفلي */
+apSeg=function(){return""};
 mNav=mNav2;
 
 /* ---------- ملفي ---------- */
@@ -3551,7 +3557,7 @@ allPage=function(){const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=
  const rows=visItems().map(it=>{const L=T.filter(t=>t.it===it);if(!L.length)return"";const d=L.filter(t=>t.st==="done").length,nx=L.find(t=>t.st==="photo")||L.find(t=>t.st==="data")||L.find(t=>t.st==="new");
   if(MFLT==="miss"&&!nx||MFLT==="ok"&&nx)return"";const kk=nx?key(it.n,nx.j):"";
   const chip=!nx?`<span class="mchk ok">${IC.chk} مكتمل</span>`:nx.st==="photo"?`<button class="mchk" onclick="event.stopPropagation();photoTo('${kk}',${nx.k},1)">${IC.cam} صوّر: ${esc(shortNm(nx.nm))}</button>`:nx.st==="data"?`<button class="mchk" onclick="event.stopPropagation();location.hash='e${it.n}-${nx.j}-${nx.k}'">${IC.pen} أكمل: ${esc(shortNm(nx.nm))}</button>`:`<button class="mchk" onclick="event.stopPropagation();addEnt(${it.n},${nx.j})">＋ ابدأ: ${esc(shortNm(nx.nm))}</button>`;
-  return`<div class="mrow${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'">${itemBadge(it.n)}<div class="mrb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)} منجزة</small></div><span class="mchv" aria-hidden="true">‹</span>${chip}</div>`}).join("");
+  return`<div class="mrow${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'">${itemBadge(it.n)}<div class="mrb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)} منجزة</small></div><span class="mchv" aria-hidden="true">${SVG('<path d="M15 5l-7 7 7 7"/>')}</span>${chip}</div>`}).join("");
  return`<div class="app mfile">${apHead("ملفي",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span>`)}${apSeg("all")}
  <div class="msum">${ringSvg(p,68)}<div class="mst"><a href="#tasks"><b class="sg">${dg(done)}</b><small>منجز</small></a><a href="#tasks"><b class="sw">${dg(ph)}</b><small>تحتاج صورة</small></a><a href="#tasks"><b class="sb">${dg(da)}</b><small>تحتاج بيانات</small></a></div></div>
  <div class="msec"><b>البنود</b><div class="mflt"><button class="${MFLT==="all"?"on":""}" onclick="MFLT='all';rr()">الكل</button><button class="${MFLT==="miss"?"on":""}" onclick="MFLT='miss';rr()">ينقصها</button><button class="${MFLT==="ok"?"on":""}" onclick="MFLT='ok';rr()">مكتملة</button></div></div>
@@ -3575,15 +3581,15 @@ if(typeof photoTo==="function"){const _photoTo18o=photoTo;photoTo=function(kk,k)
 /* ---------- اختيار بند ثم شاهد ---------- */
 let PK=null;
 function pickDest(title,cb){PK={t:title,cb};pickLv(0)}
-function pickLv(n){if(!PK)return;if(!n){modal(`<h3>${esc(PK.t)}</h3><div class="pkl">${visItems().map(it=>`<button onclick="pickLv(${it.n})">${itemBadge(it.n)}<b>${esc(it.name)}</b><i>‹</i></button>`).join("")}</div><div class="bar"><button class="ab" onclick="PK=null;mClose()">إلغاء</button></div>`);return}
+function pickLv(n){if(!PK)return;if(!n){modal(`<h3>${esc(PK.t)}</h3><div class="pkl">${visItems().map(it=>`<button onclick="pickLv(${it.n})">${itemBadge(it.n)}<b>${esc(it.name)}</b><i>${CHV()}</i></button>`).join("")}</div><div class="bar"><button class="ab" onclick="PK=null;mClose()">إلغاء</button></div>`);return}
  const it=I[n-1];if(it.ev.length===1){const cb=PK.cb;PK=null;mClose();cb(n,0);return}
- modal(`<h3>${itemBadge(n)} ${esc(it.name)}</h3><div class="pkl">${it.ev.map((e,j)=>`<button onclick="pickGo(${n},${j})"><b>${esc(String(e[0]).replace(/\.$/,""))}</b><i>‹</i></button>`).join("")}</div><div class="bar"><button class="ab" onclick="pickLv(0)">رجوع</button></div>`)}
+ modal(`<h3>${itemBadge(n)} ${esc(it.name)}</h3><div class="pkl">${it.ev.map((e,j)=>`<button onclick="pickGo(${n},${j})"><b>${esc(String(e[0]).replace(/\.$/,""))}</b><i>${CHV()}</i></button>`).join("")}</div><div class="bar"><button class="ab" onclick="pickLv(0)">رجوع</button></div>`)}
 function pickGo(n,j){const cb=PK&&PK.cb;PK=null;mClose();if(cb)cb(n,j)}
 
 /* ---------- زر الإضافة ---------- */
 addSheet=function(){const last=S.meta.qcLast&&qcLabel(S.meta.qcLast)&&!/تقرير جديد/.test(qcLabel(S.meta.qcLast))?S.meta.qcLast:"";
  const O=[["paper","#12A594","من ورقة","يُكتب التقرير منها","paperGo()"],["cards","#8E4EC6","الفرز","صور الجوال دفعة واحدة","location.hash='sort'"],["school","#46A758","لقطة مدرستي","لبندها تلقائياً","qcStart()"],["table","#3E8BE8","درجات مدرستي","تقرير نتائج جاهز","madrGrades()"],["mic","#D6409F","قل للمساعد","بصوتك أو كتابة","homeV('chat');location.hash='home';setTimeout(()=>{const i=$('#chin');if(i)i.focus()},350)"],["pen","#F76B15","تقرير يدوي","بدون صورة","pickDest('تقرير جديد في أي بند؟',(n,j)=>addEnt(n,j))"]];
- modal(`<div class="adds2"><h3>إضافة شاهد</h3><button class="camgo" onclick="mClose();qcCam()"><span>${IC.cam}</span><div><b>صوّر الآن</b><small>التقط الشاهد ثم اختر بنده</small></div><i>‹</i></button>
+ modal(`<div class="adds2"><h3>إضافة شاهد</h3><button class="camgo" onclick="mClose();qcCam()"><span>${IC.cam}</span><div><b>صوّر الآن</b><small>التقط الشاهد ثم اختر بنده</small></div><i>${CHV()}</i></button>
  ${last?`<button class="lastc" onclick="mClose();lastCam()"><span>↺ صوّر لآخر تقرير:</span> <b>${esc(qcLabel(last))}</b></button>`:""}
  <div class="addg2">${O.map(o=>`<button onclick="mClose();${o[4].replace(/"/g,"&quot;")}"><span class="aic" style="--c:${o[1]}">${IC[o[0]]}</span><b>${o[2]}</b><small>${o[3]}</small></button>`).join("")}</div>
  <div class="addm"><button onclick="mClose();location.hash='admin-import';setTimeout(()=>simpPick('application/pdf',0,1),300)">${IC.pdf} ملف PDF</button><button onclick="mClose();edImp()">${IC.box} ملف الإدارة الصفية</button></div>
@@ -3677,16 +3683,16 @@ if(typeof accountPage==="function"){const _accountPage18o=accountPage;accountPag
  const seg=(k,L)=>`<div class="aprs">${L.map(x=>`<button class="${a[k]===x[0]?"on":""}" onclick="aprSet('${k}','${x[0]}')">${x[1]}</button>`).join("")}</div>`;
  const blk=`<div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div><div><span>شكل البنود</span>${seg("s",[["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${aprGet().s==="art"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div><div class="msec"><b>الإعدادات</b></div>`;
  h=h.replace('<div class="acl">',blk+'<div class="acl">').replace('href="#admin-import"','href="#sort"').replace("التعبئة الذكية والاستيراد","الفرز والاستيراد الذكي");
- return h.replace(/(<a class="acr" href="#roll">)/,`<a class="acr" href="#week"><span>🗓️</span><b>أسبوعي (الجدول)</b><i>‹</i></a>$1`)}}
+ h=h.split('<i>‹</i>').join('<i>'+CHV()+'</i>');return h.replace(/(<a class="acr" href="#roll">)/,`<a class="acr" href="#week"><span>🗓️</span><b>أسبوعي (الجدول)</b><i>${CHV()}</i></a>$1`)}}
 
 /* ---------- التوجيه ---------- */
 const _render18o=render;
-render=function(){const id=location.hash.slice(1)||"home";try{aprApply()}catch(e){}const r=_render18o.apply(this,arguments);if(!S.setupV)return r;
+render=function(){const id=location.hash.slice(1)||"home";try{aprApply()}catch(e){}if(id==="all")homeV("all");const r=_render18o.apply(this,arguments);if(!S.setupV)return r;
  try{aprApply()}catch(e){}
  if(id==="sort"){$("#app").innerHTML=G(sortPage());document.body.classList.add("apppg");setTimeout(sortBind,0)}
  try{if(isAppUI())mNav2()}catch(e){}return r};
 addEventListener("hashchange",()=>{if(!S.setupV)return;if(location.hash==="#sort"&&!isAppUI())render()});
-mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="all")h="home";if(/^(i|e)\d/.test(h)&&!/^(i|e)\d+$/.test(h)){}document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h||(a.dataset.h==="home"&&h==="")))};
+mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="home"&&homeVGet()==="all")h="all";if(/^[ie]\d+$/.test(h)||h==="tasks")h="all";if(h==="week"||h==="roll"||h==="settings"||h.indexOf("admin")===0)h="account";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h))};
 try{aprApply()}catch(e){}
 
 </script>
