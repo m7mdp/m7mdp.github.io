@@ -3905,7 +3905,7 @@ function itemIcon(n){return SVG(ICN2[(n-1)%ICN2.length])}
 function uiPref(){try{return localStorage.getItem("ui")||""}catch(e){return""}}
 isAppUI=function(){if(window.CLOUD&&CLOUD.isShare)return false;const p=uiPref();if(p==="classic")return false;if(p==="app")return true;
  if(matchMedia("(max-width:700px),(pointer:coarse) and (max-width:1400px)").matches)return true;return !navigator.webdriver};
-function uiSet(v){try{localStorage.setItem("ui",v)}catch(e){}location.reload()}
+function uiSet(v){try{localStorage.setItem("ui",v)}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}location.reload()}
 /* ---------- المظهر: الوضع + شكل البنود ---------- */
 function aprGet(){let a={};try{a=JSON.parse(localStorage.getItem("apr")||"{}")||{}}catch(e){}if(a.m!=="dark"&&a.m!=="light")a.m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(["art","icon","num","cards"].indexOf(a.s)<0)a.s="art";return a}
 function aprSet(k,v){const a=aprGet();a[k]=v;try{localStorage.setItem("apr",JSON.stringify(a))}catch(e){}aprApply();rr()}
@@ -3920,7 +3920,7 @@ function itemHeroPic(n){const s=aprGet().s;return s==="art"||s==="cards"?itemArt
 function visItems(){return I.filter(it=>!(it.n===12&&typeof hid12==="function"&&hid12()))}
 
 /* ---------- الرأس: زر الوضع السريع ---------- */
-apHead=function(t,sub,extra){const dk=aprGet().m==="dark";return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}${extra?"":`<button class="apib" aria-label="${dk?"الوضع الفاتح":"الوضع الداكن"}" title="${dk?"الوضع الحالي: داكن — اضغط للفاتح":"الوضع الحالي: فاتح — اضغط للداكن"}" onclick="aprSet('m','${dk?"light":"dark"}')">${dk?IC.moon:IC.sun}</button>`}<button class="apib" aria-label="الطباعة" onclick="mPrint()">${IC.print}</button><button class="apib" aria-label="التنبيهات" onclick="bellOpen()">${IC.bell}${notes().length?"<em></em>":""}</button></div>`};
+apHead=function(t,sub,extra){const dk=aprGet().m==="dark";if(!isAppUI())return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}<button class="apib" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية" onclick="location.hash='home'">🏠</button></div>`;return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}${extra?"":`<button class="apib" aria-label="${dk?"الوضع الفاتح":"الوضع الداكن"}" title="${dk?"الوضع الحالي: داكن — اضغط للفاتح":"الوضع الحالي: فاتح — اضغط للداكن"}" onclick="aprSet('m','${dk?"light":"dark"}')">${dk?IC.moon:IC.sun}</button>`}<button class="apib" aria-label="الطباعة" onclick="mPrint()">${IC.print}</button><button class="apib" aria-label="التنبيهات" onclick="bellOpen()">${IC.bell}${notes().length?"<em></em>":""}</button></div>`};
 
 /* ---------- الشريط السفلي: الكاميرا في الوسط والفرز بدل أسبوعي ---------- */
 mNav2=function(){let n=$("#mnav");if(!n){n=document.createElement("nav");n.id="mnav";document.body.appendChild(n)}const left=taskList().filter(t=>t.st!=="done").length,srt=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none").length;
@@ -4079,7 +4079,10 @@ if(typeof settings==="function"){const _settings18o=settings;settings=function()
 
 /* ---------- التوجيه ---------- */
 const _render18o=render;
-render=function(){const id=location.hash.slice(1)||"home";try{aprApply()}catch(e){}if(id==="all")homeV("all");const r=_render18o.apply(this,arguments);if(!S.setupV)return r;
+render=function(){let id=location.hash.slice(1)||"home";
+ /* الواجهة الكلاسيكية لا تعرض صفحات التطبيق نصف منسّقة: نحوّلها لما يقابلها */
+ if(S.setupV&&!isAppUI()&&!(window.CLOUD&&CLOUD.isShare)){const M={account:"admin",all:"home",tasks:"home",week:"home"};if(M[id]){id=M[id];history.replaceState(null,"","#"+id)}}
+try{aprApply()}catch(e){}if(id==="all")homeV("all");const r=_render18o.apply(this,arguments);if(!S.setupV)return r;
  try{aprApply()}catch(e){}
  if(id==="sort"){$("#app").innerHTML=G(sortPage());document.body.classList.add("apppg");setTimeout(sortBind,0)}
  try{if(isAppUI())mNav2()}catch(e){}return r};
