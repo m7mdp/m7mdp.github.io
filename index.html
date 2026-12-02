@@ -1383,6 +1383,14 @@ body.aui.wide .mtop .sgcols:has(>.sgcol:only-child){grid-template-columns:minmax
 body.wide #undob{bottom:24px}
 @media print{#undob{display:none!important}}
 .grpprt td{height:26px}
+/* جدول كشف الطلاب بألوان الواجهة (الفاتح والداكن) */
+body.aui .rst{border-color:var(--a-line)!important;background:var(--a-card)}
+body.aui .rsr{border-bottom:1px solid var(--a-line)!important}
+body.aui .rsr:last-child{border-bottom:0!important}
+body.aui .rsr.rsh{background:var(--a-card2)!important;color:var(--a-sub)!important}
+:where(body.aui.dk) #app table:not(:is(.sheet,.pksc,.thb,#pr,.pvb,.wmprev) *) th{background:var(--a-card2)!important;color:var(--a-tx)!important;border-color:var(--a-line)!important}
+:where(body.aui.dk) #app table:not(:is(.sheet,.pksc,.thb,#pr,.pvb,.wmprev) *) td{border-color:var(--a-line)!important}
+:where(body.aui.dk) .rlr{border-color:var(--a-line)!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
