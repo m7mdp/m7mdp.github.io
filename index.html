@@ -2781,6 +2781,18 @@ const _attHtml18i=attHtml;
 attHtml=function(a){if(!Array.isArray(a)||!a.some(x=>x.star||x.pf))return _attHtml18i(a);const s=[...a.filter(x=>x.star),...a.filter(x=>!x.star&&!x.pf),...a.filter(x=>x.pf&&!x.star)];let h=_attHtml18i(s);
  s.forEach(x=>{const src=x.data||x.url;if(!src||!(x.star||x.pf))return;const tag=`<span class="aist">${x.star?"⭐ عمل متميز":"📁 غلاف ملف إنجاز"}</span>`,cl=x.star?"star":"pfc";h=h.replace(`<div class="ai"><div class="aim"><img src="${src}"`,`<div class="ai ${cl}">${tag}<div class="aim"><img src="${src}"`).replace(`<div class="ai"><img src="${src}"`,`<div class="ai ${cl}">${tag}<img src="${src}"`)});return h};
 
+/* ===== v18j – النسخ اليومية في السحابة (آخر ٧ أيام) ===== */
+async function snapFill(){const box=$("#snapc");if(!box)return;if(!window.CLOUD||!CLOUD.snapList){box.innerHTML="<p class='sm'>متاحة عند تسجيل الدخول في النسخة المنشورة.</p>";return}
+ const L=await CLOUD.snapList();if(!$("#snapc"))return;if(!L){box.innerHTML="<p class='sm'>تعذّر جلب النسخ الآن.</p>";return}
+ box.innerHTML=L.length?L.map(x=>`<div class="hor"><span>${esc(x.day)} · ${dg(x.reports)} تقرير</span><button class="ab" onclick="snapRestore('${esc(x.day)}')">استعادة</button></div>`).join(""):"<p class='sm'>ستُحفظ أول نسخة تلقائياً بعد الحفظ التالي.</p>"}
+async function snapRestore(day){toast("جارٍ جلب النسخة…");const N=await CLOUD.snapGet(day);if(!N||!N.ev){toast("تعذّر جلب النسخة");return}const cnt=Object.values(N.ev).flat().length;
+ if(!confirm(`ستُستعاد نسخة ${day} (${cnt} تقرير) وتحل محل بياناتك الحالية. ستُحفظ نسخة من الوضع الحالي على هذا الجهاز أولاً لتتمكن من التراجع. متابعة؟`))return;
+ try{const L2=bkList();L2.unshift({d:"قبل الاستعادة "+new Date().toLocaleString("ar-SA"),s:JSON.stringify(S)});localStorage.setItem("snaps",JSON.stringify(L2.slice(0,8)))}catch(e){}
+ S=N;touch();try{await CLOUD.refreshUrls()}catch(e){}rr();toast("✓ استُعيدت نسخة "+day)}
+const _admin18j=admin;
+admin=function(id){let h=_admin18j(id);if(id!=="admin-backup")return h;
+ h=h.replace('<div class="ac2"><h3>🕘 النسخ اليومية التلقائية (على هذا الجهاز)</h3>',`<div class="ac2"><h3>☁️ النسخ اليومية في حسابك (آخر ٧ أيام)</h3><p class="sm">تُحفظ نسخة كل يوم تلقائياً في حسابك، ويمكنك استعادتها من أي جهاز، وتبقى صورها محفوظة طوال مدة النسخة.</p><div id="snapc"><p class="sm">جارٍ التحميل…</p></div></div>$&`);setTimeout(snapFill,0);return h};
+
 </script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>

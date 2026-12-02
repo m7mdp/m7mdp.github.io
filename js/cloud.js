@@ -194,7 +194,7 @@
       if (conflicts.length) await resolveConflicts(conflicts);
       await cleanupFiles();
       SYNC.retry = 0;
-      if (SYNC.gen === g0 && !conflicts.length) { dirty = false; await cacheWrite(false); setSt("saved"); }
+      if (SYNC.gen === g0 && !conflicts.length) { dirty = false; await cacheWrite(false); setSt("saved"); snapDaily(); }
       else { await cacheWrite(true); setSt("dirty"); clearTimeout(tm); tm = setTimeout(window.save, 1200); }
     } catch (e) {
       console.warn("save failed", e); SYNC.retry++;
@@ -275,11 +275,30 @@
   async function cleanupFiles() {
     fixPaths();
     var ref = {}; walkFiles(S, function (o) { if (o.path) ref[o.path] = 1; if (typeof o.id === "string") ref[o.id] = 1; });
+    /* الصور المستخدمة في النسخ اليومية (السحابية والمحلية) لا تُحذف حتى تنتهي النسخة */
+    try { var sp = await sb.from("snapshots").select("paths").eq("owner_id", USER.id); if (sp.error) return; (sp.data || []).forEach(function (r) { (r.paths || []).forEach(function (p) { ref[p] = 1; }); }); } catch (e) { return; }
+    try { JSON.parse(localStorage.getItem("snaps") || "[]").forEach(function (x) { walkFiles(JSON.parse(x.s), function (o) { if (o.path) ref[o.path] = 1; }); }); } catch (e) {}
     var drop = Object.keys(SYNC.known).filter(function (p) { return !ref[p]; });
     if (!drop.length) return;
     var r = await sb.storage.from(BUCKET).remove(drop);
     if (!r.error) { await sb.from("evidence").delete().in("path", drop); drop.forEach(function (p) { delete SYNC.known[p]; }); }
   }
+
+  /* ---------- النسخ اليومية السحابية (آخر ٧ أيام) ---------- */
+  function today() { return new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); }
+  async function snapDaily() {
+    if (!sb || !USER || VIEW_OK || OFFLINE_MODE || SYNC.snapDay === today()) return;
+    try {
+      var paths = {}; walkFiles(S, function (o) { if (o.path) paths[o.path] = 1; });
+      var n = 0; for (var k in (S.ev || {})) n += (S.ev[k] || []).length;
+      var r = await sb.from("snapshots").upsert({ owner_id: USER.id, day: today(), data: JSON.parse(ser(S)), reports: n, paths: Object.keys(paths) });
+      if (!r.error) SYNC.snapDay = today(); else console.warn("snapshot", r.error);
+    } catch (e) { console.warn("snapshot", e); }
+  }
+  C.snapList = async function () { if (!sb || !USER || VIEW_OK) return null; var r = await sb.from("snapshots").select("day,reports,created_at").eq("owner_id", USER.id).order("day", { ascending: false }); return r.error ? null : r.data; };
+  C.snapGet = async function (day) { var r = await sb.from("snapshots").select("data").eq("owner_id", USER.id).eq("day", day).single(); return r.error ? null : r.data.data; };
+  C.refreshUrls = function () { return refreshUrls(); };
+  C.snapNow = async function () { SYNC.snapDay = ""; await snapDaily(); return SYNC.snapDay === today(); };
 
   /* ---------- ترحيل البيانات المحلية القديمة ---------- */
   function offerLegacy() {
