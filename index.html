@@ -749,6 +749,7 @@ body:has(#cbar) .sv{display:none!important}
 :where(body.aui.dk) .cbx{background:var(--a-card);color:var(--a-tx)}
 :where(body.aui.dk) .cg button{color:var(--a-tx)}
 :where(body.aui.dk) .isadm{background:var(--a-card2)}
+:where(body.aui.dk) .adm{color:var(--a-tx)}
 :where(body.aui.dk) .atop h1{color:color-mix(in srgb,#0f3d4a 50%,#fff)}
 :where(body.aui.dk) .ac2{background:var(--a-card);border-color:var(--a-line)}
 :where(body.aui.dk) .ac2 h3{color:color-mix(in srgb,#0f5f58 50%,#fff)}
@@ -762,8 +763,17 @@ body:has(#cbar) .sv{display:none!important}
 :where(body.aui.dk) .ck{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
 :where(body.aui.dk) .tsv.dirty{color:color-mix(in srgb,#c77700 50%,#fff)}
 :where(body.aui.dk) .tsv.saved{color:color-mix(in srgb,#1b8a4b 50%,#fff)}
+:where(body.aui.dk) .adm .sv{color:color-mix(in srgb,#0f5f58 50%,#fff)}
+:where(body.aui.dk) .adm .sv.dirty{color:color-mix(in srgb,#c77700 50%,#fff)}
+:where(body.aui.dk) .adm .sv.saved{color:color-mix(in srgb,#1b8a4b 50%,#fff)}
 :where(body.aui.dk) .astat div{background:var(--a-card2)}
 :where(body.aui.dk) .astat b{color:color-mix(in srgb,#188a78 50%,#fff)}
+:where(body.aui.dk) .adm{background:var(--a-card2)}
+:where(body.aui.dk) .adm .as{background:var(--a-card);color:var(--a-tx)}
+:where(body.aui.dk) .adm .as h2{color:color-mix(in srgb,#0f3d4a 50%,#fff)}
+:where(body.aui.dk) .adm .as a{color:var(--a-tx)}
+:where(body.aui.dk) .adm .as a:hover{border-color:var(--a-line)}
+:where(body.aui.dk) .dbar{background:var(--a-card);border-color:var(--a-line)}
 :where(body.aui.dk) .cr .ds{color:var(--a-sub)}
 :where(body.aui.dk) .badge{background:color-mix(in srgb,#e3f4ea 16%,var(--a-card));color:color-mix(in srgb,#1b8a4b 50%,#fff)}
 :where(body.aui.dk) .ro label{background:var(--a-card)}
@@ -1092,6 +1102,13 @@ body.aui.dk .crsr{background:var(--a-card2);border-color:var(--a-line);color:var
 body.aui.dk .crshint{background:#3A2E18;border-color:#7A5A26;color:#F5D9A0}
 #md.sigm .mdb{width:min(96vw,1000px);max-width:none;box-sizing:border-box}
 @media (orientation:landscape) and (max-height:600px){.sgc{height:62vh}#md.sigm .mdb{max-height:98vh}.sigw h3{margin:0}.sigw p{display:none}}
+.admh{display:flex;align-items:center;gap:10px;padding:6px 2px 12px;position:sticky;top:0;z-index:6;background:var(--a-bg,#f4f5f8)}.admh b{font-size:1.15em}.admh .ihb{position:static;flex:none;box-shadow:var(--a-sh);border:1px solid var(--a-line,#e6e8ee)}
+body.aui .acl+.msec{margin-top:16px}
+body.aui #app:has(.admh)>.nv{display:none}
+body.aui #app:has(.admh) .atop h1,body.aui #app:has(.admh) .atop>h1{display:none}
+body.aui.dk .adm{background:var(--a-bg)}
+body.aui.dk .pva{background:var(--a-bg);color:var(--a-tx)}
+body.aui.dk .no{background:var(--a-accbg);color:var(--a-acc)}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3712,7 +3729,7 @@ function itemIcon(n){return SVG(ICN2[(n-1)%ICN2.length])}
 /* ---------- المظهر: الوضع + شكل البنود ---------- */
 function aprGet(){let a={};try{a=JSON.parse(localStorage.getItem("apr")||"{}")||{}}catch(e){}if(a.m!=="dark"&&a.m!=="light")a.m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(["art","icon","num"].indexOf(a.s)<0)a.s="art";return a}
 function aprSet(k,v){const a=aprGet();a[k]=v;try{localStorage.setItem("apr",JSON.stringify(a))}catch(e){}aprApply();rr()}
-function aprApply(){const a=aprGet(),ui=isAppUI(),b=document.body;if(!b)return;b.classList.toggle("aui",ui);b.classList.toggle("dk",ui&&a.m==="dark"&&!b.classList.contains("isadm"));b.dataset.ist=a.s;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=ui?(a.m==="dark"?"#1C1C1F":"#F4F5F8"):"#1f6f8b";aprPin()}
+function aprApply(){const a=aprGet(),ui=isAppUI(),b=document.body;if(!b)return;b.classList.toggle("aui",ui);b.classList.toggle("dk",ui&&a.m==="dark");b.dataset.ist=a.s;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=ui?(a.m==="dark"?"#1C1C1F":"#F4F5F8"):"#1f6f8b";aprPin()}
 /* صفحات التقارير (A4) تبقى بألوانها الرسمية حتى في الوضع الداكن */
 function aprPin(){let s=document.getElementById("dkpin");if(!s){s=document.createElement("style");s.id="dkpin";document.head.appendChild(s)}const T=typeof TH==="object"&&TH?TH:{};const v=(k,d)=>T[k]||d;
  s.textContent=`body.aui .sheet,body.aui #pr,body.aui .pvb,body.aui .lg,body.aui .pv{--g1:${v("g1","#1f6f8b")};--g2:${v("g2","#2a9d8f")};--pr:${v("pr","#16967c")};--ac:${v("ac","#d9951f")};--bg:${v("bg","#f6f8f9")};--tx:${v("tx","#1a2e35")};--mu:${v("mu","#5f6b73")};--cd:${v("cd","#fff")};--cbd:${v("cbd","#d6e0e4")};--bdr:${v("bdr","#d6e0e4")};--hc:${v("hc","#1a2e35")};color:var(--tx)}`}
@@ -3861,12 +3878,21 @@ function sortBind(){const c=document.getElementById("srtcard");if(!c||c._b)retur
 /* التصنيف بالذكاء الاصطناعي من النص المقروء فقط (لا تُرسل الصورة) */
 if(typeof impClassify==="function"){const _impClassify18o=impClassify;impClassify=async function(it){const r=await _impClassify18o.apply(this,arguments);try{if(it&&it.dest==="none"&&String(it.text||it.ptext||"").trim().length>25&&window.CLOUD&&CLOUD.fn){const a=await aiParse(String(it.text||it.ptext));if(a&&a.dest&&a.conf>=.6){it.dest=a.dest;it.why="الذكاء الاصطناعي من النص المقروء";it.cap=capForDest(a.dest)||it.cap}}}catch(e){}return r}}
 
-/* ---------- حسابي: المظهر ---------- */
-if(typeof accountPage==="function"){const _accountPage18o=accountPage;accountPage=function(){const a=aprGet();let h=_accountPage18o.apply(this,arguments);
+/* ---------- حسابي: مركز واحد للإعدادات (بدل «لوحة تحكم» داخل «حسابي») ---------- */
+accountPage=function(){const a=aprGet(),adm=!!document.querySelector("#cbar .adm-l");
+ const it=(ic,t,h)=>`<a class="acr" ${h}><span>${ic}</span><b>${t}</b><i>${CHV()}</i></a>`;
  const seg=(k,L)=>`<div class="aprs">${L.map(x=>`<button class="${a[k]===x[0]?"on":""}" onclick="aprSet('${k}','${x[0]}')">${x[1]}</button>`).join("")}</div>`;
- const blk=`<div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div><div><span>شكل البنود</span>${seg("s",[["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${aprGet().s==="art"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div><div class="msec"><b>الإعدادات</b></div>`;
- h=h.replace('<div class="acl">',blk+'<div class="acl">').replace('href="#admin-import"','href="#sort"').replace("التعبئة الذكية والاستيراد","الفرز والاستيراد الذكي");
- h=h.split('<i>‹</i>').join('<i>'+CHV()+'</i>');return h.replace(/(<a class="acr" href="#roll">)/,`<a class="acr" href="#week"><span>🗓️</span><b>أسبوعي (الجدول)</b><i>${CHV()}</i></a>$1`)}}
+ const tabs=(typeof ATABS!=="undefined"?ATABS:[]).filter(t=>["admin","admin-import","admin-backup"].indexOf(t[0])<0);
+ return`<div class="app">${apHead(esc(S.meta.tname||"حسابي"),esc([S.meta.sch,S.meta.gr].filter(Boolean).join(" · ")))}
+ <div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div><div><span>شكل البنود</span>${seg("s",[["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${a.s==="art"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div>
+ <div class="msec"><b>بياناتي وطلابي</b></div><div class="acl">${it("🪪","البيانات الأساسية والدورات والتوقيع",'href="#settings"')}${it("👥","كشوف الطلاب",'href="#home" onclick="homeV(\'chat\');setTimeout(()=>{const r=document.querySelector(\'.roster\');if(r)r.scrollIntoView()},300)"')}${it("🗓️","أسبوعي (الجدول)",'href="#week"')}${it("✓","الرصد السريع",'href="#roll"')}${it("🃏","الفرز والاستيراد الذكي",'href="#sort"')}</div>
+ <div class="msec"><b>التصميم والطباعة</b></div><div class="acl">${tabs.map(t=>it(t[1],t[2],`href="#${t[0]}"`)).join("")}</div>
+ <div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">${it("💾","النسخ الاحتياطي",'href="#admin-backup"')}${it("📘","دليل لقطات مدرستي",'href="javascript:mGuide()"')}${!isApp()?it("📲","تثبيت التطبيق",'href="javascript:appInstall()"'):""}</div>
+ <div class="msec"><b>الحساب</b></div><div class="acl">${adm?it("🛡️","لوحة مدير النظام",'href="admin.html"'):""}${window.CLOUD&&CLOUD.changePw?it("🔑","تغيير كلمة المرور",'href="javascript:CLOUD.changePw()"'):""}${window.CLOUD&&CLOUD.logout?`<a class="acr out" href="javascript:CLOUD.logout()"><span>🚪</span><b>تسجيل الخروج</b></a>`:""}</div></div>`};
+/* صفحات الإعداد داخل التطبيق: رأس بسيط بزر رجوع إلى «حسابي» بدل قائمة لوحة التحكم الجانبية */
+if(typeof admin==="function"){const _admin18o=admin;admin=function(id){let h=_admin18o.apply(this,arguments);if(!isAppUI())return h;const t=(ATABS.find(x=>x[0]===id)||ATABS[0]);
+ return h.replace(/<nav class="as">[\s\S]*?<\/nav>/,`<div class="admh"><a class="ihb" href="#account" aria-label="رجوع إلى حسابي">${IC.back}</a><b>${t[1]} ${esc(t[2])}</b></div>`)}}
+if(typeof settings==="function"){const _settings18o=settings;settings=function(){const h=_settings18o.apply(this,arguments);if(!isAppUI())return h;return`<div class="admh"><a class="ihb" href="#account" aria-label="رجوع إلى حسابي">${IC.back}</a><b>🪪 البيانات الأساسية</b></div>`+h.replace(/<h1>البيانات الأساسية<\/h1>/,"")}}
 
 /* ---------- التوجيه ---------- */
 const _render18o=render;
