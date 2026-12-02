@@ -909,6 +909,10 @@ body.aui.dk input.ro1,body.aui.dk .ro1{background:var(--a-card2)!important;color
 body.aui.dk .bdg,body.aui.dk .tag{filter:brightness(.95)}
 .pkl i svg,.camgo i svg{width:20px;height:20px;display:block}
 body.aui .acr i svg{width:18px;height:18px;display:block}
+.sgc{width:100%;height:auto;aspect-ratio:640/280;background:#fff;border:2px dashed #b8c4cc;border-radius:14px;touch-action:none;display:block}
+.fms .fsig{height:11mm;max-width:34mm;object-fit:contain;vertical-align:middle;mix-blend-mode:multiply;margin-inline-start:2mm}
+body.aui.dk .crsr{background:var(--a-card2);border-color:var(--a-line);color:var(--a-tx)}
+body.aui.dk .crshint{background:#3A2E18;border-color:#7A5A26;color:#F5D9A0}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3694,6 +3698,33 @@ render=function(){const id=location.hash.slice(1)||"home";try{aprApply()}catch(e
 addEventListener("hashchange",()=>{if(!S.setupV)return;if(location.hash==="#sort"&&!isAppUI())render()});
 mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="home"&&homeVGet()==="all")h="all";if(/^[ie]\d+$/.test(h)||h==="tasks")h="all";if(h==="week"||h==="roll"||h==="settings"||h.indexOf("admin")===0)h="account";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h))};
 try{aprApply()}catch(e){}
+
+/* ---------- توقيع المعلم: يُرسم أو يُرفع، ويوضع في كل خانة لتوقيع المعلم ---------- */
+/* جداول التوقيعات داخل النماذج (الزيارات، الخطة العلاجية...): يوضع التوقيع تحت عمود المعلم نفسه */
+function sigFms(h){const s=typeof sigSrc==="function"?sigSrc():"";if(!s||String(h).indexOf("fms")<0)return h;
+ return String(h).replace(/<table class="ct fms[^"]*">[\s\S]*?<\/table>/g,t=>{const ths=[...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(m=>m[1].replace(/<[^>]+>/g,"").trim());
+  const ix=ths.findIndex(x=>/^(المعلم الزائر|معلم المادة|المعلم|المعلم المنفذ|اسم المعلم)$/.test(x));if(ix<0)return t;
+  const rows=t.split("<tr>");const last=rows.length-1;let n=-1;rows[last]=rows[last].replace(/<td>التوقيع:<\/td>/g,m=>{n++;return n===ix?`<td>التوقيع: <img class="tsig fsig" src="${s}" alt=""></td>`:m});return rows.join("<tr>")})}
+if(typeof G==="function"){const _G18o=G;G=function(h){return sigFms(_G18o.apply(this,arguments))}}
+function sigPad(){modal(`<h3>✍️ ارسم توقيعك</h3><p class="sm">وقّع بإصبعك داخل المربع، ثم احفظ.</p><canvas id="sgc" class="sgc" width="640" height="280"></canvas><div class="bar"><button class="pri" onclick="sigPadSave()">💾 حفظ التوقيع</button><button class="ab" onclick="sigPadClr()">مسح</button><button class="ab" onclick="mClose()">إلغاء</button></div>`);setTimeout(sigPadBind,30)}
+function sigPadBind(){const c=$("#sgc");if(!c)return;const x=c.getContext("2d");x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0b2a5b";c._n=0;let on=false,lx=0,ly=0;
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.addEventListener("pointerdown",e=>{on=true;[lx,ly]=pt(e);c.setPointerCapture&&c.setPointerCapture(e.pointerId);e.preventDefault()});
+ c.addEventListener("pointermove",e=>{if(!on)return;const[a,b]=pt(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();lx=a;ly=b;c._n++;e.preventDefault()});
+ const up=()=>{on=false};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up)}
+function sigPadClr(){const c=$("#sgc");if(c){c.getContext("2d").clearRect(0,0,c.width,c.height);c._n=0}}
+async function sigPadSave(){const c=$("#sgc");if(!c||c._n<5){toast("ارسم توقيعك أولاً");return}
+ /* قصّ الفراغ حول التوقيع */
+ const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++){if(d[(y*c.width+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ const p=8,w=Math.max(1,x1-x0+p*2),h=Math.max(1,y1-y0+p*2),o=document.createElement("canvas");o.width=w;o.height=h;const ox=o.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,w,h);ox.drawImage(c,x0-p,y0-p,w,h,0,0,w,h);
+ const bl=await new Promise(r=>o.toBlob(r,"image/png"));const file=new File([bl],"signature.png",{type:"image/png"});const r=await up(file);if(!r)return;
+ S.meta.sigImg={id:r.id,url:r.url,path:r.path,type:"image/png",name:"توقيع المعلم"};if(!r.path)delete S.meta.sigImg.path;try{cfgSet("sigOn",true)}catch(e){}touch();mClose();rr();toast("✓ حُفظ توقيعك، وسيظهر في خانة توقيع المعلم بالتقارير")}
+if(typeof sigCard==="function"){const _sigCard18o=sigCard;sigCard=function(){let h=_sigCard18o.apply(this,arguments);
+ h=h.replace("صورة لتوقيعك على ورقة بيضاء، تظهر بجانب اسمك في تذييل كل تقرير.","ارسم توقيعك بإصبعك أو ارفع صورته على ورقة بيضاء، ويظهر في تذييل كل تقرير وفي كل خانة لتوقيع المعلم داخل النماذج (مثل استمارة تبادل الزيارات).");
+ h=h.replace('<button class="pri" onclick="sigUp()">📷 رفع صورة التوقيع</button>','<div class="bar"><button class="pri" onclick="sigPad()">✍️ ارسم توقيعك</button><button class="ab" onclick="sigUp()">📷 رفع صورة التوقيع</button></div>');
+ return h.replace('<button class="ab" onclick="sigUp()">استبدال</button>','<button class="ab" onclick="sigPad()">✍️ إعادة الرسم</button><button class="ab" onclick="sigUp()">رفع صورة</button>')}}
+/* اختصار في «حسابي» */
+if(typeof accountPage==="function"){const _accountPage18o2=accountPage;accountPage=function(){const h=_accountPage18o2.apply(this,arguments);return h.replace(/(<a class="acr" href="#settings">)/,`<a class="acr" href="#settings" onclick="setTimeout(()=>{const c=document.querySelector('.sigc');if(c)c.scrollIntoView({block:'center'})},350)"><span>✍️</span><b>توقيعي${S.meta.sigImg?" ✓":""}</b><i>${CHV()}</i></a>$1`)}}
 
 </script>
 <script src="js/config.js"></script>
