@@ -1156,6 +1156,29 @@ body .ag label,body .ag p,body .ag small{color:#3c4a52}
 @media (pointer:coarse) and (min-width:701px) and (max-width:1366px){
  body.aui #mnav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,100vw)}
 }
+/* اختيار الغلاف والقالب بالسحب */
+body.aui #app:has(.pkr) .pva{display:none!important}
+.pkr{margin-top:6px}
+.pkc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.pkc::-webkit-scrollbar{display:none}
+.pkc button{flex:none;border-radius:20px!important;padding:5px 13px!important;font-size:.85em!important;background:var(--a-card2,#f1f2f6)!important;border:0!important;color:var(--a-tx,#1c1c1f)!important;min-height:0}.pkc button.on{background:var(--a-acc,#2f6fd0)!important;color:#fff!important}
+.pksg small{display:block;color:var(--a-sub,#6b6b76);margin-bottom:5px}.pksg>div{display:flex;gap:8px;margin-bottom:12px}.pksg button{flex:1;background:var(--a-card2,#f1f2f6)!important;border:0!important;border-radius:12px!important;padding:6px!important;display:flex;justify-content:center}
+.pkmini{display:block;width:62px;height:88px;overflow:hidden;position:relative;border-radius:5px;background:#fff;--k:.078}
+.pksc{width:794px;height:1123px;transform:scale(var(--k,.26));transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+.pksc .sheet{margin:0!important;box-shadow:none!important;position:static!important;transform:none!important}
+.pktr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - 103px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pktr::-webkit-scrollbar{display:none}
+.pksl{flex:none;width:206px;height:292px;position:relative;scroll-snap-align:center;border-radius:10px;overflow:hidden;background:#fff;opacity:.45;transform:scale(.9);transition:opacity .2s,transform .2s;border:3px solid transparent;cursor:pointer}
+.pksl .pksc{--k:.2545}
+.pksl.on{opacity:1;transform:none;border-color:var(--a-acc,#2f6fd0)}
+.pksl em{position:absolute;top:6px;left:6px;z-index:2;background:#46A758;color:#fff;font-style:normal;font-size:11px;border-radius:8px;padding:1px 8px}
+.pkn{text-align:center;font-weight:600;margin-top:4px;min-height:1.4em}.pkh{display:block;text-align:center;font-size:.75em;color:var(--a-sub,#6b6b76)}
+.pkst{display:flex;gap:6px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}.pkst::-webkit-scrollbar{display:none}
+.pkst button{flex:none;padding:0!important;border:2px solid transparent!important;border-radius:7px!important;background:none!important;min-height:0}.pkst button.on{border-color:var(--a-acc,#2f6fd0)!important}.pkst button.cur .pkmini{outline:2px solid #46A758;outline-offset:-2px}
+.pkst .pkmini{width:40px;height:57px;--k:.0505}
+.pkok{width:100%;padding:12px!important;border-radius:14px!important;font-size:1em}.pkok.done{background:color-mix(in srgb,#46A758 18%,transparent)!important;border-color:transparent!important;color:#2F8A42!important}
+.pkfull{position:relative;width:100%;overflow:hidden;background:#fff;border-radius:8px}.pkfull .pksc{--k:.4}
+#md.pkm .mdb{width:min(96vw,640px);max-width:none}
+.pkr{overflow:hidden;max-width:100%}.pkr .pksg>div{overflow:hidden}
+body.aui .cz>*,body.aui .am>*{min-width:0}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4017,6 +4040,37 @@ async function shareQr(t){const u=shareUrl(t);let q;try{q=await qrLib()}catch(e)
 if(typeof mPrint==="function"){const _mPrint18o=mPrint;mPrint=function(){_mPrint18o.apply(this,arguments);const m=document.querySelector("#md .msheet");if(m&&window.CLOUD&&CLOUD.shareList)m.insertAdjacentHTML("afterbegin",`<button onclick="mClose();shareOpen()">🔗 مشاركة ملفي برابط (للاطلاع فقط)</button>`)}}
 {const _acc18o3=accountPage;accountPage=function(){const h=_acc18o3.apply(this,arguments);return window.CLOUD&&CLOUD.shareList?h.replace('<div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">',`<div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl"><a class="acr" href="javascript:shareOpen()"><span>🔗</span><b>مشاركة ملفي برابط للاطلاع</b><i>${CHV()}</i></a>`):h}}
 {const _all18o=allPage;allPage=function(){const h=_all18o.apply(this,arguments);return window.CLOUD&&CLOUD.shareList?h.replace('<div class="msec"><b>البنود</b>',`<button class="shbtn" onclick="shareOpen()">🔗 شارك ملفك برابط للاطلاع</button><div class="msec"><b>البنود</b>`):h}}
+
+/* ---------- اختيار الغلاف والقالب بالسحب (التطبيق) ---------- */
+const CVCAT=[["رسمي",[0,3,4,11,12,13,14,22]],["إسلامي وزخارف",[1,7,10,15,19,20,24,26]],["عصري",[2,5,8,9,21,25,27,28]],["ناعم وطبيعي",[6,16,17,18,23,29]]];
+const TPCAT=[["ملوّن","bar"],["بسيط","line"],["داكن","dark"],["بطاقات","none"]];
+const PKS={cv:"all",tpl:"all"};
+function pkItems(k){if(k==="cv"){const cat=CVCAT.find(c=>c[0]===PKS.cv);return(cat?cat[1]:CVN.map((_,i)=>i)).slice().sort((a,b)=>a-b).map(i=>({id:i,n:CVN[i]}))}
+ const cat=TPCAT.find(c=>c[0]===PKS.tpl);return DESIGNS.filter(d=>!cat||d[4]===cat[1]).map(d=>({id:d[0],n:d[1],d:d[2]}))}
+function pkCur(k){return k==="cv"?cvId():TS.tpl}
+function pkSug(k){if(k==="cv"){const b=(DSN[TS.tpl]||DSN[1]).b,cat=b==="bar"?CVCAT[2]:b==="dark"?CVCAT[0]:CVCAT[1];return cat[1].filter(i=>i!==cvId()).slice(0,3)}
+ const b=(DSN[TS.tpl]||DSN[1]).b;return DESIGNS.filter(d=>d[4]===b&&d[0]!==TS.tpl).slice(0,3).map(d=>d[0])}
+function pkPic(k,id){return k==="cv"?`<div class="pksc">${coverHtml(id)}</div>`:`<div class="pksc" style="${palVars(id)}">${withTpl(id,SAMP)}</div>`}
+function pkName(k,id){return k==="cv"?`${id+1}. ${CVN[id]}`:`${id}. ${(DSN[id]||{}).n||""}`}
+function picker(k){const L=pkItems(k),cur=pkCur(k),cats=k==="cv"?CVCAT.map(c=>c[0]):TPCAT.map(c=>c[0]),sug=pkSug(k);
+ return`<div class="pkr" data-k="${k}"><div class="pkc">${["all"].concat(cats).map(c=>`<button class="${PKS[k]===c?"on":""}" onclick="PKS['${k}']='${c}';rr()">${c==="all"?"الكل":c}</button>`).join("")}</div>
+ ${sug.length?`<div class="pksg"><small>✨ مقترح لك (يناسب ${k==="cv"?"قالبك":"قالبك الحالي"})</small><div>${sug.map(id=>`<button onclick="pkGo('${k}',${id})"><span class="pkmini">${pkPic(k,id)}</span></button>`).join("")}</div></div>`:""}
+ <div class="pktr" id="pktr-${k}" onscroll="pkScroll('${k}')">${L.map(x=>`<div class="pksl${x.id===cur?" cur":""}" data-id="${x.id}" onclick="pkFull('${k}',${x.id})">${x.id===cur?`<em>الحالي</em>`:""}${pkPic(k,x.id)}</div>`).join("")}</div>
+ <div class="pkn" id="pkn-${k}"></div><small class="pkh">اسحب للتنقل · اضغط على التصميم لمعاينته بالحجم الكامل</small>
+ <div class="pkst">${L.map(x=>`<button data-id="${x.id}" class="${x.id===cur?"cur":""}" onclick="pkGo('${k}',${x.id})" aria-label="${esc(pkName(k,x.id))}"><span class="pkmini">${pkPic(k,x.id)}</span></button>`).join("")}</div>
+ <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="cv"?"الغلاف":"القالب"}</button></div>`}
+function pkAt(k){const t=document.getElementById("pktr-"+k);if(!t)return null;const r=t.getBoundingClientRect(),cx=r.left+r.width/2;let best=null,bd=1e9;t.querySelectorAll(".pksl").forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=s}});return best}
+function pkScroll(k){clearTimeout(pkScroll["t"+k]);pkScroll["t"+k]=setTimeout(()=>pkSync(k),60)}
+function pkSync(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id,cur=pkCur(k);document.querySelectorAll(`#pktr-${k} .pksl`).forEach(x=>x.classList.toggle("on",x===s));
+ const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="cv"?"الغلاف":"القالب"}`;b.classList.toggle("done",id===cur)}
+ document.querySelectorAll(`.pkr[data-k="${k}"] .pkst button`).forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
+function pkGo(k,id,inst){const t=document.getElementById("pktr-"+k);if(!t)return;let s=t.querySelector(`.pksl[data-id="${id}"]`);if(!s){PKS[k]="all";rr();setTimeout(()=>pkGo(k,id,1),60);return}const go=b=>{const tr=t.getBoundingClientRect(),sr=s.getBoundingClientRect(),d=(sr.left+sr.width/2)-(tr.left+tr.width/2);if(Math.abs(d)>2)t.scrollBy({left:d,behavior:b})};t.style.scrollSnapType="none";go(inst?"auto":"smooth");setTimeout(()=>{go("auto");t.style.scrollSnapType="";pkSync(k)},inst?60:450)}
+function pkApply(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id;if(k==="cv")cvSet(id);else{setTpl(id);rr()}toast(`✓ اعتُمد ${k==="cv"?"الغلاف":"القالب"}: ${pkName(k,id)}`);setTimeout(()=>pkGo(k,id,1),80)}
+function pkFull(k,id){const s=pkAt(k);if(s&&+s.dataset.id!==id){pkGo(k,id);return}modal(`<div class="pkfull">${pkPic(k,id)}</div><div class="bar"><button class="pri" onclick="mClose();pkGo('${k}',${id},1);pkApply('${k}')">✓ اعتمد</button><button class="ab" onclick="mClose()">رجوع</button></div>`);const m=$("#md");if(m)m.classList.add("pkm");setTimeout(()=>{const f=document.querySelector(".pkfull"),sc=f&&f.querySelector(".pksc");if(f&&sc){const k2=f.clientWidth/794;sc.style.setProperty("--k",k2);f.style.height=1123*k2+"px"}},20)}
+if(typeof cvGallery==="function"){const _cvGallery18o=cvGallery;cvGallery=function(){if(!isAppUI())return _cvGallery18o.apply(this,arguments);return`<div class="ac2"><h3>الغلاف (${CVN.length} تصميماً)</h3><p class="sm">يُكتب فيه تلقائياً: العنوان، والعام الدراسي، واسمك، والمادة، والصف، والمدرسة. والفواصل تتبع نمط الغلاف.</p>${picker("cv")}</div>`}}
+{const _admin18o2=admin;admin=function(id){let h=_admin18o2.apply(this,arguments);if(id!=="admin-tpl"||!isAppUI())return h;return h.replace('<div class="tpg tpg10">',picker("tpl")+'<div class="tpg tpg10" hidden>')}}
+/* بعد العرض: توسيط التصميم المعتمد */
+{const _render18o2=render;render=function(){const r=_render18o2.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>["cv","tpl"].forEach(k=>{const t=document.getElementById("pktr-"+k);if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo(k,+c.dataset.id,1)}),30);return r}}
 
 </script>
 <script src="js/config.js"></script>
