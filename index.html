@@ -1179,6 +1179,13 @@ body.aui #app:has(.pkr) .pva{display:none!important}
 #md.pkm .mdb{width:min(96vw,640px);max-width:none}
 .pkr{overflow:hidden;max-width:100%}.pkr .pksg>div{overflow:hidden}
 body.aui .cz>*,body.aui .am>*{min-width:0}
+/* الأغلفة المصوّرة */
+.sheet.pcov{position:relative;padding:0!important;overflow:hidden;background:#fff}
+.sheet.pcov .pcbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.sheet.pcov .pcf{position:absolute;width:31%;height:3.6%;display:flex;align-items:flex-end;justify-content:flex-start;color:#1d2b36;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden}
+.sheet.pcov.dk .pcf{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pcoff{width:100%;margin-top:8px}
+@media print{.sheet.pcov{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4058,11 +4065,11 @@ function picker(k){const L=pkItems(k),cur=pkCur(k),cats=k==="cv"?CVCAT.map(c=>c[
  <div class="pktr" id="pktr-${k}" onscroll="pkScroll('${k}')">${L.map(x=>`<div class="pksl${x.id===cur?" cur":""}" data-id="${x.id}" onclick="pkFull('${k}',${x.id})">${x.id===cur?`<em>الحالي</em>`:""}${pkPic(k,x.id)}</div>`).join("")}</div>
  <div class="pkn" id="pkn-${k}"></div><small class="pkh">اسحب للتنقل · اضغط على التصميم لمعاينته بالحجم الكامل</small>
  <div class="pkst">${L.map(x=>`<button data-id="${x.id}" class="${x.id===cur?"cur":""}" onclick="pkGo('${k}',${x.id})" aria-label="${esc(pkName(k,x.id))}"><span class="pkmini">${pkPic(k,x.id)}</span></button>`).join("")}</div>
- <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="cv"?"الغلاف":"القالب"}</button></div>`}
+ <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="tpl"?"القالب":"الغلاف"}</button></div>`}
 function pkAt(k){const t=document.getElementById("pktr-"+k);if(!t)return null;const r=t.getBoundingClientRect(),cx=r.left+r.width/2;let best=null,bd=1e9;t.querySelectorAll(".pksl").forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=s}});return best}
 function pkScroll(k){clearTimeout(pkScroll["t"+k]);pkScroll["t"+k]=setTimeout(()=>pkSync(k),60)}
 function pkSync(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id,cur=pkCur(k);document.querySelectorAll(`#pktr-${k} .pksl`).forEach(x=>x.classList.toggle("on",x===s));
- const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="cv"?"الغلاف":"القالب"}`;b.classList.toggle("done",id===cur)}
+ const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="tpl"?"القالب":"الغلاف"}`;b.classList.toggle("done",id===cur)}
  document.querySelectorAll(`.pkr[data-k="${k}"] .pkst button`).forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
 function pkGo(k,id,inst){const t=document.getElementById("pktr-"+k);if(!t)return;let s=t.querySelector(`.pksl[data-id="${id}"]`);if(!s){PKS[k]="all";rr();setTimeout(()=>pkGo(k,id,1),60);return}const go=b=>{const tr=t.getBoundingClientRect(),sr=s.getBoundingClientRect(),d=(sr.left+sr.width/2)-(tr.left+tr.width/2);if(Math.abs(d)>2)t.scrollBy({left:d,behavior:b})};t.style.scrollSnapType="none";go(inst?"auto":"smooth");setTimeout(()=>{go("auto");t.style.scrollSnapType="";pkSync(k)},inst?60:450)}
 function pkApply(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id;if(k==="cv")cvSet(id);else{setTpl(id);rr()}toast(`✓ اعتُمد ${k==="cv"?"الغلاف":"القالب"}: ${pkName(k,id)}`);setTimeout(()=>pkGo(k,id,1),80)}
@@ -4071,6 +4078,37 @@ if(typeof cvGallery==="function"){const _cvGallery18o=cvGallery;cvGallery=functi
 {const _admin18o2=admin;admin=function(id){let h=_admin18o2.apply(this,arguments);if(id!=="admin-tpl"||!isAppUI())return h;return h.replace('<div class="tpg tpg10">',picker("tpl")+'<div class="tpg tpg10" hidden>')}}
 /* بعد العرض: توسيط التصميم المعتمد */
 {const _render18o2=render;render=function(){const r=_render18o2.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>["cv","tpl"].forEach(k=>{const t=document.getElementById("pktr-"+k);if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo(k,+c.dataset.id,1)}),30);return r}}
+
+/* ---------- الأغلفة المصوّرة (قسم مستقل) ---------- */
+/* y: مواضع السطور المنقطة (الاسم، التخصص، المدرسة) نسبةً لارتفاع الصفحة؛ d: غلاف داكن (نص أبيض) */
+const PCV=[
+ {n:"الكحلي التقني",g:"m",y:[.570,.635,.699],d:1},{n:"الزجاجي الفيروزي",g:"m",y:[.578,.644,.714]},{n:"الوطني",g:"m",y:[.752,.816,.881]},
+ {n:"التراث النجدي",g:"m",y:[.578,.644,.714]},{n:"زهر الكرز",g:"f",y:[.604,.671,.737]},{n:"الرخام البنفسجي",g:"f",y:[.604,.671,.737]},
+ {n:"المكتبة الخضراء",g:"f",y:[.601,.668,.733]},{n:"المكتب الأرجواني",g:"f",y:[.592,.659,.726],d:1},{n:"العلوم الزرقاء",g:"m",y:[.575,.636,.695]},
+ {n:"السداسي الذهبي",g:"m",y:[.566,.627,.686],d:1},{n:"الأغصان الخضراء",g:"f",y:[.575,.636,.697]},{n:"الكتاب السماوي",g:"m",y:[.607,.669,.730]}];
+function pcSrc(i){return"covers/pc"+String(i+1).padStart(2,"0")+".jpg"}
+function pcId(){const v=TS.pcv;return v!=null&&v!==""&&+v>=0&&+v<PCV.length?+v:null}
+function pcSet(i){TS.pcv=i==null?null:+i;tsTouch&&tsTouch();touch();rr()}
+function pcoverHtml(i){const c=PCV[i],D=cvData(),f=v=>{v=String(v||"");return`<span style="font-size:${v.length>30?3.4:v.length>22?4:4.8}mm">${esc(v)}</span>`};
+ return`<section class="sheet pcov${c.d?" dk":""}"><img class="pcbg" src="${pcSrc(i)}" alt="">${[D.n,D.s||S.meta.sub||"",D.sc].map((v,k)=>`<div class="pcf" style="top:${(c.y[k]*100-3.6).toFixed(2)}%;right:${c.g==="f"?37:34}%">${f(v)}</div>`).join("")}</section>`}
+if(typeof cvSet==="function"){const _cvSet18o=cvSet;cvSet=function(){TS.pcv=null;return _cvSet18o.apply(this,arguments)}}
+cover=function(){const p=pcId();return(p!=null?pcoverHtml(p):coverHtml(cvId()))+teacherCard()+tocSheet()+summarySheet()};
+/* في المنتقي */
+CVCAT.forEach(()=>{});
+const _pkItems18o=pkItems;pkItems=function(k){if(k!=="pc")return _pkItems18o(k);const g=PKS.pc==="للمعلمة"?"f":PKS.pc==="للمعلم"?"m":"";return PCV.map((c,i)=>({id:i,n:c.n,g:c.g})).filter(x=>!g||x.g===g)};
+const _pkCur18o=pkCur;pkCur=function(k){if(k==="pc")return pcId();if(k==="cv"&&pcId()!=null)return -1;return _pkCur18o(k)};
+const _pkSug18o=pkSug;pkSug=function(k){if(k!=="pc")return _pkSug18o(k);return[]};
+const _pkPic18o=pkPic;pkPic=function(k,id){if(k!=="pc")return _pkPic18o(k,id);return`<div class="pksc">${pcoverHtml(id)}</div>`};
+const _pkName18o=pkName;pkName=function(k,id){if(k!=="pc")return _pkName18o(k,id);const c=PCV[id];return c?`${id+1}. ${c.n} (${c.g==="f"?"للمعلمة":"للمعلم"})`:""};
+const _pkApply18o=pkApply;pkApply=function(k){if(k!=="pc")return _pkApply18o(k);const s=pkAt(k);if(!s)return;const id=+s.dataset.id;pcSet(id);toast("✓ اعتُمد الغلاف المصوّر: "+PCV[id].n);setTimeout(()=>pkGo(k,id,1),80)};
+PKS.pc="all";
+function pcSection(){if(PKS.pc==="all"&&!pcSection.init){pcSection.init=1;PKS.pc=S.meta.tg==="f"?"للمعلمة":"للمعلم"}
+ const L=pkItems("pc"),cur=pcId();
+ if(isAppUI())return`<div class="ac2 pcsec"><h3>🖼️ أغلفة مصوّرة (${PCV.length} تصميماً)</h3><p class="sm">أغلفة بتصاميم مصوّرة، يُكتب عليها تلقائياً اسمك وتخصصك ومدرستك. اعتماد أحدها يحل محل الغلاف المرسوم.</p>${picker("pc").replace('<div class="pkc">',`<div class="pkc">`).replace(/<button class="[^"]*" onclick="PKS\['pc'\]='([^']*)';rr\(\)">[^<]*<\/button>/g,"")
+  .replace('<div class="pkc">',`<div class="pkc">${["all","للمعلم","للمعلمة"].map(c=>`<button class="${PKS.pc===c?"on":""}" onclick="PKS['pc']='${c}';rr()">${c==="all"?"الكل":c}</button>`).join("")}`)}${cur!=null?`<button class="ab pcoff" onclick="pcSet(null)">↩︎ الرجوع إلى الغلاف المرسوم</button>`:""}</div>`;
+ return`<div class="ac2 pcsec"><h3>🖼️ أغلفة مصوّرة (${PCV.length} تصميماً)</h3><p class="sm">يُكتب عليها تلقائياً: الاسم، والتخصص، والمدرسة. اعتماد أحدها يحل محل الغلاف المرسوم.${cur!=null?` <a href="javascript:pcSet(null)">الرجوع إلى الغلاف المرسوم</a>`:""}</p><div class="cvgal">${PCV.map((c,i)=>`<button type="button" class="cvth${i===cur?" on":""}" onclick="pcSet(${i})"><div class="cvsc">${pcoverHtml(i)}</div><span>${i+1}. ${c.n} <small>(${c.g==="f"?"للمعلمة":"للمعلم"})</small></span></button>`).join("")}</div></div>`}
+{const _cvGal18o2=cvGallery;cvGallery=function(){return pcSection()+_cvGal18o2.apply(this,arguments)}}
+{const _render18o3=render;render=function(){const r=_render18o3.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>{const t=document.getElementById("pktr-pc");if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo("pc",+c.dataset.id,1)},40);return r}}
 
 </script>
 <script src="js/config.js"></script>
