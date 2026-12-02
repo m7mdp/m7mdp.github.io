@@ -1391,6 +1391,7 @@ body.aui .rsr.rsh{background:var(--a-card2)!important;color:var(--a-sub)!importa
 :where(body.aui.dk) #app table:not(:is(.sheet,.pksc,.thb,#pr,.pvb,.wmprev) *) th{background:var(--a-card2)!important;color:var(--a-tx)!important;border-color:var(--a-line)!important}
 :where(body.aui.dk) #app table:not(:is(.sheet,.pksc,.thb,#pr,.pvb,.wmprev) *) td{border-color:var(--a-line)!important}
 :where(body.aui.dk) .rlr{border-color:var(--a-line)!important}
+#chin::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4550,6 +4551,24 @@ function grpClean(gk){undoClear();const L=ros().filter(s=>gkey(s)===gk),ch=[];L.
 function grpPrint(gk){const L=(spGroups()[gk]||[]),m=S.meta,cols=["الحضور","المشاركة","الواجبات","ملاحظات"],half=Math.ceil(L.length/1);
  const rows=L.map((s,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(s.n)}</td>${cols.map(()=>"<td></td>").join("")}</tr>`).join("");
  const h=sheet(`<p class="c">المادة: ${esc(m.sub||"")} · المعلم: ${esc(m.tname||"")} · العام الدراسي ${esc(m.year||"")}</p><table class="ct grpprt"><tr><th class="c" style="width:7%">م</th><th style="width:38%">اسم الطالب</th>${cols.map(c=>`<th class="c">${c}</th>`).join("")}</tr>${rows}</table><p class="sm">عدد الطلاب: ${dg(L.length)}</p>`,`كشف أسماء طلاب ${grpLabel(gk)}`);doPrint(h,1)}
+
+/* ================= المساعد: فهم العبارات الدارجة للاستراتيجيات قبل الذكاء الاصطناعي ================= */
+const DIALECT=[
+ [/(يسم[ّ]?ع(ون|وا)?|سم[ّ]?عوا|يتسامعون|تسامعوا)\s*(ل|على|مع)?\s*بعض|تسميع\s*(ثنائي|تبادلي|متبادل|بين\s*الطلاب|جماعي\s*بين)|(كل|ك)\s*طالب\s*يسم[ّ]?ع\s*(ل|على)?\s*زميل|سم[ّ]?ع\s*(ل|على)?\s*زميله/,"التسميع التبادلي"],
+ [/(يرددون|رددوا|ردد(وا)?|ترديد)\s*(ورا|وراي|خلفي|بعدي|خلف\s*المعلم|معي)|قرأت\s*و(هم|الطلاب)\s*(يرددون|رددوا)/,"النمذجة والمحاكاة (التلقين)"],
+ [/(قس[ّ]?مت|وز[ّ]?عت|حطيت)(هم)?\s*(ال)?(مجموعات|قروبات|فرق)|(شغل|عمل)\s*(قروبات|مجموعات)/,"التعلم التعاوني"],
+ [/(كل\s*(اثنين|طالبين)|ثنائيات|بالثنائي)\s*(يتناقشون|يفكرون|تناقشوا|فكروا)|فكر\s*زاوج/,"فكّر – زاوج – شارك"],
+ [/(مث[ّ]?لوا|يمثلون|تمثيل)\s*(ال)?(موقف|القصة|الدور|ادوار|أدوار)?/,"لعب الأدوار"],
+ [/(رسموا|سووا|عملوا)\s*(خريطة|خرائط)\s*(ذهنية)?|خريطة\s*ذهنية/,"الخرائط الذهنية"],
+ [/(كل\s*واحد|الكل|كلهم)\s*(يقول|قال|يعطي|عطى|طرح)\s*(رأيه|فكرته|فكره|افكاره|أفكاره)|عصف\s*ذهني/,"العصف الذهني"]];
+function dialectKind(t){const s=normAr(t);const L=stratNames().filter(x=>x[1]==="e4_0").map(x=>x[0]);for(const [re,k] of DIALECT){if(re.test(s)||re.test(s.replace(/[أإآ]/g,"ا"))){if(L.indexOf(k)>=0)return k}}return""}
+/* إن اقترح الذكاء الاصطناعي اسماً غير موجود في بنك الاستراتيجيات نقرّبه لأقرب اسم معروف */
+function snapKind(k,t){const L=stratNames().filter(x=>x[1]==="e4_0").map(x=>x[0]);if(!k||L.indexOf(k)>=0)return k;const d=dialectKind(t);if(d)return d;const w=x=>nrm(x).split(/\s+/).filter(y=>y.length>3);const kw=w(k);let best="",sc=0;L.forEach(n=>{const s=w(n).filter(y=>kw.some(z=>z.indexOf(y.slice(0,4))>=0||y.indexOf(z.slice(0,4))>=0)).length;if(s>sc){sc=s;best=n}});return sc?best:k}
+{const _aiParse18p=aiParse;aiParse=async function(t){const k=dialectKind(t);if(k)return{dest:"e4_0",conf:1,kind:k,lesson:"",title:"",cands:[]};const r=await _aiParse18p.apply(this,arguments);if(r&&r.kind&&String(r.dest).split("#")[0]==="e4_0"){const s=snapKind(r.kind,t);if(s!==r.kind){r.kind=s;if(r.title&&r.title.indexOf(s)<0)r.title=""}}return r}}
+{const _localParse18p=localParse;localParse=function(t){const k=dialectKind(t);if(k)return{dest:"e4_0",kind:k,conf:1,cands:[{d:"e4_0",l:destLabel2("e4_0")}]};return _localParse18p.apply(this,arguments)}}
+/* المساعد: نص المثال في خانة الكتابة لا يُقص على الجوال */
+function chinPh(){const i=document.getElementById("chin");if(i)i.placeholder=innerWidth<430?"ماذا نفّذت اليوم مع طلابك؟":innerWidth<600?"ماذا نفّذت اليوم؟ مثال: سمّع الطلاب لبعض":"ماذا نفّذت اليوم؟ مثال: طبّقت التعلم التعاوني في سورة الملك"}
+{const _assistant18p=assistant;assistant=function(){const h=_assistant18p.apply(this,arguments);setTimeout(chinPh,0);return h}}
 
 </script>
 <script src="js/config.js"></script>
