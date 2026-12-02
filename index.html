@@ -1209,6 +1209,8 @@ body.aui .cz>*,body.aui .am>*{min-width:0}
 .sheet.lxcov .btw{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:8mm;z-index:3}
 .sheet.lxcov .btw .bt{display:none!important}
 .sheet.lxcov .btw .crd{color:#4a5560!important}.sheet.lxcov.dk .btw .crd{color:rgba(255,255,255,.8)!important}
+.pkth{display:block;width:40px;height:57px;object-fit:cover;border-radius:5px}
+.pknum{display:flex;align-items:center;justify-content:center;width:40px;height:57px;border-radius:6px;background:color-mix(in srgb,var(--c) 16%,var(--a-card,#fff));color:var(--c);font-weight:700;font-size:14px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4082,21 +4084,23 @@ function pkSug(k){if(k==="cv"){const b=(DSN[TS.tpl]||DSN[1]).b,cat=b==="bar"?CVC
  const b=(DSN[TS.tpl]||DSN[1]).b;return DESIGNS.filter(d=>d[4]===b&&d[0]!==TS.tpl).slice(0,3).map(d=>d[0])}
 function pkPic(k,id){return k==="cv"?`<div class="pksc">${coverHtml(id)}</div>`:`<div class="pksc" style="${palVars(id)}">${withTpl(id,SAMP)}</div>`}
 function pkName(k,id){return k==="cv"?`${id+1}. ${CVN[id]}`:`${id}. ${(DSN[id]||{}).n||""}`}
-function picker(k){const L=pkItems(k),cur=pkCur(k),cats=k==="cv"?CVCAT.map(c=>c[0]):TPCAT.map(c=>c[0]),sug=pkSug(k);
+function picker(k){PKLITE=1;try{return picker0(k)}finally{PKLITE=0}}
+function pkThumb(k,id,i){if(k==="lx")return`<img class="pkth" src="covers/slx${String(id+1).padStart(2,"0")}.jpg" alt="" loading="lazy">`;if(k==="pc")return`<img class="pkth" src="covers/spc${String(id+1).padStart(2,"0")}.jpg" alt="" loading="lazy">`;const c=k==="lt"?LUX[id-LUXID].c[0]:k==="tpl"?((DSN[id]||{}).c||["#567"])[0]:"#5b6b7a";return`<span class="pknum" style="--c:${c}">${dg(i+1)}</span>`}
+function picker0(k){const L=pkItems(k),cur=pkCur(k),cats=k==="cv"?CVCAT.map(c=>c[0]):TPCAT.map(c=>c[0]),sug=pkSug(k);
  return`<div class="pkr" data-k="${k}"><div class="pkc">${["all"].concat(cats).map(c=>`<button class="${PKS[k]===c?"on":""}" onclick="PKS['${k}']='${c}';rr()">${c==="all"?"الكل":c}</button>`).join("")}</div>
  ${sug.length?`<div class="pksg"><small>✨ مقترح لك (يناسب ${k==="cv"?"قالبك":"قالبك الحالي"})</small><div>${sug.map(id=>`<button onclick="pkGo('${k}',${id})"><span class="pkmini">${pkPic(k,id)}</span></button>`).join("")}</div></div>`:""}
- <div class="pktr" id="pktr-${k}" onscroll="pkScroll('${k}')">${L.map(x=>`<div class="pksl${x.id===cur?" cur":""}" data-id="${x.id}" onclick="pkFull('${k}',${x.id})">${x.id===cur?`<em>الحالي</em>`:""}${pkPic(k,x.id)}</div>`).join("")}</div>
+ <div class="pktr" id="pktr-${k}" onscroll="pkScroll('${k}')">${(()=>{let ci=L.findIndex(x=>x.id===cur);if(ci<0)ci=0;return L.map((x,i)=>`<div class="pksl${x.id===cur?" cur":""}" data-id="${x.id}" data-f="${Math.abs(i-ci)<=1?1:0}" onclick="pkFull('${k}',${x.id})">${x.id===cur?`<em>الحالي</em>`:""}${Math.abs(i-ci)<=1?pkPic(k,x.id):""}</div>`).join("")})()}</div>
  <div class="pkn" id="pkn-${k}"></div><small class="pkh">اسحب للتنقل · اضغط على التصميم لمعاينته بالحجم الكامل</small>
- <div class="pkst">${L.map(x=>`<button data-id="${x.id}" class="${x.id===cur?"cur":""}" onclick="pkGo('${k}',${x.id})" aria-label="${esc(pkName(k,x.id))}"><span class="pkmini">${pkPic(k,x.id)}</span></button>`).join("")}</div>
+ <div class="pkst">${L.map((x,i)=>`<button data-id="${x.id}" class="${x.id===cur?"cur":""}" onclick="pkGo('${k}',${x.id})" aria-label="${esc(pkName(k,x.id))}">${pkThumb(k,x.id,i)}</button>`).join("")}</div>
  <button class="pri pkok" id="pkok-${k}" onclick="pkApply('${k}')">✓ اعتمد هذا ${k==="tpl"||k==="lt"?"القالب":"الغلاف"}</button></div>`}
 function pkAt(k){const t=document.getElementById("pktr-"+k);if(!t)return null;const r=t.getBoundingClientRect(),cx=r.left+r.width/2;let best=null,bd=1e9;t.querySelectorAll(".pksl").forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=s}});return best}
 function pkScroll(k){clearTimeout(pkScroll["t"+k]);pkScroll["t"+k]=setTimeout(()=>pkSync(k),60)}
-function pkSync(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id,cur=pkCur(k);document.querySelectorAll(`#pktr-${k} .pksl`).forEach(x=>x.classList.toggle("on",x===s));
+function pkSync(k){const s=pkAt(k);if(!s)return;try{PKLITE=1;const all=[...document.querySelectorAll(`#pktr-${k} .pksl`)],ix=all.indexOf(s);all.forEach((x,i)=>{const near=Math.abs(i-ix)<=1;if(near&&x.dataset.f!=="1"){x.insertAdjacentHTML("beforeend",pkPic(k,+x.dataset.id));x.dataset.f="1"}else if(!near&&x.dataset.f==="1"&&Math.abs(i-ix)>3){x.querySelectorAll(".pksc").forEach(e=>e.remove());x.dataset.f="0"}})}finally{PKLITE=0}const id=+s.dataset.id,cur=pkCur(k);document.querySelectorAll(`#pktr-${k} .pksl`).forEach(x=>x.classList.toggle("on",x===s));
  const n=document.getElementById("pkn-"+k);if(n)n.textContent=pkName(k,id);const b=document.getElementById("pkok-"+k);if(b){b.disabled=false;b.textContent=id===cur?"✓ هذا هو المعتمد حالياً":`✓ اعتمد هذا ${k==="tpl"||k==="lt"?"القالب":"الغلاف"}`;b.classList.toggle("done",id===cur)}
  document.querySelectorAll(`.pkr[data-k="${k}"] .pkst button`).forEach(x=>x.classList.toggle("on",+x.dataset.id===id))}
 function pkGo(k,id,inst){const t=document.getElementById("pktr-"+k);if(!t)return;let s=t.querySelector(`.pksl[data-id="${id}"]`);if(!s){PKS[k]="all";rr();setTimeout(()=>pkGo(k,id,1),60);return}const go=b=>{const tr=t.getBoundingClientRect(),sr=s.getBoundingClientRect(),d=(sr.left+sr.width/2)-(tr.left+tr.width/2);if(Math.abs(d)>2)t.scrollBy({left:d,behavior:b})};t.style.scrollSnapType="none";go(inst?"auto":"smooth");setTimeout(()=>{go("auto");t.style.scrollSnapType="";pkSync(k)},inst?60:450)}
 function pkApply(k){const s=pkAt(k);if(!s)return;const id=+s.dataset.id;if(k==="cv")cvSet(id);else{setTpl(id);rr()}toast(`✓ اعتُمد ${k==="cv"?"الغلاف":"القالب"}: ${pkName(k,id)}`);setTimeout(()=>pkGo(k,id,1),80)}
-function pkFull(k,id){const s=pkAt(k);if(s&&+s.dataset.id!==id){pkGo(k,id);return}modal(`<div class="pkfull">${pkPic(k,id)}</div><div class="bar"><button class="pri" onclick="mClose();pkGo('${k}',${id},1);pkApply('${k}')">✓ اعتمد</button><button class="ab" onclick="mClose()">رجوع</button></div>`);const m=$("#md");if(m)m.classList.add("pkm");setTimeout(()=>{const f=document.querySelector(".pkfull"),sc=f&&f.querySelector(".pksc");if(f&&sc){const k2=f.clientWidth/794;sc.style.setProperty("--k",k2);f.style.height=1123*k2+"px"}},20)}
+function pkFull(k,id){const s=pkAt(k);if(s&&+s.dataset.id!==id){pkGo(k,id);return}PKLITE=1;const pic=pkPic(k,id);PKLITE=0;modal(`<div class="pkfull">${pic}</div><div class="bar"><button class="pri" onclick="mClose();pkGo('${k}',${id},1);pkApply('${k}')">✓ اعتمد</button><button class="ab" onclick="mClose()">رجوع</button></div>`);const m=$("#md");if(m)m.classList.add("pkm");setTimeout(()=>{const f=document.querySelector(".pkfull"),sc=f&&f.querySelector(".pksc");if(f&&sc){const k2=f.clientWidth/794;sc.style.setProperty("--k",k2);f.style.height=1123*k2+"px"}},20)}
 if(typeof cvGallery==="function"){const _cvGallery18o=cvGallery;cvGallery=function(){if(!isAppUI())return _cvGallery18o.apply(this,arguments);return`<div class="ac2"><h3>الغلاف (${CVN.length} تصميماً)</h3><p class="sm">يُكتب فيه تلقائياً: العنوان، والعام الدراسي، واسمك، والمادة، والصف، والمدرسة. والفواصل تتبع نمط الغلاف.</p>${picker("cv")}</div>`}}
 {const _admin18o2=admin;admin=function(id){let h=_admin18o2.apply(this,arguments);if(id!=="admin-tpl"||!isAppUI())return h;return h.replace('<div class="tpg tpg10">',picker("tpl")+'<div class="tpg tpg10" hidden>')}}
 /* بعد العرض: توسيط التصميم المعتمد */
@@ -4109,7 +4113,7 @@ const PCV=[
  {n:"التراث النجدي",g:"m",y:[.578,.644,.714]},{n:"زهر الكرز",g:"f",y:[.604,.671,.737]},{n:"الرخام البنفسجي",g:"f",y:[.604,.671,.737]},
  {n:"المكتبة الخضراء",g:"f",y:[.601,.668,.733]},{n:"المكتب الأرجواني",g:"f",y:[.592,.659,.726],d:1},{n:"العلوم الزرقاء",g:"m",y:[.575,.636,.695]},
  {n:"السداسي الذهبي",g:"m",y:[.566,.627,.686],d:1},{n:"الأغصان الخضراء",g:"f",y:[.575,.636,.697]},{n:"الكتاب السماوي",g:"m",y:[.607,.669,.730]}];
-function pcSrc(i){return"covers/pc"+String(i+1).padStart(2,"0")+".jpg"}
+let PKLITE=0;function pcSrc(i){return"covers/"+(PKLITE?"s":"")+"pc"+String(i+1).padStart(2,"0")+".jpg"}
 function pcId(){const v=TS.pcv;return v!=null&&v!==""&&+v>=0&&+v<PCV.length?+v:null}
 function pcSet(i){TS.pcv=i==null?null:+i;tsTouch&&tsTouch();touch();rr()}
 function pcoverHtml(i){const c=PCV[i],D=cvData(),f=v=>{v=String(v||"");return`<span style="font-size:${v.length>30?3.4:v.length>22?4:4.8}mm">${esc(v)}</span>`};
@@ -4150,7 +4154,7 @@ const LUX=[
 const LUXID=101;  /* أرقام قوالب المجموعة: 101..111 */
 LUX.forEach((x,i)=>{DSN[LUXID+i]={id:LUXID+i,n:"الفاخر – "+x.n,d:"قالب بزخارف الغلاف «"+x.n+"» وألوانه",lay:6,b:"line",c:x.c,lux:i}});
 function luxN(){return String(S.meta.tg==="f"?"المعلمة":"المعلم")}
-function lxSrc(i){return"covers/lx"+String(i+1).padStart(2,"0")+".jpg"}
+function lxSrc(i){return"covers/"+(PKLITE?"s":"")+"lx"+String(i+1).padStart(2,"0")+".jpg"}
 function lpSrc(i){return"covers/lp"+String(i+1).padStart(2,"0")+".jpg"}
 function lxId(){const v=TS.lxv;return v!=null&&v!==""&&+v>=0&&+v<LUX.length?+v:null}
 function lxSet(i){TS.lxv=i==null?null:+i;if(i!=null)TS.pcv=null;tsTouch&&tsTouch();touch();rr()}
@@ -4169,7 +4173,7 @@ cover=function(){const l=lxId(),p=pcId();return(l!=null?lxCoverHtml(l):p!=null?p
 {const _cvSet18o2=cvSet;cvSet=function(){TS.lxv=null;return _cvSet18o2.apply(this,arguments)}}
 /* خلفية صفحات التقارير بزخارف الغلاف */
 function lxCss(){let s=document.getElementById("lxcss");if(!s){s=document.createElement("style");s.id="lxcss";document.head.appendChild(s)}
- s.textContent=LUX.map((x,i)=>`.sheet.d${LUXID+i}{background:#fff url(${lpSrc(i)}) center/100% 100% no-repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}`).join("\n")}
+ s.textContent=LUX.map((x,i)=>`.sheet.d${LUXID+i}{background:#fff url(${lpSrc(i)}) center/100% 100% no-repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n:is(.pksc,.thb) .sheet.d${LUXID+i}{background-image:url(covers/slp${String(i+1).padStart(2,"0")}.jpg)!important}`).join("\n")}
 try{lxCss()}catch(e){}
 /* المنتقي: قسم مستقل للأغلفة الفاخرة وقسم مستقل لقوالبها */
 {const _pkItems=pkItems;pkItems=function(k){if(k==="lx"||k==="lt")return LUX.map((x,i)=>({id:k==="lt"?LUXID+i:i,n:x.n}));return _pkItems(k)}}
