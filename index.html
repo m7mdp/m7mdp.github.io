@@ -1284,6 +1284,23 @@ body.aui.wide .mfile>.mlist .mrow{overflow:hidden}
 .mchk .mct{display:block!important;flex:0 1 auto}
 body.aui.wide .mfile>.mlist .mrow .mchk{grid-column:1/-1;justify-self:start}
 @media print{#uiback{display:none!important}}
+/* البند 12 الاختياري: شارة «غير رسمي» وزر إخفاء */
+.m12{display:inline-block;margin:2px 0 4px;padding:2px 9px;border-radius:10px;font-size:.72em;font-weight:600;background:color-mix(in srgb,#E8A23A 16%,transparent);color:#B9761A;border:1px dashed color-mix(in srgb,#E8A23A 55%,transparent)}
+body.aui.dk .m12{color:#F2BE5C}
+.m12.hero{display:block;width:max-content;max-width:100%;margin:4px 0}
+.mrow .m12{grid-column:auto}
+.m12e{display:inline-flex!important;align-items:center;gap:5px;border:1px solid var(--a-line,#ddd)!important;background:none!important;color:var(--a-sub,#667)!important;border-radius:16px!important;padding:4px 10px!important;font:inherit;font-size:.76em!important;cursor:pointer;min-height:0;justify-self:end;grid-column:-2/-1}
+.m12e svg{width:15px;height:15px}.m12e:hover{color:var(--a-tx,#222)!important}
+.mrow:has(.m12e){row-gap:8px}
+.mcdb .m12e{float:left;margin:0 0 4px 0}
+.m12h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1.5px dashed var(--a-line,#ccc);border-radius:16px;color:var(--a-sub,#667);font-size:.9em;grid-column:1/-1}
+.m12h svg{width:18px;height:18px;flex:none}.m12h span{flex:1;min-width:0}
+.m12h button{border:0;border-radius:14px;padding:6px 14px;font:inherit;font-weight:600;background:var(--a-accbg,#e6f0ff);color:var(--a-acc,#2b6cb0);cursor:pointer}
+.m12{white-space:nowrap}.mrb .m12{display:block;width:max-content}
+.mcd{position:relative}.mcdb .m12e{float:none;position:absolute;top:10px;left:10px;background:var(--a-card,#fff)!important;margin:0}
+.m12.hero{white-space:normal}
+.mrow>.m12e{grid-column:1/-1;justify-self:end}
+.mrb .m12{margin-top:4px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3917,6 +3934,10 @@ if(typeof applyTheme==="function"){const _applyTheme18o=applyTheme;applyTheme=fu
 addEventListener("resize",()=>{try{aprApply()}catch(e){}});
 function itemBadge(n,cls){const s=aprGet().s;if(s==="art"||s==="cards"){const f=ART[(n-1)%ART.length];return`<span class="ib art ${cls||""}" style="--c:${itc(n)}"><svg viewBox="22 8 76 68" aria-hidden="true">${f(itc(n))}</svg><em>${dg(n)}</em></span>`}return s==="icon"?`<span class="ib ic ${cls||""}" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib ${cls||""}" style="--c:${itc(n)}">${dg(n)}</span>`}
 function itemHeroPic(n){const s=aprGet().s;return s==="art"||s==="cards"?itemArt(n,118):s==="icon"?`<span class="ib ic big" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib big" style="--c:${itc(n)}">${dg(n)}</span>`}
+function hid12(){try{return C("i12")===false}catch(e){return false}}
+const EYEOFF=SVG('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.2 4.2M6.3 6.3A17 17 0 0 0 2.5 12S6 19 12 19a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
+function m12tag(it){return it.n===12?`<span class="m12">اختياري · غير رسمي</span>`:""}
+function m12eye(it){return it.n===12?`<button class="m12e" title="إخفاء البند ١٢ من الملف" aria-label="إخفاء البند ١٢" onclick="event.stopPropagation();tog12(false)">${EYEOFF}<span>إخفاء</span></button>`:""}
 function visItems(){return I.filter(it=>!(it.n===12&&typeof hid12==="function"&&hid12()))}
 
 /* ---------- الرأس: زر الوضع السريع ---------- */
@@ -3938,8 +3959,8 @@ allPage=function(){const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=
   if(MFLT==="miss"&&!nx||MFLT==="ok"&&nx)return"";const kk=nx?key(it.n,nx.j):"";
   const chip=!nx?`<span class="mchk ok">${IC.chk} مكتمل</span>`:nx.st==="photo"?`<button class="mchk" onclick="event.stopPropagation();photoTo('${kk}',${nx.k},1)">${IC.cam} <span class="mct">صوّر: ${esc(shortNm(nx.nm))}</span></button>`:nx.st==="data"?`<button class="mchk" onclick="event.stopPropagation();location.hash='e${it.n}-${nx.j}-${nx.k}'">${IC.pen} <span class="mct">أكمل: ${esc(shortNm(nx.nm))}</span></button>`:`<button class="mchk" onclick="event.stopPropagation();addEnt(${it.n},${nx.j})">＋ <span class="mct">ابدأ: ${esc(shortNm(nx.nm))}</span></button>`;
   if(aprGet().s==="cards"){const ch=!nx?`<span class="mck ok">${IC.chk} مكتمل</span>`:nx.st==="photo"?`<button class="mck" onclick="event.stopPropagation();photoTo('${kk}',${nx.k},1)">${IC.cam} صوّر</button>`:nx.st==="data"?`<button class="mck" onclick="event.stopPropagation();location.hash='e${it.n}-${nx.j}-${nx.k}'">${IC.pen} أكمل</button>`:`<button class="mck" onclick="event.stopPropagation();addEnt(${it.n},${nx.j})">＋ ابدأ</button>`;
-  return`<div class="mcd${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'"><div class="mcdt">${itemArt(it.n,104)}<span class="mcdn">${dg(it.n)}</span>${nx?"":`<span class="mcdok">${IC.chk}</span>`}</div><div class="mcdb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)}</small>${ch}</div></div>`}
-  return`<div class="mrow${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'">${itemBadge(it.n)}<div class="mrb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)} منجزة</small></div><span class="mchv" aria-hidden="true">${SVG('<path d="M15 5l-7 7 7 7"/>')}</span>${chip}</div>`}).join("");
+  return`<div class="mcd${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'"><div class="mcdt">${itemArt(it.n,104)}<span class="mcdn">${dg(it.n)}</span>${nx?"":`<span class="mcdok">${IC.chk}</span>`}</div><div class="mcdb">${m12eye(it)}<b>${esc(it.name)}</b>${m12tag(it)}<div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)}</small>${ch}</div></div>`}
+  return`<div class="mrow${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'">${itemBadge(it.n)}<div class="mrb"><b>${esc(it.name)}</b>${m12tag(it)}<div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)} منجزة</small></div><span class="mchv" aria-hidden="true">${SVG('<path d="M15 5l-7 7 7 7"/>')}</span>${chip}${m12eye(it)}</div>`}).join("")+(hid12()&&MFLT==="all"?`<div class="m12h">${EYEOFF}<span>البند ١٢ (الأنشطة المدرسية) مخفي — اختياري وغير رسمي</span><button onclick="tog12(true)">إظهار</button></div>`:"");
  return`<div class="app mfile">${apHead("ملفي",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span>`)}${apSeg("all")}
  <aside class="mside"><div class="msum">${ringSvg(p,68)}<div class="mst"><a href="#tasks"><b class="sg">${dg(done)}</b><small>منجز</small></a><a href="#tasks"><b class="sw">${dg(ph)}</b><small>تحتاج صورة</small></a><a href="#tasks"><b class="sb">${dg(da)}</b><small>تحتاج إكمال</small></a></div></div>
 <!--shb--><div class="mquick"><div class="msec"><b>أسرع ما يرفع ملفك</b></div>${T.filter(t=>t.st==="photo").slice(0,6).map(t=>`<button class="mqr" style="--c:${itc(t.it.n)}" onclick="photoTo('${key(t.it.n,t.j)}',${t.k},1)">${itemBadge(t.it.n)}<span><b>${esc(shortNm(t.nm))}</b><small>تحتاج صورة فقط</small></span><i>${IC.cam}</i></button>`).join("")||`<p class="sm">لا توجد شواهد تنتظر صورة 👍</p>`}<a class="mqa" href="#tasks">كل المهام (${dg(T.length-done)}) ‹</a></div></aside>
@@ -3950,7 +3971,7 @@ allPage=function(){const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=
 if(typeof itemPage==="function"){const _itemPage18o=itemPage;itemPage=function(n){let h=_itemPage18o.apply(this,arguments);if(!isAppUI())return h;const it=I[n-1];if(!it)return h;
  const L=taskList().filter(t=>t.it===it),d=L.filter(t=>t.st==="done").length;
  h=h.replace(/^\s*<a href="#home" class="b">[^<]*<\/a>\s*<h1>[\s\S]*?<\/h1>\s*<div class="chip">[^<]*<\/div>/,"");
- return`<div class="ihero" style="--c:${itc(n)}"><a class="ihb" href="#all" aria-label="رجوع إلى ملفي">${IC.back}</a><div class="ihp">${itemHeroPic(n)}</div><div class="iht"><span class="ihn">البند ${dg(n)}</span><b>${esc(it.name)}</b><small>${dg(d)} من ${dg(L.length)} منجزة · الوزن ${dg(it.w)}٪</small></div></div>
+ return`<div class="ihero" style="--c:${itc(n)}"><a class="ihb" href="#all" aria-label="رجوع إلى ملفي">${IC.back}</a><div class="ihp">${itemHeroPic(n)}</div><div class="iht"><span class="ihn">البند ${dg(n)}</span><b>${esc(it.name)}</b>${n===12?`<span class="m12 hero">اختياري · غير رسمي · لا يدخل في التقييم الرسمي</span>`:""}<small>${dg(d)} من ${dg(L.length)} منجزة${n===12?"":` · الوزن ${dg(it.w)}٪`}</small></div></div>
  <div class="iacts" style="--c:${itc(n)}"><button onclick="camItem(${n})">${IC.cam} صوّر</button><button onclick="doPrint(itemSheets(I[${n-1}]))">${IC.print} طباعة البند</button></div>`+h}}
 function addEnt(n,j){const kk=key(n,j);S.ev[kk]=S.ev[kk]||[];addEntry(n,j)}
 function camItem(n){const L=taskList().filter(t=>t.it.n===n),t=L.find(x=>x.st==="photo")||L.find(x=>x.st==="data")||L.find(x=>x.k!=null);if(t&&t.k!=null){photoTo(key(n,t.j),t.k,1);return}const nw=L.find(x=>x.st==="new");photoNew(n,nw?nw.j:0)}
