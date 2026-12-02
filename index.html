@@ -4199,7 +4199,9 @@ function pcSection(){if(PKS.pc==="all"&&!pcSection.init){pcSection.init=1;PKS.pc
  if(isAppUI())return`<div class="ac2 pcsec"><h3>🖼️ أغلفة مصوّرة (${PCV.length} تصميماً)</h3><p class="sm">أغلفة بتصاميم مصوّرة، يُكتب عليها تلقائياً اسمك وتخصصك ومدرستك. اعتماد أحدها يحل محل الغلاف المرسوم.</p>${picker("pc").replace('<div class="pkc">',`<div class="pkc">`).replace(/<button class="[^"]*" onclick="PKS\['pc'\]='([^']*)';rr\(\)">[^<]*<\/button>/g,"")
   .replace('<div class="pkc">',`<div class="pkc">${["all","للمعلم","للمعلمة"].map(c=>`<button class="${PKS.pc===c?"on":""}" onclick="PKS['pc']='${c}';rr()">${c==="all"?"الكل":c}</button>`).join("")}`)}${cur!=null?`<button class="ab pcoff" onclick="pcSet(null)">↩︎ الرجوع إلى الغلاف المرسوم</button>`:""}</div>`;
  return`<div class="ac2 pcsec"><h3>🖼️ أغلفة مصوّرة (${PCV.length} تصميماً)</h3><p class="sm">يُكتب عليها تلقائياً: الاسم، والتخصص، والمدرسة. اعتماد أحدها يحل محل الغلاف المرسوم.${cur!=null?` <a href="javascript:pcSet(null)">الرجوع إلى الغلاف المرسوم</a>`:""}</p><div class="cvgal">${PCV.map((c,i)=>`<button type="button" class="cvth${i===cur?" on":""}" onclick="pcSet(${i})"><div class="cvsc">${pcoverHtml(i)}</div><span>${i+1}. ${c.n} <small>(${c.g==="f"?"للمعلمة":"للمعلم"})</small></span></button>`).join("")}</div></div>`}
-{const _cvGal18o2=cvGallery;cvGallery=function(){return pcSection()+_cvGal18o2.apply(this,arguments)}}
+/* الأغلفة المصوّرة القديمة مخفية حتى تُستبدل بنسخ عالية الدقة (يبقى عرضها لمن اعتمدها) */
+const PC_SHOW=false;
+{const _cvGal18o2=cvGallery;cvGallery=function(){return(PC_SHOW||pcId()!=null?pcSection():"")+_cvGal18o2.apply(this,arguments)}}
 {const _render18o3=render;render=function(){const r=_render18o3.apply(this,arguments);if(location.hash==="#admin-tpl"&&isAppUI())setTimeout(()=>{const t=document.getElementById("pktr-pc");if(!t)return;const c=t.querySelector(".pksl.cur")||t.querySelector(".pksl");if(c)pkGo("pc",+c.dataset.id,1)},40);return r}}
 
 /* ---------- مجموعة «الفاخرة»: أغلفة بدقة عالية + قوالب تقارير بنفس الألوان (قسم مستقل) ---------- */
