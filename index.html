@@ -742,6 +742,8 @@ body:has(#cbar) .sv{display:none!important}
 /* حسابي */
 .acl{background:#fff;border:1px solid #dbe5e9;border-radius:18px;padding:2px 14px}.acr{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #eef2f4;color:inherit;text-decoration:none}.acr:first-child{border-top:0}.acr span{font-size:1.25em;width:28px;text-align:center}.acr b{flex:1;font-weight:500}.acr i{color:#9aa7ad;font-style:normal}.acr.out b{color:#a32d2d}
 @media (pointer:coarse) and (min-width:701px) and (max-width:1366px){.app{max-width:860px}.addg{grid-template-columns:repeat(3,1fr)}}
+.apseg{display:flex;background:#e8eef1;border-radius:14px;padding:4px;margin:0 0 10px;gap:4px}.apseg a{flex:1;text-align:center;padding:9px 6px;border-radius:11px;text-decoration:none;color:#4b5a62;font-weight:600;font-size:.95em}.apseg a.on{background:#fff;color:var(--g1,#1f6f8b);box-shadow:0 1px 4px rgba(20,50,60,.12)}
+.app .mapp{display:block}.app .mapp>.mring{margin-top:0}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3181,11 +3183,15 @@ const IC={chat:SVG('<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4
 
 /* ---------- الشريط السفلي والرأس ---------- */
 function mNav2(){let n=$("#mnav");if(!n){n=document.createElement("nav");n.id="mnav";document.body.appendChild(n)}const left=taskList().filter(t=>t.st!=="done").length;
- n.innerHTML=`<a data-h="home" href="#home"><i>${IC.chat}</i><span>المساعد</span></a><a data-h="tasks" href="#tasks"><i>${IC.tasks}${left?`<em>${dg(left)}</em>`:""}</i><span>المهام</span></a><button class="mcam" onclick="addSheet()"><i>${IC.cam}</i><span>إضافة</span></button><a data-h="week" href="#week"><i>${IC.week}</i><span>أسبوعي</span></a><a data-h="account" href="#account"><i>${IC.user}</i><span>حسابي</span></a>`;mNavOn()}
+ n.innerHTML=`<a data-h="home" href="#home" onclick="return navHome(event)"><i>${IC.chat}</i><span>المساعد</span></a><a data-h="tasks" href="#tasks"><i>${IC.tasks}${left?`<em>${dg(left)}</em>`:""}</i><span>المهام</span></a><button class="mcam" onclick="addSheet()"><i>${IC.cam}</i><span>إضافة</span></button><a data-h="week" href="#week"><i>${IC.week}</i><span>أسبوعي</span></a><a data-h="account" href="#account"><i>${IC.user}</i><span>حسابي</span></a>`;mNavOn()}
 mNav=mNav2;
-mNavOn=function(){const h=(location.hash||"#home").slice(1).split("-")[0]||"home";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h||(a.dataset.h==="home"&&h==="")))};
+function navHome(e){const h=(location.hash||"#home").slice(1);if(h==="home"||h===""||h==="all"){const v=(h==="all"||(h!=="all"&&homeVGet()==="all"))?"chat":"all";homeV(v);if(v==="all")location.hash="all";else if(h==="all")location.hash="home";else rr();e.preventDefault();return false}homeV("chat");return true}
+mNavOn=function(){let h=(location.hash||"#home").slice(1).split("-")[0]||"home";if(h==="all")h="home";document.querySelectorAll("#mnav a").forEach(a=>a.classList.toggle("on",a.dataset.h===h||(a.dataset.h==="home"&&h==="")))};
 function initials(){const n=String(S.meta.tname||"").trim().split(/\s+/);return(n[0]||"م").slice(0,1)+(n[1]||"").replace(/^ال/,"").slice(0,1)}
 function apHead(t,sub,extra){return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}<button class="apib" aria-label="الطباعة" onclick="mPrint()">${IC.print}</button><button class="apib" aria-label="التنبيهات" onclick="bellOpen()">${IC.bell}${notes().length?"<em></em>":""}</button></div>`}
+function apSeg(v){return`<div class="apseg"><a class="${v==="chat"?"on":""}" href="#home" onclick="homeV('chat');if(!location.hash||location.hash==='#home'){event.preventDefault();rr()}">💬 المساعد</a><a class="${v==="all"?"on":""}" href="#all" onclick="homeV('all')">📂 ملفي</a></div>`}
+function homeV(v){try{localStorage.setItem("homev",v)}catch(e){}}
+function homeVGet(){try{return localStorage.getItem("homev")||"chat"}catch(e){return"chat"}}
 function svTxt(){const c=$("#cbst")||$("#sv");return c?c.textContent.trim():""}
 setInterval(()=>{const x=$("#apsv");if(x){const t=svTxt();if(t&&x.textContent!==t)x.textContent=t}},1500);
 function notes(){const L=[];I.forEach(it=>it.ev.forEach((e,j)=>(entries(it.n,j)||[]).forEach((en,k)=>{const m=typeof attMissing==="function"?attMissing(en).length:0;if(m)L.push(["🖼️",`${dg(m)} صورة مفقودة تحتاج إعادة رفع – ${en.title||e[0]}`,`#e${it.n}-${j}-${k}`]);if(en.st==="rev")L.push(["👀",`تقرير يحتاج مراجعتك – ${en.title||e[0]}`,`#e${it.n}-${j}-${k}`])})));return L}
@@ -3227,7 +3233,7 @@ function msgHtml(m,i){return`<div class="msg ${m.w}"><div class="bub">${m.h}${m.
 function welcome(){const T=taskList(),left=T.filter(t=>t.st!=="done"),ph=T.filter(t=>t.st==="photo"),s=stats(),first=ph[0]||left[0];
  return`<div class="msg bot"><div class="bub">${greet()}${S.meta.tname?` أ. ${esc(String(S.meta.tname).split(" ")[0])}`:""} 👋 ملفك ${dg(s.pct)}٪${left.length?`، وبقي ${dg(left.length)} شاهداً.`:" ومكتمل! 🎉"}${first?`<br>أسرع شيء الآن: <b>${esc(first.nm)}</b>.<div class="macts"><button class="pri" onclick="tkGo(${first.it.n},${first.j},'${first.st}')">${first.st==="photo"?"📷 التقط":"✏️ ابدأ"}</button></div>`:""}</div></div>`}
 function assistant(){const L=chatLoad();return`<div class="app chat">${apHead("المساعد",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span> · ملفك ${dg(stats().pct)}٪`)}
- <div id="chl" class="chl">${welcome()}${L.map(msgHtml).join("")}</div>
+ ${apSeg("chat")}<div id="chl" class="chl">${welcome()}${L.map(msgHtml).join("")}</div>
  <div class="chq">${["ماذا ينقصني؟","اطبع ملفي","رصد الحضور","دليل لقطات مدرستي"].map(q=>`<button onclick="chatSend('${q}')">${q}</button>`).join("")}</div>
  <form class="chin" onsubmit="event.preventDefault();chatSend()"><button type="button" class="chb" aria-label="صورة" onclick="qcStart()">${IC.cam}</button><textarea id="chin" rows="1" placeholder="ماذا نفّذت اليوم؟ مثال: طبّقت التعلم التعاوني في سورة الملك" oninput="this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();chatSend()}"></textarea><button type="button" class="chb" aria-label="تحدث" onclick="micGo()">${IC.mic}</button><button class="chb snd" aria-label="إرسال">${IC.send}</button></form></div>`}
 function micGo(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,i=$("#chin");if(!R){if(i)i.focus();toast("استخدم زر المايك في لوحة المفاتيح للإملاء");return}try{const r=new R();r.lang="ar-SA";r.interimResults=false;r.onresult=e=>{const t=e.results[0][0].transcript;if(i){i.value=t;chatSend()}};r.onerror=()=>{if(i)i.focus()};r.start();toast("🎙️ تكلّم الآن…")}catch(e){if(i)i.focus()}}
@@ -3295,12 +3301,12 @@ function accountPage(){const adm=!!document.querySelector("#cbar .adm-l");const 
  ${it("🎨","القوالب والأغلفة",'href="#admin-tpl"')}${it("📥","التعبئة الذكية والاستيراد",'href="#admin-import"')}${it("💾","النسخ الاحتياطي",'href="#admin-backup"')}${it("📘","دليل لقطات مدرستي",'href="javascript:mGuide()"')}${it("⚙️","لوحة التحكم",'href="#admin"')}
  ${adm?it("🛡️","لوحة مدير النظام",'href="admin.html"'):""}${window.CLOUD&&CLOUD.changePw?it("🔑","تغيير كلمة المرور",'href="javascript:CLOUD.changePw()"'):""}${!isApp()?it("📲","تثبيت التطبيق",'href="javascript:appInstall()"'):""}
  ${window.CLOUD&&CLOUD.logout?`<a class="acr out" href="javascript:CLOUD.logout()"><span>🚪</span><b>تسجيل الخروج</b></a>`:""}</div></div>`}
-function allPage(){return`<div class="app">${apHead("البنود","كل التقارير")}${mHome().replace(/<div class="mhero">[\s\S]*?<div class="mchips">/,'<div class="mchips">')}</div>`}
+function allPage(){return`<div class="app">${apHead("ملفي",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span> · ${dg(I.length)} بنداً`)}${apSeg("all")}${mHome().replace(/<div class="mhero">[\s\S]*?<\/div><\/div>/,"").replace(/<button class="minst"[^>]*>[^<]*<\/button>/,"")}</div>`}
 
 /* ---------- التوجيه ---------- */
 const _render18n=render;
 render=function(){const id=(location.hash.slice(1)||"home");const r=_render18n.apply(this,arguments);if(!S.setupV)return r;
- if(isAppUI()||["tasks","week","account","roll","all"].indexOf(id)>=0){const P={home:isAppUI()?assistant:null,tasks:tasksPage,week:weekPage,account:accountPage,roll:rollPage,all:allPage}[id];if(P){$("#app").innerHTML=G(P());document.body.classList.add("apppg");if(id==="home"){const c=$("#chl");if(c)setTimeout(()=>c.scrollTop=c.scrollHeight,30)}}else document.body.classList.remove("apppg")}else document.body.classList.remove("apppg");
+ if(isAppUI()||["tasks","week","account","roll","all"].indexOf(id)>=0){const P={home:isAppUI()?(homeVGet()==="all"?allPage:assistant):null,tasks:tasksPage,week:weekPage,account:accountPage,roll:rollPage,all:allPage}[id];if(P){$("#app").innerHTML=G(P());document.body.classList.add("apppg");if(id==="home"){const c=$("#chl");if(c)setTimeout(()=>c.scrollTop=c.scrollHeight,30)}}else document.body.classList.remove("apppg")}else document.body.classList.remove("apppg");
  try{if(isAppUI())mNav2()}catch(e){}return r};
 /* التنقل بين الصفحات يستدعي العرض الأصلي مباشرة؛ نعيد العرض بالواجهة الجديدة حين يلزم */
 addEventListener("hashchange",()=>{const id=location.hash.slice(1)||"home";if(!S.setupV)return;if(["tasks","week","account","roll","all"].indexOf(id)>=0||(isAppUI()&&id==="home")||isAppUI())render()});
