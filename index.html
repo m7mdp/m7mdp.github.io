@@ -1146,6 +1146,16 @@ body.shared .shro{font-size:.78em;color:#5f6b73;background:#eef2f4;border-radius
 body .ag{--bg:#f3f6f8;--cd:#fff;--tx:#1a2e35;--mu:#5f6b73;--cbd:#d6e0e4;--bdr:#d6e0e4;--hc:#1a2e35;--a-card:#fff;--a-card2:#f4f6f8;--a-line:#d6e0e4;--a-tx:#1a2e35;--a-sub:#5f6b73;color:#1a2e35;color-scheme:light}
 body .ag input,body .ag select,body .ag textarea{background:#fff;color:#1a2e35;border-color:#d6e0e4}
 body .ag label,body .ag p,body .ag small{color:#3c4a52}
+/* الشريط السفلي ملتصق بأسفل الشاشة (لا يظهر محتوى تحته) */
+@media (max-width:700px),(pointer:coarse) and (max-width:1366px){
+ body.aui #mnav{left:0;right:0;transform:none;width:auto;bottom:0;border-radius:24px 24px 0 0;border:0;border-top:1px solid var(--a-line);background:var(--a-card);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(10,10,30,.08)}
+ body.aui.dk #mnav{box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+ body.aui{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ body.aui #toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (pointer:coarse) and (min-width:701px) and (max-width:1366px){
+ body.aui #mnav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,100vw)}
+}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
