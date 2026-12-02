@@ -1109,6 +1109,10 @@ body.aui #app:has(.admh) .atop h1,body.aui #app:has(.admh) .atop>h1{display:none
 body.aui.dk .adm{background:var(--a-bg)}
 body.aui.dk .pva{background:var(--a-bg);color:var(--a-tx)}
 body.aui.dk .no{background:var(--a-accbg);color:var(--a-acc)}
+.ib.art{background:color-mix(in srgb,var(--c) 16%,var(--a-card,#fff));box-shadow:none;position:relative;width:46px;height:46px;border-radius:13px;overflow:visible}
+.ib.art svg{width:40px;height:36px}
+.ib.art em{position:absolute;bottom:-5px;left:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;font-size:11px;line-height:19px;text-align:center;padding:0 3px;border:2px solid var(--a-card,#fff)}
+.pkl .ib.art,.srtb .ib.art,.srtsum .ib.art{width:34px;height:34px;border-radius:10px}.pkl .ib.art svg,.srtb .ib.art svg,.srtsum .ib.art svg{width:30px;height:27px}.pkl .ib.art em,.srtb .ib.art em,.srtsum .ib.art em{min-width:15px;height:15px;font-size:9px;line-height:15px;bottom:-4px;left:-4px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3735,7 +3739,7 @@ function aprPin(){let s=document.getElementById("dkpin");if(!s){s=document.creat
  s.textContent=`body.aui .sheet,body.aui #pr,body.aui .pvb,body.aui .lg,body.aui .pv{--g1:${v("g1","#1f6f8b")};--g2:${v("g2","#2a9d8f")};--pr:${v("pr","#16967c")};--ac:${v("ac","#d9951f")};--bg:${v("bg","#f6f8f9")};--tx:${v("tx","#1a2e35")};--mu:${v("mu","#5f6b73")};--cd:${v("cd","#fff")};--cbd:${v("cbd","#d6e0e4")};--bdr:${v("bdr","#d6e0e4")};--hc:${v("hc","#1a2e35")};color:var(--tx)}`}
 if(typeof applyTheme==="function"){const _applyTheme18o=applyTheme;applyTheme=function(){const r=_applyTheme18o.apply(this,arguments);try{aprPin()}catch(e){}return r}}
 addEventListener("resize",()=>{try{aprApply()}catch(e){}});
-function itemBadge(n,cls){const s=aprGet().s;return s==="icon"?`<span class="ib ic ${cls||""}" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib ${cls||""}" style="--c:${itc(n)}">${dg(n)}</span>`}
+function itemBadge(n,cls){const s=aprGet().s;if(s==="art"){const f=ART[(n-1)%ART.length];return`<span class="ib art ${cls||""}" style="--c:${itc(n)}"><svg viewBox="22 8 76 68" aria-hidden="true">${f(itc(n))}</svg><em>${dg(n)}</em></span>`}return s==="icon"?`<span class="ib ic ${cls||""}" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib ${cls||""}" style="--c:${itc(n)}">${dg(n)}</span>`}
 function itemHeroPic(n){const s=aprGet().s;return s==="art"?itemArt(n,118):s==="icon"?`<span class="ib ic big" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib big" style="--c:${itc(n)}">${dg(n)}</span>`}
 function visItems(){return I.filter(it=>!(it.n===12&&typeof hid12==="function"&&hid12()))}
 
