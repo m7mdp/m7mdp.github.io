@@ -745,6 +745,183 @@ body:has(#cbar) .sv{display:none!important}
 .apseg{display:flex;background:#e8eef1;border-radius:14px;padding:4px;margin:0 0 10px;gap:4px}.apseg a{flex:1;text-align:center;padding:9px 6px;border-radius:11px;text-decoration:none;color:#4b5a62;font-weight:600;font-size:.95em}.apseg a.on{background:#fff;color:var(--g1,#1f6f8b);box-shadow:0 1px 4px rgba(20,50,60,.12)}
 .app .mapp{display:block}.app .mapp>.mring{margin-top:0}
 
+/* مولّد تلقائياً: الوضع الداكن لعناصر الواجهة ذات الألوان الثابتة */
+:where(body.aui.dk) .cbx{background:var(--a-card);color:var(--a-tx)}
+:where(body.aui.dk) .cg button{color:var(--a-tx)}
+:where(body.aui.dk) .isadm{background:var(--a-card2)}
+:where(body.aui.dk) .atop h1{color:color-mix(in srgb,#0f3d4a 50%,#fff)}
+:where(body.aui.dk) .ac2{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .ac2 h3{color:color-mix(in srgb,#0f5f58 50%,#fff)}
+:where(body.aui.dk) .ab{background:var(--a-card);color:color-mix(in srgb,#0f5f58 50%,#fff)}
+:where(body.aui.dk) .ab.d{color:color-mix(in srgb,#b3392f 50%,#fff)}
+:where(body.aui.dk) .cr{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .cr label{color:var(--a-tx)}
+:where(body.aui.dk) .cr select,:where(body.aui.dk) .cr input[type=text]{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .cc input[type=color]{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .ch{color:color-mix(in srgb,#0f5f58 50%,#fff)}
+:where(body.aui.dk) .ck{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .tsv.dirty{color:color-mix(in srgb,#c77700 50%,#fff)}
+:where(body.aui.dk) .tsv.saved{color:color-mix(in srgb,#1b8a4b 50%,#fff)}
+:where(body.aui.dk) .astat div{background:var(--a-card2)}
+:where(body.aui.dk) .astat b{color:color-mix(in srgb,#188a78 50%,#fff)}
+:where(body.aui.dk) .cr .ds{color:var(--a-sub)}
+:where(body.aui.dk) .badge{background:color-mix(in srgb,#e3f4ea 16%,var(--a-card));color:color-mix(in srgb,#1b8a4b 50%,#fff)}
+:where(body.aui.dk) .ro label{background:var(--a-card)}
+:where(body.aui.dk) .opt span{background:var(--a-card)}
+:where(body.aui.dk) .sc{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .sc small{color:var(--a-sub)}
+:where(body.aui.dk) .sc select,:where(body.aui.dk) .sc .hx{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) button.x{background:var(--a-card);border-color:color-mix(in srgb,#e3b9b5 45%,var(--a-card));color:color-mix(in srgb,#b3392f 50%,#fff)}
+:where(body.aui.dk) .mdb{background:var(--a-card)}
+:where(body.aui.dk) .impr.dup input:not([type=checkbox]){background:color-mix(in srgb,#fff6e6 16%,var(--a-card))}
+:where(body.aui.dk) .dupb{background:color-mix(in srgb,#fde7c4 16%,var(--a-card));color:color-mix(in srgb,#8a5200 50%,#fff)}
+:where(body.aui.dk) .dupw{color:color-mix(in srgb,#8a5200 50%,#fff)}
+:where(body.aui.dk) .lr input{border-color:var(--a-line)}
+:where(body.aui.dk) .licth{background:var(--a-card)}
+:where(body.aui.dk) .fx{background:var(--a-card);border-color:color-mix(in srgb,#d9b3ae 45%,var(--a-card));color:color-mix(in srgb,#b3392f 50%,#fff)}
+:where(body.aui.dk) .fx:hover{background:color-mix(in srgb,#fbeceb 16%,var(--a-card))}
+:where(body.aui.dk) .hidf{background:var(--a-card2)}
+:where(body.aui.dk) .lnk{background:var(--a-card2)}
+:where(body.aui.dk) .lstiles>div{background:var(--a-card)}
+:where(body.aui.dk) .fvsel{border-color:var(--a-line)}
+:where(body.aui.dk) .lr.rc textarea{border-color:var(--a-line)}
+:where(body.aui.dk) .rpc{background:var(--a-card)}
+:where(body.aui.dk) .chk{background:var(--a-card)}
+:where(body.aui.dk) .chk::before{background:var(--a-card)}
+:where(body.aui.dk) .chk.on{background:var(--a-card2)}
+:where(body.aui.dk) .rsb.on b{background:var(--a-card)}
+:where(body.aui.dk) .fnrow .smp{background:var(--a-card);color:var(--a-tx)}
+:where(body.aui.dk) .pal button{background:var(--a-card)}
+:where(body.aui.dk) .pal .dl{color:color-mix(in srgb,#b33 50%,#fff)}
+:where(body.aui.dk) .subbar{background:var(--a-card)}
+:where(body.aui.dk) .subch button{background:var(--a-card)}
+:where(body.aui.dk) .aiw2{background:var(--a-card)}
+:where(body.aui.dk) .aiw2 .ai{background:var(--a-card2)}
+:where(body.aui.dk) .addp{background:var(--a-card)}
+:where(body.aui.dk) .v16mb{background:var(--a-card)}
+:where(body.aui.dk) .bd.rdy{background:color-mix(in srgb,#e3f1fb 16%,var(--a-card));color:color-mix(in srgb,#1c5d8c 50%,#fff)}
+:where(body.aui.dk) .bd.noev{background:color-mix(in srgb,#fdecec 16%,var(--a-card));color:color-mix(in srgb,#a33 50%,#fff)}
+:where(body.aui.dk) .vch button{background:var(--a-card)}
+:where(body.aui.dk) .impc{background:var(--a-card)}
+:where(body.aui.dk) .impc.unk{border-color:color-mix(in srgb,#e6b86a 45%,var(--a-card))}
+:where(body.aui.dk) .impsel{background:var(--a-card)}
+:where(body.aui.dk) .impwhy{color:var(--a-sub)}
+:where(body.aui.dk) .impdup{color:color-mix(in srgb,#a33 50%,#fff)}
+:where(body.aui.dk) .opt12{background:var(--a-card2);color:var(--a-sub)}
+:where(body.aui.dk) .hid12{color:var(--a-sub)}
+:where(body.aui.dk) .linkn{background:var(--a-card2);border-color:color-mix(in srgb,#bcd9e1 45%,var(--a-card));color:color-mix(in srgb,#1f4f5c 50%,#fff)}
+:where(body.aui.dk) .partsb{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .pchip{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .pchip.me{background:var(--a-card2);border-color:color-mix(in srgb,#9fcfbe 45%,var(--a-card))}
+:where(body.aui.dk) .pchip button{color:color-mix(in srgb,#a33 50%,#fff)}
+:where(body.aui.dk) .sugb{background:color-mix(in srgb,#fff8e6 16%,var(--a-card));border-color:color-mix(in srgb,#f0d79a 45%,var(--a-card))}
+:where(body.aui.dk) .anst span{background:var(--a-card2)}
+:where(body.aui.dk) .lsr{border-color:var(--a-line)}
+:where(body.aui.dk) .sugt{background:color-mix(in srgb,#fff1d6 16%,var(--a-card))}
+:where(body.aui.dk) .rr.m{color:color-mix(in srgb,#3b6d11 50%,#fff)}
+:where(body.aui.dk) .rr.i{color:color-mix(in srgb,#185fa5 50%,#fff)}
+:where(body.aui.dk) .rr.f{color:color-mix(in srgb,#a32d2d 50%,#fff)}
+:where(body.aui.dk) .obc.o2{color:color-mix(in srgb,#0f6e56 50%,#fff)}
+:where(body.aui.dk) .obc.o1{color:color-mix(in srgb,#b07a12 50%,#fff)}
+:where(body.aui.dk) .obc.o0{color:color-mix(in srgb,#a32d2d 50%,#fff)}
+:where(body.aui.dk) .obg>div{background:var(--a-card)}
+:where(body.aui.dk) .obg em{color:var(--a-sub)}
+:where(body.aui.dk) .b1{background:color-mix(in srgb,#e6f1fb 16%,var(--a-card))}
+:where(body.aui.dk) .b2{background:color-mix(in srgb,#faeeda 16%,var(--a-card))}
+:where(body.aui.dk) .b3{background:color-mix(in srgb,#e1f5ee 16%,var(--a-card))}
+:where(body.aui.dk) .grp tr.y{background:color-mix(in srgb,#fff8e1 16%,var(--a-card))}
+:where(body.aui.dk) .grp tr.r td:last-child{background:color-mix(in srgb,#fde8e8 16%,var(--a-card))}
+:where(body.aui.dk) .cw{background:color-mix(in srgb,#fff6dd 16%,var(--a-card))}
+:where(body.aui.dk) .rpf{color:color-mix(in srgb,#1f3a4a 50%,#fff)}
+:where(body.aui.dk) .rprev{border-color:var(--a-line)}
+:where(body.aui.dk) .fair{background:var(--a-card2);color:var(--a-tx)}
+:where(body.aui.dk) .ct1{color:color-mix(in srgb,#1f4f5c 50%,#fff)}
+:where(body.aui.dk) .ct3{color:var(--a-sub)}
+:where(body.aui.dk) .crd0{color:var(--a-sub)}
+:where(body.aui.dk) .infog>div{background:var(--a-card2)}
+:where(body.aui.dk) .infog b{color:color-mix(in srgb,#1f4f5c 50%,#fff)}
+:where(body.aui.dk) .infog small{color:var(--a-sub)}
+:where(body.aui.dk) .cvs{color:var(--a-tx)}
+:where(body.aui.dk) .prp small{color:var(--a-sub)}
+:where(body.aui.dk) .pri2 a{background:color-mix(in srgb,#fff8e6 16%,var(--a-card))}
+:where(body.aui.dk) .stpg a{border-color:var(--a-line)}
+:where(body.aui.dk) .stpg a.ok{background:var(--a-card2);border-color:color-mix(in srgb,#a9d8bd 45%,var(--a-card));color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .stpg small{color:color-mix(in srgb,#a35a00 50%,#fff)}
+:where(body.aui.dk) .nxt{background:color-mix(in srgb,#fff8e6 16%,var(--a-card));border-color:color-mix(in srgb,#f0d79a 45%,var(--a-card));color:color-mix(in srgb,#7a4f06 50%,#fff)}
+:where(body.aui.dk) .wks{background:var(--a-card2);border-color:color-mix(in srgb,#bcd9e1 45%,var(--a-card))}
+:where(body.aui.dk) .bkst .w{color:color-mix(in srgb,#a35a00 50%,#fff)}
+:where(body.aui.dk) .chk:has(input:checked){background:var(--a-card2)}
+:where(body.aui.dk) .fst.e{background:var(--a-card2);color:var(--a-sub)}
+:where(body.aui.dk) .fst.w{background:color-mix(in srgb,#fff4dc 16%,var(--a-card));color:color-mix(in srgb,#8a5a00 50%,#fff)}
+:where(body.aui.dk) .fst.g{background:color-mix(in srgb,#e3f4ea 16%,var(--a-card));color:color-mix(in srgb,#1f6b3d 50%,#fff)}
+:where(body.aui.dk) .tli{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .tli small{color:var(--a-sub)}
+:where(body.aui.dk) .impq{color:color-mix(in srgb,#a35a00 50%,#fff)}
+:where(body.aui.dk) .impgr{color:color-mix(in srgb,#285d6c 50%,#fff)}
+:where(body.aui.dk) .impsum{background:var(--a-card2);border-color:color-mix(in srgb,#a9d8bd 45%,var(--a-card))}
+:where(body.aui.dk) .impsum a{background:var(--a-card);border-color:color-mix(in srgb,#a9d8bd 45%,var(--a-card));color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .fcg a:hover{background:var(--a-card2)}
+:where(body.aui.dk) .hint2{background:var(--a-card2);border-color:color-mix(in srgb,#9fbfc9 45%,var(--a-card))}
+:where(body.aui.dk) .lspv .nm span{background:color-mix(in srgb,#fff4c2 16%,var(--a-card))}
+:where(body.aui.dk) .aidg small{color:var(--a-sub)}
+:where(body.aui.dk) .aidc>div{color:var(--a-tx)}
+:where(body.aui.dk) .aidm>div:nth-child(odd){background:var(--a-card2)}
+:where(body.aui.dk) .amc,:where(body.aui.dk) .amb{background:var(--a-card)}
+:where(body.aui.dk) .pji{border-color:var(--a-line)}
+:where(body.aui.dk) .pji.st{background:color-mix(in srgb,#fffbe8 16%,var(--a-card))}
+:where(body.aui.dk) .qcsug{background:var(--a-card2);border-color:color-mix(in srgb,#a9d8bd 45%,var(--a-card))}
+:where(body.aui.dk) .qcsug small{color:color-mix(in srgb,#3c6b51 50%,#fff)}
+:where(body.aui.dk) .qcsug b{color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .minst{background:var(--a-card2)}
+:where(body.aui.dk) .mring{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .mring small{color:var(--a-sub)}
+:where(body.aui.dk) .mmis{background:color-mix(in srgb,#fff6e5 16%,var(--a-card));border-color:color-mix(in srgb,#f0c77a 45%,var(--a-card));color:color-mix(in srgb,#6b4508 50%,#fff)}
+:where(body.aui.dk) .mbasic{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .mchip{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .mcard{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .mcard.ok{background:var(--a-card2);border-color:color-mix(in srgb,#9fd4b6 45%,var(--a-card));color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .mct .opt{background:var(--a-card2);color:var(--a-sub)}
+:where(body.aui.dk) .mca button{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .mbar{background:var(--a-card2)}
+:where(body.aui.dk) .mcs{color:color-mix(in srgb,#8a5a00 50%,#fff)}
+:where(body.aui.dk) .mcs span:last-child{color:var(--a-sub)}
+:where(body.aui.dk) .missw{background:color-mix(in srgb,#fff1e6 16%,var(--a-card));border-color:color-mix(in srgb,#f0b27a 45%,var(--a-card));color:color-mix(in srgb,#7a3e00 50%,#fff)}
+:where(body.aui.dk) .mgd>div{border-color:var(--a-line)}
+:where(body.aui.dk) .mgd small{color:var(--a-sub)}
+:where(body.aui.dk) .edc small{color:var(--a-sub)}
+:where(body.aui.dk) .apt small{color:var(--a-sub)}
+:where(body.aui.dk) .apib{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .msg.bot .bub{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .msg .okc{color:color-mix(in srgb,#0f6e56 50%,#fff)}
+:where(body.aui.dk) .msg small{color:var(--a-sub)}
+:where(body.aui.dk) .typing{color:var(--a-sub)}
+:where(body.aui.dk) .macts button,:where(body.aui.dk) .macts .ab{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .chq button{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .chin{background:var(--a-card)}
+:where(body.aui.dk) .tkbar{background:var(--a-card2)}
+:where(body.aui.dk) .tkg{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .tkgh{color:var(--a-sub)}
+:where(body.aui.dk) .tkn small{color:var(--a-sub)}
+:where(body.aui.dk) .tkg.done .tkn{color:var(--a-sub)}
+:where(body.aui.dk) .addg button{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .wkd button{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
+:where(body.aui.dk) .wkd small{color:var(--a-sub)}
+:where(body.aui.dk) .wkd button.dn{background:var(--a-card2);border-color:color-mix(in srgb,#9fd4b6 45%,var(--a-card));color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .wkl{background:var(--a-card2)}
+:where(body.aui.dk) .wkp{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .wkp.ok{background:var(--a-card2);border-color:color-mix(in srgb,#9fd4b6 45%,var(--a-card))}
+:where(body.aui.dk) .wkp.ok small{color:color-mix(in srgb,#3c6b51 50%,#fff)}
+:where(body.aui.dk) .wkp.em{color:var(--a-sub)}
+:where(body.aui.dk) .rlsum{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .rlsum button{background:var(--a-card2);border-color:color-mix(in srgb,#9fd4b6 45%,var(--a-card));color:color-mix(in srgb,#1f5c3a 50%,#fff)}
+:where(body.aui.dk) .rll{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .rlr button{background:var(--a-card);border-color:var(--a-line);color:var(--a-sub)}
+:where(body.aui.dk) .acl{background:var(--a-card);border-color:var(--a-line)}
+:where(body.aui.dk) .acr.out b{color:color-mix(in srgb,#a32d2d 50%,#fff)}
+:where(body.aui.dk) .apseg{background:var(--a-card2)}
+:where(body.aui.dk) .apseg a{color:var(--a-sub)}
+:where(body.aui.dk) .apseg a.on{background:var(--a-card)}
+
 /* ===== v18o: هوية التطبيق الجديدة (فاتح/داكن) ===== */
 body.aui{--a-bg:#F4F5F8;--a-card:#FFFFFF;--a-card2:#F1F2F6;--a-line:#E6E8EE;--a-tx:#1C1C1F;--a-sub:#6B6B76;--a-acc:#3E8BE8;--a-accbg:#E3EEFB;--a-cy:#05A2C2;--a-gold1:#F7D26A;--a-gold2:#E8A23A;--a-on-gold:#3B2A05;--a-sh:0 1px 2px rgba(20,20,40,.05),0 4px 14px rgba(20,20,40,.05);
  --bg:var(--a-bg);--cd:var(--a-card);--tx:var(--a-tx);--mu:var(--a-sub);--cbd:var(--a-line);--bdr:var(--a-line);--hc:var(--a-tx);--g1:#2F6FD0;--pr:#2F6FD0;
