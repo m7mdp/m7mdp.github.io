@@ -1366,6 +1366,9 @@ body.aui.wide .mtr1>.sg4{flex:1 1 0;min-width:0}
 @media (max-width:1299px){body.aui.wide .mtr1>.msum{flex-basis:38%}body.aui.wide .mtr1 .mst small{white-space:nowrap;font-size:.78em}}
 @media (max-width:1299px){body.aui.wide .mtr1 .sgs{gap:8px;padding:12px 10px}body.aui.wide .mtr1 .sgs small{white-space:nowrap}body.aui.wide .mtr1 .sgi{width:32px;height:32px}}
 body.aui.wide .mtop .sgcols:has(>.sgcol:only-child){grid-template-columns:minmax(0,1fr)}.mstp .sgcols:has(>.sgcol:only-child){grid-template-columns:minmax(0,1fr)}
+.impg .impedara{grid-column:1/-1;border-color:color-mix(in srgb,#46A758 55%,transparent)!important;background:color-mix(in srgb,#46A758 10%,var(--a-card,#fff))!important}
+.edrosb{display:flex!important;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px!important;border-radius:18px!important;border:1.5px solid color-mix(in srgb,#46A758 50%,transparent)!important;background:color-mix(in srgb,#46A758 10%,var(--a-card,#fff))!important;color:var(--a-tx,#1a2e35)!important;font:inherit;text-align:start;cursor:pointer;box-shadow:var(--a-sh)}
+.edrosb>span:first-child{font-size:26px}.edrosb>span:nth-child(2){flex:1;min-width:0}.edrosb b{display:block}.edrosb small{display:block;color:var(--a-sub,#667);font-size:.82em;margin-top:2px}.edrosb i{font-style:normal;color:var(--a-sub)}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4436,6 +4439,9 @@ function statsPage(){const D=statsData();return`<div class="app mstp">${apHead("
 
 /* كشوف الطلاب في واجهة التطبيق: صفحة مستقلة من «حسابي» (كانت تُفتح بالخطأ على المساعد) */
 function rosterPage(){return`<div class="app rosp">${apHead("كشوف الطلاب","أسماء طلابك لكل صف وفصل",`<a class="apib" href="#account" aria-label="رجوع إلى حسابي">${IC.back}</a>`)}${rosterCard()}</div>`}
+/* كشف الطلاب: خيار «من تطبيق الإدارة الصفية» في نافذة الإضافة وزر مباشر في صفحة الكشوف */
+{const _impOpen18p=impOpen;impOpen=function(t){const r=_impOpen18p.apply(this,arguments);if(t==="ro"){const g=document.querySelector("#md .impg");if(g&&!g.querySelector(".impedara")){const b=document.createElement("button");b.className="impedara";b.innerHTML="🗂️<b>من تطبيق الإدارة الصفية</b><small>ملف التصدير (JSON) · كل الفصول دفعة واحدة</small>";b.onclick=()=>{try{mClose()}catch(e){}edImp()};g.insertBefore(b,g.firstChild)}}return r}}
+{const _rosterPage18p=rosterPage;rosterPage=function(){return _rosterPage18p().replace('<div class="card','<button class="edrosb" onclick="edImp()"><span>🗂️</span><span><b>استيراد كشف الطلاب من تطبيق الإدارة الصفية</b><small>اختر ملف التصدير (JSON) وتُضاف كل فصولك دفعة واحدة دون تكرار</small></span><i>‹</i></button><div class="card')}}
 
 </script>
 <script src="js/config.js"></script>
