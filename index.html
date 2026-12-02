@@ -1113,6 +1113,23 @@ body.aui.dk .no{background:var(--a-accbg);color:var(--a-acc)}
 .ib.art svg{width:40px;height:36px}
 .ib.art em{position:absolute;bottom:-5px;left:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;font-size:11px;line-height:19px;text-align:center;padding:0 3px;border:2px solid var(--a-card,#fff)}
 .pkl .ib.art,.srtb .ib.art,.srtsum .ib.art{width:34px;height:34px;border-radius:10px}.pkl .ib.art svg,.srtb .ib.art svg,.srtsum .ib.art svg{width:30px;height:27px}.pkl .ib.art em,.srtb .ib.art em,.srtsum .ib.art em{min-width:15px;height:15px;font-size:9px;line-height:15px;bottom:-4px;left:-4px}
+/* شكل «بطاقات» */
+.mlist.mcards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;border:0;box-shadow:none;overflow:visible}
+.mcd{background:var(--a-card,#fff);border:1px solid var(--a-line,#e6e8ee);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:var(--a-sh);-webkit-tap-highlight-color:transparent;min-width:0}
+.mcd:active{transform:scale(.98)}
+.mcdt{position:relative;background:color-mix(in srgb,var(--c) 18%,var(--a-card,#fff));display:flex;justify-content:center;align-items:center;padding:8px 4px 2px;min-height:82px}
+.mcdt .iart{width:104px}
+.mcdn{position:absolute;top:8px;right:8px;min-width:24px;height:24px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mcdok{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:#46A758;color:#fff;display:flex;align-items:center;justify-content:center}.mcdok svg{width:15px;height:15px}
+.mcdb{padding:9px 11px 11px;display:flex;flex-direction:column;flex:1}
+.mcdb b{font-size:.9em;line-height:1.45;font-weight:600;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcdb .mpb{margin:7px 0 3px}.mcdb small{font-size:.74em;color:var(--a-sub,#6b6b76)}
+.mck{margin-top:8px;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;border:0!important;border-radius:12px!important;padding:6px 8px!important;font:inherit;font-size:.8em!important;font-weight:600;background:color-mix(in srgb,var(--c) 15%,transparent)!important;color:var(--c)!important;cursor:pointer;min-height:0}
+.mck svg{width:15px;height:15px}.mck.ok{background:color-mix(in srgb,#46A758 14%,transparent)!important;color:#46A758!important}
+body.aui.dk .mck{filter:brightness(1.25)}
+@media (pointer:coarse) and (min-width:701px){.mlist.mcards2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (pointer:coarse) and (min-width:1000px) and (orientation:landscape){.mlist.mcards2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.aprs{flex-wrap:wrap}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -3731,7 +3748,7 @@ function itemArt(n,w){const c=itc(n),f=ART[(n-1)%ART.length];return`<svg class="
 function itemIcon(n){return SVG(ICN2[(n-1)%ICN2.length])}
 
 /* ---------- المظهر: الوضع + شكل البنود ---------- */
-function aprGet(){let a={};try{a=JSON.parse(localStorage.getItem("apr")||"{}")||{}}catch(e){}if(a.m!=="dark"&&a.m!=="light")a.m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(["art","icon","num"].indexOf(a.s)<0)a.s="art";return a}
+function aprGet(){let a={};try{a=JSON.parse(localStorage.getItem("apr")||"{}")||{}}catch(e){}if(a.m!=="dark"&&a.m!=="light")a.m=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(["art","icon","num","cards"].indexOf(a.s)<0)a.s="art";return a}
 function aprSet(k,v){const a=aprGet();a[k]=v;try{localStorage.setItem("apr",JSON.stringify(a))}catch(e){}aprApply();rr()}
 function aprApply(){const a=aprGet(),ui=isAppUI(),b=document.body;if(!b)return;b.classList.toggle("aui",ui);b.classList.toggle("dk",ui&&a.m==="dark");b.dataset.ist=a.s;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=ui?(a.m==="dark"?"#1C1C1F":"#F4F5F8"):"#1f6f8b";aprPin()}
 /* صفحات التقارير (A4) تبقى بألوانها الرسمية حتى في الوضع الداكن */
@@ -3739,8 +3756,8 @@ function aprPin(){let s=document.getElementById("dkpin");if(!s){s=document.creat
  s.textContent=`body.aui .sheet,body.aui #pr,body.aui .pvb,body.aui .lg,body.aui .pv{--g1:${v("g1","#1f6f8b")};--g2:${v("g2","#2a9d8f")};--pr:${v("pr","#16967c")};--ac:${v("ac","#d9951f")};--bg:${v("bg","#f6f8f9")};--tx:${v("tx","#1a2e35")};--mu:${v("mu","#5f6b73")};--cd:${v("cd","#fff")};--cbd:${v("cbd","#d6e0e4")};--bdr:${v("bdr","#d6e0e4")};--hc:${v("hc","#1a2e35")};color:var(--tx)}`}
 if(typeof applyTheme==="function"){const _applyTheme18o=applyTheme;applyTheme=function(){const r=_applyTheme18o.apply(this,arguments);try{aprPin()}catch(e){}return r}}
 addEventListener("resize",()=>{try{aprApply()}catch(e){}});
-function itemBadge(n,cls){const s=aprGet().s;if(s==="art"){const f=ART[(n-1)%ART.length];return`<span class="ib art ${cls||""}" style="--c:${itc(n)}"><svg viewBox="22 8 76 68" aria-hidden="true">${f(itc(n))}</svg><em>${dg(n)}</em></span>`}return s==="icon"?`<span class="ib ic ${cls||""}" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib ${cls||""}" style="--c:${itc(n)}">${dg(n)}</span>`}
-function itemHeroPic(n){const s=aprGet().s;return s==="art"?itemArt(n,118):s==="icon"?`<span class="ib ic big" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib big" style="--c:${itc(n)}">${dg(n)}</span>`}
+function itemBadge(n,cls){const s=aprGet().s;if(s==="art"||s==="cards"){const f=ART[(n-1)%ART.length];return`<span class="ib art ${cls||""}" style="--c:${itc(n)}"><svg viewBox="22 8 76 68" aria-hidden="true">${f(itc(n))}</svg><em>${dg(n)}</em></span>`}return s==="icon"?`<span class="ib ic ${cls||""}" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib ${cls||""}" style="--c:${itc(n)}">${dg(n)}</span>`}
+function itemHeroPic(n){const s=aprGet().s;return s==="art"||s==="cards"?itemArt(n,118):s==="icon"?`<span class="ib ic big" style="--c:${itc(n)}">${itemIcon(n)}</span>`:`<span class="ib big" style="--c:${itc(n)}">${dg(n)}</span>`}
 function visItems(){return I.filter(it=>!(it.n===12&&typeof hid12==="function"&&hid12()))}
 
 /* ---------- الرأس: زر الوضع السريع ---------- */
@@ -3761,11 +3778,13 @@ allPage=function(){const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=
  const rows=visItems().map(it=>{const L=T.filter(t=>t.it===it);if(!L.length)return"";const d=L.filter(t=>t.st==="done").length,nx=L.find(t=>t.st==="photo")||L.find(t=>t.st==="data")||L.find(t=>t.st==="new");
   if(MFLT==="miss"&&!nx||MFLT==="ok"&&nx)return"";const kk=nx?key(it.n,nx.j):"";
   const chip=!nx?`<span class="mchk ok">${IC.chk} مكتمل</span>`:nx.st==="photo"?`<button class="mchk" onclick="event.stopPropagation();photoTo('${kk}',${nx.k},1)">${IC.cam} صوّر: ${esc(shortNm(nx.nm))}</button>`:nx.st==="data"?`<button class="mchk" onclick="event.stopPropagation();location.hash='e${it.n}-${nx.j}-${nx.k}'">${IC.pen} أكمل: ${esc(shortNm(nx.nm))}</button>`:`<button class="mchk" onclick="event.stopPropagation();addEnt(${it.n},${nx.j})">＋ ابدأ: ${esc(shortNm(nx.nm))}</button>`;
+  if(aprGet().s==="cards"){const ch=!nx?`<span class="mck ok">${IC.chk} مكتمل</span>`:nx.st==="photo"?`<button class="mck" onclick="event.stopPropagation();photoTo('${kk}',${nx.k},1)">${IC.cam} صوّر</button>`:nx.st==="data"?`<button class="mck" onclick="event.stopPropagation();location.hash='e${it.n}-${nx.j}-${nx.k}'">${IC.pen} أكمل</button>`:`<button class="mck" onclick="event.stopPropagation();addEnt(${it.n},${nx.j})">＋ ابدأ</button>`;
+  return`<div class="mcd${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'"><div class="mcdt">${itemArt(it.n,104)}<span class="mcdn">${dg(it.n)}</span>${nx?"":`<span class="mcdok">${IC.chk}</span>`}</div><div class="mcdb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)}</small>${ch}</div></div>`}
   return`<div class="mrow${nx?"":" ok"}" style="--c:${itc(it.n)}" role="link" tabindex="0" onclick="location.hash='i${it.n}'">${itemBadge(it.n)}<div class="mrb"><b>${esc(it.name)}</b><div class="mpb"><i style="width:${Math.round(d/L.length*100)}%"></i></div><small>${dg(d)} من ${dg(L.length)} منجزة</small></div><span class="mchv" aria-hidden="true">${SVG('<path d="M15 5l-7 7 7 7"/>')}</span>${chip}</div>`}).join("");
  return`<div class="app mfile">${apHead("ملفي",`<span id="apsv">${esc(svTxt()||"محفوظ")}</span>`)}${apSeg("all")}
  <div class="msum">${ringSvg(p,68)}<div class="mst"><a href="#tasks"><b class="sg">${dg(done)}</b><small>منجز</small></a><a href="#tasks"><b class="sw">${dg(ph)}</b><small>تحتاج صورة</small></a><a href="#tasks"><b class="sb">${dg(da)}</b><small>تحتاج بيانات</small></a></div></div>
  <div class="msec"><b>البنود</b><div class="mflt"><button class="${MFLT==="all"?"on":""}" onclick="MFLT='all';rr()">الكل</button><button class="${MFLT==="miss"?"on":""}" onclick="MFLT='miss';rr()">ينقصها</button><button class="${MFLT==="ok"?"on":""}" onclick="MFLT='ok';rr()">مكتملة</button></div></div>
- <div class="mlist" id="mlist">${rows||`<p class="sm c">لا توجد بنود هنا.</p>`}</div></div>`};
+ <div class="mlist${aprGet().s==="cards"?" mcards2":""}" id="mlist">${rows||`<p class="sm c">لا توجد بنود هنا.</p>`}</div></div>`};
 
 /* ---------- صفحة البند: رأس مصوّر ---------- */
 if(typeof itemPage==="function"){const _itemPage18o=itemPage;itemPage=function(n){let h=_itemPage18o.apply(this,arguments);if(!isAppUI())return h;const it=I[n-1];if(!it)return h;
@@ -3888,7 +3907,7 @@ accountPage=function(){const a=aprGet(),adm=!!document.querySelector("#cbar .adm
  const seg=(k,L)=>`<div class="aprs">${L.map(x=>`<button class="${a[k]===x[0]?"on":""}" onclick="aprSet('${k}','${x[0]}')">${x[1]}</button>`).join("")}</div>`;
  const tabs=(typeof ATABS!=="undefined"?ATABS:[]).filter(t=>["admin","admin-import","admin-backup"].indexOf(t[0])<0);
  return`<div class="app">${apHead(esc(S.meta.tname||"حسابي"),esc([S.meta.sch,S.meta.gr].filter(Boolean).join(" · ")))}
- <div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div><div><span>شكل البنود</span>${seg("s",[["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${a.s==="art"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div>
+ <div class="msec"><b>المظهر</b></div><div class="apr"><div><span>الوضع</span>${seg("m",[["light",IC.sun+" فاتح"],["dark",IC.moon+" داكن"]])}</div><div><span>شكل البنود</span>${seg("s",[["cards","🗂️ بطاقات"],["art","🎨 رسومات"],["icon","◯ أيقونات"],["num","١ أرقام"]])}</div><div class="aprpv">${[1,4,5].map(n=>`<span>${a.s==="art"||a.s==="cards"?itemArt(n,64):itemBadge(n)}</span>`).join("")}</div></div>
  <div class="msec"><b>بياناتي وطلابي</b></div><div class="acl">${it("🪪","البيانات الأساسية والدورات والتوقيع",'href="#settings"')}${it("👥","كشوف الطلاب",'href="#home" onclick="homeV(\'chat\');setTimeout(()=>{const r=document.querySelector(\'.roster\');if(r)r.scrollIntoView()},300)"')}${it("🗓️","أسبوعي (الجدول)",'href="#week"')}${it("✓","الرصد السريع",'href="#roll"')}${it("🃏","الفرز والاستيراد الذكي",'href="#sort"')}</div>
  <div class="msec"><b>التصميم والطباعة</b></div><div class="acl">${tabs.map(t=>it(t[1],t[2],`href="#${t[0]}"`)).join("")}</div>
  <div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">${it("💾","النسخ الاحتياطي",'href="#admin-backup"')}${it("📘","دليل لقطات مدرستي",'href="javascript:mGuide()"')}${!isApp()?it("📲","تثبيت التطبيق",'href="javascript:appInstall()"'):""}</div>
