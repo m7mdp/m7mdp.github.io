@@ -1392,6 +1392,10 @@ body.aui .rsr.rsh{background:var(--a-card2)!important;color:var(--a-sub)!importa
 :where(body.aui.dk) #app table:not(:is(.sheet,.pksc,.thb,#pr,.pvb,.wmprev) *) td{border-color:var(--a-line)!important}
 :where(body.aui.dk) .rlr{border-color:var(--a-line)!important}
 #chin::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* المساعد على الجوال والآيباد: الاقتراحات وخانة الكتابة فوق الشريط السفلي مباشرة */
+body.aui:not(.wide) .app.chat{display:flex;flex-direction:column;min-height:calc(100dvh - var(--chatoff,150px) - env(safe-area-inset-bottom,0px))}
+body.aui:not(.wide) .app.chat>.chl{flex:1;min-height:0}
+body.aui{--chatoff:98px}body.aui.mid{--chatoff:114px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4567,7 +4571,7 @@ function snapKind(k,t){const L=stratNames().filter(x=>x[1]==="e4_0").map(x=>x[0]
 {const _aiParse18p=aiParse;aiParse=async function(t){const k=dialectKind(t);if(k)return{dest:"e4_0",conf:1,kind:k,lesson:"",title:"",cands:[]};const r=await _aiParse18p.apply(this,arguments);if(r&&r.kind&&String(r.dest).split("#")[0]==="e4_0"){const s=snapKind(r.kind,t);if(s!==r.kind){r.kind=s;if(r.title&&r.title.indexOf(s)<0)r.title=""}}return r}}
 {const _localParse18p=localParse;localParse=function(t){const k=dialectKind(t);if(k)return{dest:"e4_0",kind:k,conf:1,cands:[{d:"e4_0",l:destLabel2("e4_0")}]};return _localParse18p.apply(this,arguments)}}
 /* المساعد: نص المثال في خانة الكتابة لا يُقص على الجوال */
-function chinPh(){const i=document.getElementById("chin");if(i)i.placeholder=innerWidth<430?"ماذا نفّذت اليوم مع طلابك؟":innerWidth<600?"ماذا نفّذت اليوم؟ مثال: سمّع الطلاب لبعض":"ماذا نفّذت اليوم؟ مثال: طبّقت التعلم التعاوني في سورة الملك"}
+function chinPh(){const i=document.getElementById("chin");if(i)i.placeholder=innerWidth<500?"ماذا نفّذت اليوم مع طلابك؟":innerWidth<600?"ماذا نفّذت اليوم؟ مثال: سمّع الطلاب لبعض":"ماذا نفّذت اليوم؟ مثال: طبّقت التعلم التعاوني في سورة الملك"}
 {const _assistant18p=assistant;assistant=function(){const h=_assistant18p.apply(this,arguments);setTimeout(chinPh,0);return h}}
 
 </script>
