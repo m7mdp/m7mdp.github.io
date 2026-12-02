@@ -3736,7 +3736,7 @@ function edApply(){const P=EDP;if(!P)return;const ts=$("#edts").value||S.meta.te
   if(on.sch&&c.sched.length){R.sched=c.sched.map(x=>({d:x.day,s:String(x.startTime||"").slice(0,5),e:String(x.endTime||"").slice(0,5)}));log.push(`📅 جدول ${c.name}: ${dg(R.sched.length)} حصص`)}
   /* الحضور ← كشف المتابعة */
   const wk={};const put=(st,w,f)=>{if(!st||w<1||w>FUW)return;const o=(wk[sid(st)]=wk[sid(st)]||{})[w]=wk[sid(st)][w]||{a:0,p:0,l:0,pos:0,neg:0};f(o)};
-  if(on.att&&ts){c.att.forEach(a=>put(map[a.studentId],wkOf(a.date,ts),o=>{if(a.status==="absent")o.a++;else o.p++}));const abs={};c.att.forEach(a=>{if(a.status==="absent"&&map[a.studentId])abs[sid(map[a.studentId])]=(abs[sid(map[a.studentId])]||0)+1});
+  if(on.att&&ts){c.att.forEach(a=>put(map[a.studentId],wkOf(a.date,ts),o=>{if(a.status==="absent")o.a++;else if(/late|تأخ/i.test(a.status||""))o.l++;else o.p++}));const abs={};c.att.forEach(a=>{if(a.status==="absent"&&map[a.studentId])abs[sid(map[a.studentId])]=(abs[sid(map[a.studentId])]||0)+1});
    R.abs=Object.keys(abs).map(id=>({id,n:(ros().find(x=>sid(x)===id)||{}).n,a:abs[id]})).filter(x=>x.n).sort((a,b)=>b.a-a.a);R.days=[...new Set(c.att.map(a=>a.date))].length;R.att=[c.att.filter(a=>a.status!=="absent").length,c.att.length];log.push(`🗓️ الحضور: ${dg(R.att[0])} من ${dg(R.att[1])} (${dg(Math.round(R.att[0]/R.att[1]*100))}٪)`)}
   /* التقييمات */
   if(on.evl){const per={},cnt={};c.ev.forEach(e=>{const t=P.types[e.evaluationTypeId]||{n:"تقييم",t:+e.pointsSnapshot>=0?"positive":"negative"},st=map[e.studentId];cnt[t.n]=(cnt[t.n]||0)+1;if(!st)return;const p=per[sid(st)]=per[sid(st)]||{n:st.n,pts:0,pos:0,neg:0,mem:0,nomem:0,late:0};const v=+e.pointsSnapshot||t.p||0;p.pts+=v;if(v>=0)p.pos++;else p.neg++;
@@ -4442,6 +4442,48 @@ function rosterPage(){return`<div class="app rosp">${apHead("كشوف الطلا
 /* كشف الطلاب: خيار «من تطبيق الإدارة الصفية» في نافذة الإضافة وزر مباشر في صفحة الكشوف */
 {const _impOpen18p=impOpen;impOpen=function(t){const r=_impOpen18p.apply(this,arguments);if(t==="ro"){const g=document.querySelector("#md .impg");if(g&&!g.querySelector(".impedara")){const b=document.createElement("button");b.className="impedara";b.innerHTML="🗂️<b>من تطبيق الإدارة الصفية</b><small>ملف التصدير (JSON) · كل الفصول دفعة واحدة</small>";b.onclick=()=>{try{mClose()}catch(e){}edImp()};g.insertBefore(b,g.firstChild)}}return r}}
 {const _rosterPage18p=rosterPage;rosterPage=function(){return _rosterPage18p().replace('<div class="card','<button class="edrosb" onclick="edImp()"><span>🗂️</span><span><b>استيراد كشف الطلاب من تطبيق الإدارة الصفية</b><small>اختر ملف التصدير (JSON) وتُضاف كل فصولك دفعة واحدة دون تكرار</small></span><i>‹</i></button><div class="card')}}
+
+/* ================= ملف الإدارة الصفية: الاستفادة من كل معلومة في الملف =================
+   ما لا يُحفظ أبداً: جوالات أولياء الأمور، البريد، ملاحظات الطالب النصية (تُستخدم أعداداً فقط) */
+function arN(n,one,two,few,many){n=+n||0;return n===1?one:n===2?two:dg(n)+" "+(n>=3&&n<=10?few:many)}
+const ED_KNOWN=["@students","@attendance","edara_subjects","edara_student_manual_grades","edara_manual_grade_events","edara_evaluation_records","edara_plickers_card_maps"];
+const ED_KN={"@notes":"الملاحظات","@rewards":"المكافآت","edara_rewards":"المكافآت","edara_notes":"الملاحظات","@timetable":"الجدول","edara_tools":"الأدوات"};
+function edEnrich(){if(!EDP||!EDP.d||EDP.enr)return;EDP.enr=1;const d=EDP.d;EDP.exp=d.exportedAt||"";EDP.ver=d.appVersion||"";
+ EDP.cls.forEach((c,i)=>{const raw=(d.classes[i]||{}),cl=raw.class||{},x=raw.data||{};
+  c.pc=c.st.filter(s=>String(s.parentPhone||"").replace(/\D/g,"").length>=8||/📱\s*\d{8,}/.test(s.notes||"")).length;
+  c.acc=c.st.filter(s=>/@[\w.-]*moe\.gov\.sa/i.test((s.notes||"")+" "+(s.parentEmail||""))).length;
+  c.period=cl.period;c.created=String(cl.createdAt||"").slice(0,10);c.pkey=((c.ev.find(e=>e.periodKey)||{}).periodKey)||"";
+  c.comps=((c.subs[0]||{}).components||[]).map(k=>({id:k.id,n:k.name,mx:+k.maxDegree||0,as:(k.assessments||[]).length}));
+  c.cgr=[];c.grades.forEach(g=>{let cg=g.componentGrades;if(typeof cg==="string"){try{cg=JSON.parse(cg)}catch(e){cg=null}}if(!cg)return;
+   const put=(cid,v)=>{if(v!==null&&v!==""&&v!==undefined&&!isNaN(+v))c.cgr.push({st:g.studentId,cid,v:+v})};
+   if(Array.isArray(cg))cg.forEach(o=>o&&put(o.componentId||o.id,o.grade!==undefined?o.grade:o.value));else Object.keys(cg).forEach(k=>put(k,typeof cg[k]==="object"&&cg[k]?(cg[k].grade??cg[k].value):cg[k]))});
+  c.extra=Object.keys(x).filter(k=>ED_KNOWN.indexOf(k)<0&&Array.isArray(x[k])&&x[k].length).map(k=>[ED_KN[k]||k,x[k].length]);
+  c.attSt={};c.att.forEach(a=>c.attSt[a.status]=(c.attSt[a.status]||0)+1)})}
+{const _edPreview18p=edPreview;edPreview=function(){try{edEnrich()}catch(e){}_edPreview18p.apply(this,arguments);const P=EDP;if(!P)return;const c=P.cls,l=document.querySelector("#md .edl");if(!l)return;
+ const n=k=>c.reduce((a,x)=>a+(typeof x[k]==="number"?x[k]:(x[k]||[]).length),0),tot=c.reduce((a,x)=>a+x.st.length,0),comps=[...new Set(c.flatMap(x=>x.comps.filter(k=>!/^builtin_/.test(k.id)).map(k=>k.n)))],ex=c.flatMap(x=>x.extra.map(e=>e[0]+" ("+dg(e[1])+")"));
+ const bits=[c[0]&&c[0].subj?`المادة: ${c[0].subj}`:"",c[0]&&c[0].pkey?`الفترة ${c[0].pkey.split("|").slice(1).join("/")} من عام ${c[0].pkey.split("|")[0]}هـ`:"",tot?`${dg(n("pc"))} من ${dg(tot)} طالباً لهم وسيلة تواصل مع ولي الأمر`:"",n("acc")?`${dg(n("acc"))} حساباً وزارياً للطلاب`:"",n("gev")?`${dg(n("gev"))} عملية رصد درجات`:"",comps.length?`مكونات التقويم: ${comps.join("، ")}`:"",n("cgr")?`${dg(n("cgr"))} درجة لمكونات إضافية`:"",ex.length?`بيانات أخرى: ${ex.join("، ")}`:""].filter(Boolean);
+ const lb=document.createElement("label");lb.className="chk edc";lb.innerHTML=`<input type="checkbox" id="ed_ext" checked> <span><b>🧾 معلومات عامة وإحصاءات إضافية</b><small>${esc(bits.join(" · "))} ← البيانات الأساسية، والتواصل مع أولياء الأمور (البند 3)، ودمج التقنية (البند 7)، وانتظام الطلاب (البند 9)، والتقويم التكويني (البند 11)</small></span>`;l.appendChild(lb)}}
+{const _edApply18p=edApply;edApply=function(){try{edEnrich()}catch(e){}const P=EDP,ext=edOn("ext");const r=_edApply18p.apply(this,arguments);if(!P||!ext)return r;const log=[],E=S.meta.edara=S.meta.edara||{};
+ P.cls.forEach(c=>{const gk=c.g+"|"+c.c,R=E[gk]=E[gk]||{};
+  R.subj=c.subj||"";R.tot=c.st.length;R.pc=c.pc;R.acc=c.acc;R.exp=String(P.exp||"").slice(0,10);R.comps=c.comps.map(k=>[k.n,k.mx]);R.extra=c.extra;R.attSt=c.attSt;
+  const gd=[...new Set(c.gev.map(e=>String(e.createdAt).slice(0,10)))].sort();R.gev=[c.gev.length,gd.length,gd[0]||"",gd[gd.length-1]||""];
+  if(!(S.meta.sub||"").trim()&&c.subj){S.meta.sub=c.subj;log.push(`📚 المادة: ${c.subj}`)}
+  if(c.pkey){const [y,t]=c.pkey.split("|");if(y&&!/\d{4}/.test(S.meta.year||"")){S.meta.year=y+"هـ";log.push(`🗓️ العام الدراسي: ${y}هـ`)}if(t&&!(S.meta.term||"").trim()){S.meta.term=TERM[+t-1]||S.meta.term}}
+  if(c.pc)log.push(`📱 ${c.name}: ${dg(c.pc)} من ${dg(c.st.length)} طالباً لهم وسيلة تواصل مع ولي الأمر (العدد فقط) ← البند 3`);
+  if(c.acc)log.push(`💻 ${c.name}: ${dg(c.acc)} حساباً وزارياً للطلاب (العدد فقط) ← البند 7`);
+  if(c.gev.length)log.push(`🧮 ${c.name}: ${dg(c.gev.length)} عملية رصد درجات في ${arN(gd.length,"موعد واحد","موعدين","مواعيد","موعداً")} ← البند 11`);
+  /* درجات المكونات الإضافية (مثل: الفترة الثانية، حفظ، قراءة) ← تحليل النتائج */
+  if(c.cgr.length){const nm=s=>typeof nrm==="function"?nrm(s):String(s||"").trim(),L=ros().filter(x=>(x.g||"")+"|"+(x.c||"")===gk),map={};c.st.forEach(s=>{const n=String(s.fullName||((s.firstName||"")+" "+(s.lastName||""))).replace(/\s+/g," ").trim(),m=L.find(x=>nm(x.n)===nm(n));if(m)map[s.id]=m});
+   c.comps.filter(k=>!/^builtin_/.test(k.id)).forEach(k=>{const v=c.cgr.filter(g=>g.cid===k.id&&map[g.st]);if(!v.length)return;const x=anEntry(gk,k.n,k.mx||Math.max(...v.map(g=>g.v)),"");v.forEach(g=>{x.en.an.scores[sid(map[g.st])]=g.v});log.push(`📊 ${k.n}: ${dg(v.length)} درجة ← تحليل النتائج`)})}
+  if(c.extra.length)log.push(`🗂️ ${c.name}: ${c.extra.map(e=>e[0]+" "+dg(e[1])).join("، ")} (حُفظت أعدادها)`)});
+ touch();const lg=document.querySelector("#md .edlog");if(lg&&log.length)lg.insertAdjacentHTML("beforeend",log.map(x=>`<div>${esc(x)}</div>`).join(""));rr();return r}}
+{const _edBlock18p=edBlock;edBlock=function(kk){let h=_edBlock18p.apply(this,arguments)||"";const L=edAll();if(!L.length)return h;
+ const src=R=>`<p class="sm">المصدر: تطبيق الإدارة الصفية${R.exp?` · تصدير ${esc(R.exp)}`:""}</p>`;
+ if(kk==="e3_0")L.forEach(([gk,R])=>{if(!R.tot||R.pc==null)return;const p=Math.round(R.pc/R.tot*100);h+=bx(`قنوات التواصل مع أولياء الأمور – ${esc(grpLabel(gk))}`,`<p>وسيلة تواصل مسجّلة لأولياء أمور <b>${dg(R.pc)}</b> من ${dg(R.tot)} طالباً (${dg(p)}٪) لمتابعة المستوى والغياب والسلوك.</p>${src(R)}`)});
+ if(kk==="e7_0")L.forEach(([gk,R])=>{if(!R.tot||(!R.acc&&!R.md&&!R.pk))return;h+=bx(`التقنية في إدارة الصف – ${esc(grpLabel(gk))}`,`<ul>${R.acc?`<li>${dg(R.acc)} طالباً بحسابات وزارية موثّقة للدخول إلى منصة مدرستي.</li>`:""}${R.md?`<li>${dg(R.md[0])} تسجيلاً لتفاعل الطلاب في منصة مدرستي.</li>`:""}${R.pk?`<li>بطاقات Plickers لـ ${dg(R.pk)} طالباً للتقويم السريع.</li>`:""}<li>إدارة الحضور والسلوك والدرجات رقمياً عبر تطبيق الإدارة الصفية.</li></ul>${src(R)}`)});
+ if(kk==="e9_1")L.forEach(([gk,R])=>{const S2=R.attSt;if(!S2)return;const t=Object.values(S2).reduce((a,b)=>a+b,0);if(!t)return;const pr=t-(S2.absent||0),p=Math.round(pr/t*100);h+=bx(`انتظام الطلاب – ${esc(grpLabel(gk))}`,`<p>نسبة الحضور <b>${dg(p)}٪</b> (${dg(pr)} حضوراً من ${dg(t)} تسجيلاً خلال ${arN(R.days||0,"يوم دراسي واحد","يومين دراسيين","أيام دراسية","يوماً دراسياً")})${(R.abs||[]).length?`، ومتابعة ${arN(R.abs.filter(x=>x.a>=3).length,"طالب واحد متكرر الغياب","طالبين متكرري الغياب","طلاب متكرري الغياب","طالباً متكرر الغياب")}.`:"."}</p>${src(R)}`)});
+ if(kk==="e11_1")L.forEach(([gk,R])=>{if(!(R.comps||[]).length&&!(R.gev||[])[0])return;h+=bx(`أدوات التقويم المعتمدة – ${esc(grpLabel(gk))}`,`${(R.comps||[]).length?`<table class="ct"><tr><th>مكوّن التقويم</th><th class="c">الدرجة</th></tr>${R.comps.map(k=>`<tr><td>${esc(k[0])}</td><td class="c">${dg(k[1])}</td></tr>`).join("")}</table>`:""}${R.gev&&R.gev[0]?`<p>رُصدت الدرجات ${arN(R.gev[0],"مرة واحدة","مرتين","مرات","مرة")} في ${arN(R.gev[1],"موعد واحد","موعدين","مواعيد","موعداً")} (${esc(R.gev[2])}${R.gev[3]&&R.gev[3]!==R.gev[2]?" – "+esc(R.gev[3]):""}).</p>`:""}${src(R)}`)});
+ return h}}
 
 </script>
 <script src="js/config.js"></script>
