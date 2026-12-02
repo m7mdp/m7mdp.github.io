@@ -3723,8 +3723,6 @@ if(typeof sigCard==="function"){const _sigCard18o=sigCard;sigCard=function(){let
  h=h.replace("صورة لتوقيعك على ورقة بيضاء، تظهر بجانب اسمك في تذييل كل تقرير.","ارسم توقيعك بإصبعك أو ارفع صورته على ورقة بيضاء، ويظهر في تذييل كل تقرير وفي كل خانة لتوقيع المعلم داخل النماذج (مثل استمارة تبادل الزيارات).");
  h=h.replace('<button class="pri" onclick="sigUp()">📷 رفع صورة التوقيع</button>','<div class="bar"><button class="pri" onclick="sigPad()">✍️ ارسم توقيعك</button><button class="ab" onclick="sigUp()">📷 رفع صورة التوقيع</button></div>');
  return h.replace('<button class="ab" onclick="sigUp()">استبدال</button>','<button class="ab" onclick="sigPad()">✍️ إعادة الرسم</button><button class="ab" onclick="sigUp()">رفع صورة</button>')}}
-/* اختصار في «حسابي» */
-if(typeof accountPage==="function"){const _accountPage18o2=accountPage;accountPage=function(){const h=_accountPage18o2.apply(this,arguments);return h.replace(/(<a class="acr" href="#settings">)/,`<a class="acr" href="#settings" onclick="setTimeout(()=>{const c=document.querySelector('.sigc');if(c)c.scrollIntoView({block:'center'})},350)"><span>✍️</span><b>توقيعي${S.meta.sigImg?" ✓":""}</b><i>${CHV()}</i></a>$1`)}}
 
 </script>
 <script src="js/config.js"></script>
