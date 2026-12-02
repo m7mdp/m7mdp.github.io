@@ -298,6 +298,11 @@
   C.snapList = async function () { if (!sb || !USER || VIEW_OK) return null; var r = await sb.from("snapshots").select("day,reports,created_at").eq("owner_id", USER.id).order("day", { ascending: false }); return r.error ? null : r.data; };
   C.snapGet = async function (day) { var r = await sb.from("snapshots").select("data").eq("owner_id", USER.id).eq("day", day).single(); return r.error ? null : r.data.data; };
   C.refreshUrls = function () { return refreshUrls(); };
+  /* دوال Supabase (مثل المساعد الذكي): المفتاح السري على الخادم فقط */
+  C.fn = async function (name, body) {
+    if (!sb || !USER || OFFLINE_MODE || VIEW_OK) return null;
+    try { var r = await sb.functions.invoke(name, { body: body }); if (r.error) return null; return r.data && !r.data.error ? r.data : null; } catch (e) { return null; }
+  };
   C.snapNow = async function () { SYNC.snapDay = ""; await snapDaily(); return SYNC.snapDay === today(); };
 
   /* ---------- ترحيل البيانات المحلية القديمة ---------- */
