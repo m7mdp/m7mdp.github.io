@@ -3920,7 +3920,7 @@ function itemHeroPic(n){const s=aprGet().s;return s==="art"||s==="cards"?itemArt
 function visItems(){return I.filter(it=>!(it.n===12&&typeof hid12==="function"&&hid12()))}
 
 /* ---------- الرأس: زر الوضع السريع ---------- */
-apHead=function(t,sub,extra){const dk=aprGet().m==="dark";return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}${extra?"":`<button class="apib" aria-label="${dk?"الوضع الفاتح":"الوضع الداكن"}" onclick="aprSet('m','${dk?"light":"dark"}')">${dk?IC.sun:IC.moon}</button>`}<button class="apib" aria-label="الطباعة" onclick="mPrint()">${IC.print}</button><button class="apib" aria-label="التنبيهات" onclick="bellOpen()">${IC.bell}${notes().length?"<em></em>":""}</button></div>`};
+apHead=function(t,sub,extra){const dk=aprGet().m==="dark";return`<div class="aph"><div class="apav">${esc(initials())}</div><div class="apt"><b>${t}</b><small>${sub||""}</small></div>${extra||""}${extra?"":`<button class="apib" aria-label="${dk?"الوضع الفاتح":"الوضع الداكن"}" title="${dk?"الوضع الحالي: داكن — اضغط للفاتح":"الوضع الحالي: فاتح — اضغط للداكن"}" onclick="aprSet('m','${dk?"light":"dark"}')">${dk?IC.moon:IC.sun}</button>`}<button class="apib" aria-label="الطباعة" onclick="mPrint()">${IC.print}</button><button class="apib" aria-label="التنبيهات" onclick="bellOpen()">${IC.bell}${notes().length?"<em></em>":""}</button></div>`};
 
 /* ---------- الشريط السفلي: الكاميرا في الوسط والفرز بدل أسبوعي ---------- */
 mNav2=function(){let n=$("#mnav");if(!n){n=document.createElement("nav");n.id="mnav";document.body.appendChild(n)}const left=taskList().filter(t=>t.st!=="done").length,srt=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none").length;
