@@ -653,6 +653,10 @@ body:has(#cbar) .sv{display:none!important}
  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 }
 @media (display-mode:standalone){.minst{display:none!important}}
+.missw{background:#fff1e6;border:1px solid #f0b27a;color:#7a3e00;border-radius:10px;padding:8px 12px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.missw .ab{padding:3px 10px}
+/* صفحة فيها جدول توقيعات خاص بها: لا يتكرر سطر التوقيعات في التذييل */
+.sheet:has(table.fms) > .ft > table{visibility:hidden}
+.sheet.pgc .pg{padding-top:4mm}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -2128,7 +2132,7 @@ fvGet=function(kk,f){const v=_fvGet18(kk,f);if(kk==="e3_3"&&f==="cnt"&&!grpMtg(_
 /* print: participants table for professional communities */
 const _entrySheet18b=entrySheet;
 entrySheet=function(it,j,en,k,tot){let h=_entrySheet18b(it,j,en,k,tot);const kk=key(it.n,j);
- if(kk==="e2_2"&&en&&!hidP(kk,"parts")){const t=partsTable(en);if(t){const i=h.indexOf('<div class="ft">');if(i>0)h=h.slice(0,i)+t+h.slice(i)}}
+ if(kk==="e2_2"&&en&&!hidP(kk,"parts")){const t=partsTable(en);if(t){let i=h.indexOf('<div class="t2">الشواهد والمرفقات</div>');if(i<0)i=h.indexOf('<div class="ft">');if(i>0)h=h.slice(0,i)+t+h.slice(i)}}
  if(kk==="e3_3"&&grpMtg(en))h=h.replace("عدد المشاركين","عدد أولياء الأمور الحاضرين");return h};
 FKL.parts=FKL.parts||"المعلمون المشاركون";
 const _fkList18b=fkList;fkList=function(kk){const l=_fkList18b(kk);return kk==="e2_2"&&l.indexOf("parts")<0?l.concat(["parts"]):l};
@@ -2457,7 +2461,7 @@ function apTable(en){const L=apOf(en);if(!L.length)return"";const d=L.filter(a=>
 /* ---------- (26) بطاقة الإنفوجرافيك في آخر كل تقرير قبل الصور ---------- */
 function infoCard(kk,en){const lines=k=>String(en[k]||"").split("\n").filter(x=>x.trim()).length,items=[];
  if(+en.cnt)items.push(["👥",en.cnt,"مشارك"]);if(lines("goals"))items.push(["🎯",lines("goals"),"أهداف"]);if(lines("axes"))items.push(["🧭",lines("axes"),"محاور"]);
- const im=(en.att||[]).filter(a=>/image/.test(a.type||"")).length;if(im)items.push(["📷",im,"شواهد مصوّرة"]);if(en.kind)items.push(["⭐",esc(en.kind),""]);
+ const im=(en.att||[]).filter(a=>/image/.test(a.type||"")&&!a.missing&&(a.path||a.data||a.url)).length;if(im)items.push(["📷",im,"شواهد مصوّرة"]);if(en.kind)items.push(["⭐",esc(en.kind),""]);
  if(items.length<2||hidP(kk,"info"))return"";return`<div class="infog">${items.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div>`}
 FKL.info=FKL.info||"بطاقة الإنفوجرافيك";
 
@@ -2895,6 +2899,46 @@ addEventListener("appinstalled",()=>{BIP=null;toast("✓ ثُبّت التطبي
 function appInstall(){if(BIP){BIP.prompt();BIP.userChoice.finally(()=>{BIP=null});return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  modal(`<h3>📲 تثبيت التطبيق</h3>${ios?`<ol class="inst"><li>افتح الموقع في <b>Safari</b>.</li><li>اضغط زر المشاركة <b>⬆︎</b> أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol>`:`<ol class="inst"><li>افتح قائمة المتصفح <b>⋮</b> أعلى الشاشة.</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li></ol>`}<p class="sm">ستظهر أيقونة «ملف الأداء» على شاشتك ويفتح كتطبيق مستقل، ويعمل حتى دون إنترنت ثم يحفظ عملك عند عودة الاتصال.</p><div class="bar"><button class="pri" onclick="mClose()">حسناً</button></div>`)}
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ===== v18l – ترقيم الصفحات التلقائي: ما يزيد عن صفحة A4 ينتقل إلى صفحة «تابع» بدل أن يغطي التذييل ===== */
+function pgK(s){const r=s.getBoundingClientRect();return r.height/(s.offsetHeight||1)||1}
+function pgLimit(s){const f=s.querySelector(":scope > .ft"),k=pgK(s),top=s.getBoundingClientRect().top;const fb=f?f.getBoundingClientRect().top:top+s.offsetHeight*k;return fb-6*k}
+function pgOver(el,lim){return el.getBoundingClientRect().bottom>lim+0.5}
+function pgNew(s){const n=s.cloneNode(true);n.classList.add("pgc");const pg=n.querySelector(".pg");if(pg)pg.innerHTML="";n.querySelectorAll(".sub,.rib .rsub,.icv").forEach(x=>x.remove());const rb=n.querySelector(".rib");if(rb&&!/\(تابع\)/.test(rb.textContent)){const t=rb.querySelector("*:not(svg)")||rb;t.insertAdjacentText("beforeend"," (تابع)")}s.after(n);return n}
+/* يقسم عنصراً فائضاً: الجداول صفاً صفاً، والحاويات عنصراً عنصراً. يعيد العقدة المنقولة أو null */
+function pgCut(el,lim){
+ if(el.tagName==="TABLE"){const rows=[...el.rows],head=rows.filter(r=>r.parentNode.tagName==="THEAD"||(r===rows[0]&&r.querySelector("th")&&!r.querySelector("td"))),body=rows.filter(r=>head.indexOf(r)<0);
+  const i=body.findIndex(r=>pgOver(r,lim));if(i<=0)return null;const t=el.cloneNode(false);if(el.querySelector("colgroup"))t.appendChild(el.querySelector("colgroup").cloneNode(true));const hb=document.createElement("thead");head.forEach(r=>hb.appendChild(r.cloneNode(true)));if(head.length)t.appendChild(hb);
+  const tb=document.createElement("tbody");body.slice(i).forEach(r=>tb.appendChild(r));t.appendChild(tb);return t}
+ const kids=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");if(kids.length<2||/^(IMG|svg|P|SPAN)$/i.test(el.tagName))return null;
+ if(getComputedStyle(el).display==="grid"){const i=kids.findIndex(c=>pgOver(c,lim));if(i<=0)return null;const top=kids[i].getBoundingClientRect().top;const mv=kids.filter(c=>c.getBoundingClientRect().top>=top-1);if(mv.length===kids.length)return null;const c=el.cloneNode(false);mv.forEach(x=>c.appendChild(x));return c}
+ const i=kids.findIndex(c=>pgOver(c,lim));if(i<0)return null;const c=el.cloneNode(false);const sub=i>0||kids[i].children.length?pgCut(kids[i],lim):null;
+ if(sub){c.appendChild(sub);kids.slice(i+1).forEach(x=>c.appendChild(x));return c}if(i===0)return null;kids.slice(i).forEach(x=>c.appendChild(x));return c}
+function pgBottom(pg){return Math.max(0,...[...pg.children].map(c=>c.getBoundingClientRect().bottom))}
+/* تجاوز بسيط: تصغير خفيف يُبقي النموذج الرسمي في صفحة واحدة */
+function pgSoft(s,pg,lim){const t=pg.getBoundingClientRect().top,b=pgBottom(pg),av=lim-t,need=b-t;if(need<=av||av<=0)return true;const form=!!s.querySelector("table.fmr,table.fms"),mn=form?.68:.86;if(need*mn>av)return false;pg.style.zoom=String(Math.max(mn,(av-2)/need));if(pgBottom(pg)<=pgLimit(s)+0.5)return true;pg.style.zoom="";return false}
+function pgSplit(s,depth){if(depth>12)return;const pg=s.querySelector(":scope > .pg");if(!pg)return;pg.style.zoom="";const lim=pgLimit(s);if(!depth&&!s.classList.contains("pgc")&&pgSoft(s,pg,lim))return;const kids=[...pg.children];const i=kids.findIndex(c=>pgOver(c,lim));if(i<0)return;
+ let moved=[];const part=pgCut(kids[i],lim);if(part)moved=[part,...kids.slice(i+1)];else if(i>0)moved=kids.slice(i);else return;
+ /* لا تترك عنواناً فرعياً وحيداً أسفل الصفحة */
+ if(!part&&i>1&&/\bt2\b/.test(kids[i-1].className))moved.unshift(kids[i-1]);
+ const n=pgNew(s),np=n.querySelector(".pg");moved.forEach(x=>np.appendChild(x));pgSplit(n,(depth||0)+1)}
+function pgShrink(s){const pg=s.querySelector(":scope > .pg");if(!pg)return;pg.style.zoom="";const lim=pgLimit(s),b=Math.max(...[...pg.children].map(c=>c.getBoundingClientRect().bottom),0);if(b<=lim)return;const t=pg.getBoundingClientRect().top,k=(lim-t)/(b-t);if(k>0)pg.style.zoom=String(Math.max(.72,k))}
+function paginate(){document.querySelectorAll("#pr .sheet.pgc").forEach(n=>{const o=n.previousElementSibling,pg=o&&o.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(pg&&np){[...np.children].forEach(c=>pg.appendChild(c))}n.remove()});const ss=[...document.querySelectorAll("#pr .sheet")];ss.forEach(s=>{try{pgSplit(s,0)}catch(e){}});document.querySelectorAll("#pr .sheet").forEach(s=>{const pg=s.querySelector(":scope > .pg");if(pg&&!pg.style.zoom)try{pgShrink(s)}catch(e){}})}
+const _fit18l=fit;
+fit=function(){try{paginate()}catch(e){}return _fit18l.apply(this,arguments)};
+/* الصور تغيّر الارتفاع بعد تحميلها: أعد الترقيم مرة واحدة بعد اكتمالها */
+const _doPrint18l=doPrint;
+doPrint=function(){const r=_doPrint18l.apply(this,arguments);const im=[...document.querySelectorAll("#pr img")].filter(x=>!x.complete);if(im.length){let left=im.length;const done=()=>{if(--left===0){try{prFit();prList()}catch(e){}}};im.forEach(x=>{x.addEventListener("load",done,{once:true});x.addEventListener("error",done,{once:true})});setTimeout(()=>{if(left>0){left=1;done()}},6000)}return r};
+
+/* ===== الصور المفقودة من التخزين: لا تُطبع فارغة، وتُعرض للمعلم ليعيد رفعها ===== */
+function attMissing(en){return(en&&en.att||[]).filter(a=>a.missing||(!a.path&&!a.data&&!a.url))}
+const _attHtml18l=attHtml;
+attHtml=function(a){return _attHtml18l(Array.isArray(a)?a.filter(x=>!(x.missing||(!x.path&&!x.data&&!x.url))):a)};
+function missDel(){const en=cur();if(!en)return;const n=attMissing(en).length;if(!confirm(`حذف ${n} صورة مفقودة من هذا التقرير؟ (ملفاتها غير موجودة أصلاً)`))return;en.att=en.att.filter(a=>attMissing(en).indexOf(a)<0);touch();rr()}
+const _entryPage18l=entryPage;
+entryPage=function(n,j,k){let h=_entryPage18l(n,j,k);const en=curEn(),m=attMissing(en);if(!m.length)return h;const w=`<div class="missw">⚠️ ${dg(m.length)} ${m.length>1?"صور مفقودة":"صورة مفقودة"} من التخزين ولن ${m.length>1?"تُطبع":"تُطبع"}. أعد رفعها من قسم المرفقات. <button class="ab" onclick="missDel()">حذف المفقودة</button></div>`;const i=h.indexOf('<div class="card');return i>0?h.slice(0,i)+w+h.slice(i):w+h};
+const _prIssues18l=prIssues;
+prIssues=function(h){const L=_prIssues18l.apply(this,arguments)||[];I.forEach(it=>it.ev.forEach((e,j)=>(entries(it.n,j)||[]).forEach((en,k)=>{if(h&&h.indexOf(en.title||"\u0000")<0&&h.length<2e6)return;const m=attMissing(en).length;if(m)L.push(["🖼️","صور مفقودة تحتاج إعادة رفع",`البند ${it.n} – ${en.title||e[0]}: ${dg(m)} صورة`,`#e${it.n}-${j}-${k}`])})));return L};
 
 </script>
 <script src="js/config.js"></script>

@@ -267,8 +267,8 @@
     for (var i = 0; i < objs.length; i += 100) {
       var part = objs.slice(i, i + 100), r = await sb.storage.from(BUCKET).createSignedUrls(part.map(function (o) { return o.path; }), SIGN_TTL);
       if (r.error || !r.data) continue;
-      var map = {}; r.data.forEach(function (x) { if (x && x.path && x.signedUrl) map[x.path] = x.signedUrl; });
-      part.forEach(function (o) { if (map[o.path]) o.url = map[o.path]; });
+      var map = {}, bad = {}; r.data.forEach(function (x) { if (x && x.path && x.signedUrl) map[x.path] = x.signedUrl; else if (x && x.path && x.error) bad[x.path] = 1; });
+      part.forEach(function (o) { if (map[o.path]) { o.url = map[o.path]; delete o.missing; } else if (bad[o.path]) o.missing = true; });
     }
   }
   function fixPaths() { walkFiles(S, function (o) { if (!o.path && typeof o.id === "string" && /^[0-9a-f-]{36}\/.+\..+$/i.test(o.id)) o.path = o.id; if (!o.path && typeof o.url === "string") { var m = /\/object\/sign\/evidence\/([^?]+)/.exec(o.url); if (m) o.path = decodeURIComponent(m[1]); } }); }
