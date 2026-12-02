@@ -1369,6 +1369,20 @@ body.aui.wide .mtop .sgcols:has(>.sgcol:only-child){grid-template-columns:minmax
 .impg .impedara{grid-column:1/-1;border-color:color-mix(in srgb,#46A758 55%,transparent)!important;background:color-mix(in srgb,#46A758 10%,var(--a-card,#fff))!important}
 .edrosb{display:flex!important;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px!important;border-radius:18px!important;border:1.5px solid color-mix(in srgb,#46A758 50%,transparent)!important;background:color-mix(in srgb,#46A758 10%,var(--a-card,#fff))!important;color:var(--a-tx,#1a2e35)!important;font:inherit;text-align:start;cursor:pointer;box-shadow:var(--a-sh)}
 .edrosb>span:first-child{font-size:26px}.edrosb>span:nth-child(2){flex:1;min-width:0}.edrosb b{display:block}.edrosb small{display:block;color:var(--a-sub,#667);font-size:.82em;margin-top:2px}.edrosb i{font-style:normal;color:var(--a-sub)}
+/* أدوات الفصل */
+.grpt{margin:10px 0;padding:12px;border-radius:16px;background:var(--a-card2,#f3f5f8);border:1px solid var(--a-line,#e6e8ee)}
+.grph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.grph span{color:var(--a-sub,#667);font-size:.85em}
+.grpb{display:flex;flex-wrap:wrap;gap:6px}
+.grpb button{font:inherit;font-size:.84em!important;padding:7px 12px!important;border-radius:12px!important;border:1px solid var(--a-line,#dfe3ea)!important;background:var(--a-card,#fff)!important;color:var(--a-tx,#1a2e35)!important;cursor:pointer;min-height:0;display:inline-flex;align-items:center;gap:5px}
+.grpb button em{font-style:normal;background:#E5484D;color:#fff;border-radius:9px;padding:0 6px;font-size:.85em}
+.grpb button.dz,button.dz{color:#E5484D!important;border-color:color-mix(in srgb,#E5484D 40%,transparent)!important}
+.bar button.pri.dz{background:#E5484D!important;color:#fff!important}
+.dupl{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto;margin:8px 0}.dupi{align-items:flex-start;padding:8px 10px;border:1px solid var(--a-line,#e3e6ec);border-radius:12px}.dupi small{color:var(--a-sub,#667)}
+#undob{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:9500;display:flex;align-items:center;gap:14px;background:#1f2430;color:#fff;padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;direction:rtl;max-width:92vw}
+#undob button{border:0;background:none;color:#F7D26A;font:inherit;font-weight:700;cursor:pointer}
+body.wide #undob{bottom:24px}
+@media print{#undob{display:none!important}}
+.grpprt td{height:26px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4484,6 +4498,50 @@ function edEnrich(){if(!EDP||!EDP.d||EDP.enr)return;EDP.enr=1;const d=EDP.d;EDP.
  if(kk==="e9_1")L.forEach(([gk,R])=>{const S2=R.attSt;if(!S2)return;const t=Object.values(S2).reduce((a,b)=>a+b,0);if(!t)return;const pr=t-(S2.absent||0),p=Math.round(pr/t*100);h+=bx(`انتظام الطلاب – ${esc(grpLabel(gk))}`,`<p>نسبة الحضور <b>${dg(p)}٪</b> (${dg(pr)} حضوراً من ${dg(t)} تسجيلاً خلال ${arN(R.days||0,"يوم دراسي واحد","يومين دراسيين","أيام دراسية","يوماً دراسياً")})${(R.abs||[]).length?`، ومتابعة ${arN(R.abs.filter(x=>x.a>=3).length,"طالب واحد متكرر الغياب","طالبين متكرري الغياب","طلاب متكرري الغياب","طالباً متكرر الغياب")}.`:"."}</p>${src(R)}`)});
  if(kk==="e11_1")L.forEach(([gk,R])=>{if(!(R.comps||[]).length&&!(R.gev||[])[0])return;h+=bx(`أدوات التقويم المعتمدة – ${esc(grpLabel(gk))}`,`${(R.comps||[]).length?`<table class="ct"><tr><th>مكوّن التقويم</th><th class="c">الدرجة</th></tr>${R.comps.map(k=>`<tr><td>${esc(k[0])}</td><td class="c">${dg(k[1])}</td></tr>`).join("")}</table>`:""}${R.gev&&R.gev[0]?`<p>رُصدت الدرجات ${arN(R.gev[0],"مرة واحدة","مرتين","مرات","مرة")} في ${arN(R.gev[1],"موعد واحد","موعدين","مواعيد","موعداً")} (${esc(R.gev[2])}${R.gev[3]&&R.gev[3]!==R.gev[2]?" – "+esc(R.gev[3]):""}).</p>`:""}${src(R)}`)});
  return h}}
+
+/* ================= أدوات الفصل في كشوف الطلاب: حذف الفصل، نقله، فحص التكرار، تنظيف الأسماء، الطباعة ================= */
+function nmK(n){return String(n||"").replace(/^[\s\d٠-٩\-\.\)\(:،,]+/,"").replace(/[ًٌٍَُِّْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة\b/g,"ه").replace(/ى\b/g,"ي").replace(/\s+/g," ").replace(/عبد\s+/g,"عبد").trim()}
+function grpTools(gk){const n=(spGroups()[gk]||[]).length,dup=rosDups(gk).length;return`<div class="grpt"><div class="grph"><b>${esc(grpLabel(gk))}</b><span>${arN(n,"طالب واحد","طالبان","طلاب","طالباً")}</span></div><div class="grpb">
+ <button onclick="grpMove('${esc(gk)}')">✏️ نقل / تعديل الفصل</button>
+ <button onclick="grpDups('${esc(gk)}')">🔍 فحص التكرار${dup?` <em>${dg(dup)}</em>`:""}</button>
+ <button onclick="grpClean('${esc(gk)}')">🧹 تنسيق الأسماء</button>
+ <button onclick="grpPrint('${esc(gk)}')">🖨️ طباعة الكشف</button>
+ <button class="dz" onclick="grpDel('${esc(gk)}')">🗑️ حذف الفصل</button></div></div>`}
+{const _rosTable18p=rosTable;rosTable=function(list){let h=_rosTable18p.apply(this,arguments);if(ROF&&ROF!=="*"){h=h.replace(/<div class="bar"><button class="d" onclick="rosDelGroup\(\)">[\s\S]*?<\/div>$/,"");h=grpTools(ROF)+h}return h}}
+/* حذف الفصل: يحذف الطلاب وإحصاءات الإدارة الصفية وكشف المتابعة للفصل، مع إمكانية التراجع */
+let GRPUNDO=null;
+function undoClear(){const b=document.getElementById("undob");if(b)b.remove()}
+function grpDel(gk){undoClear();const L=(spGroups()[gk]||[]),E=(S.meta.edara||{})[gk],fu=S.meta.fu||{},fk=Object.keys(fu).filter(k=>k.endsWith("|"+gk));
+ modal(`<h3>🗑️ حذف ${esc(grpLabel(gk))}</h3><p>سيُحذف من الكشوف <b>${arN(L.length,"طالب واحد","طالبان","طلاب","طالباً")}</b>${E?"، وإحصاءات الإدارة الصفية لهذا الفصل":""}${fk.length?"، وكشف المتابعة الفصلي":""}.</p><p class="sm">التقارير التي كُتبت فيها أسماؤهم تبقى كما هي. يمكنك التراجع مباشرة بعد الحذف.</p>
+ <label class="chk"><input type="checkbox" id="gdx" ${E||fk.length?"checked":""}> احذف معه بيانات الإدارة الصفية وكشف المتابعة لهذا الفصل</label>
+ <div class="bar"><button class="pri dz" onclick="grpDelGo('${esc(gk)}')">حذف الفصل</button><button onclick="mClose()">إلغاء</button></div>`)}
+function grpDelGo(gk){const all=$("#gdx")&&$("#gdx").checked,fu=S.meta.fu||{};GRPUNDO={gk,ros:ros().filter(s=>gkey(s)===gk).map(s=>({...s})),ed:all&&S.meta.edara?S.meta.edara[gk]:undefined,fu:all?Object.fromEntries(Object.keys(fu).filter(k=>k.endsWith("|"+gk)).map(k=>[k,fu[k]])):{}};
+ S.roster=ros().filter(s=>gkey(s)!==gk);if(all){if(S.meta.edara)delete S.meta.edara[gk];Object.keys(GRPUNDO.fu).forEach(k=>delete fu[k])}ROF="";touch();mClose();rr();undoBar(`حُذف ${grpLabel(gk)} (${arN(GRPUNDO.ros.length,"طالب واحد","طالبان","طلاب","طالباً")})`,grpUndo)}
+function grpUndo(){const U=GRPUNDO;if(!U)return;const have=new Set(ros().map(s=>s.id));U.ros.forEach(s=>{if(!have.has(s.id))ros().push(s)});if(U.ed){S.meta.edara=S.meta.edara||{};S.meta.edara[U.gk]=U.ed}if(Object.keys(U.fu).length){S.meta.fu=S.meta.fu||{};Object.assign(S.meta.fu,U.fu)}GRPUNDO=null;ROF=U.gk;touch();rr();toast("↩️ أُعيد الفصل")}
+function undoBar(msg,fn){let b=document.getElementById("undob");if(b)b.remove();b=document.createElement("div");b.id="undob";b.innerHTML=`<span>${esc(msg)}</span><button>تراجع</button>`;b.querySelector("button").onclick=()=>{b.remove();fn()};document.body.appendChild(b);setTimeout(()=>{if(b.isConnected)b.remove()},9000)}
+/* نقل الفصل أو تعديل صفه/رقمه (يُنقل معه سجل الإدارة الصفية وكشف المتابعة) */
+function grpMove(gk){undoClear();const [g,c]=gk.split("|");modal(`<h3>✏️ نقل / تعديل ${esc(grpLabel(gk))}</h3><p class="sm">يُطبَّق على جميع طلاب الفصل دفعة واحدة. إذا كان الفصل الجديد موجوداً يُدمج معه دون تكرار.</p>
+ <div class="g2"><label>الصف<select id="gmg">${GRADES.map(x=>`<option${x===g?" selected":""}>${x}</option>`).join("")}</select></label><label>الفصل<input id="gmc" value="${esc(c||"")}" placeholder="1 أو أ"></label></div>
+ <div class="bar"><button class="pri" onclick="grpMoveGo('${esc(gk)}')">حفظ</button><button onclick="mClose()">إلغاء</button></div>`)}
+function grpMoveGo(gk){const g=$("#gmg").value,c=($("#gmc").value||"").trim(),nk=g+"|"+c;if(nk===gk){mClose();return}const tgt=ros().filter(s=>gkey(s)===nk),seen=new Set(tgt.map(s=>nmK(s.n)));let moved=0,merged=0;
+ S.roster=ros().filter(s=>{if(gkey(s)!==gk)return true;if(seen.has(nmK(s.n))){merged++;return false}s.g=g;s.c=c;seen.add(nmK(s.n));moved++;return true});
+ const E=S.meta.edara;if(E&&E[gk]&&!E[nk]){E[nk]=E[gk];delete E[gk]}const fu=S.meta.fu||{};Object.keys(fu).filter(k=>k.endsWith("|"+gk)).forEach(k=>{const nk2=k.slice(0,k.length-gk.length)+nk;if(!fu[nk2]){fu[nk2]=fu[k];delete fu[k]}});
+ ROF=nk;touch();mClose();rr();toast(`✓ نُقل ${arN(moved,"طالب واحد","طالبان","طلاب","طالباً")} إلى ${grpLabel(nk)}${merged?` ودُمج ${dg(merged)} مكرراً`:""}`)}
+/* فحص التكرار: داخل الفصل وفي الفصول الأخرى (بعد توحيد الهمزات والمسافات) */
+function rosDups(gk){const L=ros(),mine=L.filter(s=>gkey(s)===gk),out=[];const by={};L.forEach(s=>(by[nmK(s.n)]=by[nmK(s.n)]||[]).push(s));
+ const done=new Set();mine.forEach(s=>{const k=nmK(s.n);if(done.has(k))return;const G=by[k];if(G.length>1){done.add(k);out.push(G)}});return out}
+function grpDups(gk){undoClear();const D=rosDups(gk);if(!D.length){toast("✓ لا توجد أسماء مكررة في هذا الفصل");return}
+ modal(`<h3>🔍 أسماء مكررة (${dg(D.length)})</h3><p class="sm">يُبقى على أول اسم في كل مجموعة ويُحذف الباقي. الأسماء المتشابهة في فصول أخرى قد تكون طالباً نُقل؛ راجعها قبل الحذف.</p><div class="dupl">${D.map((G,i)=>`<label class="chk dupi"><input type="checkbox" data-i="${i}" ${G.every(s=>gkey(s)===gk)?"checked":""}><span>${G.map(s=>`<b>${esc(s.n)}</b> <small>${esc(grpLabel(gkey(s)))}</small>`).join("<br>")}</span></label>`).join("")}</div>
+ <div class="bar"><button class="pri" onclick="grpDupsGo('${esc(gk)}')">احذف المكرر المحدد</button><button onclick="mClose()">إغلاق</button></div>`)}
+function grpDupsGo(gk){const D=rosDups(gk),rm=new Set();document.querySelectorAll("#md .dupi input:checked").forEach(x=>{const G=D[+x.dataset.i];if(!G)return;const keep=G.find(s=>gkey(s)===gk)||G[0];G.forEach(s=>{if(s!==keep)rm.add(s.id)})});if(!rm.size){mClose();return}
+ const bak=ros().filter(s=>rm.has(s.id)).map(s=>({...s}));S.roster=ros().filter(s=>!rm.has(s.id));touch();mClose();rr();undoBar(`حُذف ${arN(bak.length,"اسم مكرر","اسمان مكرران","أسماء مكررة","اسماً مكرراً")}`,()=>{bak.forEach(s=>ros().push(s));touch();rr()})}
+/* تنسيق الأسماء: حذف الأرقام والنقاط في البداية، والمسافات الزائدة، وتوحيد «عبد الله» */
+function grpClean(gk){undoClear();const L=ros().filter(s=>gkey(s)===gk),ch=[];L.forEach(s=>{const v=String(s.n||"").replace(/^[\s\d٠-٩\-\.\)\(:،,]+/,"").replace(/\s+/g," ").replace(/عبد(?=[اأإآ]?ل)/g,"عبد ").replace(/عبد\s+ال\s+/g,"عبد ال").trim();if(v&&v!==s.n)ch.push([s,v])});
+ if(!ch.length){toast("✓ الأسماء منسّقة مسبقاً");return}const bak=ch.map(([s])=>[s.id,s.n]);ch.forEach(([s,v])=>s.n=v);touch();rr();undoBar(`نُسّق ${arN(ch.length,"اسم واحد","اسمان","أسماء","اسماً")}`,()=>{bak.forEach(([id,n])=>{const s=ros().find(x=>x.id===id);if(s)s.n=n});touch();rr()})}
+/* طباعة كشف الفصل بترويسة الوزارة */
+function grpPrint(gk){const L=(spGroups()[gk]||[]),m=S.meta,cols=["الحضور","المشاركة","الواجبات","ملاحظات"],half=Math.ceil(L.length/1);
+ const rows=L.map((s,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(s.n)}</td>${cols.map(()=>"<td></td>").join("")}</tr>`).join("");
+ const h=sheet(`<p class="c">المادة: ${esc(m.sub||"")} · المعلم: ${esc(m.tname||"")} · العام الدراسي ${esc(m.year||"")}</p><table class="ct grpprt"><tr><th class="c" style="width:7%">م</th><th style="width:38%">اسم الطالب</th>${cols.map(c=>`<th class="c">${c}</th>`).join("")}</tr>${rows}</table><p class="sm">عدد الطلاب: ${dg(L.length)}</p>`,`كشف أسماء طلاب ${grpLabel(gk)}`);doPrint(h,1)}
 
 </script>
 <script src="js/config.js"></script>
