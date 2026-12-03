@@ -1501,6 +1501,63 @@ body.dk .dzst.dzbadst{color:#ff9a9e}body.dk .dzst.dzok{color:#7fd492}
 .asm.asm3{grid-template-columns:1fr 1fr 1fr;gap:2.5mm}
 .asm.asm3 .asv{font-size:1.7em}
 .asm .asc-c{border-color:var(--pr,#1f4e6b)}.asc-c .asi{stroke:var(--pr,#1f4e6b)}.asc-c .asv{color:var(--pr,#1f4e6b)}
+/* فواصل مطابقة للغلاف */
+.dvmb{gap:2.5mm!important}
+.dvmn{font-size:64pt;font-weight:800;line-height:1;color:var(--g1);opacity:.9}
+.dvmi{font-size:22pt;line-height:1}
+.dvmt{font-size:24pt;font-weight:800;line-height:1.35;color:var(--g1);max-width:150mm}
+.dvmw{display:inline-block;font-size:11.5pt;font-weight:700;color:#fff;background:var(--ac);border-radius:20mm;padding:1.2mm 6mm}
+.dvmc{font-size:11pt;line-height:1.7;color:#2f3d44;text-align:right;max-width:140mm;margin-top:3mm}
+.dvmc b{display:block;font-size:11.5pt;color:var(--g1);margin-bottom:1mm}
+.dvmc ol{margin:0;padding-right:6mm}.dvmc small{color:#6b7a82}
+.cvb.star .dvmn{margin-top:52mm;font-size:44pt}.cvb.lamp .dvmn{margin-top:62mm;font-size:44pt}
+.cvb.split .dvmc,.cvb.split .dvmc b,.cvb.split .dvmc small{color:#fff}
+.cvb.top .dvmc{margin-top:2mm}
+.ck-oval .dvmb .dvmn,.ck-badge .dvmb .dvmn{font-size:46pt}.ck-oval .dvmb .dvmt,.ck-badge .dvmb .dvmt{font-size:19pt;max-width:110mm}.ck-oval .dvmb .dvmc,.ck-badge .dvmb .dvmc{font-size:9.5pt;max-width:110mm}
+.cvb.dvmb .cvn,.cvb.dvmb .cvs{display:none}
+.dvlx .dvlb{justify-content:center;gap:2mm}
+.dvln{font-size:58pt;font-weight:800;line-height:1;color:var(--lc)}
+.dvlt{font-size:22pt;font-weight:800;line-height:1.35;color:var(--la)}
+.dvlx .lxl{margin:3mm 0 4mm}
+.dvlw{font-size:11pt;font-weight:700;color:#fff;background:var(--la);border-radius:20mm;padding:1.2mm 6mm}
+.dvlc{font-size:10.5pt;line-height:1.7;color:#2b3a33;text-align:right;margin-top:4mm;max-width:92%}
+.dvlc b{display:block;color:var(--la);font-size:11pt;margin-bottom:1mm}.dvlc ol{margin:0;padding-right:6mm}
+.sheet.lxcov.dk .dvlt,.sheet.lxcov.dk .dvlc,.sheet.lxcov.dk .dvlc b{color:#fff}
+.dvlb.dvcard{background:rgba(255,255,255,.96);border-radius:6mm;box-shadow:0 1mm 4mm rgba(0,0,0,.08);padding:4mm}
+.dvmn{font-size:84pt}.dvmi{font-size:26pt}.dvmt{font-size:28pt}.dvmw{font-size:13pt;padding:1.6mm 8mm}
+.dvmc{font-size:13pt}.dvmc b{font-size:13.5pt}
+.dvln{font-size:70pt}.dvlt{font-size:25pt}.dvlw{font-size:12pt}.dvlc{font-size:12pt}
+.cv7 .dvmb .dvmt,.cv7 .dvmb .dvmc{max-width:105mm}.cv7 .dvmb .dvmt{font-size:24pt}
+/* فواصل تحاكي الغلاف */
+.sheet.dvm{position:relative;overflow:hidden;background:#fff;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dvx2{--g1:var(--la);--g2:var(--lb);--ac:var(--lc)}
+.dvdeco{position:absolute;inset:0;opacity:.12;pointer-events:none;z-index:0}
+.dvside{position:absolute;top:0;bottom:0;right:0;width:7mm;background:linear-gradient(180deg,var(--g1),var(--g2,var(--g1)));z-index:1}
+.dvside::after{content:"";position:absolute;top:0;bottom:0;left:-3mm;width:1mm;background:var(--ac)}
+.dvfr::before{content:"";position:absolute;inset:9mm 16mm 9mm 9mm;border:1px solid color-mix(in srgb,var(--g1) 45%,transparent);border-radius:4mm;z-index:1}
+.dvh{position:relative;z-index:2;display:flex;align-items:center;gap:7mm;margin:46mm 26mm 0 18mm}
+.dvnum{flex:none;width:36mm;height:36mm;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.2mm #fff,0 0 0 2.8mm var(--ac)}
+.dvnum span{font-size:48pt;font-weight:800;color:#fff;line-height:1}
+.dvtt{display:flex;flex-direction:column;gap:1.6mm;min-width:0}
+.dvtt small{font-size:12pt;font-weight:700;color:var(--ac)}
+.dvtt b{font-size:25pt;font-weight:800;line-height:1.35;color:var(--g1)}
+.dvln2{display:block;width:34mm;height:1.2mm;border-radius:1mm;background:var(--ac)}
+.dvtt em{font-style:normal;font-size:12pt;font-weight:700;color:#4a5961}
+.dvls{position:relative;z-index:2;margin:14mm 26mm 0 18mm;padding:7mm 8mm;border-radius:5mm;background:color-mix(in srgb,var(--g1) 5%,#fff);border:1px solid color-mix(in srgb,var(--g1) 18%,transparent);font-size:12.5pt;line-height:1.75;color:#2f3d44}
+.dvlh{font-size:13pt;font-weight:800;color:var(--g1);margin:0 0 1.5mm}
+.dvls ul,.dvls ol{margin:0 0 5mm;padding-right:6mm}.dvls ol{margin-bottom:0}.dvls small{color:#6b7a82}
+.dvband{position:absolute;top:0;left:0;right:0;height:68mm;overflow:hidden;z-index:0}
+.dvband img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.dvband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#fff 100%)}
+.dvh.onband{margin-top:52mm}
+.sheet.dvm .btw{position:absolute!important;left:0;right:0;bottom:0;margin:0}
+.sheet.dvm{height:297mm;min-height:297mm}
+.dvh{margin-top:62mm}.dvh.onband{margin-top:60mm}
+.dvdeco{opacity:.16}
+.sheet.dvm{display:flex;flex-direction:column;justify-content:center;padding-bottom:14mm!important}
+.dvh,.dvh.onband{margin-top:0}
+.dvx2 .dvh.onband{margin-top:34mm}
+.dvx2 .bt{background:linear-gradient(90deg,var(--la),var(--lc))!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -5140,6 +5197,23 @@ function asmPlan(){const p=subjProf(),g=S.meta.gr||"",early=/الأول الاب
  const IC={a:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',b:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1M9 13h6M9 17h6"/>',c:'<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 21l5-3 5 3-1.5-7.5"/>'};
  const col=g=>{const sub=G[g.k].filter(n=>n!==g.n);return`<div class="asc asc-${g.k}"><svg class="asi" viewBox="0 0 24 24" aria-hidden="true">${IC[g.k]}</svg><div class="asv">${dg(g.mx)}</div><b>${g.n}</b>${sub.length?`<small>${sub.map(esc).join(" · ")}</small>`:""}</div>`};
  return bx(`أدوات التقويم المعتمدة${subj?" – "+esc(subj):""}`,`<div class="asm${P.G.length===3?" asm3":""}">${P.G.map(col).join("")}</div><p class="asf">تقويم ${P.sum?"ختامي":"تكويني"} من ${dg(100)} درجة وفق لائحة تقويم الطالب · مطبّق في ${R.length>1&&cls.every(c=>/^فصل\s*\S+$/.test(c))?"الفصول "+cls.map(c=>dg(c.replace(/^فصل\s*/,""))).join(" و"):arN(R.length,"فصل واحد","فصلين","فصول","فصلاً")}${rasd?` · رُصدت الدرجات ${arN(rasd,"مرة واحدة","مرتين","مرات","مرة")}`:""}.</p>`)}}
+
+/* ===== v18s – فواصل البنود تحاكي الغلاف المختار (بألوانه وزخرفته بشكل أخف، لا نسخة منه) ===== */
+function dvEv(it){return it.ev.map((e,j)=>{const a=entries(it.n,j);return`<li>${esc(e[0])}${a&&a.length>1?` <small>(${dg(a.length)})</small>`:""}</li>`}).join("")}
+function dvW(it){return it.w?`الوزن النسبي: <bdi>${dg(it.w)}٪</bdi>`:"بند اختياري"}
+function dvBody(it,cls){return`<div class="dvh ${cls||""}"><div class="dvnum"><span>${dg(it.n)}</span></div><div class="dvtt"><small>البند ${dg(it.n)}</small><b>${esc(it.name)}</b><i class="dvln2"></i><em>${dvW(it)}</em></div></div>
+ <div class="dvls"><div class="dvlh">عناصر التقييم</div><ul>${it.ex.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="dvlh">الشواهد</div><ol>${dvEv(it)}</ol></div>`}
+/* الأغلفة المرسومة: زخرفة الغلاف نفسها لكن باهتة في الخلفية، وشريط جانبي بألوانه */
+function dvCv(it,i){const h=coverHtml(i);const m=h.match(/^<section class="sheet cvx cv\d+ ([^"]*?)">/);const a=h.indexOf('<div class="cvb');if(!m||a<0)return"";
+ const deco=h.slice(m[0].length,a),frame=/ck-/.test(m[1]);
+ return`<section class="sheet dvm dvc dvc${i}${frame?" dvfr":""}"><div class="dvdeco">${deco}</div><div class="dvside"></div>${dvBody(it)}${crdBox()}</section>`}
+/* الأغلفة الفاخرة: شريط علوي من اللوحة الفنية نفسها يتلاشى في الأبيض، وألوان الغلاف */
+function dvLx(it,i){const x=LUX[i],[a,b2,ac]=x.c;
+ return`<section class="sheet dvm dvx2" style="--la:${a};--lb:${b2};--lc:${ac}"><div class="dvband"><img src="${lxSrc(i)}" alt=""></div>${dvBody(it,"onband")}${crdBox()}</section>`}
+function dvMatchOn(){return TS.dvm!==false}
+{const _ic18s=itemCover;itemCover=function(it){if(TH.cover===false)return"";if(!dvMatchOn())return _ic18s(it);let h="";
+ try{const l=lxId(),p=pcId();h=l!=null?dvLx(it,l):p!=null?"":dvCv(it,cvId())}catch(e){h=""}
+ if(!h)return _ic18s(it);return h.replace(/<section class="sheet /,`<section id="bk${it.n}" class="sheet `)}}
 
 </script>
 <script src="js/config.js"></script>
