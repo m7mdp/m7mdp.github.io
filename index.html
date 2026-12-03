@@ -1492,6 +1492,12 @@ body.dk .colw{color:#f5c56a}body.dk .scw,body.dk .colcv{background:#1d2329}
 .asf{margin:2mm 0 0!important;font-size:.92em}
 .dzst{white-space:normal;word-break:normal;writing-mode:horizontal-tb;max-width:420px;margin-inline:auto!important;display:block;width:auto}
 body.dk .dzst.dzbadst{color:#ff9a9e}body.dk .dzst.dzok{color:#7fd492}
+.asm{grid-template-columns:1fr 1fr;gap:3mm;align-items:stretch}
+.asm .asc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6mm;border:1.4px solid var(--pr,#1f4e6b);border-radius:3mm;padding:2.2mm 2mm 2.4mm}
+.asm .asc-b{border-color:var(--ac,#6a9fbf)}
+.asi{width:6.5mm;height:6.5mm;fill:none;stroke:var(--pr,#1f4e6b);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.asc-b .asi{stroke:var(--ac,#3f7fa3)}
+.asv{font-size:1.9em;font-weight:800;line-height:1.05;color:var(--pr,#1f4e6b)}.asc-b .asv{color:var(--ac,#3f7fa3)}
+.asm .asc b{font-size:.95em;line-height:1.35}.asm .asc small{font-size:.82em;color:var(--mu,#5b6b75);line-height:1.4}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4941,10 +4947,14 @@ function asmBlock(L,src){const R=L.filter(([gk,R])=>(R.comps||[]).length||(R.gev
  const names=[...new Set(R.flatMap(([gk,r])=>(r.comps||[]).map(k=>k[0])))].filter(Boolean),G={a:[],b:[]};names.forEach(n=>(ASM[0].re.test(n)?G.a:G.b).push(n));
  const gev=R.map(([gk,r])=>r.gev).filter(g=>g&&g[0]),rasd=gev.reduce((a,g)=>a+g[0],0),d1=gev.map(g=>g[2]).filter(Boolean).sort()[0],d2=gev.map(g=>g[3]||g[2]).filter(Boolean).sort().pop(),mw=Math.max(0,...gev.map(g=>g[1]||0));
  const cls=R.map(([gk])=>grpLabel(gk).replace(/^.*?–\s*/,"").replace(/^.*?(فصل)/,"$1")),subj=(R[0][1].subj||"").trim();
- const col=g=>`<div class="asc">${asmRing(g.mx,100)}<div class="ast"><b>${g.n}</b><small>${dg(g.mx)} درجة${G[g.k].filter(n=>n!==g.n).length?" · "+G[g.k].filter(n=>n!==g.n).map(esc).join("، "):""}</small></div></div>`;
- return bx(`أدوات التقويم المعتمدة${subj?" – "+esc(subj):""}`,`<div class="asm">${ASM.map(col).join("")}</div><p class="asf">تقويم تكويني من ${dg(100)} درجة وفق لائحة تقويم الطالب · مطبّق في ${R.length>1&&cls.every(c=>/^فصل\s*\S+$/.test(c))?"الفصول "+cls.map(c=>dg(c.replace(/^فصل\s*/,""))).join(" و"):arN(R.length,"فصل واحد","فصلين","فصول","فصلاً")}${rasd?` · رُصدت الدرجات ${arN(rasd,"مرة واحدة","مرتين","مرات","مرة")}${mw?` في ${arN(mw,"موعد واحد","موعدين","مواعيد","موعداً")}`:""}${d1?` (${asmD(d1)}${d2&&d2!==d1?" إلى "+asmD(d2):""})`:""}`:""}.</p>${src(R[0][1])}`)}
+ const IC={a:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',b:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1M9 13h6M9 17h6"/>'};
+ const col=g=>{const sub=G[g.k].filter(n=>n!==g.n);return`<div class="asc asc-${g.k}"><svg class="asi" viewBox="0 0 24 24" aria-hidden="true">${IC[g.k]}</svg><div class="asv">${dg(g.mx)}</div><b>${g.n}</b>${sub.length?`<small>${sub.map(esc).join(" · ")}</small>`:""}</div>`};
+ return bx(`أدوات التقويم المعتمدة${subj?" – "+esc(subj):""}`,`<div class="asm">${ASM.map(col).join("")}</div><p class="asf">تقويم تكويني من ${dg(100)} درجة وفق لائحة تقويم الطالب · مطبّق في ${R.length>1&&cls.every(c=>/^فصل\s*\S+$/.test(c))?"الفصول "+cls.map(c=>dg(c.replace(/^فصل\s*/,""))).join(" و"):arN(R.length,"فصل واحد","فصلين","فصول","فصلاً")}${rasd?` · رُصدت الدرجات ${arN(rasd,"مرة واحدة","مرتين","مرات","مرة")}`:""}.</p>`)}
 
 function asmD(d){const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);return dg(esc(m?`${+m[3]}/${+m[2]}/${m[1]}`:d))}
+
+/* نماذج من التقويم التكويني: إخفاء عدد المشاركين والمجال افتراضياً */
+FVD.e11_1=[...new Set([...(FVD.e11_1||[]),"cnt","field"])];
 
 </script>
 <script src="js/config.js"></script>
