@@ -1451,7 +1451,7 @@ body.aui{--chatoff:98px}body.aui.mid{--chatoff:114px}
 .dzbox{position:absolute;border:2px dashed #3E8BE0;border-radius:4px;pointer-events:auto;cursor:grab;background:color-mix(in srgb,#3E8BE0 6%,transparent);touch-action:none}
 .dzrs{position:absolute;left:-10px;bottom:-10px;width:22px;height:22px;border-radius:50%;background:#3E8BE0;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:nesw-resize;touch-action:none}
 .atsec.dzbad .bx{outline:2px solid #E5484D;outline-offset:2px}
-.dzst{text-align:center;font-size:.86em;font-weight:600;margin:8px 0;padding:6px 10px;border-radius:10px}.dzst.ok{color:#2f8a46;background:color-mix(in srgb,#46A758 12%,transparent)}.dzst.no{color:#c4383d;background:color-mix(in srgb,#E5484D 12%,transparent)}
+.dzst{text-align:center;font-size:.86em;font-weight:600;margin:8px 0;padding:6px 10px;border-radius:10px}.dzst.dzok{color:#2f8a46;background:color-mix(in srgb,#46A758 12%,transparent)}.dzst.dzbadst{color:#c4383d;background:color-mix(in srgb,#E5484D 12%,transparent)}
 .dzctl{display:flex;flex-direction:column;gap:8px;align-items:center}
 .dzctl label{display:flex;align-items:center;gap:8px;width:100%;max-width:420px;font-size:.88em}.dzctl input[type=range]{flex:1}
 .dzpad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}.dzpad button{height:36px;padding:0!important;font-size:16px!important;min-height:0;border-radius:10px!important}
@@ -1485,6 +1485,13 @@ body.dk .colw{color:#f5c56a}body.dk .scw,body.dk .colcv{background:#1d2329}
 .sheet.lay-full .at.wc:not(.n1):not(.n2) .ai{height:auto}.sheet.lay-full .at.wc:not(.n1):not(.n2) .ai .aim{height:calc(52mm * var(--phk,1))}
 .lyside .at.n2 .ai{height:calc(44mm * var(--phk,1))!important}.lyside .at.n2.wc .ai .aim{height:calc(40mm * var(--phk,1))!important}
 .lyside .at:not(.n1):not(.n2) .ai{height:calc(31mm * var(--phk,1))!important}.lyside .at.wc:not(.n1):not(.n2) .ai .aim{height:calc(27mm * var(--phk,1))!important}
+.asm{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:center}
+.asc{display:flex;align-items:center;gap:2.5mm;min-width:0}
+.asr{width:15mm;height:15mm;flex:none}.asr text{font-size:9.5px;font-weight:700;fill:var(--tx,#1a2e35);font-family:inherit}
+.ast{min-width:0;line-height:1.45}.ast b{display:block;font-size:1em}.ast small{display:block;font-size:.86em;color:var(--mu,#5b6b75)}
+.asf{margin:2mm 0 0!important;font-size:.92em}
+.dzst{white-space:normal;word-break:normal;writing-mode:horizontal-tb;max-width:420px;margin-inline:auto!important;display:block;width:auto}
+body.dk .dzst.dzbadst{color:#ff9a9e}body.dk .dzst.dzok{color:#7fd492}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -4598,7 +4605,7 @@ function edEnrich(){if(!EDP||!EDP.d||EDP.enr)return;EDP.enr=1;const d=EDP.d;EDP.
  if(kk==="e3_0"){const rows=L.filter(([gk,R])=>R.tot&&R.pc!=null);if(rows.length)h+=bx(`قنوات التواصل مع أولياء الأمور`,`${rows.map(([gk,R])=>`<p>• ${esc(grpLabel(gk))}: وسيلة تواصل مسجّلة لأولياء أمور <b>${dg(R.pc)}</b> من ${dg(R.tot)} طالباً (${dg(Math.round(R.pc/R.tot*100))}٪).</p>`).join("")}<p>لمتابعة المستوى والغياب والسلوك.</p>${src(rows[0][1])}`)}
  if(kk==="e7_0")L.forEach(([gk,R])=>{if(!R.tot||(!R.acc&&!R.md&&!R.pk))return;h+=bx(`التقنية في إدارة الصف – ${esc(grpLabel(gk))}`,`<ul>${R.acc?`<li>${dg(R.acc)} طالباً بحسابات وزارية موثّقة للدخول إلى منصة مدرستي.</li>`:""}${R.md?`<li>${dg(R.md[0])} تسجيلاً لتفاعل الطلاب في منصة مدرستي.</li>`:""}${R.pk?`<li>بطاقات Plickers لـ ${dg(R.pk)} طالباً للتقويم السريع.</li>`:""}<li>إدارة الحضور والسلوك والدرجات رقمياً عبر تطبيق الإدارة الصفية.</li></ul>${src(R)}`)});
  if(kk==="e9_1"){const rows=L.filter(([gk,R])=>R.attSt&&Object.values(R.attSt).reduce((x,y)=>x+y,0));if(rows.length)h+=bx(`انتظام الطلاب`,`${rows.map(([gk,R])=>{const S2=R.attSt,t=Object.values(S2).reduce((x,y)=>x+y,0),pr=t-(S2.absent||0),ab=(R.abs||[]).filter(x=>x.a>=3).length;return`<p>• ${esc(grpLabel(gk))}: نسبة الحضور <b>${dg(Math.round(pr/t*100))}٪</b> خلال ${arN(R.days||0,"يوم دراسي واحد","يومين دراسيين","أيام دراسية","يوماً دراسياً")}${ab?`، ومتابعة ${arN(ab,"طالب واحد متكرر الغياب","طالبين متكرري الغياب","طلاب متكرري الغياب","طالباً متكرر الغياب")}`:""}.</p>`}).join("")}${src(rows[0][1])}`)}
- if(kk==="e11_1")L.forEach(([gk,R])=>{if(!(R.comps||[]).length&&!(R.gev||[])[0])return;h+=bx(`أدوات التقويم المعتمدة – ${esc(grpLabel(gk))}`,`${(R.comps||[]).length?`<table class="ct"><tr><th>مكوّن التقويم</th><th class="c">الدرجة</th></tr>${R.comps.map(k=>`<tr><td>${esc(k[0])}</td><td class="c">${dg(k[1])}</td></tr>`).join("")}</table>`:""}${R.gev&&R.gev[0]?`<p>رُصدت الدرجات ${arN(R.gev[0],"مرة واحدة","مرتين","مرات","مرة")} في ${arN(R.gev[1],"موعد واحد","موعدين","مواعيد","موعداً")} (${esc(R.gev[2])}${R.gev[3]&&R.gev[3]!==R.gev[2]?" – "+esc(R.gev[3]):""}).</p>`:""}${src(R)}`)});
+ if(kk==="e11_1")h+=asmBlock(L,src);
  return h}}
 
 /* ================= أدوات الفصل في كشوف الطلاب: حذف الفصل، نقله، فحص التكرار، تنظيف الأسماء، الطباعة ================= */
@@ -4754,7 +4761,7 @@ let DZV=null;
 function dzMount(){const box=document.getElementById("dzp");if(!box)return;const en=dzCur();if(!en)return;DZV=dzVal(en);dzLive();setTimeout(dzIdeas,60)}
 function dzLive(){const el=document.getElementById("dzlive");if(!el)return;const en=dzCur();const ov=el.querySelector(".dzov");el.innerHTML=`<div class="dzsc">${dzSheetHtml(en,DZV)}</div>`;el.style.setProperty("--dzs",String(el.clientWidth/(210*96/25.4)));const s=el.querySelector(".sheet");if(!s)return;
  const done=()=>{phPlace(s);dzStatus(s);dzHandles(s)};const ims=[...s.querySelectorAll("img")].filter(i=>!i.complete);if(ims.length){let n=ims.length;ims.forEach(i=>{const f=()=>{if(--n===0)done()};i.addEventListener("load",f,{once:true});i.addEventListener("error",f,{once:true})})}done()}
-function dzStatus(s){const st=document.getElementById("dzst");if(!st)return;const ok=dzFits(s);st.className="dzst "+(ok?"ok":"no");st.innerHTML=ok?`✓ الحجم ${dg(Math.round(DZV.k*100))}٪ · التقرير في صفحة واحدة`:`⚠️ الحجم ${dg(Math.round(DZV.k*100))}٪ · ستنتقل الصور لصفحة «تابع» — صغّرها أو اضغط «أفضل حجم تلقائياً»`;const sec=s.querySelector(".atsec");if(sec)sec.classList.toggle("dzbad",!ok)}
+function dzStatus(s){const st=document.getElementById("dzst");if(!st)return;const ok=dzFits(s);st.className="dzst "+(ok?"dzok":"dzbadst");st.innerHTML=ok?`✓ الحجم ${dg(Math.round(DZV.k*100))}٪ · التقرير في صفحة واحدة`:`⚠️ الحجم ${dg(Math.round(DZV.k*100))}٪ · ستنتقل الصور لصفحة «تابع» — صغّرها أو اضغط «أفضل حجم تلقائياً»`;const sec=s.querySelector(".atsec");if(sec)sec.classList.toggle("dzbad",!ok)}
 function dzSet(o,live){Object.assign(DZV,o);const kv=document.getElementById("dzkv");if(kv)kv.textContent=dg(Math.round(DZV.k*100))+"٪";const r=document.getElementById("dzk");if(r&&o.k!=null&&!live)r.value=Math.round(DZV.k*100);
  const s=document.querySelector("#dzlive .sheet");if(!s){dzLive();return}if(o.lay!==undefined){dzLive();return}s.style.setProperty("--phk",String(DZV.k));s.dataset.phx=DZV.x;s.dataset.phy=DZV.y;phPlace(s);dzStatus(s);dzHandles(s)}
 function dzSave(){const en=dzCur();if(!en)return;Object.assign(en,{lay:DZV.lay,phk:+DZV.k.toFixed(2),phx:+DZV.x.toFixed(3),phy:+DZV.y.toFixed(3)});touch();if(S.meta.dzDef)S.meta.dzDefV={...DZV};dzIdeasMark()}
@@ -4926,6 +4933,18 @@ function colClose(){const d=$("#colm");if(d)d.remove();if(COL)COL.src.forEach(s=
  h=h.replace(/<button onclick="cropOpen\((\d+)\)">✂️ قص وتدوير<\/button>/g,(m,y)=>m+`<button onclick="scanOpen(${y})" title="تصحيح ورقة مصوّرة: الحواف والميلان والخلفية">🪄 مسح ذكي</button>`+(att[+y]&&att[+y].orig?`<button onclick="scanUndo(${y})">↩️ الأصل</button>`:""));
  const n=att.filter(a=>/image/.test(a.type||"")&&!a.missing).length;
  return`<div class="attools"><button type="button" class="ab" onclick="colOpen()">🧩 دمج الصور${n>=2?` <small>(${dg(n)} صور)</small>`:""}</button></div>`+h}}
+
+/* ---------- أدوات التقويم: مطابقة المكونات الرسمية (تقويم تكويني 40 + 60) في صندوق واحد بحلقات ---------- */
+const ASM=[{k:"a",n:"المهام الأدائية والمشاركة والتفاعل",mx:40,re:/مهام|مهمة|أدائ|مشارك|تفاعل|واجب|نشاط|ملف/},{k:"b",n:"التقويمات الشفهية والتحريرية",mx:60,re:/./}];
+function asmRing(v,t){const r=15,C=2*Math.PI*r,f=v/t;return`<svg class="asr" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${r}" fill="none" stroke="var(--bdr,#dde3ea)" stroke-width="3.6"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="var(--pr,#1f4e6b)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 18 18)"/><text x="18" y="21.2" text-anchor="middle">${dg(v)}</text></svg>`}
+function asmBlock(L,src){const R=L.filter(([gk,R])=>(R.comps||[]).length||(R.gev||[])[0]);if(!R.length)return"";
+ const names=[...new Set(R.flatMap(([gk,r])=>(r.comps||[]).map(k=>k[0])))].filter(Boolean),G={a:[],b:[]};names.forEach(n=>(ASM[0].re.test(n)?G.a:G.b).push(n));
+ const gev=R.map(([gk,r])=>r.gev).filter(g=>g&&g[0]),rasd=gev.reduce((a,g)=>a+g[0],0),d1=gev.map(g=>g[2]).filter(Boolean).sort()[0],d2=gev.map(g=>g[3]||g[2]).filter(Boolean).sort().pop(),mw=Math.max(0,...gev.map(g=>g[1]||0));
+ const cls=R.map(([gk])=>grpLabel(gk).replace(/^.*?–\s*/,"").replace(/^.*?(فصل)/,"$1")),subj=(R[0][1].subj||"").trim();
+ const col=g=>`<div class="asc">${asmRing(g.mx,100)}<div class="ast"><b>${g.n}</b><small>${dg(g.mx)} درجة${G[g.k].filter(n=>n!==g.n).length?" · "+G[g.k].filter(n=>n!==g.n).map(esc).join("، "):""}</small></div></div>`;
+ return bx(`أدوات التقويم المعتمدة${subj?" – "+esc(subj):""}`,`<div class="asm">${ASM.map(col).join("")}</div><p class="asf">تقويم تكويني من ${dg(100)} درجة وفق لائحة تقويم الطالب · مطبّق في ${R.length>1&&cls.every(c=>/^فصل\s*\S+$/.test(c))?"الفصول "+cls.map(c=>dg(c.replace(/^فصل\s*/,""))).join(" و"):arN(R.length,"فصل واحد","فصلين","فصول","فصلاً")}${rasd?` · رُصدت الدرجات ${arN(rasd,"مرة واحدة","مرتين","مرات","مرة")}${mw?` في ${arN(mw,"موعد واحد","موعدين","مواعيد","موعداً")}`:""}${d1?` (${asmD(d1)}${d2&&d2!==d1?" إلى "+asmD(d2):""})`:""}`:""}.</p>${src(R[0][1])}`)}
+
+function asmD(d){const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);return dg(esc(m?`${+m[3]}/${+m[2]}/${m[1]}`:d))}
 
 </script>
 <script src="js/config.js"></script>
