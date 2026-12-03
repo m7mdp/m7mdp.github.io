@@ -1396,6 +1396,95 @@ body.aui .rsr.rsh{background:var(--a-card2)!important;color:var(--a-sub)!importa
 body.aui:not(.wide) .app.chat{display:flex;flex-direction:column;min-height:calc(100dvh - var(--chatoff,150px) - env(safe-area-inset-bottom,0px))}
 body.aui:not(.wide) .app.chat>.chl{flex:1;min-height:0}
 body.aui{--chatoff:98px}body.aui.mid{--chatoff:114px}
+/* كشف الطلاب: سطر واحد لكل طالب (الاسم + رقم الفصل + حذف). الصف يُعدَّل للفصل كاملاً من «نقل / تعديل الفصل» */
+.rst .rsr{grid-template-columns:minmax(0,1fr) 64px 44px!important;align-items:center}
+.rst .rsr select{display:none!important}
+.rst .rsr input,.rst .rsr button{grid-column:auto!important}
+.rst .rsr input:nth-of-type(2){text-align:center;padding-inline:4px}
+.rst .rsr.rsh span{display:block!important}.rst .rsr.rsh span:nth-child(2){display:none!important}.rst .rsr.rsh span:nth-child(3){text-align:center}
+/* داخل فصل محدد: الاسم وزر الحذف فقط (الفصل معروف من الأعلى) */
+.rst.grp .rsr{grid-template-columns:minmax(0,1fr) 44px!important}
+.rst.grp .rsr input:nth-of-type(2){display:none!important}
+.rst.grp .rsr.rsh span:nth-child(3){display:none!important}
+/* أحجام الشواهد */
+.sheet.phs-s .at .ai{height:30mm}.sheet.phs-s .at.n1 .ai{height:48mm}.sheet.phs-s .at.n2 .ai{height:38mm}.sheet.phs-s .at.wc .ai .aim{height:26mm}
+.sheet.phs-m .at .ai{height:37mm}.sheet.phs-m .at.n1 .ai{height:60mm}.sheet.phs-m .at.n2 .ai{height:47mm}.sheet.phs-m .at.wc .ai .aim{height:32mm}
+.sheet.phs-x .at .ai{height:55mm}.sheet.phs-x .at.n1 .ai{height:95mm;width:78%}.sheet.phs-x .at.n2 .ai{height:72mm;width:48%}.sheet.phs-x .at.wc .ai .aim{height:48mm}
+.sheet.phs-s .at.wc .ai,.sheet.phs-m .at.wc .ai,.sheet.phs-x .at.wc .ai{height:auto}
+.phsel{margin:10px 0;padding:12px;border-radius:14px;background:var(--a-card2,#f3f5f8);border:1px solid var(--a-line,#e3e6ec)}
+.phsel .phh b{display:block}.phsel .phh small{color:var(--a-sub,#667);font-size:.82em}.phsel .aprs{margin:8px 0}.phsel .chk{font-size:.88em}
+.sheet.pha-r .at{justify-content:flex-start!important}
+.sheet.pha-l .at{justify-content:flex-end!important}
+.sheet.phs-s .at.n1 .ai{width:38%}.sheet.phs-s .at.n2 .ai{width:36%}.sheet.phs-s .at .ai{width:26%}
+.sheet.phs-m .at.n1 .ai{width:50%}.sheet.phs-m .at.n2 .ai{width:42%}.sheet.phs-m .at .ai{width:29%}
+/* ===== تصميم صفحة التقرير ===== */
+.sheet.phv .at .ai{width:min(100%,calc(31% * var(--phk,1)));height:calc(44mm * var(--phk,1))}
+.sheet.phv .at.n1 .ai{width:min(100%,calc(62% * var(--phk,1)));height:calc(72mm * var(--phk,1))}
+.sheet.phv .at.n2 .ai{width:min(49%,calc(47% * var(--phk,1)));height:calc(56mm * var(--phk,1))}
+.sheet.phv .at.wc .ai{height:auto}.sheet.phv .at.wc .ai .aim{height:calc(38mm * var(--phk,1))}
+.sheet.phv .at.n1.wc .ai .aim{height:calc(66mm * var(--phk,1))}.sheet.phv .at.n2.wc .ai .aim{height:calc(50mm * var(--phk,1))}
+.sheet.phv .at{justify-content:flex-start}
+.sheet.lay-full .at .ai,.sheet.lay-full .at.n1 .ai,.sheet.lay-full .at.n2 .ai{width:min(100%,calc(96% * var(--phk,1)));height:calc(92mm * var(--phk,1))}
+.sheet.lay-full .at.wc .ai{height:auto}.sheet.lay-full .at.wc .ai .aim{height:calc(86mm * var(--phk,1))}
+.sheet.lay-grid .at .ai,.sheet.lay-grid .at.n1 .ai,.sheet.lay-grid .at.n2 .ai{width:min(32%,calc(31.5% * var(--phk,1)));height:calc(40mm * var(--phk,1))}
+.sheet.lay-grid .at.wc .ai{height:auto}.sheet.lay-grid .at.wc .ai .aim{height:calc(34mm * var(--phk,1))}
+.lyside{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:4mm;align-items:start}
+.sheet.lay-compact .lyside{grid-template-columns:minmax(0,1fr) 30%}
+.lyside .atsec{margin-top:0}
+.lyside .at .ai,.lyside .at.n1 .ai,.lyside .at.n2 .ai{width:min(100%,calc(100% * var(--phk,1)))!important;height:calc(62mm * var(--phk,1))!important}
+.lyside .at.wc .ai{height:auto!important}.lyside .at.wc .ai .aim{height:calc(58mm * var(--phk,1))!important}
+.sheet.lay-compact .lyside .at .ai{height:calc(48mm * var(--phk,1))!important}.sheet.lay-compact .lyside .at.wc .ai .aim{height:calc(44mm * var(--phk,1))!important}
+/* لوحة التصميم */
+.dzp{margin:10px 0;padding:12px;border-radius:16px;background:var(--a-card2,#f3f5f8);border:1px solid var(--a-line,#e3e6ec)}
+.dzh b{display:block}.dzh small{color:var(--a-sub,#667);font-size:.82em}
+.dzideas{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scroll-snap-type:x mandatory}
+.dzi{flex:none;width:118px;scroll-snap-align:start;border:1.5px solid var(--a-line,#dfe3ea)!important;border-radius:12px!important;background:var(--a-card,#fff)!important;padding:6px!important;text-align:center;font:inherit;color:var(--a-tx,#1a2e35)!important;cursor:pointer;display:flex!important;flex-direction:column;align-items:center;gap:2px;min-height:0}
+.dzi.on{border:2px solid var(--a-acc,#3e8be0)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--a-acc,#3e8be0) 20%,transparent)}
+.dzi b{font-size:.8em}.dzi small{font-size:.68em;color:var(--a-sub,#667)}.dzi em{font-style:normal;font-size:.68em;font-weight:700;color:#46A758}.dzi.dzno em{color:#E5484D}
+.dzi{position:relative}.dzi.best::before{content:"الأنسب";position:absolute;top:-1px;right:6px;z-index:2;background:#46A758;color:#fff;font-size:.62em;padding:1px 8px;border-radius:8px}
+.dzt{width:104px;height:147px;overflow:hidden;border-radius:4px;border:1px solid #ddd;background:#fff;position:relative}
+.dzt .dzsc{transform:scale(.131);transform-origin:top right;width:210mm;position:absolute;top:0;right:0}
+.dzed{margin-top:8px}
+.dzlive{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:210/296;overflow:hidden;border-radius:6px;border:1px solid #ddd;background:#fff;touch-action:none}
+.dzlive>.dzsc{transform-origin:top right;width:210mm;position:absolute;top:0;right:0;transform:scale(var(--dzs,.5))}
+.dzov{position:absolute;inset:0;pointer-events:none}
+.dzbox{position:absolute;border:2px dashed #3E8BE0;border-radius:4px;pointer-events:auto;cursor:grab;background:color-mix(in srgb,#3E8BE0 6%,transparent);touch-action:none}
+.dzrs{position:absolute;left:-10px;bottom:-10px;width:22px;height:22px;border-radius:50%;background:#3E8BE0;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:nesw-resize;touch-action:none}
+.atsec.dzbad .bx{outline:2px solid #E5484D;outline-offset:2px}
+.dzst{text-align:center;font-size:.86em;font-weight:600;margin:8px 0;padding:6px 10px;border-radius:10px}.dzst.ok{color:#2f8a46;background:color-mix(in srgb,#46A758 12%,transparent)}.dzst.no{color:#c4383d;background:color-mix(in srgb,#E5484D 12%,transparent)}
+.dzctl{display:flex;flex-direction:column;gap:8px;align-items:center}
+.dzctl label{display:flex;align-items:center;gap:8px;width:100%;max-width:420px;font-size:.88em}.dzctl input[type=range]{flex:1}
+.dzpad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}.dzpad button{height:36px;padding:0!important;font-size:16px!important;min-height:0;border-radius:10px!important}
+.dzbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.dzbtns .chk{width:auto!important;font-size:.82em}
+/* المسح الذكي والدمج */
+.scb,.colb{max-width:560px}
+.scw{display:flex;justify-content:center;background:#e9ecf1;border-radius:10px;padding:6px;margin:6px 0}
+.scw canvas{max-width:100%;max-height:46vh;touch-action:none;border-radius:4px}
+.scres canvas{max-height:36vh;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.scopt,.colrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0}
+.scopt .chk,.colrow .chk,#colrmw{width:auto!important;font-size:.86em}
+.attools{display:flex;gap:8px;margin:6px 0 10px}.attools .ab small{opacity:.7;font-size:.8em}
+.colpick{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}
+.colth{flex:none;width:62px;height:62px;padding:0!important;border-radius:10px!important;position:relative;overflow:hidden;border:2px solid transparent!important;background:#eef1f5!important;min-height:0;opacity:.55}
+.colth.on{border-color:#3E8BE0!important;opacity:1}.colth[disabled]{opacity:.25}
+.colth img{width:100%;height:100%;object-fit:cover;display:block}
+.colth i{position:absolute;top:3px;right:3px;min-width:18px;height:18px;border-radius:9px;background:#3E8BE0;color:#fff;font-style:normal;font-size:11px;line-height:18px;text-align:center}.colth:not(.on) i{display:none}
+.coladd{display:flex!important;flex-direction:column;align-items:center;justify-content:center;font-size:22px;color:#3E8BE0;cursor:pointer;opacity:1;border:2px dashed #9db8d8!important}.coladd small{font-size:9px}
+.collays{display:flex;gap:6px;overflow-x:auto;padding:4px 2px}
+.collays button{flex:none;display:flex!important;flex-direction:column;align-items:center;gap:2px;font-size:.72em!important;padding:6px 8px!important;min-height:0;border-radius:10px!important;border:1.5px solid var(--a-line,#dfe3ea)!important}
+.collays button.on{border:2px solid #3E8BE0!important}
+.collays svg{width:40px;height:30px}.collays rect{fill:#9db8d8}.collays button.on rect{fill:#3E8BE0}
+.colcv{display:flex;justify-content:center;background:#e9ecf1;border-radius:10px;padding:6px}
+.colcv canvas{width:100%;max-width:420px;height:auto;max-height:48vh;object-fit:contain;touch-action:none}
+.colctl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.colctl>label{display:flex;align-items:center;gap:8px;font-size:.86em}.colctl input[type=range]{flex:1}
+.colrat{display:flex;gap:6px;justify-content:center}.colrat button{padding:5px 12px!important;min-height:0;font-size:.82em!important;border-radius:999px!important}.colrat button.on,#colsw.on{background:#3E8BE0!important;color:#fff!important}
+.colcap{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--a-line,#dfe3ea);font:inherit}
+.colw{background:color-mix(in srgb,#F5A524 14%,transparent);color:#8a5a00;border-radius:10px;padding:7px 10px;font-size:.84em;margin:4px 0}
+body.dk .colw{color:#f5c56a}body.dk .scw,body.dk .colcv{background:#1d2329}
+.sheet.lay-full .at:not(.n1):not(.n2) .ai{width:min(49%,calc(48% * var(--phk,1)));height:calc(58mm * var(--phk,1))}
+.sheet.lay-full .at.wc:not(.n1):not(.n2) .ai{height:auto}.sheet.lay-full .at.wc:not(.n1):not(.n2) .ai .aim{height:calc(52mm * var(--phk,1))}
+.lyside .at.n2 .ai{height:calc(44mm * var(--phk,1))!important}.lyside .at.n2.wc .ai .aim{height:calc(40mm * var(--phk,1))!important}
+.lyside .at:not(.n1):not(.n2) .ai{height:calc(31mm * var(--phk,1))!important}.lyside .at.wc:not(.n1):not(.n2) .ai .aim{height:calc(27mm * var(--phk,1))!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -1947,7 +2036,7 @@ const BUILT=[{n:"الافتراضي (أزرق وأخضر)",t:{}},
 const VARN={rowAlt:"rowAlt",sbg:"sbg",rfH:"rf-h",rfB:"rf-b",rfT:"rf-t",fwRH:"fw-rh",hdc:"hdc",bxbg:"bxbg",rgap:"rgap",rbp:"rbp",ral:"ral",wmOp:"wm-op",wmSz:"wm-w",wmX:"wm-x",wmY:"wm-y",ffH:"ff-h",ffB:"ff-b",ffT:"ff-t",fsBody:"fs-body",fsH1:"fs-h1",fsNav:"fs-nav",fsBtn:"fs-btn",rRib:"r-rib",rTxt:"r-txt",rLab:"r-lab",rHd:"r-hd",rTbl:"r-tbl",rFt:"r-ft",fwB:"fw-b",fwH:"fw-h",fwRL:"fw-rl",fwRT:"fw-rt",lh:"lh",rlh:"rlh",ls:"ls",rls:"rls",bg:"bg",tx:"tx",hc:"hc",mu:"mu",pr:"pr",ac:"ac",g1:"g1",g2:"g2",hdbd:"hdbd",rib1:"rib1",rib2:"rib2",ribbd:"ribbd",bdr:"bdr",lab:"lab",thR:"thR",cd:"cd",cbd:"cbd",th1:"th1",thc:"thc",maxw:"maxw",pad:"pad",gap:"gap",bw:"bw",rad:"rad",rpad:"rpad",rtop:"rtop",hdrad:"hdrad"};
 const UNITS={rgap:"px",rbp:"px",wmSz:"mm",wmX:"%",wmY:"%",fsBody:"px",fsH1:"px",fsNav:"px",fsBtn:"px",rRib:"pt",rTxt:"pt",rLab:"pt",rHd:"pt",rTbl:"pt",rFt:"pt",ls:"px",rls:"pt",maxw:"px",pad:"px",gap:"px",bw:"px",rad:"px",rpad:"mm",rtop:"mm",hdrad:"px"};
 let TS={cur:{...TD},tpls:[],act:"",tpl:1,auto:true},TH=TS.cur,P2=null,tdirty=false,tt,SV={cur:{...TD},tpl:1},pvTpl=0,PVT=0;
-const SZ=[12,14,16,18,20,24],SZK=["rRib","rLab","rTxt","rTbl","rHd"];
+const SZ=[10,10.5,11,11.5,12,14,15,16,18,20,24],SZK=["rRib","rLab","rTxt","rTbl","rHd"];
 const OLDF={rRib:16,rTxt:12.5,rLab:11,rHd:11.5,rTbl:11,rFt:11.5,fwRT:400,fwRL:700};
 function normTs(x){x=x||{};const c={...TD,...(x.cur||{})};if(!x.v2){for(const k in OLDF)if(x.cur&&x.cur[k]===OLDF[k])c[k]=TD[k]}
  SZK.forEach(k=>{const v=+c[k]||12;c[k]=SZ.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)});const r={v2:1,cur:c,tpls:x.tpls||[],act:x.act||"",tpl:[1,2,3].indexOf(+x.tpl)>=0?+x.tpl:1,auto:true};SV={cur:{...c},tpl:r.tpl};return r}
@@ -4506,9 +4595,9 @@ function edEnrich(){if(!EDP||!EDP.d||EDP.enr)return;EDP.enr=1;const d=EDP.d;EDP.
  touch();const lg=document.querySelector("#md .edlog");if(lg&&log.length)lg.insertAdjacentHTML("beforeend",log.map(x=>`<div>${esc(x)}</div>`).join(""));rr();return r}}
 {const _edBlock18p=edBlock;edBlock=function(kk){let h=_edBlock18p.apply(this,arguments)||"";const L=edAll();if(!L.length)return h;
  const src=R=>`<p class="sm">المصدر: تطبيق الإدارة الصفية${R.exp?` · تصدير ${esc(R.exp)}`:""}</p>`;
- if(kk==="e3_0")L.forEach(([gk,R])=>{if(!R.tot||R.pc==null)return;const p=Math.round(R.pc/R.tot*100);h+=bx(`قنوات التواصل مع أولياء الأمور – ${esc(grpLabel(gk))}`,`<p>وسيلة تواصل مسجّلة لأولياء أمور <b>${dg(R.pc)}</b> من ${dg(R.tot)} طالباً (${dg(p)}٪) لمتابعة المستوى والغياب والسلوك.</p>${src(R)}`)});
+ if(kk==="e3_0"){const rows=L.filter(([gk,R])=>R.tot&&R.pc!=null);if(rows.length)h+=bx(`قنوات التواصل مع أولياء الأمور`,`${rows.map(([gk,R])=>`<p>• ${esc(grpLabel(gk))}: وسيلة تواصل مسجّلة لأولياء أمور <b>${dg(R.pc)}</b> من ${dg(R.tot)} طالباً (${dg(Math.round(R.pc/R.tot*100))}٪).</p>`).join("")}<p>لمتابعة المستوى والغياب والسلوك.</p>${src(rows[0][1])}`)}
  if(kk==="e7_0")L.forEach(([gk,R])=>{if(!R.tot||(!R.acc&&!R.md&&!R.pk))return;h+=bx(`التقنية في إدارة الصف – ${esc(grpLabel(gk))}`,`<ul>${R.acc?`<li>${dg(R.acc)} طالباً بحسابات وزارية موثّقة للدخول إلى منصة مدرستي.</li>`:""}${R.md?`<li>${dg(R.md[0])} تسجيلاً لتفاعل الطلاب في منصة مدرستي.</li>`:""}${R.pk?`<li>بطاقات Plickers لـ ${dg(R.pk)} طالباً للتقويم السريع.</li>`:""}<li>إدارة الحضور والسلوك والدرجات رقمياً عبر تطبيق الإدارة الصفية.</li></ul>${src(R)}`)});
- if(kk==="e9_1")L.forEach(([gk,R])=>{const S2=R.attSt;if(!S2)return;const t=Object.values(S2).reduce((a,b)=>a+b,0);if(!t)return;const pr=t-(S2.absent||0),p=Math.round(pr/t*100);h+=bx(`انتظام الطلاب – ${esc(grpLabel(gk))}`,`<p>نسبة الحضور <b>${dg(p)}٪</b> (${dg(pr)} حضوراً من ${dg(t)} تسجيلاً خلال ${arN(R.days||0,"يوم دراسي واحد","يومين دراسيين","أيام دراسية","يوماً دراسياً")})${(R.abs||[]).length?`، ومتابعة ${arN(R.abs.filter(x=>x.a>=3).length,"طالب واحد متكرر الغياب","طالبين متكرري الغياب","طلاب متكرري الغياب","طالباً متكرر الغياب")}.`:"."}</p>${src(R)}`)});
+ if(kk==="e9_1"){const rows=L.filter(([gk,R])=>R.attSt&&Object.values(R.attSt).reduce((x,y)=>x+y,0));if(rows.length)h+=bx(`انتظام الطلاب`,`${rows.map(([gk,R])=>{const S2=R.attSt,t=Object.values(S2).reduce((x,y)=>x+y,0),pr=t-(S2.absent||0),ab=(R.abs||[]).filter(x=>x.a>=3).length;return`<p>• ${esc(grpLabel(gk))}: نسبة الحضور <b>${dg(Math.round(pr/t*100))}٪</b> خلال ${arN(R.days||0,"يوم دراسي واحد","يومين دراسيين","أيام دراسية","يوماً دراسياً")}${ab?`، ومتابعة ${arN(ab,"طالب واحد متكرر الغياب","طالبين متكرري الغياب","طلاب متكرري الغياب","طالباً متكرر الغياب")}`:""}.</p>`}).join("")}${src(rows[0][1])}`)}
  if(kk==="e11_1")L.forEach(([gk,R])=>{if(!(R.comps||[]).length&&!(R.gev||[])[0])return;h+=bx(`أدوات التقويم المعتمدة – ${esc(grpLabel(gk))}`,`${(R.comps||[]).length?`<table class="ct"><tr><th>مكوّن التقويم</th><th class="c">الدرجة</th></tr>${R.comps.map(k=>`<tr><td>${esc(k[0])}</td><td class="c">${dg(k[1])}</td></tr>`).join("")}</table>`:""}${R.gev&&R.gev[0]?`<p>رُصدت الدرجات ${arN(R.gev[0],"مرة واحدة","مرتين","مرات","مرة")} في ${arN(R.gev[1],"موعد واحد","موعدين","مواعيد","موعداً")} (${esc(R.gev[2])}${R.gev[3]&&R.gev[3]!==R.gev[2]?" – "+esc(R.gev[3]):""}).</p>`:""}${src(R)}`)});
  return h}}
 
@@ -4520,7 +4609,7 @@ function grpTools(gk){const n=(spGroups()[gk]||[]).length,dup=rosDups(gk).length
  <button onclick="grpClean('${esc(gk)}')">🧹 تنسيق الأسماء</button>
  <button onclick="grpPrint('${esc(gk)}')">🖨️ طباعة الكشف</button>
  <button class="dz" onclick="grpDel('${esc(gk)}')">🗑️ حذف الفصل</button></div></div>`}
-{const _rosTable18p=rosTable;rosTable=function(list){let h=_rosTable18p.apply(this,arguments);if(ROF&&ROF!=="*"){h=h.replace(/<div class="bar"><button class="d" onclick="rosDelGroup\(\)">[\s\S]*?<\/div>$/,"");h=grpTools(ROF)+h}return h}}
+{const _rosTable18p=rosTable;rosTable=function(list){let h=_rosTable18p.apply(this,arguments);if(ROF&&ROF!=="*"){h=h.replace(/<div class="bar"><button class="d" onclick="rosDelGroup\(\)">[\s\S]*?<\/div>$/,"");h=grpTools(ROF)+h.replace('<div class="rst">','<div class="rst grp">')}return h}}
 /* حذف الفصل: يحذف الطلاب وإحصاءات الإدارة الصفية وكشف المتابعة للفصل، مع إمكانية التراجع */
 let GRPUNDO=null;
 function undoClear(){const b=document.getElementById("undob");if(b)b.remove()}
@@ -4573,6 +4662,270 @@ function snapKind(k,t){const L=stratNames().filter(x=>x[1]==="e4_0").map(x=>x[0]
 /* المساعد: نص المثال في خانة الكتابة لا يُقص على الجوال */
 function chinPh(){const i=document.getElementById("chin");if(i)i.placeholder=innerWidth<500?"ماذا نفّذت اليوم مع طلابك؟":innerWidth<600?"ماذا نفّذت اليوم؟ مثال: سمّع الطلاب لبعض":"ماذا نفّذت اليوم؟ مثال: طبّقت التعلم التعاوني في سورة الملك"}
 {const _assistant18p=assistant;assistant=function(){const h=_assistant18p.apply(this,arguments);setTimeout(chinPh,0);return h}}
+
+/* ================= التقارير: أحجام أصغر لتتسع الحقول والشواهد =================
+   يُطبَّق مرة واحدة على من ما زال على الأحجام الافتراضية القديمة، ولا يمس من غيّرها بنفسه */
+const RCOMP={rRib:15,rTxt:11.5,rLab:11.5,rHd:11,rTbl:10.5,rFt:10.5,rlh:1.5};
+Object.assign(TD,RCOMP);
+{const _normTs18p=normTs;normTs=function(x){const old=x&&x.cur?{...x.cur}:null;const r=_normTs18p.apply(this,arguments);
+ if(!(x&&x.v3)){const c=r.cur,isOld=!old||((+old.rTxt||12)===12&&(+old.rLab||12)===12&&(+old.rHd||12)===12&&(+old.rTbl||12)===12&&(+old.rRib||18)===18);if(isOld)Object.assign(c,RCOMP);if(!old||old.rlh==null||+old.rlh===1.7)c.rlh=RCOMP.rlh;SV={cur:{...c},tpl:r.tpl}}
+ r.v3=1;return r}}
+try{if(TS&&!TS.v3){TS=normTs(TS);TH=TS.cur;if(typeof applyTheme==="function")applyTheme()}}catch(e){}
+
+/* ================= القوالب الفاخرة: صفحة بيضاء ولمسات رفيعة من ألوان الغلاف ================= */
+function lxDeco(x){const [a,b,g]=x.c,e=s=>encodeURIComponent(s);
+ const top=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 9' preserveAspectRatio='none'><path d='M0 0H210V3.2C150 7.5 70 0.5 0 5.2Z' fill='${a}'/><path d='M0 5.2C70 0.5 150 7.5 210 3.2V4C150 8.6 70 1.6 0 6.2Z' fill='${g}'/><path d='M0 6.2C70 1.6 150 8.6 210 4V4.7C150 9.4 70 2.6 0 7Z' fill='${b}' fill-opacity='.55'/></svg>`;
+ const bot=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 7' preserveAspectRatio='none'><path d='M0 7V2.4C70 3.9 140 1.3 210 2.5V7Z' fill='${a}'/><path d='M0 2.4C70 3.9 140 1.3 210 2.5V1.9C140 0.7 70 3.3 0 1.8Z' fill='${g}'/></svg>`;
+ const cor=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M40 0V14C34 10 28 6 20 4C14 2.6 8 1.4 0 0Z' fill='${a}' fill-opacity='.9'/><path d='M0 0C8 1.4 14 2.6 20 4C28 6 34 10 40 14V16C34 12 27 8 19.5 6C13 4.3 7 2.6 0 1.2Z' fill='${g}'/></svg>`;
+ return`url("data:image/svg+xml,${e(top)}") top center/100% 9mm no-repeat,url("data:image/svg+xml,${e(bot)}") bottom center/100% 7mm no-repeat,#fff`}
+lxCss=function(){let s=document.getElementById("lxcss");if(!s){s=document.createElement("style");s.id="lxcss";document.head.appendChild(s)}
+ s.textContent=LUX.map((x,i)=>`.sheet.d${LUXID+i}{background:${lxDeco(x)}!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.sheet.d${LUXID+i}>header,.sheet.d${LUXID+i}>.hd,.sheet.d${LUXID+i}>.hdr{margin-top:4.5mm}\n.sheet.d${LUXID+i} .ft .bt{display:none!important}\n.sheet.d${LUXID+i} .ft{bottom:8.5mm!important}\n.sheet.d${LUXID+i}{padding-bottom:22mm!important}\n.sheet.d${LUXID+i} .ft .btw{display:none!important}\n.sheet.d${LUXID+i}::after{content:${JSON.stringify(String(typeof CREDIT!=="undefined"?CREDIT:""))};position:absolute;left:8mm;bottom:1.1mm;direction:rtl;unicode-bidi:isolate;font-size:7.5pt;line-height:1;color:#fff;opacity:.92;z-index:3;font-family:inherit}`).join("\n")};
+try{lxCss()}catch(e){}
+
+/* بطاقة الإنفوجرافيك (مشارك/أهداف/محاور/صور) مخفية افتراضياً: تكرر معلومات ظاهرة في التقرير وتأخذ مساحة الشواهد */
+{const _infoCard18p=infoCard;infoCard=function(){try{if(C("infoOn")!==true)return""}catch(e){return""}return _infoCard18p.apply(this,arguments)}}
+/* إعادة قياس الصفحات بعد رسم الصور والخطوط (حتى لو كانت الصور محمّلة مسبقاً) */
+{const _doPrint18p=doPrint;doPrint=function(){const r=_doPrint18p.apply(this,arguments);[350,1200].forEach(t=>setTimeout(()=>{try{if(document.querySelector("#pr .sheet")){prFit();if(typeof prList==="function")prList()}}catch(e){}},t));return r}}
+/* الملاءمة: تحسب المساحة حتى موضع التذييل الفعلي (في القوالب الفاخرة التذييل مرفوع فوق الموجة) */
+fit=function(){try{paginate()}catch(e){}if(!TH.fit)return;const pr=$("#pr");if(!pr)return;const old=pr.style.cssText;pr.style.cssText="display:block;position:absolute;left:-10000px;top:0";
+ document.querySelectorAll("#pr .sheet").forEach(s=>{const pg=s.querySelector(":scope > .pg"),f=s.querySelector(":scope > .ft");if(!pg||!f)return;const z=+pg.style.zoom||1,av=f.offsetTop-pg.offsetTop-6,need=pg.scrollHeight*z;if(av>0&&need>av)pg.style.zoom=String(Math.max(.3,z*av/need))});pr.style.cssText=old};
+
+/* ================= حجم الشواهد في التقرير: يختاره المعلم (لكل تقرير، مع حجم افتراضي لكل التقارير) ================= */
+const PHS=[["s","صغير"],["m","متوسط"],["l","كبير"],["x","كبير جداً"]];
+function phsOf(en){const v=(en&&en.phs)||S.meta.phs||"l";return PHS.some(p=>p[0]===v)?v:"l"}
+const PHA=[["r","يمين"],["c","وسط"],["l","يسار"]];
+function phaOf(en){const v=(en&&en.pha)||S.meta.pha||"c";return PHA.some(p=>p[0]===v)?v:"c"}
+function phaSet(v){const en=cur();if(!en)return;en.pha=v;touch();rr()}
+function phsSet(v){const en=cur();if(!en)return;en.phs=v;touch();rr()}
+function phsDef(on){const en=cur();S.meta.phs=on?phsOf(en):"";S.meta.pha=on?phaOf(en):"";touch();toast(on?"✓ صار حجماً افتراضياً لكل التقارير":"أُلغي الحجم الافتراضي");rr()}
+function phsCtl(en){const v=phsOf(en),def=(S.meta.phs||"l")===v&&!!S.meta.phs;return`<div class="phsel"><div class="phh"><b>📐 حجم الشواهد في التقرير</b><small>صغّرها لتتسع الصفحة، أو كبّرها لتتضح التفاصيل</small></div><div class="aprs">${PHS.map(p=>`<button type="button" class="${p[0]===v?"on":""}" onclick="phsSet('${p[0]}')">${p[1]}</button>`).join("")}</div><div class="phh"><b>↔️ مكانها في الصفحة</b></div><div class="aprs">${PHA.map(p=>`<button type="button" class="${p[0]===phaOf(en)?"on":""}" onclick="phaSet('${p[0]}')">${p[1]}</button>`).join("")}</div><label class="chk"><input type="checkbox" ${def?"checked":""} onchange="phsDef(this.checked)"> اجعل الحجم والمكان افتراضيين لكل التقارير</label></div>`}
+{const _entryPage18p=entryPage;entryPage=function(){let h=_entryPage18p.apply(this,arguments);const en=cur();if(!en||!(en.att||[]).some(a=>/image/.test(a.type||"")))return h;const i=h.indexOf('<div id="atts"');return i>=0?h.slice(0,i)+phsCtl(en)+h.slice(i):h}}
+{const _entrySheet18p=entrySheet;entrySheet=function(it,j,en){const h=_entrySheet18p.apply(this,arguments);const v=phsOf(en),a=phaOf(en),c=(v==="l"?"":" phs-"+v)+(a==="c"?"":" pha-"+a);return c?h.replace(/<section class="sheet/g,'<section class="sheet'+c):h}}
+
+/* ===== v18p – تصميم صفحة التقرير: أفكار التصميم، السحب والتكبير، المسح الذكي، دمج الصور ===== */
+
+/* ---------- القيم المحفوظة لكل تقرير ----------
+   en.lay  : "" تلقائي | side بجانب النتائج | full بعرض الصفحة | grid شبكة | compact مضغوط
+   en.phk  : مقياس الصور (0.4 – 1.8)
+   en.phx  : المكان الأفقي 0 يمين … 1 يسار
+   en.phy  : المكان الرأسي داخل المساحة الفارغة 0 أعلى … 1 أسفل */
+const LAYS=[["","تلقائي","حسب عدد الصور"],["side","بجانب النتائج","للصور الطولية"],["full","بعرض الصفحة","للصور العرضية"],["grid","شبكة صور","لثلاث صور فأكثر"],["compact","مضغوط","صورة صغيرة ونص أكثر"]];
+const PHK0={s:.6,m:.8,l:1,x:1.3},PHX0={r:0,c:.5,l:1};
+function dzImgs(en){return(en&&en.att||[]).filter(a=>/image/.test(a.type||"")&&!a.missing&&(a.path||a.data||a.url))}
+function dzVal(en){const k=en.phk!=null?+en.phk:PHK0[phsOf(en)]||1,x=en.phx!=null?+en.phx:PHX0[phaOf(en)]??.5,y=en.phy!=null?+en.phy:0;return{lay:en.lay||"",k:Math.max(.4,Math.min(1.8,k)),x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))}}
+
+/* ---------- تحويل HTML صفحة التقرير حسب التصميم ---------- */
+function dzApply(h,v){if(!/class="at /.test(h))return h;const t=document.createElement("template");t.innerHTML=h;
+ t.content.querySelectorAll("section.sheet").forEach(s=>{const at=s.querySelector(".at");if(!at)return;const bx=at.closest(".bx"),hd=bx&&bx.previousElementSibling;if(!bx)return;
+  const sec=document.createElement("div");sec.className="atsec";bx.before(sec);if(hd&&hd.classList.contains("t2"))sec.appendChild(hd);sec.appendChild(bx);
+  s.classList.add("phv");s.style.setProperty("--phk",String(v.k));s.dataset.phx=v.x;s.dataset.phy=v.y;
+  let lay=v.lay;if(!lay){const n=at.querySelectorAll(".ai").length;lay="";if(n>=4)lay="grid"}
+  if(lay)s.classList.add("lay-"+lay);
+  if(lay==="side"||lay==="compact"){const pg=sec.parentElement;let res=[...pg.children].find(c=>c.classList.contains("t2")&&/النتائج/.test(c.textContent));
+   const start=res||[...pg.children].filter(c=>c!==sec&&!c.classList.contains("fb")).pop();if(!start)return;
+   const grid=document.createElement("div");grid.className="lyside";const tx=document.createElement("div");tx.className="lyt";start.before(grid);
+   let n=start;while(n&&n!==sec){const nx=n.nextElementSibling;tx.appendChild(n);n=nx}grid.appendChild(tx);grid.appendChild(sec)}});
+ return t.innerHTML}
+{const _es18p=entrySheet;entrySheet=function(it,j,en,k,tot){let h=_es18p.apply(this,arguments);if(!en)return h;
+ h=h.replace(/<section class="sheet phs-\w+(?: pha-\w+)?/g,'<section class="sheet').replace(/<section class="sheet pha-\w+/g,'<section class="sheet');
+ if(!dzImgs(en).length)return h;try{return dzApply(h,dzVal(en))}catch(e){return h}}}
+
+/* ---------- وضع الصور أفقياً ورأسياً بعد التخطيط ---------- */
+function phPlace(s){if(!s||!s.classList.contains("phv"))return;const at=s.querySelector(".at"),sec=s.querySelector(".atsec"),pg=s.querySelector(":scope > .pg");if(!at||!sec)return;
+ const x=+s.dataset.phx||0,y=+s.dataset.phy||0;at.style.paddingRight="";at.style.justifyContent="flex-start";sec.style.marginTop="";
+ const items=[...at.querySelectorAll(".ai")];if(items.length){const k=pgK(s),ar=at.getBoundingClientRect(),cs=getComputedStyle(at);const rows={};items.forEach(i=>{const r=i.getBoundingClientRect(),key=Math.round(r.top);(rows[key]=rows[key]||[]).push(r)});
+  const wide=Math.max(...Object.values(rows).map(L=>Math.max(...L.map(r=>r.right))-Math.min(...L.map(r=>r.left))));const inner=ar.width-parseFloat(cs.paddingLeft)*k-parseFloat(cs.paddingRight)*k;const free=Math.max(0,inner-wide)/k;at.style.paddingRight=(free*x)+"px"}
+ if(y>0&&pg){const lim=pgLimit(s),b=pgBottom(pg),k=pgK(s),z=+pg.style.zoom||1;const free=(lim-b)/k/z;if(free>2)sec.style.marginTop=(free*y)+"px"}}
+function phPlaceAll(root){(root||document).querySelectorAll(".sheet.phv").forEach(s=>{try{phPlace(s)}catch(e){}})}
+{const _fit18p=fit;fit=function(){const r=_fit18p.apply(this,arguments);try{phPlaceAll(document.getElementById("pr"))}catch(e){}return r}}
+
+/* ---------- لوحة «تصميم الصفحة» في صفحة التقرير ---------- */
+function dzFits(s){const pg=s.querySelector(":scope > .pg");return pg?pgBottom(pg)<=pgLimit(s)+0.5:true}
+function dzSheetHtml(en,v){const kk=key(PAGEN.n,PAGEN.j);const it=I[PAGEN.n-1];const old={lay:en.lay,phk:en.phk,phx:en.phx,phy:en.phy};Object.assign(en,{lay:v.lay,phk:v.k,phx:v.x,phy:v.y});let h="";try{h=entrySheet(it,PAGEN.j,en,PAGEN.k,(S.ev[kk]||[]).length)}finally{Object.assign(en,old)}const i=h.indexOf("</section>");return i>0?h.slice(0,i+10):h}
+let PAGEN=null;
+function dzPanel(en){const v=dzVal(en);return`<div class="dzp" id="dzp"><div class="dzh"><b>🎨 تصميم الصفحة</b><small>اختر فكرة جاهزة، ثم حرّك الصور أو كبّرها في المعاينة</small></div>
+ <div class="dzideas" id="dzideas"><div class="sm">جارٍ تجهيز أفكار التصميم…</div></div>
+ <div class="dzed"><div class="dzlive" id="dzlive"></div><div class="dzst" id="dzst"></div>
+  <div class="dzctl"><label>الحجم <input type="range" id="dzk" min="40" max="180" step="5" value="${Math.round(v.k*100)}" oninput="dzSet({k:this.value/100},1)" onchange="dzSave()"><span id="dzkv">${dg(Math.round(v.k*100))}٪</span></label>
+  <div class="dzpad">${[["tr","↗"],["tc","↑"],["tl","↖"],["mr","→"],["mc","•"],["ml","←"],["br","↘"],["bc","↓"],["bl","↙"]].map(p=>`<button type="button" onclick="dzPos('${p[0]}')" aria-label="مكان">${p[1]}</button>`).join("")}</div>
+  <div class="dzbtns"><button type="button" class="pri" onclick="dzBest()">🪄 أفضل حجم تلقائياً</button><button type="button" onclick="dzReset()">↺ الافتراضي</button><label class="chk"><input type="checkbox" ${S.meta.dzDef?"checked":""} onchange="dzDefault(this.checked)"> اجعله افتراضياً لكل التقارير</label></div></div></div></div>`}
+function dzCur(){return cur()}
+let DZV=null;
+function dzMount(){const box=document.getElementById("dzp");if(!box)return;const en=dzCur();if(!en)return;DZV=dzVal(en);dzLive();setTimeout(dzIdeas,60)}
+function dzLive(){const el=document.getElementById("dzlive");if(!el)return;const en=dzCur();const ov=el.querySelector(".dzov");el.innerHTML=`<div class="dzsc">${dzSheetHtml(en,DZV)}</div>`;el.style.setProperty("--dzs",String(el.clientWidth/(210*96/25.4)));const s=el.querySelector(".sheet");if(!s)return;
+ const done=()=>{phPlace(s);dzStatus(s);dzHandles(s)};const ims=[...s.querySelectorAll("img")].filter(i=>!i.complete);if(ims.length){let n=ims.length;ims.forEach(i=>{const f=()=>{if(--n===0)done()};i.addEventListener("load",f,{once:true});i.addEventListener("error",f,{once:true})})}done()}
+function dzStatus(s){const st=document.getElementById("dzst");if(!st)return;const ok=dzFits(s);st.className="dzst "+(ok?"ok":"no");st.innerHTML=ok?`✓ الحجم ${dg(Math.round(DZV.k*100))}٪ · التقرير في صفحة واحدة`:`⚠️ الحجم ${dg(Math.round(DZV.k*100))}٪ · ستنتقل الصور لصفحة «تابع» — صغّرها أو اضغط «أفضل حجم تلقائياً»`;const sec=s.querySelector(".atsec");if(sec)sec.classList.toggle("dzbad",!ok)}
+function dzSet(o,live){Object.assign(DZV,o);const kv=document.getElementById("dzkv");if(kv)kv.textContent=dg(Math.round(DZV.k*100))+"٪";const r=document.getElementById("dzk");if(r&&o.k!=null&&!live)r.value=Math.round(DZV.k*100);
+ const s=document.querySelector("#dzlive .sheet");if(!s){dzLive();return}if(o.lay!==undefined){dzLive();return}s.style.setProperty("--phk",String(DZV.k));s.dataset.phx=DZV.x;s.dataset.phy=DZV.y;phPlace(s);dzStatus(s);dzHandles(s)}
+function dzSave(){const en=dzCur();if(!en)return;Object.assign(en,{lay:DZV.lay,phk:+DZV.k.toFixed(2),phx:+DZV.x.toFixed(3),phy:+DZV.y.toFixed(3)});touch();if(S.meta.dzDef)S.meta.dzDefV={...DZV};dzIdeasMark()}
+function dzPos(p){dzSet({y:p[0]==="t"?0:p[0]==="m"?.5:1,x:p[1]==="r"?0:p[1]==="c"?.5:1});dzSave()}
+function dzReset(){DZV={lay:"",k:1,x:.5,y:0};const en=dzCur();delete en.lay;delete en.phk;delete en.phx;delete en.phy;delete en.phs;delete en.pha;touch();dzLive();dzIdeasMark();const r=document.getElementById("dzk");if(r)r.value=100;const kv=document.getElementById("dzkv");if(kv)kv.textContent=dg(100)+"٪"}
+function dzDefault(on){S.meta.dzDef=!!on;S.meta.dzDefV=on?{...DZV}:null;touch();toast(on?"✓ صار هذا التصميم افتراضياً لكل التقارير":"أُلغي التصميم الافتراضي")}
+/* التصميم الافتراضي العام يُطبّق على التقارير التي لم يُعدَّل تصميمها */
+{const _dzVal=dzVal;dzVal=function(en){const D=S.meta.dzDef&&S.meta.dzDefV;if(D&&en&&en.lay==null&&en.phk==null&&en.phx==null&&en.phy==null)return{lay:D.lay||"",k:+D.k||1,x:D.x??.5,y:D.y||0};return _dzVal(en)}}
+/* أكبر حجم يبقي التقرير في صفحة واحدة */
+function dzBest(){const s=document.querySelector("#dzlive .sheet");if(!s)return;let lo=.4,hi=1.8,best=null;for(let i=0;i<9;i++){const m=(lo+hi)/2;s.style.setProperty("--phk",String(m));if(dzFits(s)){best=m;lo=m}else hi=m}
+ if(best==null){toast("حتى أصغر حجم لا يكفي: جرّب «بجانب النتائج» أو «مضغوط»");s.style.setProperty("--phk",String(DZV.k));return}dzSet({k:Math.floor(best*20)/20});dzSave();toast("✓ اختير أكبر حجم يبقي التقرير في صفحة واحدة")}
+/* السحب والتكبير على المعاينة */
+function dzHandles(s){const wrap=document.getElementById("dzlive");if(!wrap)return;let ov=wrap.querySelector(".dzov");if(!ov){ov=document.createElement("div");ov.className="dzov";ov.innerHTML=`<div class="dzbox"><span class="dzrs" title="اسحب للتكبير"></span></div>`;wrap.appendChild(ov);dzBind(ov)}
+ const at=s.querySelector(".at");if(!at){ov.style.display="none";return}ov.style.display="";const W=wrap.getBoundingClientRect(),items=[...at.querySelectorAll(".ai")].map(i=>i.getBoundingClientRect());if(!items.length)return;
+ const l=Math.min(...items.map(r=>r.left)),t=Math.min(...items.map(r=>r.top)),r=Math.max(...items.map(r=>r.right)),b=Math.max(...items.map(r=>r.bottom));const bx=ov.firstChild;Object.assign(bx.style,{left:(l-W.left)+"px",top:(t-W.top)+"px",width:(r-l)+"px",height:(b-t)+"px"})}
+function dzBind(ov){const bx=ov.firstChild,rs=bx.firstChild;let d=null;
+ const geo=()=>{const s=document.querySelector("#dzlive .sheet"),at=s.querySelector(".at"),pg=s.querySelector(":scope > .pg"),k=pgK(s);const ar=at.getBoundingClientRect(),items=[...at.querySelectorAll(".ai")].map(i=>i.getBoundingClientRect());const w=Math.max(...items.map(r=>r.right))-Math.min(...items.map(r=>r.left));
+  const freeX=Math.max(1,ar.width-w);const sec=s.querySelector(".atsec");const mt=parseFloat(sec.style.marginTop)||0;const freeY=Math.max(1,pgLimit(s)-pgBottom(pg)+mt*k);return{freeX,freeY}};
+ bx.addEventListener("pointerdown",e=>{if(e.target===rs)return;e.preventDefault();const g=geo();d={m:"mv",x0:e.clientX,y0:e.clientY,sx:DZV.x,sy:DZV.y,g};bx.setPointerCapture(e.pointerId)});
+ rs.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();d={m:"rs",x0:e.clientX,y0:e.clientY,sk:DZV.k,h:bx.getBoundingClientRect().height};rs.setPointerCapture(e.pointerId)});
+ const mv=e=>{if(!d)return;if(d.m==="mv"){const x=Math.max(0,Math.min(1,d.sx-(e.clientX-d.x0)/d.g.freeX)),y=Math.max(0,Math.min(1,d.sy+(e.clientY-d.y0)/d.g.freeY));dzSet({x,y})}
+  else{const dl=((e.clientY-d.y0)+(d.x0-e.clientX))/2,k=Math.max(.4,Math.min(1.8,d.sk*(1+dl/Math.max(40,d.h))));dzSet({k:Math.round(k*20)/20})}};
+ const up=()=>{if(d){d=null;dzSave()}};bx.addEventListener("pointermove",mv);rs.addEventListener("pointermove",mv);bx.addEventListener("pointerup",up);rs.addEventListener("pointerup",up);bx.addEventListener("pointercancel",up);rs.addEventListener("pointercancel",up)}
+/* أفكار التصميم: معاينات حقيقية مرتبة (صفحة واحدة أولاً ثم الأكبر صوراً) */
+function dzIdeas(){const box=document.getElementById("dzideas");if(!box)return;const en=dzCur(),n=dzImgs(en).length;
+ let C=LAYS.filter(l=>!(l[0]==="grid"&&n<3)&&!((l[0]==="side"||l[0]==="compact")&&n>3));box.innerHTML=C.map(l=>`<button type="button" class="dzi" data-l="${l[0]}" onclick="dzPick('${l[0]}')"><div class="dzt"><div class="dzsc">${dzSheetHtml(en,{...DZV,lay:l[0],k:l[0]==="compact"?.7:1,x:.5,y:0})}</div></div><b>${l[1]}</b><small>${l[2]}</small><em></em></button>`).join("");
+ const score=()=>{const R=[...box.querySelectorAll(".dzi")].map(b=>{const s=b.querySelector(".sheet");if(!s)return[b,0,0];phPlace(s);const ok=dzFits(s),area=[...s.querySelectorAll(".at img")].reduce((a,i)=>{const r=i.getBoundingClientRect();return a+r.width*r.height},0);b.querySelector("em").innerHTML=ok?"✓ صفحة واحدة":"صفحتان";b.classList.toggle("dzno",!ok);return[b,ok?1:0,area]});
+  R.sort((a,b)=>b[1]-a[1]||b[2]-a[2]);R.forEach(([b],i)=>{box.appendChild(b);b.classList.toggle("best",i===0&&R[0][1])});dzIdeasMark()};
+ const ims=[...box.querySelectorAll("img")].filter(i=>!i.complete);if(ims.length){let k=ims.length;ims.forEach(i=>{const f=()=>{if(--k===0)score()};i.addEventListener("load",f,{once:true});i.addEventListener("error",f,{once:true})});setTimeout(score,2500)}else score()}
+function dzIdeasMark(){document.querySelectorAll("#dzideas .dzi").forEach(b=>b.classList.toggle("on",b.dataset.l===(DZV&&DZV.lay||"")))}
+function dzPick(l){DZV.lay=l;if(l==="compact"&&DZV.k>.8)DZV.k=.7;if(l!=="compact"&&DZV.k<.75&&DZV.k===.7)DZV.k=1;dzSave();dzLive();const r=document.getElementById("dzk");if(r)r.value=Math.round(DZV.k*100);const kv=document.getElementById("dzkv");if(kv)kv.textContent=dg(Math.round(DZV.k*100))+"٪"}
+/* الإدراج في صفحة التقرير بدل أزرار الحجم والمكان السابقة */
+{const _ep18p=entryPage;entryPage=function(n,j,k){PAGEN={n,j,k:+k||0};let h=_ep18p.apply(this,arguments);h=h.replace(/<div class="phsel">[\s\S]*?اجعل الحجم والمكان افتراضيين لكل التقارير<\/label><\/div>/,"");const en=cur();if(!en||!dzImgs(en).length)return h;const i=h.indexOf('<div id="atts"');if(i<0)return h;setTimeout(dzMount,30);return h.slice(0,i)+dzPanel(en)+h.slice(i)}}
+
+/* ===== v18q – المسح الذكي للمستندات + دمج الصور (كل المعالجة على الجهاز) ===== */
+function imLoad(src){return new Promise((ok,no)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+function cvOf(w,h){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+
+/* ---------- المسح الذكي ---------- */
+let SCAN=null;
+/* اكتشاف حواف الورقة: الأجزاء الفاتحة قليلة التشبع، أكبر منطقة متصلة، ثم أطراف الزوايا */
+function scanDetect(im){const M=360,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=cvOf(w,h),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,w,h);
+ const d=g.getImageData(0,0,w,h).data,N=w*h,L=new Uint8Array(N),Sa=new Float32Array(N),hist=new Array(256).fill(0);
+ for(let i=0;i<N;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);L[i]=(r*299+gg*587+b*114)/1000|0;Sa[i]=mx?(mx-mn)/mx:0;hist[L[i]]++}
+ let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,t=128;for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;t=i}}
+ const m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=L[i]>t&&Sa[i]<.38?1:0;
+ const lab=new Int32Array(N),q=new Int32Array(N);let bestL=0,bestN=0,cur=0;
+ for(let s=0;s<N;s++){if(!m[s]||lab[s])continue;cur++;let a=0,b=0;q[b++]=s;lab[s]=cur;let n=0;while(a<b){const p=q[a++];n++;const x=p%w,y=(p/w)|0;if(x>0&&m[p-1]&&!lab[p-1]){lab[p-1]=cur;q[b++]=p-1}if(x<w-1&&m[p+1]&&!lab[p+1]){lab[p+1]=cur;q[b++]=p+1}if(y>0&&m[p-w]&&!lab[p-w]){lab[p-w]=cur;q[b++]=p-w}if(y<h-1&&m[p+w]&&!lab[p+w]){lab[p+w]=cur;q[b++]=p+w}}if(n>bestN){bestN=n;bestL=cur}}
+ const r=bestN/N;if(r<.12||r>.985)return null;
+ let tl=[0,0,1e9],tr=[0,0,-1e9],br=[0,0,-1e9],bl=[0,0,1e9];for(let p=0;p<N;p++){if(lab[p]!==bestL)continue;const x=p%w,y=(p/w)|0;if(x+y<tl[2])tl=[x,y,x+y];if(x-y>tr[2])tr=[x,y,x-y];if(x+y>br[2])br=[x,y,x+y];if(x-y<bl[2])bl=[x,y,x-y]}
+ let Q=[tl,tr,br,bl].map(p=>[(p[0]+.5)/w,(p[1]+.5)/h]);const cx=Q.reduce((a,q)=>a+q[0],0)/4,cy=Q.reduce((a,q)=>a+q[1],0)/4;Q=Q.map(q=>[q[0]+(cx-q[0])*.012,q[1]+(cy-q[1])*.012]);const ar=Math.abs(polyArea(Q));if(ar<.1)return null;return Q}
+function polyArea(Q){let a=0;for(let i=0;i<4;i++){const[p,q]=[Q[i],Q[(i+1)%4]];a+=p[0]*q[1]-q[0]*p[1]}return a/2}
+/* مصفوفة التحويل المنظوري من مستطيل الناتج إلى رباعي المصدر */
+function homog(src,W,H){const dst=[[0,0],[W,0],[W,H],[0,H]],A=[],B=[];for(let i=0;i<4;i++){const[x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v)}
+ for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[B[c],B[p]]=[B[p],B[c]];for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];B[r]-=f*B[c]}}
+ return B.map((b,i)=>b/A[i][i])}
+function scanWarp(im,Q,maxS){const iw=im.naturalWidth,ih=im.naturalHeight,P=Q.map(p=>[p[0]*iw,p[1]*ih]),dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ let W=(dd(P[0],P[1])+dd(P[3],P[2]))/2,H=(dd(P[0],P[3])+dd(P[1],P[2]))/2;const k=Math.min(1,maxS/Math.max(W,H));W=Math.round(W*k);H=Math.round(H*k);
+ const sc=Math.min(1,2400/Math.max(iw,ih)),s=cvOf(iw*sc,ih*sc),sg=s.getContext("2d",{willReadFrequently:true});sg.drawImage(im,0,0,s.width,s.height);const sd=sg.getImageData(0,0,s.width,s.height).data,sw=s.width,sh=s.height;
+ const h=homog(P.map(p=>[p[0]*sc,p[1]*sc]),W,H),o=cvOf(W,H),og=o.getContext("2d"),od=og.createImageData(W,H),D=od.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=h[6]*x+h[7]*y+1,u=(h[0]*x+h[1]*y+h[2])/z,v=(h[3]*x+h[4]*y+h[5])/z;const x0=Math.max(0,Math.min(sw-2,u|0)),y0=Math.max(0,Math.min(sh-2,v|0)),fx=Math.max(0,Math.min(1,u-x0)),fy=Math.max(0,Math.min(1,v-y0)),i0=(y0*sw+x0)*4,i1=i0+4,i2=i0+sw*4,i3=i2+4,j=(y*W+x)*4;
+  for(let c=0;c<3;c++)D[j+c]=(sd[i0+c]*(1-fx)+sd[i1+c]*fx)*(1-fy)+(sd[i2+c]*(1-fx)+sd[i3+c]*fx)*fy;D[j+3]=255}
+ og.putImageData(od,0,0);return o}
+/* تبييض الخلفية: تقدير إضاءة الورقة لكل مربع ثم تقسيم الصورة عليها */
+function scanWhite(c,bw){const W=c.width,H=c.height,g=c.getContext("2d",{willReadFrequently:true}),id=g.getImageData(0,0,W,H),d=id.data,B=Math.max(12,Math.round(Math.max(W,H)/36)),gx=Math.ceil(W/B),gy=Math.ceil(H/B),bg=new Float32Array(gx*gy*3);
+ for(let by=0;by<gy;by++)for(let bx=0;bx<gx;bx++){const S=[[],[],[]];for(let y=by*B;y<Math.min(H,by*B+B);y+=2)for(let x=bx*B;x<Math.min(W,bx*B+B);x+=2){const i=(y*W+x)*4;S[0].push(d[i]);S[1].push(d[i+1]);S[2].push(d[i+2])}
+  for(let ch=0;ch<3;ch++){const a=S[ch].sort((p,q)=>p-q);bg[(by*gx+bx)*3+ch]=Math.max(40,a[Math.floor(a.length*.9)]||255)}}
+ const at=(x,y,ch)=>{const fx=Math.max(0,Math.min(gx-1.001,x/B-.5)),fy=Math.max(0,Math.min(gy-1.001,y/B-.5)),x0=fx|0,y0=fy|0,x1=Math.min(gx-1,x0+1),y1=Math.min(gy-1,y0+1),ax=fx-x0,ay=fy-y0,v=(X,Y)=>bg[(Y*gx+X)*3+ch];return(v(x0,y0)*(1-ax)+v(x1,y0)*ax)*(1-ay)+(v(x0,y1)*(1-ax)+v(x1,y1)*ax)*ay};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;let r=d[i]/at(x,y,0),gg=d[i+1]/at(x,y,1),b=d[i+2]/at(x,y,2);
+  const f=v=>{v=Math.min(1,v*1.04);return 255*(v<.92?Math.pow(Math.max(0,v/.92),1.5)*.92:1)};if(bw){const l=f(.299*r+.587*gg+.114*b);d[i]=d[i+1]=d[i+2]=l}else{d[i]=f(r);d[i+1]=f(gg);d[i+2]=f(b)}}
+ g.putImageData(id,0,0);return c}
+function scanOpen(y){const x=cur().att[y];SCAN={y,src:x.data||x.url,white:true,bw:false,Q:null,auto:false};
+ const d=document.createElement("div");d.id="scanm";d.className="v16md";d.innerHTML=`<div class="v16mb scb"><h3>🪄 المسح الذكي</h3><p class="sm" id="scmsg">جارٍ اكتشاف حواف الورقة…</p>
+ <div class="scw"><canvas id="scsrc"></canvas></div><p class="sm">اسحب النقاط الزرقاء إلى زوايا الورقة إن لزم</p>
+ <div class="scopt"><label class="chk"><input type="checkbox" checked onchange="SCAN.white=this.checked;scanPrev()"> تبييض الخلفية</label><label class="chk"><input type="checkbox" onchange="SCAN.bw=this.checked;scanPrev()"> أبيض وأسود</label><button type="button" class="ab" onclick="scanAuto()">↺ اكتشاف تلقائي</button></div>
+ <div class="scw scres"><canvas id="scout"></canvas></div>
+ <div class="bar"><button class="ab p" id="scsave" onclick="scanSave()">حفظ</button><button class="ab" onclick="scanClose()">إلغاء</button></div></div>`;document.body.appendChild(d);
+ imLoad(SCAN.src).then(im=>{if(!SCAN)return;SCAN.im=im;scanAuto();scanBind()}).catch(()=>{toast("تعذر فتح الصورة");scanClose()})}
+function scanAuto(){if(!SCAN||!SCAN.im)return;let Q=null;try{Q=scanDetect(SCAN.im)}catch(e){}SCAN.auto=!!Q;SCAN.Q=Q||[[.04,.04],[.96,.04],[.96,.96],[.04,.96]];
+ const m=$("#scmsg");if(m)m.textContent=Q?"✓ وُجدت حواف الورقة تلقائياً":"لم تظهر حواف واضحة — اسحب النقاط الزرقاء إلى زوايا الورقة";scanDraw();scanPrev()}
+function scanDraw(){const o=$("#scsrc");if(!o||!SCAN||!SCAN.im)return;const im=SCAN.im,k=Math.min(1,520/Math.max(im.naturalWidth,im.naturalHeight));o.width=Math.round(im.naturalWidth*k);o.height=Math.round(im.naturalHeight*k);const g=o.getContext("2d");g.drawImage(im,0,0,o.width,o.height);
+ const P=SCAN.Q.map(p=>[p[0]*o.width,p[1]*o.height]);g.fillStyle="rgba(62,139,224,.16)";g.strokeStyle="#3E8BE0";g.lineWidth=2.5;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke();
+ const R=Math.max(9,o.width/34);P.forEach(p=>{g.beginPath();g.arc(p[0],p[1],R,0,7);g.fillStyle="#3E8BE0";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke()})}
+function scanBind(){const o=$("#scsrc");if(!o)return;let k=-1;const pt=e=>{const r=o.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ o.addEventListener("pointerdown",e=>{const p=pt(e);let b=1e9;SCAN.Q.forEach((q,i)=>{const dd=Math.hypot(q[0]-p[0],q[1]-p[1]);if(dd<b){b=dd;k=i}});if(b>.18){k=-1;return}e.preventDefault();o.setPointerCapture(e.pointerId)});
+ o.addEventListener("pointermove",e=>{if(k<0)return;const p=pt(e);SCAN.Q[k]=[Math.max(0,Math.min(1,p[0])),Math.max(0,Math.min(1,p[1]))];scanDraw()});
+ const up=()=>{if(k>=0){k=-1;scanPrev()}};o.addEventListener("pointerup",up);o.addEventListener("pointercancel",up)}
+function scanResult(maxS){let c=scanWarp(SCAN.im,SCAN.Q,maxS);if(SCAN.white||SCAN.bw)c=scanWhite(c,SCAN.bw);return c}
+function scanPrev(){clearTimeout(SCAN&&SCAN.tm);if(!SCAN||!SCAN.im)return;SCAN.tm=setTimeout(()=>{const o=$("#scout");if(!o||!SCAN)return;let c;try{c=scanResult(520)}catch(e){toast("تعذرت معالجة الصورة (قيود المتصفح)");return}o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0)},40)}
+async function scanSave(){if(!SCAN||!SCAN.im)return;const b=$("#scsave");if(b){b.disabled=true;b.textContent="جارٍ الحفظ…"}let blob;try{blob=await new Promise(r=>scanResult(2000).toBlob(r,"image/jpeg",.9))}catch(e){toast("تعذر حفظ الصورة (قيود المتصفح)");if(b){b.disabled=false;b.textContent="حفظ"}return}
+ const en=cur(),y=SCAN.y,old=en.att[y],r=await up(new File([blob],(old.name||"scan").replace(/\.\w+$/,"")+"-مسح.jpg",{type:"image/jpeg"}));
+ if(r){const orig=old.orig||{id:old.id,url:old.url,path:old.path,data:old.data,type:old.type};en.att[y]={...old,id:r.id,url:r.url,path:r.path,data:undefined,type:"image/jpeg",scan:1,orig};if(!r.path)delete en.att[y].path;touch();toast("✓ حُفظت الصورة الممسوحة — يمكنك استرجاع الأصل في أي وقت")}scanClose();rr()}
+function scanClose(){const d=$("#scanm");if(d)d.remove();SCAN=null}
+function scanUndo(y){const en=cur(),a=en.att[y];if(!a||!a.orig)return;const o=a.orig;en.att[y]={...a,id:o.id,url:o.url,path:o.path,data:o.data,type:o.type||a.type};delete en.att[y].orig;delete en.att[y].scan;["id","path","data"].forEach(k=>{if(en.att[y][k]==null)delete en.att[y][k]});touch();rr();toast("↩️ استُرجعت الصورة الأصلية")}
+
+/* ---------- دمج الصور ---------- */
+const gL=(c,r)=>{const o=[];for(let y=0;y<r;y++)for(let x=0;x<c;x++)o.push([x/c,y/r,1/c,1/r]);return o};
+const rows=(...R)=>{const o=[];let y=0;const T=R.reduce((a,r)=>a+r[1],0);R.forEach(([n,h])=>{for(let i=0;i<n;i++)o.push([i/n,y/T,1/n,h/T]);y+=h});return o};
+const LAYC={2:[["جنباً إلى جنب",gL(2,1),4/3],["فوق بعض",gL(1,2),3/4]],
+ 3:[["كبيرة + اثنتان",[[.5,0,.5,1],[0,0,.5,.5],[0,.5,.5,.5]],4/3],["صف واحد",gL(3,1),2],["عمود واحد",gL(1,3),.6]],
+ 4:[["٢ × ٢",gL(2,2),1],["كبيرة + ٣",rows([1,2],[3,1]),3/4]],
+ 5:[["٢ + ٣",rows([2,1],[3,1]),1],["كبيرة + ٤",[[.5,0,.5,1],[0,0,.25,.5],[.25,0,.25,.5],[0,.5,.25,.5],[.25,.5,.25,.5]],4/3]],
+ 6:[["٣ × ٢",gL(3,2),4/3],["٢ × ٣",gL(2,3),3/4],["كبيرة + ٥",[[1/3,0,2/3,2/3],[0,0,1/3,1/3],[0,1/3,1/3,1/3],[0,2/3,1/3,1/3],[1/3,2/3,1/3,1/3],[2/3,2/3,1/3,1/3]],1]],
+ 7:[["كبيرة + ٦",rows([1,2],[3,1],[3,1]),3/4],["٣ + ٤",rows([3,1],[4,1]),4/3]],
+ 8:[["٤ × ٢",gL(4,2),16/9],["٢ × ٤",gL(2,4),.62],["كبيرتان + ٦",rows([2,2],[3,1],[3,1]),3/4]],
+ 9:[["٣ × ٣",gL(3,3),1]]};
+const RAT=[["auto","تلقائي"],[3/4,"طولي"],[1,"مربع"],[4/3,"عرضي"]];
+let COL=null;
+function colOpen(){const en=cur();if(!en)return;const imgs=(en.att||[]).map((a,y)=>({a,y})).filter(o=>/image/.test(o.a.type||"")&&!o.a.missing);
+ COL={src:imgs.map(o=>({src:o.a.data||o.a.url,ref:o.y,on:false,doc:!!o.a.scan})),cells:[],lay:0,gap:8,ratio:"auto",cap:"",sel:-1,swap:false,num:false,rm:false};COL.src.slice(0,Math.min(9,COL.src.length)).forEach(s=>s.on=true);
+ const d=document.createElement("div");d.id="colm";d.className="v16md";d.innerHTML=`<div class="v16mb colb"><h3>🧩 دمج الصور في صورة واحدة</h3><p class="sm">اختر من ٢ إلى ٩ صور، ثم رتّبها وقصّها بالسحب</p>
+ <div class="colpick" id="colpick"></div><div id="colwarn"></div><div class="collays" id="collays"></div>
+ <div class="colcv"><canvas id="colcv"></canvas></div><p class="sm" id="colhint">اضغط صورة لتحديدها، واسحبها لتحريك القص</p>
+ <div class="colctl"><label>تكبير الصورة المحددة <input type="range" id="colz" min="100" max="300" value="100" oninput="colZoom(this.value/100)"></label>
+ <label>المسافة بين الصور <input type="range" min="0" max="30" value="8" oninput="COL.gap=+this.value;colDraw()"></label>
+ <div class="colrat">${RAT.map((r,i)=>`<button type="button" class="${i?"":"on"}" onclick="colRat(${i},this)">${r[1]}</button>`).join("")}</div>
+ <div class="colrow"><button type="button" class="ab" id="colsw" onclick="colSwap()">⇄ تبديل مكان</button><label class="chk"><input type="checkbox" onchange="COL.num=this.checked;colDraw()"> ترقيم الصور</label></div>
+ <input class="colcap" placeholder="تعليق أسفل الصورة المدموجة (اختياري)" oninput="COL.cap=this.value">
+ <label class="chk" id="colrmw"><input type="checkbox" onchange="COL.rm=this.checked"> احذف الصور الأصلية المستخدمة من هذا التقرير بعد الدمج</label></div>
+ <div class="bar"><button class="ab p" id="colsave" onclick="colSave()">✓ حفظ كشاهد واحد</button><button class="ab" id="colsplit" style="display:none" onclick="colSplit()">✂️ قسّمها إلى شاهدين</button><button class="ab" onclick="colClose()">إلغاء</button></div></div>`;document.body.appendChild(d);
+ Promise.all(COL.src.map(s=>imLoad(s.src).then(im=>{s.im=im;s.doc=s.doc||colIsDoc(im)}).catch(()=>{s.bad=1}))).then(()=>{if(!COL)return;COL.src=COL.src.filter(s=>!s.bad);colPick();colBind()})}
+function colIsDoc(im){const c=cvOf(120,120),g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,120,120);const d=g.getImageData(0,0,120,120).data;let P=0,T=0;const n=d.length/4;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),s=mx?(mx-mn)/mx:0;if(mx>165&&s<.16)P++;else if(mx<110&&s<.3)T++}return P/n>.3&&T/n>.008}
+function colOn(){return COL.src.filter(s=>s.on&&s.im)}
+function colPick(){const p=$("#colpick");if(!p)return;const n=colOn().length;p.innerHTML=COL.src.map((s,i)=>`<button type="button" class="colth${s.on?" on":""}" onclick="colTog(${i})" ${!s.on&&n>=9?"disabled":""}><img src="${s.src}" alt=""><i>${s.on?dg(colOn().indexOf(s)+1):""}</i></button>`).join("")+`<label class="colth coladd">＋<small>صور جديدة</small><input type="file" accept="image/*" multiple hidden onchange="colAdd(this.files)"></label>`;colLays()}
+function colTog(i){const s=COL.src[i];if(!s.on&&colOn().length>=9){toast("الحد الأعلى ٩ صور");return}s.on=!s.on;COL.lay=0;colPick()}
+function colAdd(files){const F=[...files].slice(0,Math.max(0,9-colOn().length));if(files.length>F.length)toast("الحد الأعلى ٩ صور");Promise.all(F.map(f=>{const s={src:URL.createObjectURL(f),ref:null,on:true,file:f};COL.src.push(s);return imLoad(s.src).then(im=>{s.im=im;s.doc=colIsDoc(im)}).catch(()=>{s.bad=1;s.on=false})})).then(()=>{COL.src=COL.src.filter(s=>!s.bad);COL.lay=0;colPick()})}
+function colLays(){const n=colOn().length,L=$("#collays"),w=$("#colwarn"),sp=$("#colsplit"),sv=$("#colsave");const rm=$("#colrmw");if(rm)rm.style.display=colOn().some(s=>s.ref!=null)?"":"none";
+ if(n<2){L.innerHTML="";w.innerHTML=`<div class="colw">اختر صورتين على الأقل</div>`;sv.disabled=true;if(sp)sp.style.display="none";colDraw();return}sv.disabled=false;
+ const A=LAYC[n];if(COL.lay>=A.length)COL.lay=0;L.innerHTML=A.map((l,i)=>`<button type="button" class="${i===COL.lay?"on":""}" onclick="COL.lay=${i};colLays()"><svg viewBox="0 0 40 30">${l[1].map(c=>`<rect x="${(1-c[0]-c[2])*40+1}" y="${c[1]*30+1}" width="${c[2]*40-2}" height="${c[3]*30-2}" rx="1.5"/>`).join("")}</svg>${l[0]}</button>`).join("");
+ const msg=[];if(n>6)msg.push(`أكثر من ٦ صور تصغّر كل صورة في التقرير. الأفضل: تصميم «بعرض الصفحة» (يُفعَّل تلقائياً عند الحفظ) أو تقسيمها إلى شاهدين.`);if(colOn().some(s=>s.doc))msg.push("يبدو أن بين الصور مستندات نصية؛ قد يصعب قراءة نصها بعد الدمج — الأفضل إبقاؤها شاهداً مستقلاً.");
+ w.innerHTML=msg.map(m=>`<div class="colw">⚠️ ${m}</div>`).join("");if(sp)sp.style.display=n>6?"":"none";
+ const on=colOn();COL.cells=A[COL.lay][1].map((c,i)=>{const old=COL.cells[i];return{i,z:1,ox:0,oy:0,...(old&&old.i<on.length?{i:old.i}:{})}});
+ const seen=new Set;COL.cells.forEach((c,i)=>{if(seen.has(c.i))c.i=i;seen.add(c.i)});COL.cells.forEach(c=>{c.z=1;c.ox=0;c.oy=0});COL.sel=-1;colDraw()}
+function colRatio(){const n=colOn().length;if(n<2)return 1;const l=LAYC[n][COL.lay];return COL.ratio==="auto"?l[2]:COL.ratio}
+function colRat(i,b){COL.ratio=RAT[i][0];document.querySelectorAll(".colrat button").forEach(x=>x.classList.toggle("on",x===b));colDraw()}
+/* رسم الدمج على أي مقاس: معاينة أو تصدير بدقة الطباعة */
+function colRender(c,W,prev,cells,lay,imgs){const n=imgs.length,R=COL.ratio==="auto"?lay[2]:COL.ratio,H=Math.round(W/R);c.width=W;c.height=H;const g=c.getContext("2d"),s=W/420,gp=COL.gap*s;g.fillStyle="#fff";g.fillRect(0,0,W,H);
+ const pd=gp/2,AW=W-gp,AH=H-gp,rects=lay[1].map(q=>[pd+(1-q[0]-q[2])*AW+gp/2,pd+q[1]*AH+gp/2,Math.max(4,q[2]*AW-gp),Math.max(4,q[3]*AH-gp)]);
+ rects.forEach((r,k)=>{const cl=cells[k],im=imgs[cl.i]&&imgs[cl.i].im;if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(r[2]/iw,r[3]/ih)*cl.z,dw=iw*sc,dh=ih*sc,x=r[0]+(r[2]-dw)/2-cl.ox*(dw-r[2])/2,y=r[1]+(r[3]-dh)/2-cl.oy*(dh-r[3])/2;
+  g.save();g.beginPath();g.rect(r[0],r[1],r[2],r[3]);g.clip();g.drawImage(im,x,y,dw,dh);g.restore();
+  if(COL.num){const rr=13*s;g.beginPath();g.arc(r[0]+r[2]-rr-6*s,r[1]+rr+6*s,rr,0,7);g.fillStyle="rgba(26,46,53,.85)";g.fill();g.fillStyle="#fff";g.font=`bold ${14*s}px Tajawal,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(dg(k+1),r[0]+r[2]-rr-6*s,r[1]+rr+6*s+1*s)}
+  if(prev&&k===COL.sel){g.lineWidth=3;g.strokeStyle=COL.swap?"#F5A524":"#3E8BE0";g.strokeRect(r[0]+1.5,r[1]+1.5,r[2]-3,r[3]-3)}});return rects}
+function colDraw(){const c=$("#colcv");if(!c||!COL)return;const on=colOn();if(on.length<2){c.width=420;c.height=200;const g=c.getContext("2d");g.fillStyle="#f3f5f8";g.fillRect(0,0,420,200);COL.rects=[];return}COL.rects=colRender(c,840,1,COL.cells,LAYC[on.length][COL.lay],on)}
+function colBind(){const c=$("#colcv");let d=null;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ const hit=p=>(COL.rects||[]).findIndex(r=>p[0]>=r[0]&&p[0]<=r[0]+r[2]&&p[1]>=r[1]&&p[1]<=r[1]+r[3]);
+ c.addEventListener("pointerdown",e=>{const p=pt(e),k=hit(p);if(k<0)return;e.preventDefault();
+  if(COL.swap&&COL.sel>=0&&k!==COL.sel){const a=COL.cells[COL.sel],b=COL.cells[k];[a.i,b.i]=[b.i,a.i];[a.z,b.z,a.ox,b.ox,a.oy,b.oy]=[1,1,0,0,0,0];COL.swap=false;COL.sel=k;colSwapUi();colDraw();return}
+  COL.sel=k;const z=$("#colz");if(z)z.value=Math.round(COL.cells[k].z*100);d={k,p,ox:COL.cells[k].ox,oy:COL.cells[k].oy};c.setPointerCapture(e.pointerId);colDraw()});
+ c.addEventListener("pointermove",e=>{if(!d)return;const p=pt(e),cl=COL.cells[d.k],r=COL.rects[d.k],im=colOn()[cl.i].im,sc=Math.max(r[2]/im.naturalWidth,r[3]/im.naturalHeight)*cl.z,fw=im.naturalWidth*sc-r[2],fh=im.naturalHeight*sc-r[3];
+  cl.ox=fw>1?Math.max(-1,Math.min(1,d.ox-2*(p[0]-d.p[0])/fw)):0;cl.oy=fh>1?Math.max(-1,Math.min(1,d.oy-2*(p[1]-d.p[1])/fh)):0;colDraw()});
+ const up=()=>{d=null};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+ c.addEventListener("wheel",e=>{if(COL.sel<0)return;e.preventDefault();colZoom(Math.max(1,Math.min(3,COL.cells[COL.sel].z-e.deltaY/500)));const z=$("#colz");if(z)z.value=Math.round(COL.cells[COL.sel].z*100)},{passive:false})}
+function colZoom(z){if(!COL||COL.sel<0){toast("اضغط صورة في المعاينة أولاً");return}COL.cells[COL.sel].z=z;colDraw()}
+function colSwap(){if(COL.sel<0){toast("اضغط الصورة التي تريد نقلها أولاً");return}COL.swap=!COL.swap;colSwapUi();colDraw()}
+function colSwapUi(){const b=$("#colsw"),h=$("#colhint");if(b)b.classList.toggle("on",COL.swap);if(h)h.textContent=COL.swap?"اضغط الصورة التي تريد التبديل معها":"اضغط صورة لتحديدها، واسحبها لتحريك القص"}
+async function colUpload(imgs,cells,lay,cap,tag){const c=cvOf(1,1);colRender(c,2000,0,cells,lay,imgs);const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));const r=await up(new File([blob],"دمج-"+tag+".jpg",{type:"image/jpeg"}));if(!r)return null;const a={id:r.id,url:r.url,path:r.path,type:"image/jpeg",name:"دمج-"+tag+".jpg",desc:cap||"",collage:imgs.length};if(!r.path)delete a.path;return a}
+async function colFinish(atts,used){const en=cur();en.att=en.att||[];const first=used.length?Math.min(...used):en.att.length;let pos=first;
+ if(COL.rm&&used.length){en.att=en.att.filter((a,y)=>!used.includes(y));pos=Math.min(first,en.att.length)}en.att.splice(pos,0,...atts);
+ const n=atts.reduce((s,a)=>s+a.collage,0);if(atts.length===1&&n>6&&en.lay==null)en.lay="full";touch();colClose();rr();toast(atts.length>1?"✓ حُفظت الصور في شاهدين مدموجين":"✓ حُفظت الصور المدموجة كشاهد واحد"+(n>6?" — واختير تصميم «بعرض الصفحة»":""))}
+async function colSave(){const on=colOn();if(on.length<2)return;const b=$("#colsave");b.disabled=true;b.textContent="جارٍ الحفظ…";let a;try{a=await colUpload(on,COL.cells,LAYC[on.length][COL.lay],COL.cap,Date.now().toString(36))}catch(e){a=null}
+ if(!a){toast("تعذر حفظ الصورة المدموجة");b.disabled=false;b.textContent="✓ حفظ كشاهد واحد";return}await colFinish([a],on.filter(s=>s.ref!=null).map(s=>s.ref))}
+async function colSplit(){const on=colOn(),h=Math.ceil(on.length/2),P=[on.slice(0,h),on.slice(h)];const b=$("#colsplit");b.disabled=true;b.textContent="جارٍ الحفظ…";const R=COL.ratio;COL.ratio="auto";const out=[];
+ try{for(let i=0;i<2;i++){const L=LAYC[P[i].length][0];out.push(await colUpload(P[i],L[1].map((c,k)=>({i:k,z:1,ox:0,oy:0})),L,COL.cap,Date.now().toString(36)+i))}}catch(e){}
+ COL.ratio=R;if(out.length<2||out.some(x=>!x)){toast("تعذر حفظ الصور المدموجة");b.disabled=false;b.textContent="✂️ قسّمها إلى شاهدين";return}await colFinish(out,on.filter(s=>s.ref!=null).map(s=>s.ref))}
+function colClose(){const d=$("#colm");if(d)d.remove();if(COL)COL.src.forEach(s=>{if(s.file)try{URL.revokeObjectURL(s.src)}catch(e){}});COL=null}
+
+/* ---------- أزرار الأدوات في محرر المرفقات ---------- */
+{const _ae18q=attEditor;attEditor=function(en){let h=_ae18q.apply(this,arguments);const att=en.att||[];
+ h=h.replace(/<button onclick="cropOpen\((\d+)\)">✂️ قص وتدوير<\/button>/g,(m,y)=>m+`<button onclick="scanOpen(${y})" title="تصحيح ورقة مصوّرة: الحواف والميلان والخلفية">🪄 مسح ذكي</button>`+(att[+y]&&att[+y].orig?`<button onclick="scanUndo(${y})">↩️ الأصل</button>`:""));
+ const n=att.filter(a=>/image/.test(a.type||"")&&!a.missing).length;
+ return`<div class="attools"><button type="button" class="ab" onclick="colOpen()">🧩 دمج الصور${n>=2?` <small>(${dg(n)} صور)</small>`:""}</button></div>`+h}}
 
 </script>
 <script src="js/config.js"></script>
