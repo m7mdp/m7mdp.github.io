@@ -1836,6 +1836,45 @@ body.dk .calnow span{background:#1d2735;color:#dfe6f0}body.dk .calnow .cleft{bac
 .lgx .lgt{color:#0f1f3a!important}@media (prefers-color-scheme:dark){.lgx .lgt{color:#eef2f8!important}.lgx .lgc.ag{background:none!important}}
 #upprog{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);background:#0f1f3a;color:#fff;border-radius:22px;padding:10px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;white-space:nowrap}
 #upprog .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#e9b949;border-radius:50%;display:inline-block;animation:upspin .8s linear infinite}@keyframes upspin{to{transform:rotate(360deg)}}
+/* شاشة الدخول المعتمدة للجوال («حركة أكثر») — الكمبيوتر والآيباد بدون تغيير */
+.lgmq,.lgmh,.lgmc,.lgmcr,.lgx .lgis{display:none}.lgul{position:relative;display:inline-block}.lgul i{display:none}
+@media (max-width:600px){
+html body.gate{background:#0E1420!important}
+.lgx.lgv-login{display:block!important;background:#0E1420!important;min-height:100vh;min-height:100dvh;font-family:"IBM Plex Sans Arabic",Tajawal,system-ui,sans-serif}
+.lgx.lgv-login .lgr,.lgx.lgv-login .lgnew,.lgx.lgv-login .lgie,.lgx.lgv-login .lgc::after{display:none!important}
+.lgx.lgv-login .lgis{display:block;width:20px;height:20px;flex:none}
+.lgx.lgv-login .lgc{position:relative;z-index:0;overflow:hidden;max-width:none;margin:0!important;border-radius:0!important;background:#0E1420!important;color:#F2F4F8;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-start!important;padding:calc(env(safe-area-inset-top,0px) + clamp(14px,3.5vh,30px)) 24px calc(env(safe-area-inset-bottom,0px) + 18px)!important}
+.lgmq{display:flex;flex-direction:column;gap:6px;position:absolute;z-index:-1;top:calc(env(safe-area-inset-top,0px) + 112px);right:0;left:0;font-size:26px;font-weight:700;color:#E3BB5E;opacity:.06;white-space:nowrap;pointer-events:none}
+.lgmq .mq{width:max-content;animation:lgmq 38s linear infinite}.lgmq .mq2{animation-direction:reverse;animation-duration:46s}@keyframes lgmq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.lgmh{display:flex;align-items:center;gap:12px}.lgmh b{display:block;font-size:17px;font-weight:700;color:#F2F4F8}.lgmh small{font-size:12px;color:#9AA4B6}
+.lgmlogo{width:44px;height:44px;border-radius:12px;background:#1A2333;border:1px solid #2A3550;display:flex;align-items:center;justify-content:center;flex:none;animation:lgglow 3.5s ease-in-out 1s infinite}.lgmlogo svg{width:24px;height:24px}
+@keyframes lgglow{0%,100%{box-shadow:0 0 0 0 rgba(227,187,94,0)}50%{box-shadow:0 0 0 6px rgba(227,187,94,.12)}}
+.lgx.lgv-login .lgc>div:nth-child(3){margin-top:clamp(14px,3.3vh,28px);font-size:14px;color:#AEB7C7}
+.lgx.lgv-login .lgc h1{margin:6px 0 0;font-size:26px;line-height:1.35;font-weight:700;color:#F2F4F8!important}
+.lgx.lgv-login .lgul i{display:block;position:absolute;right:0;left:0;bottom:2px;height:3px;border-radius:2px;background:#E3BB5E;transform:scaleX(0);transform-origin:right;animation:lgulA .7s ease-out .7s forwards}@keyframes lgulA{to{transform:scaleX(1)}}
+.lgx.lgv-login .lgtg{margin:clamp(12px,2.8vh,24px) 0 0!important;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#161E2D!important;border-radius:14px}
+.lgx.lgv-login .lgtg span{height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#AEB7C7;font-size:15px}
+.lgx.lgv-login .lgtg span.on{background:#2A3550!important;color:#F2F4F8;font-weight:700;box-shadow:none}.lgx.lgv-login .lgtg em{color:#E3BB5E;font-size:15px;margin-inline-start:4px}
+.lgx.lgv-login form{margin-top:clamp(12px,2.6vh,22px)}
+.lgx.lgv-login form label{color:#C9D0DC!important;font-size:14px!important;font-weight:500;margin:0 0 clamp(10px,1.9vh,16px)!important}
+.lgx.lgv-login .lgf{height:52px;margin-top:8px;background:#161E2D!important;border:1px solid #2A3550!important;border-radius:14px;padding:0 16px 0 6px;gap:10px}
+.lgx.lgv-login .lgf i{color:#7F8AA0;opacity:1}.lgx.lgv-login .lgf input{color:#F2F4F8!important;font-size:16px}
+.lgx.lgv-login .lgf input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #161E2D inset!important;-webkit-text-fill-color:#F2F4F8!important}
+.lgx.lgv-login .lgeye{width:44px!important;height:44px;display:flex!important;align-items:center;justify-content:center;color:#9AA4B6;opacity:1}
+.lgx.lgv-login .lgrow{margin:0!important;color:#C9D0DC;font-size:14px}.lgx.lgv-login .lgrow a{color:#E3BB5E!important;font-weight:500}.lgx.lgv-login .lgchk input{accent-color:#E3BB5E;width:20px;height:20px}
+.lgx.lgv-login .lgbt{margin-top:clamp(12px,2.1vh,18px);height:54px;border-radius:14px!important;background:#E3BB5E!important;color:#141A26!important;font-size:17px;font-weight:700;box-shadow:none!important}
+.lgx.lgv-login .lgbt::after{width:70px;transform:skewX(-20deg);animation:lgsh2 4.5s ease-in-out 1.6s infinite}@keyframes lgsh2{0%{right:-90px}35%,100%{right:110%}}
+.lgx.lgv-login .lgor{margin:clamp(10px,1.7vh,14px) 0 0;color:#9AA4B6;font-size:13px}.lgx.lgv-login .lgor i{background:#2A3550}
+.lgx.lgv-login .lgpk{margin-top:clamp(10px,1.7vh,14px);height:52px;border-radius:14px;background:#161E2D!important;border:1px solid #2A3550!important;color:#F2F4F8!important;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.lgscan{position:relative;width:22px!important;height:22px!important;overflow:hidden}.lgscan svg{width:22px;height:22px}.lgscan i{position:absolute;right:0;left:0;top:0;height:2px;background:#E3BB5E;opacity:.8;animation:lgscanA 1.8s ease-in-out 1.5s infinite alternate}@keyframes lgscanA{to{top:20px}}
+.lgmc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px;align-self:center;margin-top:auto;padding-top:14px}
+.lgmc span{height:24px;box-sizing:border-box;padding:0 9px;display:inline-flex;align-items:center;border-radius:999px;background:rgba(227,187,94,.06);border:1px solid rgba(227,187,94,.2);color:#D2B56C;font-size:11px;font-weight:500;white-space:nowrap;animation:lgup .6s cubic-bezier(.2,.7,.2,1) var(--d) forwards,lgchipA 4.8s ease-in-out var(--c) infinite}
+@keyframes lgchipA{0%,20%,100%{background:rgba(227,187,94,.06);color:#D2B56C}8%{background:rgba(227,187,94,.22);color:#F4D78F}}
+.lgmcr{display:block;text-align:center;font-size:12px;color:#8A94A8;padding-top:12px}
+.lgx.lgv-login .ag-err{margin:0 0 8px}
+}
+@media (max-width:600px) and (max-height:720px){.lgmq{display:none!important}.lgx.lgv-login .lgc h1{font-size:22px}.lgx.lgv-login .lgf{height:46px}.lgx.lgv-login .lgbt{height:48px}.lgx.lgv-login .lgpk{height:46px}.lgmh b{font-size:15px}.lgmlogo{width:38px;height:38px}}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.lgmq .mq,.lgmc span,.lgscan i,.lgmlogo,.lgx.lgv-login .lgul i{animation:none!important;opacity:1;transform:none}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
