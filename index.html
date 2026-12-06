@@ -1959,7 +1959,7 @@ html body.gate{background:#0E1420!important}
 .osh .sec{background:none!important;color:#000!important;border-bottom:1px solid #000;border-radius:0;padding:2px 0;margin:8px 0 4px;font-weight:700}
 .osh .xq>b{color:#000}.osh .xo i{border-color:#000}
 .osh .oft{min-height:0;background:none!important;border:0}.osh .oft table td{font-weight:700;padding-top:10px}
-.osh .oft .crd,.osh .oft .bt{display:none}
+.osh .oft .bt{display:none}.osh .oft .btw{background:none}
 .oqr{float:left;display:flex;flex-direction:column;align-items:center;margin:0 0 4px 8px;font-size:7.5pt}
 .oqr svg{width:62px;height:62px}
 .osm{font-size:10pt;color:#222;margin:6px 0}
@@ -2000,6 +2000,12 @@ html body.gate{background:#0E1420!important}
 .rpt2 th.nm{width:19%!important}.rpt2 td{font-size:.88em}.rpt2 .nmv{line-height:1.4}
 .ro2{display:flex;gap:4px;padding-right:0;text-indent:0;align-items:flex-start}.rtk{min-width:1.2em;flex:0 0 auto;font-size:1.05em;line-height:1.3}
 .ohd img{filter:brightness(0) saturate(100%);opacity:.78}
+/* ===== v18za ===== */
+.sheet .at.fr-polaroid .ai img{transform:none!important}
+.card.prg{padding:12px 14px}.prgh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.prgh span{font-size:.88em;color:#5a6680}
+.prgb{height:7px;background:rgba(127,140,160,.18);border-radius:5px;overflow:hidden;margin:8px 0}.prgb i{display:block;height:100%;background:#1d9e75;border-radius:5px}
+.prgn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;border-radius:10px;padding:8px 10px;background:rgba(127,140,160,.12);font:inherit;color:inherit;cursor:pointer;text-align:right}.prgn b{color:#2f7a8f;white-space:nowrap}.prgn.ok{color:#0f7a5c;font-weight:700}
+.exg.two{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:4mm;padding:0}.ohf .exc{font-size:9.5pt;padding:2mm}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -6601,9 +6607,9 @@ Object.assign(XB,{
 /* ---------- الكليشة الرسمية ---------- */
 function oHd(){return`<table class="ohd"><tr><td class="r">المملكة العربية السعودية<br>وزارة التعليم<br>${FIX.edu}<br>${FIX.sch}</td><td class="m"><img src="${S.meta.logo&&S.meta.logo.url?S.meta.logo.url:LOGO}" alt=""></td><td class="l">العام الدراسي<br>${esc(S.meta.year||"1448هـ")}</td></tr></table>`}
 function oStu(mx){return`<table class="ost"><tr><th>اسم الطالب</th><td class="w"></td><th>الصف</th><td>${esc(String(S.meta.gr||""))}</td>${mx?`<th>الدرجة</th><td class="g">/ ${dg(mx)}</td>`:`<th>التاريخ</th><td class="g"></td>`}</tr></table>`}
-function oSheet(title,inner,o){o=o||{};return`<section class="sheet osh">${oHd()}<div class="rib">${esc(title)}</div>${o.sub?`<div class="osb">${o.sub}</div>`:""}<div class="pg">${o.qr||""}${o.stu===false?"":oStu(o.mx)}${inner}</div><div class="ft oft">${o.sign?`<table width="100%"><tr><td>المعلم / ${FIX.t}</td><td>مدير المدرسة / ${FIX.pr}</td></tr></table>`:""}</div></section>`}
+function oSheet(title,inner,o){o=o||{};return`<section class="sheet osh">${oHd()}<div class="rib">${esc(title)}</div>${o.sub?`<div class="osb">${o.sub}</div>`:""}<div class="pg">${o.qr||""}${o.stu===false?"":oStu(o.mx)}${inner}</div><div class="ft oft">${o.sign?`<table width="100%"><tr><td>المعلم / ${FIX.t}</td><td>مدير المدرسة / ${FIX.pr}</td></tr></table>`:""}${crdBox()}</div></section>`}
 function oHalf(title,inner,o){o=o||{};return`<div class="ohf">${oHd()}<div class="ohft">${esc(title)}</div>${o.sub?`<div class="osb">${o.sub}</div>`:""}${o.stu===false?"":oStu(o.mx)}<div class="ohb">${inner}</div></div>`}
-function oHalves(B){const out=[];for(let i=0;i<B.length;i+=2)out.push(`<section class="sheet osh half"><div class="pg">${B[i]}${B[i+1]?`<div class="ocut"><span>✂</span></div>${B[i+1]}`:""}</div><div class="ft oft"></div></section>`);return out.join("")}
+function oHalves(B){const out=[];for(let i=0;i<B.length;i+=2)out.push(`<section class="sheet osh half"><div class="pg">${B[i]}${B[i+1]?`<div class="ocut"><span>✂</span></div>${B[i+1]}`:""}</div><div class="ft oft">${crdBox()}</div></section>`);return out.join("")}
 function oSub(g){return`المادة: ${esc(subjNow())}${g&&g.l?` — الدرس: <b>${esc(g.l)}</b>`:""}`}
 const oAns=(n)=>Array.from({length:n||1},()=>'<div class="gans"></div>').join("");
 function oOpQ(t,n){return`<div class="xq"><b>${dg(n)}.</b> ${esc(t)}${oAns(2)}</div>`}
@@ -6669,7 +6675,7 @@ function pxSpec(g){const P=pxBuild(g);if(!P)return"";const c={};P.mc.concat(P.tf
  return oSheet("جدول المواصفات ومفتاح الإجابة – "+g.l,`<table class="ct"><tr><th class="c n">م</th><th>الدرس</th><th class="c">عدد الأسئلة</th><th class="c">الوزن النسبي</th></tr>${Object.keys(c).map((l,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(l)}</td><td class="c">${dg(c[l])}</td><td class="c">${dg(Math.round(c[l]/N*100))}٪</td></tr>`).join("")}<tr><th></th><th>المجموع</th><th class="c">${dg(N)}</th><th class="c">١٠٠٪</th></tr></table><div class="sec">مفتاح الإجابة</div><div class="xkg">${P.mc.map(it=>`<span><b>${dg(++q)}</b>${XL[it.k]}</span>`).join("")}${P.tf.map(t=>`<span><b>${dg(++q)}</b>${t[1]?"صح":"خطأ"}</span>`).join("")}</div>`,{stu:false,sub:oSub(),sign:true})}
 /* ---------- الشهادات ورسائل أولياء الأمور ---------- */
 function ctStudents(){const out=[];(S.ev.e5_0||[]).forEach(e=>{try{rpOf(e).rows.forEach(r=>{const n=(r.n||"").trim();if(!n)return;const x=rpRes(r)||(/تحسن|جيد/.test((r.o||"")+(r.res||""))?"i":"");if((x==="i"||x==="m")&&out.indexOf(n)<0)out.push(n)})}catch(x){}});return out}
-function ctSheet(name){return`<section class="sheet osh oct">${oHd()}<div class="pg"><div class="octb"><div class="octt">شهادة شكر وتقدير</div><p>يسرّ معلم مادة ${esc(subjNow())} أن يقدّم الشكر والتقدير للطالب</p><div class="octn">${name?esc(name):"...................................................."}</div><p>${name?"تقديراً لتحسّن مستواه واجتهاده في الخطة العلاجية":"تقديراً لتميّزه واجتهاده"}، متمنّين له دوام التوفيق والنجاح.</p><table width="100%" class="octs"><tr><td>المعلم<br><b>${FIX.t}</b></td><td>مدير المدرسة<br><b>${FIX.pr}</b></td></tr></table></div></div><div class="ft oft"></div></section>`}
+function ctSheet(name){return`<section class="sheet osh oct">${oHd()}<div class="pg"><div class="octb"><div class="octt">شهادة شكر وتقدير</div><p>يسرّ معلم مادة ${esc(subjNow())} أن يقدّم الشكر والتقدير للطالب</p><div class="octn">${name?esc(name):"...................................................."}</div><p>${name?"تقديراً لتحسّن مستواه واجتهاده في الخطة العلاجية":"تقديراً لتميّزه واجتهاده"}، متمنّين له دوام التوفيق والنجاح.</p><table width="100%" class="octs"><tr><td>المعلم<br><b>${FIX.t}</b></td><td>مدير المدرسة<br><b>${FIX.pr}</b></td></tr></table></div></div><div class="ft oft">${crdBox()}</div></section>`}
 function rlRows(){const out=[];(S.ev.e5_0||[]).forEach(e=>{try{rpOf(e).rows.forEach(r=>{const n=(r.n||"").trim();if(n&&!out.some(o=>o.n===n))out.push({n,sk:r.sk||""})})}catch(x){}});return out}
 function rlLetter(o){const B=o.sk&&XB[o.sk];return oHalf("خطاب لولي الأمر – متابعة الخطة العلاجية",`<p>المكرم ولي أمر الطالب: <b>${esc(o.n)}</b> حفظه الله</p><p>السلام عليكم ورحمة الله وبركاته، وبعد:</p><p>نفيدكم بأن ابنكم مُلحق بالخطة العلاجية في مادة ${esc(subjNow())}${o.sk?` لتقوية مهارة «${esc(o.sk)}»`:""}، ونأمل مساعدته في المنزل بما يلي:</p><ul class="orl"><li>${B?esc(B.n.split("،")[0]):"مراجعة الدرس معه يومياً"}.</li><li>مراجعة الدرس معه عشر دقائق يومياً ومتابعة واجباته على منصة مدرستي.</li><li>تشجيعه والثناء على تقدّمه.</li></ul><p>شاكرين تعاونكم، ونرحّب بتواصلكم عبر منصة مدرستي.</p><table width="100%" class="octs"><tr><td>المعلم: ${FIX.t}</td><td>توقيع ولي الأمر: ............</td></tr></table>`,{stu:false})}
 /* ---------- الطباعة الرسمية لكل أوراق الشواهد الجاهزة ---------- */
@@ -6787,6 +6793,59 @@ function sumSheet(){if(S.meta.sumPg===false)return"";const D=covData(),tot=D.red
 {const _cv=cover;cover=function(){let s="";try{s=sumSheet()}catch(e){}return _cv.apply(this,arguments)+s}}
 /* ---------- سجل الواجبات: رسم بياني ---------- */
 {const _eb=edBlock;edBlock=function(kk){let h=_eb.apply(this,arguments);if(kk!=="e3_2"||!h)return h;try{edAll().forEach(([gk,R])=>{if(!R.hw||!R.hw.length)return;const n=(stuOf(gk)||[]).length||1;h+=bx(`نسب إنجاز الواجبات – ${esc(grpLabel(gk))}`,stBars(R.hw.slice(0,10).map(x=>[x[0],Math.round(x[1]/n*100),x[1]/n>=.8?"#0f7a5c":x[1]/n>=.5?"#d9951f":"#c84f26"]),100,"٪"))})}catch(e){}return h}}
+
+/* ==========================================================================
+   (v18za) الدفعة ١: إصلاحات سريعة
+   ========================================================================== */
+/* ١) الموقع يفتح على «ملفي» دائماً */
+homeVGet=function(){return"all"};
+/* ٢) صياغة الأعداد مع المعدود */
+function nStu(n,adj){n=+n||0;const a=adj||"";if(n===1)return"طالب واحد"+(a?" "+a:"");if(n===2)return"طالبين"+(a?" "+a+"ين":"");if(n>=3&&n<=10)return dg(n)+" طلاب"+(a?" "+a+"ين":"");return dg(n)+" طالباً"+(a?" "+a+"اً":"")}
+function anLvlWord(p){return p>=85?"ممتاز":p>=75?"جيد جداً":p>=65?"جيد":p>=50?"مقبول":"يحتاج إلى دعم"}
+{const _at=anText;anText=function(en){const t=_at.apply(this,arguments);if(!t)return t;try{const st=anStats(en),A=anOf(en),sk=A.sk.filter(x=>x.p!==""),weak=sk.filter(x=>x.p<60).map(x=>x.s);
+ const dec=[];if(st.cnt[3])dec.push(`إعداد خطة علاجية لـ${nStu(st.cnt[3])}${weak.length?" في "+weak.join("، "):""}`);if(st.cnt[0])dec.push(`تقديم أنشطة إثرائية لـ${nStu(st.cnt[0],"متقدم")}`);
+ weak.forEach(w=>{const x=sk.find(y=>y.s===w);if(x)dec.push(`إعادة تدريس مهارة «${w}» للفصل لأن نسبة إتقانها ${dg(x.p)}٪`)});
+ const parts=LVL.map((l,i)=>st.cnt[i]?`${l[1]} ${dg(st.cnt[i])}`:"").filter(Boolean).join("، ");
+ t.sum=`أداء الفصل ${anLvlWord(st.avg)} إجمالاً؛ إذ بلغ متوسط الطلاب ${dg(st.avg)}٪، ونجح ${dg(st.pass)}٪ منهم. وتوزّع الطلاب حسب مستوياتهم: ${parts}.${st.cnt[3]?` ويحتاج ${nStu(st.cnt[3])} إلى دعم${weak.length?" في "+weak.slice(0,3).join("، "):""}.`:""}`;
+ t.dec=dec}catch(e){}return t}}
+/* ٣) سطر تقدّم واحد بدل خريطة التغطية، بنفس حساب بطاقات البنود */
+function progInfo(){const T=taskList(),d=T.filter(t=>t.st==="done").length,nx=T.find(t=>t.st==="photo")||T.find(t=>t.st==="data")||T.find(t=>t.st==="new");return{T,d,n:T.length,p:Math.round(d/(T.length||1)*100),nx}}
+function progGo(){const P=progInfo(),x=P.nx;if(!x)return;if(x.st==="new"){addEnt(x.it.n,x.j);return}location.hash="e"+x.it.n+"-"+x.j+"-"+(x.k||0)}
+covCard=function(){const P=progInfo();return`<div class="card cov prg"><div class="prgh"><b>تقدّم الملف</b><span>${dg(P.d)} من ${dg(P.n)} عنصراً منجزاً · ${dg(P.p)}٪</span></div><div class="prgb"><i style="width:${P.p}%"></i></div>${P.nx?`<button type="button" class="prgn" onclick="progGo()"><span>الخطوة التالية: البند ${dg(P.nx.it.n)} — ${P.nx.st==="photo"?"صوّر":P.nx.st==="data"?"أكمل":"ابدأ"} ${esc(shortNm(P.nx.nm))}</span><b>انتقل ←</b></button>`:`<div class="prgn ok">✓ الملف مكتمل</div>`}</div>`};
+covData=function(){const T=taskList();return I.filter(i=>i.n<=11).map(it=>{const L=T.filter(t=>t.it===it);return{n:it.n,name:it.name,d:L.filter(t=>t.st==="done").length,t:L.length,miss:L.filter(t=>t.st!=="done").map(t=>({k:key(it.n,t.j),t:t.nm}))}})};
+/* ٤) المسح الذكي: لا يعمل على لقطات الشاشة ولا على الصور المستقيمة أصلاً */
+{const _sd=scanDetect;scanDetect=function(im){const Q=_sd.apply(this,arguments);if(!Q)return Q;try{const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,P=Q.map(q=>[q[0]*W,q[1]*H]),ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+ const top=ang(P[0],P[1]),bot=ang(P[3],P[2]),lef=ang(P[0],P[3])-90,rig=ang(P[1],P[2])-90,mx=Math.max(Math.abs(top),Math.abs(bot),Math.abs(lef),Math.abs(rig)),area=Math.abs(polyArea(Q));
+ if(mx<3||area>.9)return null}catch(e){}return Q}}
+{const _as=autoScanBlob;autoScanBlob=async function(blob,force){if(!force&&/png/i.test(blob&&blob.type||""))return null;return _as.apply(this,arguments)}}
+/* ٥) «ماذا أرفع»: الأوراق التي ولّدها الموقع تُحسب منجزة */
+{const _wd=wuDone;wuDone=function(en,i){if(_wd.apply(this,arguments))return true;try{const L=WU[curKey()]||[],x=L[i];if(x&&/ورقة|نموذج|سجل/.test(x[1])&&((en.xa&&(en.xa.P||[]).length)||(typeof genOf==="function"&&genOf(en).length)))return true}catch(e){}return false}}
+/* ٦) لا صفحة فاضية ولا صفحة «تابع» لسطر واحد: تصغير بدل التقسيم عند فائض قليل */
+pgSoft=function(s,pg,lim){const t=pg.getBoundingClientRect().top,b=pgBottom(pg),av=lim-t,need=b-t;if(need<=av||av<=0)return true;const form=!!s.querySelector("table.fmr,table.fms");let mn=form?.68:.8;if((need-av)/av<.35)mn=Math.min(mn,.66);if(need*mn>av)return false;pg.style.zoom=String(Math.max(mn,(av-2)/need));if(pgBottom(pg)<=pgLimit(s)+0.5)return true;pg.style.zoom="";return false};
+function pgTidy(){const ss=[...document.querySelectorAll("#pr .sheet")];
+ ss.forEach(s=>{if(!s.isConnected)return;const pg=s.querySelector(":scope > .pg");if(!pg)return;const real=[...pg.children].filter(c=>!c.matches("table.ost,.ost")&&(c.textContent.trim().length>2||c.querySelector("img,svg,canvas,table")));if(!real.length&&s.classList.contains("pgc"))s.remove()});
+ [...document.querySelectorAll("#pr .sheet.pgc")].forEach(n=>{const o=n.previousElementSibling;if(!o||!o.classList.contains("sheet"))return;const pg=o.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;
+  const lim=pgLimit(n),t=np.getBoundingClientRect().top,used=pgBottom(np)-t,full=lim-t;if(used>full*.3)return;
+  const kids=[...np.children];kids.forEach(c=>pg.appendChild(c));pg.style.zoom="";const L2=pgLimit(o),t2=pg.getBoundingClientRect().top,need=pgBottom(pg)-t2,av=L2-t2;
+  if(need<=av||need*.64<=av){if(need>av)pg.style.zoom=String((av-2)/need);n.remove()}else{kids.forEach(c=>np.appendChild(c));pg.style.zoom=""}})}
+{const _pg=paginate;paginate=function(){const r=_pg.apply(this,arguments);try{pgTidy()}catch(e){}return r}}
+/* ٧) بطاقة الخروج: نصف صفحة رسمية، بطاقتان في كل نصف */
+exSheet=function(n,en){const E=exOf(en),c=`<div class="exg two">${exCard(E)}${exCard(E)}</div>`;return oHalves([oHalf("أداة التقويم: بطاقة الخروج",c,{stu:false,sub:oSub({l:E.l})}),oHalf("أداة التقويم: بطاقة الخروج",c,{stu:false,sub:oSub({l:E.l})})])};
+/* ٨) الخريطة الذهنية: نص الوسط كامل، خطوط متصلة، فروع معبأة من الدرس، بدون جدول مكرر */
+function mmWrap(t,n,L){const w=String(t||"").split(/\s+/),o=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>n&&c){o.push(c);c=x}else c=(c+" "+x).trim()});if(c)o.push(c);if(o.length>L){o.length=L;o[L-1]=o[L-1].replace(/\s*\S*$/,"")+"…"}return o}
+function mmFill(g){const B=XB[g.l];if(!B)return null;const f=(a)=>a&&a.length?a:null;return{"المفهوم والتعريف":B.n.split(/[.؛]/)[0],"الأمثلة":(f(B.pr)||[]).map(p=>p[0]+": "+p[1]).slice(0,2).join("، ")||(B.mc[0]?B.mc[0][1]:""),"الخطوات أو الأحكام":(B.mc||[]).slice(0,2).map(m=>m[1]).join("، "),"أخطاء شائعة":(B.tf||[]).filter(t=>!t[1]).map(t=>"✗ "+t[0].replace(/\.$/,"")).slice(0,1).join(""),"التطبيق في الحياة":(B.op||[])[0]||"","أسئلة للمراجعة":(B.mc[1]||B.mc[0]||[""])[0]}}
+{const _gb=genBody;genBody=function(g){if(g.t!=="mm")return _gb.apply(this,arguments);const T=g.tx||{},B=(typeof rot==="function"?rot:(a)=>a)(GSTEM.mm,g.v||0).slice(0,6),F=g.mw?null:mmFill(g),cols=["#2f7a8f","#d9951f","#534ab7","#0f7a5c","#c84f26","#b8406a"],cx=360,cy=250,rx=118,ry=58;let s="";
+ B.forEach((b,x)=>{const a=-Math.PI/2+x*2*Math.PI/B.length,ca=Math.cos(a),sa=Math.sin(a),re=rx*ry/Math.sqrt((ry*ca)**2+(rx*sa)**2),x1=cx+ca*(re-2),y1=cy+sa*(re-2),x2=cx+ca*240,y2=cy+sa*175,bw=170,bh=F?92:62;
+  const title=T["b"+x]!==undefined?T["b"+x]:b,body=F?mmWrap(F[b]||"",24,3):[];
+  s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q ${((x1+x2)/2+sa*18).toFixed(1)} ${((y1+y2)/2-ca*18).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${cols[x]}" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="${x2-bw/2}" y="${y2-bh/2}" width="${bw}" height="${bh}" rx="12" fill="#fff" stroke="${cols[x]}" stroke-width="2.5"/><text x="${x2}" y="${y2-bh/2+22}" font-size="14" font-weight="700" text-anchor="middle" fill="${cols[x]}">${esc(title)}</text>`+
+  (F?body.map((l,i)=>`<text x="${x2}" y="${y2-bh/2+42+i*16}" font-size="11.5" text-anchor="middle" fill="#222">${esc(l)}</text>`).join(""):[0,1].map(i=>`<line x1="${x2-70}" x2="${x2+70}" y1="${y2+2+i*18}" y2="${y2+2+i*18}" stroke="#999" stroke-dasharray="3 3"/>`).join(""))});
+ const L=mmWrap(g.l,16,2),fs=L.join("").length>24?15:17;
+ return`<svg viewBox="0 0 720 500" width="100%" xmlns="http://www.w3.org/2000/svg" class="gmm">${s}<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#0f1f3a"/>${L.map((l,i)=>`<text x="${cx}" y="${cy-(L.length-1)*10+i*20}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#fff">${esc(l)}</text>`).join("")}<text x="${cx}" y="${cy+(L.length>1?30:24)}" font-size="11.5" text-anchor="middle" fill="#e9b949">${esc(subjNow()||"")}</text></svg>`}}
+/* ٩) إطار «بولارويد» بلا ميل، وأرقام التحليل عربية */
+{const _ap=anPanel;anPanel=function(en){let h=_ap.apply(this,arguments);
+ h=h.replace(/<input class="sc" data-scid="([^"]*)" type="number" min="0" max="([^"]*)" value="([^"]*)" onchange="anScore\('([^']*)',this.value\)">/g,(m,id,mx,v,id2)=>`<input class="sc" data-scid="${id}" type="text" inputmode="decimal" value="${v===""?"":dg(v)}" onchange="anScore('${id2}',toEn(this.value))">`);
+ h=h.replace(/>(\d+(?:\.\d+)?)%</g,(m,v)=>">"+dg(v)+"٪<").replace(/<td>(\d+)<\/td>/g,(m,v)=>"<td>"+dg(v)+"</td>");return h}}
+{const _ab=anBump;anBump=function(id,d){_ab.apply(this,arguments);const el=document.querySelector(`[data-scid="${CSS.escape(id)}"]`);if(el){const v=anOf(cur()).scores[id];el.value=v===undefined?"":dg(v)}}}
 
 </script>
 <script src="js/config.js"></script>
