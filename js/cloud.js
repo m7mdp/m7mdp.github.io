@@ -368,7 +368,7 @@
 
   /* ---------- شاشات الدخول والتسجيل والحالة ---------- */
   var STAGES = ["رياض الأطفال", "ابتدائي", "متوسط", "ثانوي", "أخرى"];
-  function head(t, sub) { return '<div class="ag-hd"><img src="' + LOGO + '" alt=""><div><b>ملف شواهد الأداء الوظيفي</b><span>' + E(t) + "</span></div></div>" + (sub ? '<p class="ag-sub">' + sub + "</p>" : ""); }
+  function head(t, sub) { return '<h1 class="lgt lgu" style="--d:.1s">' + E(t) + "</h1>" + (sub ? '<p class="ag-sub lgu" style="--d:.16s">' + sub + "</p>" : ""); }
   function drawGate() {
     var g = GATE || { v: "loading" }, h = "";
     document.body.classList.remove("isadm"); var ub = qs("#cbar"); if (ub) ub.remove();
@@ -396,7 +396,8 @@
     else if (g.v === "error") h = head("تعذر المتابعة") + '<div class="ag-st suspended"><div class="ic">!</div><p>' + E(g.msg || "") + "</p></div>" + '<div class="bar ag-c"><button class="pri" onclick="location.reload()">إعادة المحاولة</button>' + (g.offline ? '<button onclick="CLOUD.useOffline()">فتح نسختي على هذا الجهاز' + (g.who ? " (" + E(g.who) + ")" : "") + "</button>" : "") + "</div>";
     document.body.classList.add("gate");
     if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); return; }
-    qs("#app").innerHTML = '<div class="ag"><div class="ag-card">' + h + "</div></div>";
+    var tabs = g.v === "signup" ? '<div class="lgtg lgu" style="--d:.05s"><span onclick="CLOUD.go(\'login\')">دخول</span><span class="on">حساب جديد <em>مجاناً</em></span></div>' : "";
+    qs("#app").innerHTML = '<div class="lgx lgv-' + g.v + '"><div class="lgc ag">' + tabs + h + "</div>" + brandHtml() + "</div>"; lgAnim();
     if (g.v === "login") loadAnnouncement();
     if (g.v === "signup") checkOpen();
   }
@@ -406,7 +407,7 @@
     var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
     var pk = !!(window.PublicKeyCredential && sb && sb.auth && sb.auth.signInWithPasskey);
     var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
-    return '<div class="lgx"><div class="lgc">'
+    return '<div class="lgx lgv-login"><div class="lgc">'
       + '<div class="lgu" style="--d:.05s">' + (hr < 12 ? "صباح الخير" : "مساء الخير") + "، " + (nm ? "أ. " + E(nm) : "أستاذ") + ' 👋</div>'
       + '<h1 class="lgu" style="--d:.12s">' + (g.note ? E(g.note) : "أكمل ملفك من حيث توقفت") + '</h1><div id="ag-ann"></div>'
       + '<div class="lgtg lgu" style="--d:.2s"><span class="on">دخول</span><span onclick="CLOUD.go(\'signup\')">حساب جديد <em>مجاناً</em></span></div>'
@@ -416,11 +417,16 @@
       + '<div class="ag-err" id="ag-err"></div><button class="lgbt lgu" style="--d:.5s" type="submit"><span>افتح ملفي</span> <b>←</b></button></form>'
       + (pk ? '<div class="lgor lgu" style="--d:.56s"><i></i><span>أو</span><i></i></div><button type="button" class="lgpk lgu" style="--d:.62s" onclick="CLOUD.pkLogin()">🔐 الدخول بالوجه أو البصمة</button>' : "")
       + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
+      + '</div>' + brandHtml() + '</div>';
+  }
+  function brandHtml() {
+    var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
+    return ''
       + '<div class="lgr"><i class="lgring"></i><div class="lgb lgu" style="--d:.1s">' + lgSvg() + '<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>'
       + '<div class="lgh lgu" id="lgh" style="--d:.2s">' + LGH[0][0] + '<br><span>' + LGH[0][1] + '</span></div>'
       + '<div class="lgm lgu" style="--d:.3s"><div class="lgcv" id="lgcv"><i></i><i></i><small>ملف الأداء</small></div><div><small>ملفك بعد الدخول</small><b id="lgtn">قالب «النخبة»</b><div class="lgpb"><i id="lgbar"></i></div><small><span id="lgcn">٠</span> من ٣٦ شاهداً · <span id="lgpc">٠</span>٪</small></div></div>'
       + '<div class="lgch">' + chips.map(function (c, i) { return '<span class="' + (c[2] || "") + '" style="--d:' + (.45 + i * .1) + 's"><b>' + c[0] + "</b>" + c[1] + "</span>"; }).join("") + '</div>'
-      + '<div class="lgft lgu" style="--d:1.1s"><span>تصميم أ / محمد بادي العصيمي</span><span>٣٥ قالباً · PDF · Word</span></div></div></div>';
+      + '<div class="lgft lgu" style="--d:1.1s"><span>تصميم أ / محمد بادي العصيمي</span><span>٣٥ قالباً · PDF · Word</span></div></div>';
   }
   function lgAnim() {
     var r = qs(".lgr"); if (!r || window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { var b0 = qs("#lgbar"); if (b0) b0.style.width = "78%"; return; }
