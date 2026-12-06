@@ -1834,6 +1834,8 @@ body.dk .calnow span{background:#1d2735;color:#dfe6f0}body.dk .calnow .cleft{bac
 .lgx .lgc.ag{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;align-items:stretch!important;max-width:560px}
 .lgx .lgc .lgtg{width:100%;align-self:stretch;box-sizing:border-box}.lgx .lgc .lgtg span{white-space:nowrap}
 .lgx .lgt{color:#0f1f3a!important}@media (prefers-color-scheme:dark){.lgx .lgt{color:#eef2f8!important}.lgx .lgc.ag{background:none!important}}
+#upprog{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);background:#0f1f3a;color:#fff;border-radius:22px;padding:10px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;white-space:nowrap}
+#upprog .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#e9b949;border-radius:50%;display:inline-block;animation:upspin .8s linear infinite}@keyframes upspin{to{transform:rotate(360deg)}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -5973,11 +5975,17 @@ function fillAll(){const miss=[];I.forEach(it=>{if(it.n>11)return;it.ev.forEach(
 
 /* ---------- (17-١) مسح ذكي تلقائي لصور الأوراق عند الرفع مع حفظ الأصل ---------- */
 function autoScanOn(){return S.meta.autoScan!==false}
-{const _pk=pick;pick=function(cb){const f=$("#fl");if(!autoScanOn())return _pk(cb);f.onchange=async()=>{const files=[...f.files];f.value="";let n=0;
- for(const file of files){let use=file,orig=null,ocr="";if(/^image\//.test(file.type)){const b=await autoScanBlob(file,0);if(b){orig=await up(file);use=new File([b],file.name.replace(/\.\w+$/,"")+"-scan.jpg",{type:"image/jpeg"});n++;try{if(SIMP.ocr!==false){const t=await impOCR(b);ocr=(normAr(t).split(/\n+/).map(x=>x.replace(/[|_\-–]+/g," ").replace(/\s+/g," ").trim()).find(x=>x.length>=6&&x.length<=60&&/[؀-ۿ]{3}/.test(x))||"")}}catch(e){}}}
+{const _pk=pick;pick=function(cb){const f=$("#fl");if(!autoScanOn())return _pk(cb);f.onchange=async()=>{const files=[...f.files];f.value="";if(!files.length)return;let n=0,k=0;const prog=()=>upProg(`⏳ جارٍ تجهيز ${files.length>1?"الصور ("+dg(k)+" من "+dg(files.length)+")":"الصورة"}…`);prog();const late=[];
+ try{for(const file of files){k++;prog();
   if(/^video\//.test(file.type)){const r=await vidUp(file);if(r)cb(r);continue}
-  const r=await up(use);if(!r)continue;const att={id:r.id,url:r.url,path:r.path,name:file.name,type:use.type,desc:ocr?ocr.slice(0,80):"",date:new Date().toLocaleDateString("ar-SA")};if(ocr)att.capAuto=1;if(orig){att.orig={id:orig.id,url:orig.url,path:orig.path};att.scan=1}cb(att)}
- touch();render();if(n)toast(`✨ مُسحت ${dg(n)} ${n===1?"ورقة":"أوراق"} تلقائياً (زر «الأصل» يعيدها)`)};if(!f.dataset.keep)f.accept="image/*,.pdf,.doc,.docx,video/*";f.click()}}
+  let use=file,orig=null;if(/^image\//.test(file.type)){const b=await withTimeout(autoScanBlob(file,0),6000);if(b){orig=await up(file);use=new File([b],file.name.replace(/\.\w+$/,"")+"-scan.jpg",{type:"image/jpeg"});n++}}
+  const r=await up(use);if(!r)continue;const att={id:r.id,url:r.url,path:r.path,name:file.name,type:use.type,desc:"",date:new Date().toLocaleDateString("ar-SA")};if(orig){att.orig={id:orig.id,url:orig.url,path:orig.path};att.scan=1;late.push([att,use])}cb(att);touch();render()}}
+ finally{upProg("")}touch();render();if(n)toast(`✨ مُسحت ${dg(n)} ${n===1?"ورقة":"أوراق"} تلقائياً (زر «الأصل» يعيدها)`);
+ /* تعليق مقترح من عنوان الورقة، في الخلفية دون انتظار */
+ setTimeout(async()=>{for(const [att,blob] of late){if(att.desc)continue;try{const t=await withTimeout(impOCR(blob),25000);const l=(normAr(t||"").split(/\n+/).map(x=>x.replace(/[|_\-–]+/g," ").replace(/\s+/g," ").trim()).find(x=>x.length>=6&&x.length<=60&&/[\u0600-\u06FF]{3}/.test(x))||"");if(l&&!att.desc){att.desc=l.slice(0,80);att.capAuto=1;touch();render()}}catch(e){}}},400)};
+ if(!f.dataset.keep)f.accept="image/*,.pdf,.doc,.docx,video/*";f.click()}}
+function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
+function upProg(t){let e=document.getElementById("upprog");if(!t){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="upprog";document.body.appendChild(e)}e.innerHTML=`<span class="spin"></span> ${esc(t)}`}
 function attOrig(y){const a=cur().att[y];if(!a||!a.orig)return;const o=a.orig;a.orig={id:a.id,url:a.url,path:a.path,data:a.data};a.id=o.id;a.url=o.url;a.path=o.path;if(o.data)a.data=o.data;else delete a.data;a.scan=!a.scan;touch();rr();toast(a.scan?"✨ المحسّنة":"↩︎ الأصل")}
 
 /* ---------- (17-٧) شواهد الفيديو: لقطة + رمز QR ---------- */
