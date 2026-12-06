@@ -1939,6 +1939,7 @@ html body.gate{background:#0E1420!important}
 .xsc>button.on{background:#0f1f3a;border-color:#0f1f3a;color:#fff}
 .xsc label{display:flex;align-items:center;gap:4px;font-size:.85em}
 .xsc input{width:70px}
+.xsrc{flex-basis:100%;color:#5a6680;font-size:.8em}.xsc select{max-width:190px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -6310,7 +6311,13 @@ function xaGet(p,i){const c=p[i];return c===undefined||c==="-"?-1:+c}
 function xaSet(A,r,i,v){let p=A.P[r]||"";const n=xaQ(A).length;while(p.length<n)p+="-";A.P[r]=p.slice(0,i)+(v<0?"-":String(v))+p.slice(i+1)}
 /* نطاق الأوراق: «t» الطلاب المستهدفون بالمعالجة فقط، «c» الفصل كاملاً */
 function xaTgt(A){return A.sc==="t"}
-function xaCls(A){let n=+A.cn||0,a=A.ca===""||A.ca===undefined?null:+A.ca;if((!n||a===null)&&typeof lastAn==="function"){try{const e=lastAn();if(e){const t=anStats(e);if(!n)n=t.n||0;if(a===null&&t.n)a=t.avg}}catch(x){}}return{n,a}}
+function xaGks(){try{const G=spGroups();return Object.keys(G).filter(k=>G[k].length)}catch(e){return[]}}
+function xaAns(gk){return(S.ev.e10_0||[]).filter(e=>e.an&&(gk==="*"||e.an.gk===gk)).map(e=>{let t={n:0};try{t=anStats(e)}catch(x){}return{e,t}}).filter(o=>o.t.n)}
+function xaAutoGk(){const K=xaGks();if(K.length<2)return K[0]||"*";const w=K.find(k=>xaAns(k).length);return w||"*"}
+function xaCls(A){const gk=A.gk||xaAutoGk();let n=0;try{n=gk==="*"?ros().length:stuOf(gk).length}catch(e){}
+ let a=null;const L=xaAns(gk);if(L.length){const pref=L.filter(o=>/تحريري|اختبار|فترة/.test(o.e.an.type||""));const U=(pref.length?pref:L);if(gk==="*"){const N=U.reduce((s,o)=>s+o.t.n,0);a=N?Math.round(U.reduce((s,o)=>s+o.t.avg*o.t.n,0)/N):null}else a=U[U.length-1].t.avg}
+ const auto={n,a};if(A.cn!==undefined&&A.cn!=="")n=+A.cn;if(A.ca!==undefined&&A.ca!=="")a=+A.ca;return{n,a,gk,auto}}
+function xaSetG(v){const A=xaOf(cur());A.gk=v;touch();rr()}
 function xaScope(v){const A=xaOf(cur());A.sc=v;touch();rr()}
 function xaSetC(k,v){const A=xaOf(cur());A[k]=v===""?"":+v;touch();xaRefresh()}
 function xaNote(A,R){if(!xaTgt(A))return"";const C=xaCls(A);return`شمل التحليل أوراق الطلاب الأقل أداءً فقط (${dg(R.P.length)}${C.n?" من "+dg(C.n)+" طالباً":""})${C.a!==null?`، بينما متوسط الفصل ${dg(C.a)}٪`:""}؛ لذا تمثّل النسب احتياج مجموعة المعالجة لا مستوى الفصل.`}
@@ -6369,7 +6376,7 @@ function xaPanel(en){const A=xaOf(en),fit=xaFits();
   return`<tr><th>${dg(r+1)}</th>${cells}<td class="xpc">${n?dg(Math.round(c/n*100)):""}</td><td><button type="button" class="ab d" onclick="xaDel(${r})" aria-label="حذف">✕</button></td></tr>`}).join("");
  const S4=[["an","📊 تحليل فقرات الاختبار"],["a","🩹 النموذج (١): ورقة معالجة"],["b","✍️ النموذج (٢): ورقة تدريب وتثبيت"],["c","📝 النموذج (٣): اختبار إعادة القياس"],["k","🔑 مفتاح إجابات النماذج"]];
  return`<div class="card smart xap"><div class="xah"><b>🧪 ${esc(xaT(A))} – تحليل الفقرات ونماذج الفاقد</b><span><button class="ab" onclick="xaTyped()">📝 إدخال بالحروف</button>${A.id==="c"?`<button class="ab" onclick="xaSkills()">🧩 المهارات</button>`:""}<button class="ab d" onclick="xaClear()" aria-label="حذف التحليل">🗑</button></span></div>
- <div class="xsc"><span>الأوراق المُدخلة:</span><button type="button" class="${xaTgt(A)?"":"on"}" onclick="xaScope('c')">الفصل كاملاً</button><button type="button" class="${xaTgt(A)?"on":""}" onclick="xaScope('t')">الطلاب الأضعف فقط</button>${xaTgt(A)?`<label>عدد طلاب الفصل<input type="number" min="0" value="${A.cn===undefined?"":A.cn}" placeholder="${xaCls(A).n||""}" onchange="xaSetC('cn',this.value)"></label><label>متوسط الفصل ٪<input type="number" min="0" max="100" value="${A.ca===undefined?"":A.ca}" placeholder="${xaCls(A).a===null?"":xaCls(A).a}" onchange="xaSetC('ca',this.value)"></label>`:""}</div>
+ <div class="xsc"><span>الأوراق المُدخلة:</span><button type="button" class="${xaTgt(A)?"":"on"}" onclick="xaScope('c')">الفصل كاملاً</button><button type="button" class="${xaTgt(A)?"on":""}" onclick="xaScope('t')">الطلاب الأضعف فقط</button>${xaTgt(A)?`<small class="xsrc">${xaGks().length?"العدد من سجل طلابك (مدرستي)"+(xaCls(A).auto.a!==null?"، والمتوسط من درجات تحليل النتائج":"")+"؛ تقدر تعدّلهما":"استورد ملف «الإدارة الصفية» من مدرستي ليُعبّأ العدد والمتوسط تلقائياً"}</small>`:""}${xaTgt(A)?`${(()=>{const K=xaGks(),C=xaCls(A);return K.length?`<label>الفصل<select onchange="xaSetG(this.value)">${K.map(k=>`<option value="${esc(k)}" ${C.gk===k?"selected":""}>${esc(grpLabel(k))} (${dg(stuOf(k).length)})</option>`).join("")}${K.length>1?`<option value="*" ${C.gk==="*"?"selected":""}>جميع فصولي (${dg(ros().length)})</option>`:""}</select></label>`:""})()}<label>عدد طلاب الفصل<input type="number" min="0" value="${A.cn===undefined?"":A.cn}" placeholder="${xaCls(A).auto.n||""}" onchange="xaSetC('cn',this.value)"></label><label>متوسط الفصل ٪<input type="number" min="0" max="100" value="${A.ca===undefined?"":A.ca}" placeholder="${xaCls(A).auto.a===null?"":xaCls(A).auto.a}" onchange="xaSetC('ca',this.value)"></label>`:""}</div>
  <p class="sm">انقر على الخانة لتحديد إجابة الطالب (🟢 صحيحة، 🔴 خاطئة، · لم يُجب). لا حاجة لأسماء الطلاب.</p>
  <div class="xgw"><table class="xg">${head}${rows}</table></div>
  <div class="bar"><button class="ab" onclick="xaAdd()">➕ ورقة طالب</button><button class="ab" onclick="xaAdd(1)">➕ ورقة كلها صحيحة</button></div>
@@ -6434,6 +6441,7 @@ function xaImport(){let s="";try{s=sessionStorage.getItem("xaPend")||""}catch(e)
  const en=a[k];en.xa={id,P:P.filter(p=>/^[0-3\-]+$/.test(p)),v:0,off:{},sc:"t"};en.genAuto=1;if(!en.title||/^معالجة الفاقد/.test(en.title)||en.lossAuto)en.title="معالجة الفاقد التعليمي – "+XEX[id].t;
  location.hash="e10-1-"+k;setTimeout(()=>{try{xaToLoss(1);rr();toast("✓ أُضيف تحليل "+XEX[id].t+" ونماذج الفاقد إلى البند ١٠")}catch(e){console.warn(e)}},60);touch()}
 {const _rd=render;render=function(){xaGrab();const r=_rd.apply(this,arguments);try{setTimeout(xaImport,0)}catch(e){}return r}}
+window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash||"").indexOf("#xa:")===0){xaGrab();try{render()}catch(e){}}});
 
 </script>
 <script src="js/config.js"></script>
