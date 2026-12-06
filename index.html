@@ -1933,6 +1933,12 @@ html body.gate{background:#0E1420!important}
 .xkg span{border:1px solid #cfe3dc;border-radius:8px;padding:3px 8px;font-size:.92em;display:flex;gap:6px;align-items:baseline}
 .xkg b{color:#2f7a8f;min-width:16px}
 @media(max-width:600px){.xap .xqb small{display:none}.xap .xqb{margin-bottom:8px}.xap .xqb b{font-size:7.5px}}
+.xsc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.xsc>span{font-weight:700;font-size:.9em}
+.xsc>button{border:1px solid #d5dbe4;background:transparent;border-radius:20px;padding:5px 12px;font:inherit;font-size:.88em;cursor:pointer;color:inherit}
+.xsc>button.on{background:#0f1f3a;border-color:#0f1f3a;color:#fff}
+.xsc label{display:flex;align-items:center;gap:4px;font-size:.85em}
+.xsc input{width:70px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -6302,6 +6308,12 @@ function xaKeyTxt(q){return q.tf?XTF[q.k]:(XL[q.k]+(q.o?") "+q.o[q.k]:""))}
 /* الأوراق محفوظة نصوصاً: رقم الخيار لكل سؤال أو «-» إن لم يُجب/لم يُصحَّح */
 function xaGet(p,i){const c=p[i];return c===undefined||c==="-"?-1:+c}
 function xaSet(A,r,i,v){let p=A.P[r]||"";const n=xaQ(A).length;while(p.length<n)p+="-";A.P[r]=p.slice(0,i)+(v<0?"-":String(v))+p.slice(i+1)}
+/* نطاق الأوراق: «t» الطلاب المستهدفون بالمعالجة فقط، «c» الفصل كاملاً */
+function xaTgt(A){return A.sc==="t"}
+function xaCls(A){let n=+A.cn||0,a=A.ca===""||A.ca===undefined?null:+A.ca;if((!n||a===null)&&typeof lastAn==="function"){try{const e=lastAn();if(e){const t=anStats(e);if(!n)n=t.n||0;if(a===null&&t.n)a=t.avg}}catch(x){}}return{n,a}}
+function xaScope(v){const A=xaOf(cur());A.sc=v;touch();rr()}
+function xaSetC(k,v){const A=xaOf(cur());A[k]=v===""?"":+v;touch();xaRefresh()}
+function xaNote(A,R){if(!xaTgt(A))return"";const C=xaCls(A);return`شمل التحليل أوراق الطلاب الأقل أداءً فقط (${dg(R.P.length)}${C.n?" من "+dg(C.n)+" طالباً":""})${C.a!==null?`، بينما متوسط الفصل ${dg(C.a)}٪`:""}؛ لذا تمثّل النسب احتياج مجموعة المعالجة لا مستوى الفصل.`}
 /* ---------- الحساب ---------- */
 function xaCalc(A){const Q=xaQ(A),P=(A.P||[]).filter(p=>/[0-9]/.test(p));
  const qs=Q.map((q,i)=>{let n=0,c=0;const ch=[0,0,0,0];P.forEach(p=>{const v=xaGet(p,i);if(v<0)return;n++;ch[v]=(ch[v]||0)+1;if(v===q.k)c++});
@@ -6344,7 +6356,8 @@ function xaToLoss(quiet){const en=cur(),A=xaOf(en);if(!A)return;const R=xaCalc(A
  T.forEach((s,i)=>{const l=Ls.find(x=>x.l===s.s)||{};L.push({u:l.u||"",s:s.s,m:M[i%4].slice(),b:s.p,a:80})});en.lossAuto=1;touch();if(!quiet){rr();toast(`📉 نُقلت ${dg(T.length)} مهارات إلى جدول الفاقد`)}}
 function xaResHtml(A){const R=xaCalc(A);if(!R.P.length)return`<p class="sm">لم تُدخل أوراق بعد. أضف ورقة لكل طالب وانقر على خانة السؤال لتحديد إجابته.</p>`;
  const errs=R.qs.filter(r=>r.wn>0&&r.wn>=Math.max(1,r.n*.34)).sort((a,b)=>b.wn-a.wn).slice(0,5);
- return`${stTiles([["الأوراق",dg(R.P.length)],["متوسط الأداء",dg(R.avg)+"٪"],["مهارات فاقد",dg(R.weak.length),"أقل من ٦٠٪"],["مهارات تحتاج تثبيتاً",dg(R.mid.length)]])}
+ const C=xaCls(A),tg=xaTgt(A);
+ return`${stTiles(tg?[["طلاب المعالجة",dg(R.P.length)+(C.n?" / "+dg(C.n):""),C.n?"من طلاب الفصل":""],["متوسط الفصل",C.a!==null?dg(C.a)+"٪":"—"],["متوسط مجموعة المعالجة",dg(R.avg)+"٪"],["مهارات تحتاج معالجة",dg(R.weak.length)]]:[["الأوراق",dg(R.P.length)],["متوسط الأداء",dg(R.avg)+"٪"],["مهارات فاقد",dg(R.weak.length),"أقل من ٦٠٪"],["مهارات تحتاج تثبيتاً",dg(R.mid.length)]])}${tg?`<p class="sm">ℹ️ ${esc(xaNote(A,R))}</p>`:""}
  <div class="xqb">${R.qs.map(r=>{const l=r.p===null?null:xaLv(r.p);return`<div title="${esc(r.q.s)}"><i style="height:${r.p===null?0:Math.max(6,r.p)}%;background:${l?l[2]:"#ccd"}"></i><b>${r.p===null?"–":dg(r.p)}</b><small>${r.q.tf?"ص":"س"}${dg(r.q.tf?r.i-R.Q.filter(x=>!x.tf).length+1:r.i+1)}</small></div>`}).join("")}</div>
  ${stBars(R.sk.map(s=>[s.s,s.p,xaLv(s.p)[2]]),100,"٪")}
  ${errs.length?`<div class="xer"><b>⚠️ أخطاء شائعة كشفها الاختبار</b>${errs.map(r=>`<p>س${dg(r.i+1)}: اختار ${dg(r.wn)} من ${dg(r.n)} «${esc(xaOpt(r.q,r.wv))}» والصواب «${esc(xaOpt(r.q,r.q.k))}»</p>`).join("")}</div>`:""}`}
@@ -6356,6 +6369,7 @@ function xaPanel(en){const A=xaOf(en),fit=xaFits();
   return`<tr><th>${dg(r+1)}</th>${cells}<td class="xpc">${n?dg(Math.round(c/n*100)):""}</td><td><button type="button" class="ab d" onclick="xaDel(${r})" aria-label="حذف">✕</button></td></tr>`}).join("");
  const S4=[["an","📊 تحليل فقرات الاختبار"],["a","🩹 النموذج (١): ورقة معالجة"],["b","✍️ النموذج (٢): ورقة تدريب وتثبيت"],["c","📝 النموذج (٣): اختبار إعادة القياس"],["k","🔑 مفتاح إجابات النماذج"]];
  return`<div class="card smart xap"><div class="xah"><b>🧪 ${esc(xaT(A))} – تحليل الفقرات ونماذج الفاقد</b><span><button class="ab" onclick="xaTyped()">📝 إدخال بالحروف</button>${A.id==="c"?`<button class="ab" onclick="xaSkills()">🧩 المهارات</button>`:""}<button class="ab d" onclick="xaClear()" aria-label="حذف التحليل">🗑</button></span></div>
+ <div class="xsc"><span>الأوراق المُدخلة:</span><button type="button" class="${xaTgt(A)?"":"on"}" onclick="xaScope('c')">الفصل كاملاً</button><button type="button" class="${xaTgt(A)?"on":""}" onclick="xaScope('t')">الطلاب الأضعف فقط</button>${xaTgt(A)?`<label>عدد طلاب الفصل<input type="number" min="0" value="${A.cn===undefined?"":A.cn}" placeholder="${xaCls(A).n||""}" onchange="xaSetC('cn',this.value)"></label><label>متوسط الفصل ٪<input type="number" min="0" max="100" value="${A.ca===undefined?"":A.ca}" placeholder="${xaCls(A).a===null?"":xaCls(A).a}" onchange="xaSetC('ca',this.value)"></label>`:""}</div>
  <p class="sm">انقر على الخانة لتحديد إجابة الطالب (🟢 صحيحة، 🔴 خاطئة، · لم يُجب). لا حاجة لأسماء الطلاب.</p>
  <div class="xgw"><table class="xg">${head}${rows}</table></div>
  <div class="bar"><button class="ab" onclick="xaAdd()">➕ ورقة طالب</button><button class="ab" onclick="xaAdd(1)">➕ ورقة كلها صحيحة</button></div>
@@ -6380,12 +6394,13 @@ function xaBuild(A){const R=xaCalc(A),T=xaTargets(R),v=A.v||0,seed=hsh(xaT(A))+v
 function xaSheet(k,en,n){n=n||10;const A=xaOf(en);if(!A)return"";const X=xaBuild(A),R=X.R,sub="البند "+n+": "+I[n-1].name,tt=xaT(A);
  if(k==="an"){if(!R.P.length)return"";const errs=R.qs.filter(r=>r.wn>0).sort((a,b)=>b.wn/b.n-a.wn/a.n).slice(0,6),hard=R.qs.filter(r=>r.p!==null).sort((a,b)=>a.p-b.p)[0];
   const cnt=XLV.map(l=>({n:l[1],c:l[2],v:R.sk.filter(s=>xaLv(s.p)===l).length}));
-  return sheet(`${xaHd(A,"عدد الأوراق المحلّلة: "+dg(R.P.length))}<div class="xan"><div>${stDonut(cnt,dg(R.avg)+"٪","متوسط الأداء",140)}</div><div>${stCards(cnt,v=>v===1?"مهارة":"مهارات")}</div></div>
+  const tg=xaTgt(A),C=xaCls(A);
+  return sheet(`${xaHd(A,tg?"الطلاب المستهدفون بالمعالجة: "+dg(R.P.length)+(C.n?" من "+dg(C.n):""):"عدد الأوراق المحلّلة: "+dg(R.P.length))}${tg?`<div class="xtip">ℹ️ ${esc(xaNote(A,R))}</div>`:""}<div class="xan">${tg&&C.a!==null?`<div>${stDonut([{v:C.a,c:"#0f7a5c"},{v:100-C.a,c:"#e8ecf2"}],dg(C.a)+"٪","متوسط الفصل",120)}</div>`:""}<div>${stDonut(cnt,dg(R.avg)+"٪",tg?"مجموعة المعالجة":"متوسط الأداء",140)}</div><div>${stCards(cnt,v=>v===1?"مهارة":"مهارات")}</div></div>
   <div class="sec">أولاً: نسبة الإجابة الصحيحة لكل سؤال</div><div class="xqb pr">${R.qs.map(r=>{const l=r.p===null?null:xaLv(r.p);return`<div><i style="height:${r.p===null?0:Math.max(6,r.p)}%;background:${l?l[2]:"#ccd"}"></i><b>${r.p===null?"–":dg(r.p)}</b><small>${r.q.tf?"ص":"س"}${dg(r.q.tf?r.i-R.Q.filter(x=>!x.tf).length+1:r.i+1)}</small></div>`}).join("")}</div>
   <div class="sec">ثانياً: إتقان المهارات</div><table class="ct"><tr><th>المهارة / الدرس</th><th class="c">الأسئلة</th><th class="c">الإتقان</th><th class="c">المستوى</th></tr>${R.sk.map(s=>{const l=xaLv(s.p);return`<tr><td>${esc(s.s)}</td><td class="c">${s.qs.map(r=>(r.q.tf?"ص":"س")+dg(r.q.tf?r.i-R.Q.filter(x=>!x.tf).length+1:r.i+1)).join("، ")}</td><td class="c"><span class="xpb"><em style="width:${Math.max(3,s.p)}%;background:${l[2]}"></em></span> ${dg(s.p)}٪</td><td class="c"><span class="xlv" style="--c:${l[2]}">${l[1]}</span></td></tr>`}).join("")}</table>
   ${errs.length?`<div class="xkeep"><div class="sec">ثالثاً: الأخطاء الشائعة (تحليل المشتّتات)</div><table class="ct"><tr><th class="c">السؤال</th><th>الإجابة الخاطئة الأكثر اختياراً</th><th class="c">اختارها</th><th>الإجابة الصحيحة</th></tr>${errs.map(r=>`<tr><td class="c">${r.q.tf?"ص":"س"}${dg(r.q.tf?r.i-R.Q.filter(x=>!x.tf).length+1:r.i+1)}</td><td>${esc(xaOpt(r.q,r.wv))}</td><td class="c">${dg(r.wn)} من ${dg(r.n)}</td><td>${esc(xaOpt(r.q,r.q.k))}</td></tr>`).join("")}</table></div>`:""}
-  <div class="sec">رابعاً: القرار العلاجي</div><p class="anp">${R.weak.length?`أظهر التحليل فاقداً في ${dg(R.weak.length)} ${R.weak.length>2&&R.weak.length<11?"مهارات":"مهارة"} (${R.weak.slice(0,5).map(s=>esc(s.s)).join("، ")})، و${hard?`أصعب سؤال كان س${dg(hard.i+1)} بنسبة ${dg(hard.p)}٪`:""}. أُعدّت لها ورقة معالجة وورقة تدريب واختبار إعادة قياس، مع إعادة شرح المفاهيم التي كشفتها الأخطاء الشائعة.`:`أداء الطلاب جيد في جميع المهارات؛ تُستخدم ورقة التدريب للتثبيت والإثراء.`}</p>
-  <table class="ct fmi"><tr><th>اعتماد قائد المدرسة</th><td>${FIX.pr}</td></tr></table>`,"تحليل فقرات "+tt,sub)}
+  <div class="sec">رابعاً: القرار العلاجي</div><p class="anp">${R.weak.length?`أظهر ${tg?"تحليل أوراق مجموعة المعالجة":"التحليل"} فاقداً في ${dg(R.weak.length)} ${R.weak.length>2&&R.weak.length<11?"مهارات":"مهارة"} (${R.weak.slice(0,5).map(s=>esc(s.s)).join("، ")})، و${hard?`أصعب سؤال كان س${dg(hard.i+1)} بنسبة ${dg(hard.p)}٪`:""}. أُعدّت لها ورقة معالجة وورقة تدريب واختبار إعادة قياس، مع إعادة شرح المفاهيم التي كشفتها الأخطاء الشائعة.`:`أداء الطلاب جيد في جميع المهارات؛ تُستخدم ورقة التدريب للتثبيت والإثراء.`}</p>
+  <table class="ct fmi"><tr><th>اعتماد قائد المدرسة</th><td>${FIX.pr}</td></tr></table>`,"تحليل فقرات "+tt+(tg?" – الطلاب المستهدفون بالمعالجة":""),sub)}
  if(k==="a"){if(!X.a.length)return"";let q=0;return sheet(`${xaHd(A,"ورقة معالجة الفاقد")}${xaStu()}${X.a.map(o=>`<div class="xbk"><div class="xbh"><b>${esc(o.s.s)}</b><span class="xlv" style="--c:${xaLv(o.s.p)[2]}">إتقان ${dg(o.s.p)}٪</span></div>
   <div class="xtip">💡 <b>تذكّر:</b> ${esc(o.B.n)}</div>
   ${o.mis?(o.mis.q.tf?`<div class="xfix"><span class="ok">✓ العبارة ${o.mis.q.k===0?"صحيحة":"خاطئة"}: «${esc(o.mis.q.q)}»</span></div>`:`<div class="xfix"><span>✗ ليس: «${esc(xaOpt(o.mis.q,o.mis.wv))}»</span><span>✓ بل: «${esc(xaOpt(o.mis.q,o.mis.q.k))}»</span></div>`):""}
@@ -6416,7 +6431,7 @@ function xaGrab(){try{const h=decodeURIComponent(location.hash||"");if(h.indexOf
 function xaImport(){let s="";try{s=sessionStorage.getItem("xaPend")||""}catch(e){}if(!s)return;if(!loaded||!S.setupV||document.querySelector("#app .lgx,#app .ag")||document.body.classList.contains("viewonly"))return;
  try{sessionStorage.removeItem("xaPend")}catch(e){}const [id,...P]=s.split("~");if(!XEX[id])return;
  const a=S.ev.e10_1=S.ev.e10_1||[];let k=a.findIndex(e=>e.xa&&e.xa.id===id);if(k<0){k=a.findIndex(e=>!e.xa);if(k<0){a.push(newEntry(I[9],1));k=a.length-1}}
- const en=a[k];en.xa={id,P:P.filter(p=>/^[0-3\-]+$/.test(p)),v:0,off:{}};en.genAuto=1;if(!en.title||/^معالجة الفاقد/.test(en.title)||en.lossAuto)en.title="معالجة الفاقد التعليمي – "+XEX[id].t;
+ const en=a[k];en.xa={id,P:P.filter(p=>/^[0-3\-]+$/.test(p)),v:0,off:{},sc:"t"};en.genAuto=1;if(!en.title||/^معالجة الفاقد/.test(en.title)||en.lossAuto)en.title="معالجة الفاقد التعليمي – "+XEX[id].t;
  location.hash="e10-1-"+k;setTimeout(()=>{try{xaToLoss(1);rr();toast("✓ أُضيف تحليل "+XEX[id].t+" ونماذج الفاقد إلى البند ١٠")}catch(e){console.warn(e)}},60);touch()}
 {const _rd=render;render=function(){xaGrab();const r=_rd.apply(this,arguments);try{setTimeout(xaImport,0)}catch(e){}return r}}
 
