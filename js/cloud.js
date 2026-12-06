@@ -48,7 +48,7 @@
     GATE = { v: "loading" }; drawGate();
     if (SHARE) { bootShare(); return; }
     loadLib().then(function () {
-      sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, experimental: { passkey: true } } });
       C.sb = sb;
       sb.auth.onAuthStateChange(function (ev, session) {
         if (ev === "PASSWORD_RECOVERY") { USER = session && session.user; GATE = { v: "reset" }; drawGate(); }
@@ -75,7 +75,7 @@
     VIEW_OK = !!(VIEW && PROF.role === "super_admin");
     if (VIEW_OK) { try { await sb.rpc("admin_log_view", { target: VIEW }); } catch (e) {} document.body.classList.add("viewonly"); }
     try { await loadAll(); } catch (e) { console.warn(e); return openOfflineCopy("تعذر تحميل بياناتك من الخادم."); }
-    GATE = null; loaded = true; render(); userBar(); setSt(dirty ? "dirty" : "saved");
+    GATE = null; loaded = true; document.body.classList.remove("gate"); try { localStorage.setItem("lgName", String(PROF.full_name || "").split(" ")[0]); } catch (e) {} render(); userBar(); setSt(dirty ? "dirty" : "saved"); loadCal(); try { if (!VIEW_OK && window.pkOffer) window.pkOffer(); } catch (e) {}
     refreshUrls().then(function () { if (!GATE) rr0(); });
     if (VIEW_OK) { var vb = document.createElement("div"); vb.className = "viewbar"; vb.innerHTML = "👁 عرض ملف المعلم <b>" + E((S.meta && S.meta.tname) || "") + "</b> للاطلاع فقط – لا يمكن التعديل. <a href=\"admin.html\">العودة للوحة المدير</a>"; document.body.insertBefore(vb, document.body.firstChild); return; }
     if (dirty) window.save();
@@ -313,7 +313,7 @@
     try { TS = normTs(d.theme || {}); TH = TS.cur; } catch (e) {}
     try { migrate(); } catch (e) {} applyTheme();
     walkFiles(S, function (o) { if (o.path) { if (d.urls && d.urls[o.path]) { o.url = d.urls[o.path]; delete o.missing; } else o.missing = true; } });
-    window.SHARE_OPTS = d.opts || {}; GATE = null; loaded = true;
+    window.SHARE_OPTS = d.opts || {}; GATE = null; loaded = true; document.body.classList.remove("gate"); await loadCal();
     window.render = function () { if (window.shareView) window.shareView(); };
     window.render();
   }
@@ -373,7 +373,7 @@
     var g = GATE || { v: "loading" }, h = "";
     document.body.classList.remove("isadm"); var ub = qs("#cbar"); if (ub) ub.remove();
     if (g.v === "loading") h = head("جارٍ التحميل") + '<div class="ag-load"><span class="spin"></span> لحظات…</div>';
-    else if (g.v === "login") h = head("تسجيل الدخول", g.note || "") + '<div id="ag-ann"></div><form onsubmit="CLOUD.login(event)"><label>البريد الإلكتروني<input id="ag-email" type="email" autocomplete="email" required dir="ltr" value="' + E(g.email || "") + '"></label><label>كلمة المرور<input id="ag-pass" type="password" autocomplete="current-password" required minlength="6" dir="ltr"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">دخول</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'forgot\')">نسيت كلمة المرور؟</a><a href="javascript:CLOUD.go(\'signup\')">إنشاء حساب جديد</a></div>';
+    else if (g.v === "login") h = "__LOGIN__";
     else if (g.v === "signup") h = head("إنشاء حساب جديد", "أنشئ حسابك ببريدك وكلمة مرور تختارها، وابدأ ملفك مباشرة. بياناتك خاصة بك ولا يراها غيرك.") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
@@ -394,18 +394,58 @@
     }
     else if (g.v === "done") h = head(g.title || "تم") + '<div class="ag-st pending"><div class="ic">✔</div><b>' + E(g.title || "") + "</b><p>" + E(g.msg || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.go(\'login\')">تسجيل الدخول</button></div>';
     else if (g.v === "error") h = head("تعذر المتابعة") + '<div class="ag-st suspended"><div class="ic">!</div><p>' + E(g.msg || "") + "</p></div>" + '<div class="bar ag-c"><button class="pri" onclick="location.reload()">إعادة المحاولة</button>' + (g.offline ? '<button onclick="CLOUD.useOffline()">فتح نسختي على هذا الجهاز' + (g.who ? " (" + E(g.who) + ")" : "") + "</button>" : "") + "</div>";
+    document.body.classList.add("gate");
+    if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); return; }
     qs("#app").innerHTML = '<div class="ag"><div class="ag-card">' + h + "</div></div>";
     if (g.v === "login") loadAnnouncement();
     if (g.v === "signup") checkOpen();
   }
-  function err(t) { var e = qs("#ag-err"); if (e) { e.textContent = t; e.style.display = t ? "block" : "none"; } }
+  var LGH = [["ملفك كامل", "في جلسة واحدة"], ["شواهدك جاهزة", "على مادتك وصفّك"], ["تقاريرك مكتوبة", "عدّل عليها فقط"], ["اطبع ملفك", "بباركود بدل الصور"], ["استورد ملفك", "والإحصائيات تكتب نفسها"]];
+  function lgSvg() { return '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="5" width="22" height="28" rx="3" fill="#fff"/><rect x="11" y="10" width="14" height="6" rx="1" fill="#1b2b48"/><rect x="11" y="19" width="14" height="2" rx="1" fill="#c9d2e0"/><rect x="11" y="23" width="10" height="2" rx="1" fill="#c9d2e0"/><circle cx="29" cy="30" r="10" fill="#0f1f3a" stroke="#e9b949" stroke-width="2.5"/><path class="lghand" d="M29 24v6l4 2" stroke="#e9b949" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="lgsp" d="M2 26h6M1 31h7M3 36h6" stroke="#e9b949" stroke-width="2" stroke-linecap="round"/></svg>'; }
+  function loginHtml(g) {
+    var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
+    var pk = !!(window.PublicKeyCredential && sb && sb.auth && sb.auth.signInWithPasskey);
+    var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
+    return '<div class="lgx"><div class="lgc">'
+      + '<div class="lgu" style="--d:.05s">' + (hr < 12 ? "صباح الخير" : "مساء الخير") + "، " + (nm ? "أ. " + E(nm) : "أستاذ") + ' 👋</div>'
+      + '<h1 class="lgu" style="--d:.12s">' + (g.note ? E(g.note) : "أكمل ملفك من حيث توقفت") + '</h1><div id="ag-ann"></div>'
+      + '<div class="lgtg lgu" style="--d:.2s"><span class="on">دخول</span><span onclick="CLOUD.go(\'signup\')">حساب جديد <em>مجاناً</em></span></div>'
+      + '<form onsubmit="CLOUD.login(event)"><label class="lgu" style="--d:.28s">البريد الإلكتروني<span class="lgf"><i>✉</i><input id="ag-email" type="email" autocomplete="username email" inputmode="email" autocapitalize="off" required dir="ltr" placeholder="name@moe.gov.sa" value="' + E(em) + '"></span></label>'
+      + '<label class="lgu" style="--d:.36s">كلمة المرور<span class="lgf"><i>🔒</i><input id="ag-pass" type="password" autocomplete="current-password" required minlength="6" dir="ltr" onkeyup="var c=document.getElementById(\'lgcaps\');if(c&&event.getModifierState)c.style.display=event.getModifierState(\'CapsLock\')?\'block\':\'none\'"><button type="button" class="lgeye" aria-label="إظهار كلمة المرور" onclick="CLOUD.eye(this)">👁</button></span><small id="lgcaps" class="lgcaps">⇪ زر الحروف الكبيرة مفعّل</small></label>'
+      + '<div class="lgrow lgu" style="--d:.42s"><label class="lgchk"><input type="checkbox" id="ag-rem" ' + (em || /Mobi|iPhone|Android/i.test(navigator.userAgent) ? "checked" : "") + '> تذكّرني</label><a href="javascript:CLOUD.go(\'forgot\')">نسيت كلمة المرور؟</a></div>'
+      + '<div class="ag-err" id="ag-err"></div><button class="lgbt lgu" style="--d:.5s" type="submit"><span>افتح ملفي</span> <b>←</b></button></form>'
+      + (pk ? '<div class="lgor lgu" style="--d:.56s"><i></i><span>أو</span><i></i></div><button type="button" class="lgpk lgu" style="--d:.62s" onclick="CLOUD.pkLogin()">🔐 الدخول بالوجه أو البصمة</button>' : "")
+      + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
+      + '<div class="lgr"><i class="lgring"></i><div class="lgb lgu" style="--d:.1s">' + lgSvg() + '<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>'
+      + '<div class="lgh lgu" id="lgh" style="--d:.2s">' + LGH[0][0] + '<br><span>' + LGH[0][1] + '</span></div>'
+      + '<div class="lgm lgu" style="--d:.3s"><div class="lgcv" id="lgcv"><i></i><i></i><small>ملف الأداء</small></div><div><small>ملفك بعد الدخول</small><b id="lgtn">قالب «النخبة»</b><div class="lgpb"><i id="lgbar"></i></div><small><span id="lgcn">٠</span> من ٣٦ شاهداً · <span id="lgpc">٠</span>٪</small></div></div>'
+      + '<div class="lgch">' + chips.map(function (c, i) { return '<span class="' + (c[2] || "") + '" style="--d:' + (.45 + i * .1) + 's"><b>' + c[0] + "</b>" + c[1] + "</span>"; }).join("") + '</div>'
+      + '<div class="lgft lgu" style="--d:1.1s"><span>تصميم أ / محمد بادي العصيمي</span><span>٣٥ قالباً · PDF · Word</span></div></div></div>';
+  }
+  function lgAnim() {
+    var r = qs(".lgr"); if (!r || window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { var b0 = qs("#lgbar"); if (b0) b0.style.width = "78%"; return; }
+    for (var i = 0; i < 14; i++) { var d = document.createElement("i"), z = 2 + Math.random() * 4; d.className = "lgdot"; d.style.cssText = "width:" + z + "px;height:" + z + "px;left:" + Math.random() * 100 + "%;animation-duration:" + (6 + Math.random() * 7) + "s;animation-delay:" + Math.random() * 6 + "s"; r.appendChild(d); }
+    var ar = function (n) { return String(n).replace(/\d/g, function (x) { return "٠١٢٣٤٥٦٧٨٩"[x]; }); }, k = 0, j = 0, T = [["قالب «النخبة»", "#1d3b6b"], ["قالب «الواحة»", "#1f6b5a"], ["قالب «العنّاب»", "#7a2a3f"], ["قالب «الرمال»", "#a77b2f"]];
+    clearInterval(C.lgT1); clearInterval(C.lgT2);
+    C.lgT1 = setInterval(function () { var h = qs("#lgh"); if (!h) return clearInterval(C.lgT1); k = (k + 1) % LGH.length; h.classList.add("out"); setTimeout(function () { h.innerHTML = LGH[k][0] + "<br><span>" + LGH[k][1] + "</span>"; h.classList.remove("out"); }, 350); }, 3000);
+    var cv = qs("#lgcv"); if (cv) cv.style.background = T[0][1];
+    C.lgT2 = setInterval(function () { var c = qs("#lgcv"), t = qs("#lgtn"); if (!c) return clearInterval(C.lgT2); j = (j + 1) % T.length; c.style.background = T[j][1]; t.textContent = T[j][0]; }, 2600);
+    setTimeout(function () { var b = qs("#lgbar"); if (!b) return; b.style.width = "78%"; var c = 0, it = setInterval(function () { var cn = qs("#lgcn"), pc = qs("#lgpc"); if (!cn) return clearInterval(it); c++; cn.textContent = ar(c); pc.textContent = ar(Math.round(c / 36 * 100)); if (c >= 28) clearInterval(it); }, 60); }, 700);
+  }
+  function err(t) { var e = qs("#ag-err"); if (e) { e.textContent = t; e.style.display = t ? "block" : "none"; } var c = qs(".lgc"); if (c && t) { c.classList.remove("shk"); void c.offsetWidth; c.classList.add("shk"); } }
   function busy(f, on) { var b = f && f.querySelector("button[type=submit]"); if (b) { b.disabled = on; b.dataset.t = b.dataset.t || b.textContent; b.textContent = on ? "… لحظات" : b.dataset.t; } }
   var AUTH_ERR = function (e) { var m = (e && (e.message || e.error_description)) || ""; if (/Invalid login credentials/i.test(m)) return "البريد أو كلمة المرور غير صحيحة."; if (/not authorized|Error sending|sending recovery|smtp/i.test(m)) return "تعذّر إرسال الرسالة إلى بريدك لأن خدمة البريد في المنصة لم تُفعَّل بعد. تواصل مع مدير النظام ليعيد تعيين كلمة المرور لك."; if (/already registered|already been registered|User already/i.test(m)) return "هذا البريد مسجل مسبقاً. جرّب تسجيل الدخول أو استعادة كلمة المرور."; if (/Email not confirmed/i.test(m)) return "لم يتم تأكيد البريد بعد. افتح رسالة التأكيد في بريدك."; if (/Password should be|weak/i.test(m)) return "كلمة المرور ضعيفة؛ استخدم 8 أحرف على الأقل."; if (/Database error saving new user|REGISTRATION_CLOSED/i.test(m)) return "التسجيل مغلق حالياً أو تعذّر إنشاء الحساب. تواصل مع مدير النظام."; if (/rate limit|too many/i.test(m)) return "محاولات كثيرة؛ انتظر قليلاً ثم أعد المحاولة."; if (/Failed to fetch|NetworkError|network/i.test(m)) return "تعذر الاتصال بالخادم. تحقق من الإنترنت."; return "حدث خطأ: " + m; };
+  async function loadCal() { try { var r = await sb.from("platform_settings").select("key,value").eq("key", "calendar").maybeSingle(); if (r.data && r.data.value && typeof r.data.value === "object") { window.CAL_OVR = r.data.value; if (window.calWeeks) calWeeks._k = null; } } catch (e) {} }
+  C.pkList = async function () { try { if (!sb || !sb.auth.passkey) return null; var r = await sb.auth.passkey.list(); if (r.error) return null; return r.data || []; } catch (e) { return null; } };
+  C.pkReg = async function () { try { if (!sb || !sb.auth.registerPasskey) return { ok: false, msg: "الخاصية غير متاحة" }; var r = await sb.auth.registerPasskey(); if (r.error) { var m = String(r.error.message || ""); return { ok: false, msg: /cancel|abort|NotAllowed/i.test(m) ? "أُلغي التفعيل" : /disabled|not enabled|passkey/i.test(m) ? "الدخول بالوجه غير مفعّل في المنصة بعد" : "تعذر التفعيل: " + m }; } return { ok: true }; } catch (e) { return { ok: false, msg: /NotAllowed|cancel/i.test(String(e && e.name || e)) ? "أُلغي التفعيل" : "تعذر التفعيل على هذا الجهاز" }; } };
+  C.pkDel = async function (id) { try { var r = await sb.auth.passkey.delete({ passkeyId: id }); return !r.error; } catch (e) { return false; } };
+  C.pkLogin = async function () { err(""); try { if (!sb.auth.signInWithPasskey) return err("الدخول بالوجه غير متاح في هذا المتصفح."); var r = await sb.auth.signInWithPasskey(); if (r.error) { var m = String(r.error.message || ""); return err(/cancel|abort|NotAllowed/i.test(m) ? "" : "لم يُفعّل الدخول بالوجه على هذا الجهاز بعد. ادخل بكلمة المرور ثم فعّله من «حسابي»."); } afterLogin(r.data.user || (r.data.session && r.data.session.user)); } catch (e) { err(/NotAllowed|cancel/i.test(String(e && e.name || e)) ? "" : "تعذر الدخول بالوجه على هذا الجهاز."); } };
+  C.eye = function (b) { var i = qs("#ag-pass"); if (!i) return; i.type = i.type === "password" ? "text" : "password"; b.classList.toggle("on", i.type === "text"); };
   C.go = function (v) { GATE = { v: v }; drawGate(); window.scrollTo(0, 0); };
   async function loadAnnouncement() { try { var r = await sb.from("platform_settings").select("key,value"); var a = (r.data || []).find(function (x) { return x.key === "announcement"; }); var t = a && a.value; var e = qs("#ag-ann"); if (e && typeof t === "string" && t.trim()) e.innerHTML = '<div class="ag-ann">📢 ' + E(t) + "</div>"; } catch (e) {} }
   async function checkOpen() { try { var r = await sb.from("platform_settings").select("key,value").eq("key", "registration_open").maybeSingle(); if (r.data && r.data.value === false) { var f = qs("#ag-form"); if (f) f.style.display = "none"; qs("#ag-closed").innerHTML = '<div class="ag-st suspended"><div class="ic">🔒</div><b>التسجيل مغلق حالياً</b><p>تواصل مع مدير النظام.</p></div>'; } } catch (e) {} }
   C.login = async function (ev) {
-    ev.preventDefault(); var f = ev.target; err(""); busy(f, true);
+    ev.preventDefault(); var f = ev.target; err(""); busy(f, true); try { var rm = qs("#ag-rem"); if (rm && rm.checked) localStorage.setItem("lgEmail", qs("#ag-email").value.trim()); else if (rm) localStorage.removeItem("lgEmail"); } catch (e) {}
     var r = await sb.auth.signInWithPassword({ email: qs("#ag-email").value.trim(), password: qs("#ag-pass").value });
     busy(f, false); if (r.error) return err(AUTH_ERR(r.error)); afterLogin(r.data.user);
   };
