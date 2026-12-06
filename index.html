@@ -1940,6 +1940,7 @@ html body.gate{background:#0E1420!important}
 .xsc label{display:flex;align-items:center;gap:4px;font-size:.85em}
 .xsc input{width:70px}
 .xsrc{flex-basis:100%;color:#5a6680;font-size:.8em}.xsc select{max-width:190px}
+.rpx select{min-width:210px;max-width:100%}.rpx td:first-child{min-width:150px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -6442,6 +6443,19 @@ function xaImport(){let s="";try{s=sessionStorage.getItem("xaPend")||""}catch(e)
  location.hash="e10-1-"+k;setTimeout(()=>{try{xaToLoss(1);rr();toast("✓ أُضيف تحليل "+XEX[id].t+" ونماذج الفاقد إلى البند ١٠")}catch(e){console.warn(e)}},60);touch()}
 {const _rd=render;render=function(){xaGrab();const r=_rd.apply(this,arguments);try{setTimeout(xaImport,0)}catch(e){}return r}}
 window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash||"").indexOf("#xa:")===0){xaGrab();try{render()}catch(e){}}});
+/* ---------- البند ٥: الخطة العلاجية – تعبئة المهارة الضعيفة تلقائياً وتوضيح مصدر الطالب ---------- */
+function rpNomem(n){let c=0;try{edAll().forEach(([gk,R])=>(R.per||[]).forEach(p=>{if(p.n===n&&p.nomem>c)c=p.nomem}))}catch(e){}return c}
+function rpWeakSk(){const out=[];(S.ev.e10_1||[]).forEach(e=>{const A=xaOf(e);if(A){try{xaCalc(A).weak.forEach(s=>out.push(s.s))}catch(x){}}lossOf(e).forEach(r=>r.s&&out.push(r.s))});
+ if(!out.length){const a=lastAn();if(a)anOf(a).sk.filter(x=>x.p!==""&&x.p<60).sort((x,y)=>x.p-y.p).forEach(x=>out.push(x.s))}return out.filter((s,i)=>out.indexOf(s)===i)}
+function rpMemSk(){const L=skillList().filter(s=>/^حفظ/.test(s));if(!L.length)return[];let f=0;try{const W=calWeeks().filter(w=>w.sem===(/ثان/.test(S.meta.term||"")?2:1)),w=calNow();if(w&&W.length)f=Math.max(0,W.findIndex(x=>x.n===w.n))/W.length}catch(e){}const i=Math.min(L.length-1,Math.floor(f*L.length));return L.slice(i).concat(L.slice(0,i))}
+function rpAutoSk(en){const R=rpOf(en);let ch=0;const W=rpWeakSk(),M=rpMemSk();let wi=0,mi=0;
+ R.rows.forEach(r=>{if(!(r.n||"").trim()||r.sk)return;const nm=rpNomem(r.n.trim());let s="";if(nm&&M.length)s=M[0];else if(W.length)s=W[wi++%W.length];else if(M.length&&(r.sug===""||r.sug===undefined))s=M[mi++%M.length];if(s){r.sk=s;r.skA=1;ch++}});return ch}
+{const _rp=rpPanel;rpPanel=function(en){let ch=0;try{ch=rpAutoSk(en);if(ch)touch()}catch(e){}let h=_rp.apply(this,arguments);
+ h=h.replace(/<td>([^<]*) <span class="sugt">مقترح %<\/span><\/td>/g,(m,n)=>{const c=rpNomem(n.replace(/&[^;]+;/g,"").trim());return`<td>${n} <span class="sugt">📋 ${c?"لم يحفظ "+dg(c)+" مرات":"من سجل مدرستي"}</span></td>`});
+ h=h.replace(/<span class="sugt">مقترح (\d+)%<\/span>/g,(m,v)=>`<span class="sugt">درجته ${dg(+v)}٪</span>`);
+ h=h.replace(/(<input type="number" value="[^"]*" onchange="rpSetv\(\d+,'(?:b|af)',this.value\)")>/g,'$1 list="rpq" placeholder="٪">');
+ const R=rpOf(en),auto=R.rows.filter(r=>r.skA&&r.sk).length;
+ return h.replace('</table>','</table><datalist id="rpq">'+[30,40,50,60,70,80,90].map(v=>`<option value="${v}">`).join("")+'</datalist>'+(auto?`<p class="sm">✨ اختيرت المهارة الضعيفة تلقائياً${rpMemSk().length?" (الحفظ لمن سُجّل عليه عدم الحفظ في مدرستي، والباقي من مهارات الفاقد في البند ١٠)":""}؛ غيّرها من القائمة إن أردت. أدخل «قبل» و«بعد» من درجات الطالب الفعلية.</p>`:""))}}
 
 </script>
 <script src="js/config.js"></script>
