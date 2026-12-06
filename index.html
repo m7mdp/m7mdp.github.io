@@ -1606,7 +1606,7 @@ input[type=number]{max-width:100%;min-width:0;box-sizing:border-box}
 .bnkc{display:flex;flex-direction:column;gap:6px;align-items:center;background:#fdf6e3;border:1.5px dashed #e9b949;border-radius:16px;padding:14px;margin:10px 0;color:#5a4200}
 body.dk .bnkc{background:#2b2410;color:#f3d48a}
 /* (3) ترقيم الصفحات */
-.sheet .pgno{position:absolute;bottom:2.3mm;left:8mm;font-size:8pt;color:var(--hc,#3a4a5c);opacity:.85;z-index:5;font-family:inherit;direction:rtl;unicode-bidi:isolate}
+.sheet .pgno{position:absolute;bottom:2.3mm;right:8mm;font-size:8pt;color:#33414f;background:rgba(255,255,255,.88);border-radius:3mm;padding:.2mm 2.5mm;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;z-index:5;font-family:inherit;direction:rtl;unicode-bidi:isolate}
 .sheet .pgno.lt{opacity:.45}
 .pgset{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 4px;border-top:1px solid var(--a-line,#e4e8ee)}
 /* (4) أنماط */
@@ -5613,8 +5613,14 @@ function bankRemind(){try{const n=bankList().length,t=cIso(new Date());if(!n||lo
 /* ---------- (3) ترقيم الصفحات: «صفحة ١٢ من ٨٤» في المعاينة والطباعة وPDF ---------- */
 function pgOn(){return TS.pgn!==false}
 function pgFmt(i,n){const f=TS.pgf||"full";return f==="num"?dg(i):f==="slash"?dg(i)+" / "+dg(n):"صفحة "+dg(i)+" من "+dg(n)}
+/* يختار مكاناً لا يتداخل مع نصوص التذييل (الحقوق) */
+function pgTextRects(s,e){const R=[],sr=s.getBoundingClientRect(),lim=sr.bottom-sr.height*.09,w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){if(!t.textContent.trim()||e.contains(t))continue;const r=document.createRange();r.selectNodeContents(t);[...r.getClientRects()].forEach(x=>{if(x.bottom>lim&&x.width>0)R.push(x)})}
+ if(getComputedStyle(s,"::after").content.length>2){const h=sr.height*.03;R.push({left:sr.left+sr.width*.25,right:sr.right-sr.width*.25,top:sr.bottom-h*1.8,bottom:sr.bottom})}return R}
+function pgPlace(s,e){const sr=s.getBoundingClientRect();if(!sr.width)return;const R=pgTextRects(s,e),hit=()=>{const a=e.getBoundingClientRect();return R.some(r=>!(a.right<r.left-3||a.left>r.right+3||a.bottom<r.top-2||a.top>r.bottom+2))};
+ const P=[{left:"auto",right:"8mm",bottom:"2.3mm"},{left:"8mm",right:"auto",bottom:"2.3mm"},{left:"8mm",right:"auto",bottom:"7.5mm"},{left:"auto",right:"8mm",bottom:"7.5mm"},{left:"50%",right:"auto",bottom:"7.5mm",transform:"translateX(-50%)"}];
+ for(const p of P){e.style.left=p.left;e.style.right=p.right;e.style.bottom=p.bottom;e.style.transform=p.transform||"";if(!hit())return}e.style.left="auto";e.style.right="8mm";e.style.bottom="2.3mm";e.style.transform=""}
 function pgNumber(){const ss=prSheets();document.querySelectorAll("#prs .pgno").forEach(e=>e.remove());if(!pgOn()||ss.length<2)return;const n=ss.length;
- ss.forEach((s,i)=>{const cov=i===0&&(s.classList.contains("cover")||s.querySelector(".cv,.cvt,.cvn")||/cover|cv\d/.test(s.className)),dv=/\b(dvx|dvm)\b/.test(s.className);if(cov)return;const e=document.createElement("div");e.className="pgno"+(dv?" lt":"");e.textContent=pgFmt(i+1,n);s.appendChild(e)});
+ ss.forEach((s,i)=>{const cov=i===0&&(s.classList.contains("cover")||s.querySelector(".cv,.cvt,.cvn")||/cover|cv\d/.test(s.className)),dv=/\b(dvx|dvm)\b/.test(s.className);if(cov)return;const e=document.createElement("div");e.className="pgno"+(dv?" lt":"");e.textContent=pgFmt(i+1,n);s.appendChild(e);pgPlace(s,e)});
  /* أرقام الفهرس من الصفحات الفعلية */
  const toc=[...document.querySelectorAll("#prs table")].find(t=>/البند|المحتويات/.test((t.closest(".sheet")||{}).textContent||"")&&t.querySelectorAll("tr").length>=10&&/الصفحة/.test(t.rows[0].textContent));if(!toc)return;
  const first={};ss.forEach((s,i)=>{const m=s.querySelector(".dvn,.dvnum");const k=m?+String(m.textContent).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)):0;if(k&&!first[k])first[k]=i+1});
