@@ -2117,6 +2117,26 @@ html body .sheet .at .ai,html body .sheet .at .ai img,html body .sheet .at.fr-po
 .dzsc>.sheet+.sheet{margin-top:6mm!important}.dzsc>.sheet{box-shadow:0 0 0 .4mm #cfd5dc}
 .ohd.klh td{vertical-align:middle;padding:0 0 2mm}.ohd.klh .klm{width:30%;text-align:right}.ohd.klh .klm img{height:17mm;width:auto}.ohd.klh .klt{width:40%;text-align:center;font-size:10.5pt;line-height:1.45;font-weight:600;color:#000}.ohd.klh .kls{width:30%;text-align:left}.ohd.klh .kls img{height:19mm;width:auto}
 html body .ohd.klh img{filter:none!important;opacity:1!important;max-width:none!important;object-fit:contain}html body .ohd.klh .klm img{height:17mm!important}html body .ohd.klh .kls img{height:19mm!important}.ohf .ohd.klh .klm img{height:13mm!important}.ohf .ohd.klh .kls img{height:15mm!important}.ohf .ohd.klh .klt{font-size:9pt;line-height:1.35}
+/* ===== هوية 25: الحديث الكحلي ===== */
+.sheet.d25{--n25:#1C3A4A;--g25:#2E9C86;--a25:#C9A24A;--m25:#EEF7F4;--b25:#BFE0D6}
+html body .sheet.d25{background:linear-gradient(to bottom,var(--a25) 0 10%,var(--g25) 10% 100%) right top/2.4mm 100% no-repeat,#fff!important}
+html body .sheet.d25 .hd{background:var(--n25)!important;border:0!important;border-radius:0 0 0 18mm!important;margin:0 0 5mm!important;padding:5mm 9mm 6mm 8mm!important;width:100%!important;box-sizing:border-box}
+html body .sheet.d25 .hd td,html body .sheet.d25 .hd .hz{color:#fff!important;font-size:9.5pt;line-height:1.75}
+html body .sheet.d25 .hd .hz.sch{font-weight:800}html body .sheet.d25 .hd .hz.yr{font-weight:800;font-size:11pt}
+html body .sheet.d25 .hd .lg1,html body .sheet.d25 .hd .lg{filter:brightness(0) invert(1)!important;opacity:1!important}
+html body .sheet.d25 .rib{background:transparent!important;color:var(--n25)!important;text-align:right!important;font-size:20pt!important;font-weight:800!important;padding:0 9mm 3mm!important;margin:2mm 0 6mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;position:relative}
+html body .sheet.d25 .rib::after{content:"";position:absolute;right:9mm;left:9mm;bottom:-1.6mm;height:1.6mm;background:linear-gradient(to left,var(--g25) 0 86%,transparent 86% 88%,var(--a25) 88% 100%);border-radius:1mm}
+html body .sheet.d25 .rib::before{display:none!important}
+html body .sheet.d25 .sub{color:var(--g25)!important;background:transparent!important}
+html body .sheet.d25 .sec{background:transparent!important;color:var(--n25)!important;font-weight:800;border:0!important;border-radius:0!important;padding:0 0 0 0!important;display:flex;align-items:center;gap:2.5mm}
+html body .sheet.d25 .sec::before{content:"";width:6mm;height:.9mm;background:var(--g25);border-radius:1mm;display:inline-block;flex:none}
+html body .sheet.d25 .bx,html body .sheet.d25 fieldset,html body .sheet.d25 .at{border-color:var(--b25)!important;border-radius:4mm!important}
+html body .sheet.d25 .ft{background:var(--m25)!important;border-radius:16mm 0 0 0!important;color:var(--n25)!important;padding-top:5mm}
+html body .sheet.d25 .ft td{color:var(--n25)!important;border-bottom:1px dashed var(--b25)!important}
+html body .sheet.d25 .ft .bt,html body .sheet.d25 .bt{height:7mm!important;background:var(--n25)!important;margin-top:3mm!important;border-radius:0!important}
+html body .sheet.d25 .ft::after{content:"";display:block;height:8mm;background:var(--n25);margin:3mm 0 0;position:relative}
+html body .sheet.d25 .ft .crd,html body .sheet.d25 .ft .crd *{color:var(--n25)!important;opacity:.7}
+html body .sheet.d25 legend{color:var(--g25)!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8750,6 +8770,12 @@ function klSalam(){const s=String(S.meta.sch||"")+" "+String((typeof FIX!=="unde
  return`<table class="ohd klh"><tr><td class="klm"><img src="${KL_SALAM.moe}" alt="وزارة التعليم"></td><td class="klt">المملكة العربية السعودية<br>وزارة التعليم<br>الإدارة العامة للتعليم بالمنطقة الشرقية<br>مكتب التعليم بالقطيف<br>مدرسة السلام الابتدائية بسيهات</td><td class="kls"><img src="${KL_SALAM.sch}" alt="مدرسة السلام الابتدائية"></td></tr></table>`}}
 /* حجم الشعار الإضافي يتحدّث فوراً في المعاينة */
 {const _sm=setM;setM=function(o){const r=_sm.apply(this,arguments);try{if(o&&o.lgxH!=null)document.querySelectorAll("img.hlgx").forEach(i=>i.style.height=(+o.lgxH)+"px");if(o&&(o.lgxH!=null||o.lgGap!=null||o.lgxPos!=null)&&typeof rr0v==="function")rr0v()}catch(e){}return r}}
+
+/* ==========================================================================
+   (v18zl) هوية «الحديث الكحلي» المطابقة لنموذج تقرير استخدام وسيلة تعليمية
+   ========================================================================== */
+DESIGNS.push([25,"الحديث الكحلي","ترويسة كحلية بزاوية منحنية وشريط أخضر وذهبي وبطاقات ناعمة",25,"none",["#1C3A4A","#2E9C86","#C9A24A"]]);
+DSN[25]={id:25,n:"الحديث الكحلي",d:"ترويسة كحلية بزاوية منحنية وشريط أخضر وذهبي وبطاقات ناعمة",lay:25,b:"none",c:["#1C3A4A","#2E9C86","#C9A24A"]};
 
 </script>
 <script src="js/config.js"></script>
