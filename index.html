@@ -2147,7 +2147,7 @@ html body .sheet.d25 .ft.f25 td small{display:block;color:var(--g25);font-size:8
 html body .sheet.d25 .ft.f25 td .fn{display:inline-block;font-weight:800;font-size:11pt;color:var(--n25);padding-bottom:4mm;border-bottom:1px dashed var(--b25);min-width:55mm}
 html body .sheet.d25 .ft.f25 .f25b{display:flex;justify-content:space-between;align-items:center;background:var(--n25);color:#fff;font-size:8pt;margin:4mm -10mm 0;padding:2.4mm 10mm}
 html body .sheet.d25 .ft.f25 .crd{margin-top:1mm}
-html body .sheet.d25 .ft.f25 .f25b{display:none!important}
+html body .sheet.d25 .ft.f25 .f25b{justify-content:center}html body .sheet.d25 .ft.f25 .f25b .crd{position:static!important;margin:0!important;display:block!important}html body .sheet.d25 .ft.f25 .f25b .crd,html body .sheet.d25 .ft.f25 .f25b .crd *{color:#fff!important;opacity:1!important;font-size:8.5pt}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8794,7 +8794,7 @@ function hdDark(){const d=DSN[TS.tpl]||{};return d.id===25||d.b==="dark"||d.b===
 {const _hd=hd;hd=function(){let h=_hd.apply(this,arguments);try{if(klSalam()&&S.meta.logo2&&S.meta.logo2.url&&!S.meta.logo2Own)h=h.replace(/(<img src=")[^"]*(" class="hlgx")/,`$1${hdDark()?KL_SALAM.lw:KL_SALAM.lc}$2`)}catch(e){}return h}}
 /* تذييل هوية ٢٥: توقيعات بعنوان صغير وخط منقط + شريط سفلي فيه المدرسة والعام */
 {const _ft=ft;ft=function(){if((DSN[TS.tpl]||{}).id!==25)return _ft.apply(this,arguments);const yr=esc(S.meta.year||"1448هـ"),sem=esc(S.meta.sem||"الفصل الدراسي الأول");
- return`<div class="ft f25"><table width="100%"><tr><td><small>${S.meta.tg==="f"?"المعلمة المنفذة":"المعلم المنفذ"}</small><span class="fn ftt">${FIX.t}</span></td><td><small>مدير المدرسة</small><span class="fn ftp">${FIX.pr}</span></td></tr></table>${crdBox()}<div class="f25b"><span>${FIX.sch}</span><span>العام الدراسي ${yr} — ${sem}</span></div></div>`}}
+ return`<div class="ft f25"><table width="100%"><tr><td><small>${S.meta.tg==="f"?"المعلمة المنفذة":"المعلم المنفذ"}</small><span class="fn ftt">${FIX.t}</span></td><td><small>مدير المدرسة</small><span class="fn ftp">${FIX.pr}</span></td></tr></table><div class="f25b">${crdBox()}</div></div>`}}
 
 </script>
 <script src="js/config.js"></script>
