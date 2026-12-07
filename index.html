@@ -2099,6 +2099,9 @@ html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right
 .ai:has(.gmini){display:flex;align-items:center;justify-content:center}.aim:has(.gmini){display:flex;align-items:center;justify-content:center}
 .gatg{display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:14px}
 .g2abar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.g2abar small{opacity:.7;font-size:12px;flex-basis:100%}.ab.g2a{white-space:nowrap}
+.gtrim{height:auto!important;min-height:0!important;padding-bottom:9mm!important;overflow:visible!important}
+.gtrim>.ft{position:relative!important;bottom:auto!important;top:auto!important;margin:6mm 0 0}
+.gtrim>.pg{padding-bottom:0!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8654,6 +8657,11 @@ async function feSaveAtt(){if(!FE)return;const gi=FE.gi;feSave();await genToAttO
 /* لوحة «تصميم الصفحة» تشمل الأوراق المولّدة المعروضة كمرفقات */
 {const _di=dzImgs;dzImgs=function(en){const a=_di.apply(this,arguments)||[];if(!en||!genAttOn()||!Array.isArray(en.gen)||!en.gen.length)return a;return a.concat(en.gen.map((g,i)=>({type:"image/x-gen",url:"about:blank#gen"+i})))}}
 {const _dl=dzLive;dzLive=function(){const r=_dl.apply(this,arguments);try{const el=document.getElementById("dzlive");if(el){gminiFit(el);setTimeout(()=>gminiFit(el),80)}}catch(e){}return r}}
+/* قص الفراغ: الورقة تنتهي عند آخر محتوى، والتوقيعات تحته مباشرة */
+function genTrimOn(){return S.meta.genTrim!==false}
+{const _ah=attHtml;attHtml=function(){let h=_ah.apply(this,arguments);if(genTrimOn())h=h.replace(/class="gsheet /g,'class="gsheet gtrim ').replace(/class="gsheet"/g,'class="gsheet gtrim"');return h}}
+{const _gb=gen2Blob;gen2Blob=async function(html){if(genTrimOn())html=String(html).replace(/class="sheet /,'class="sheet gtrim ').replace(/class="sheet"/,'class="sheet gtrim"');return _gb.call(this,html)}}
+{const _ep=entryPage;entryPage=function(){let h=_ep.apply(this,arguments);return h.replace(/(<label class="chk gatg">[\s\S]*?<\/label>)/,`$1<label class="chk gatg"><input type="checkbox" ${genTrimOn()?"checked":""} onchange="S.meta.genTrim=this.checked;touch();rr()"> قص الفراغ أسفل الأوراق القصيرة (التوقيع تحت الكتابة مباشرة)</label>`)}}
 
 </script>
 <script src="js/config.js"></script>
