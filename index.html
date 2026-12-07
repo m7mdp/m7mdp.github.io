@@ -2081,6 +2081,12 @@ body.dk #app .bhc.p{color:#6fd3ad}body.dk #app .bhc.n{color:#f29a7a}
 .sgl{display:grid;gap:8px;max-height:58vh;overflow:auto;margin:8px 0}.sgi{display:grid;gap:3px;text-align:right;padding:10px;border:1px solid rgba(127,140,160,.35);border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer;line-height:1.7}.sgi small{color:#2f7a8f;font-weight:700}
 #felib{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;background:#16294a}#felib button{font-size:22px;width:40px;height:40px;border:0;border-radius:8px;background:#fff;cursor:pointer}
 #fesh .feadd{cursor:move;touch-action:none;user-select:none}
+/* شاشة الدخول تُخفي القائمة دائماً حتى لو أُزيلت علامة gate */
+body:has(#app .lgx) #mnav,body:has(#app .lgx) .cbar,body:has(#app .lgx) #cbar{display:none!important}
+html body:has(#app .lgx){padding:0!important;margin:0!important;background:#0E1420!important}
+html body:has(#app .lgx) #app{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+html body.aui.wide.gate #mnav,html body.aui.wide:has(#app .lgx) #mnav,html body.aui.gate #mnav,html body.aui:has(#app .lgx) #mnav{display:none!important}
+html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right:0!important;padding-right:0!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -7592,7 +7598,7 @@ async function pkMgr(){modal(`<h3>🔐 الدخول بالوجه أو البصم
 {const _acc=accountPage;accountPage=function(){const h=_acc.apply(this,arguments);if(!pkOk())return h;return h.replace('<div class="msec"><b>الحفظ والمساعدة</b></div><div class="acl">',`$&<a class="acr" href="javascript:pkMgr()"><span>🔐</span><b>الدخول بالوجه أو البصمة</b><i>${CHV()}</i></a>`)}}
 window.pkOffer=pkOffer;
 /* إخفاء شريط التنقل في شاشات الدخول */
-{const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);try{document.body.classList.toggle("gate",!!document.querySelector("#app .ag,#app .lgx"))}catch(e){}return r}}
+{const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);try{{const g=!!document.querySelector("#app .ag,#app .lgx");document.body.classList.toggle("gate",g)}}catch(e){}return r}}
 setTimeout(()=>{try{bankRemind()}catch(e){}},4000);
 
 /* ---------- زر «حفظ التعديلات»: تأكيد واضح ثم الرجوع لصفحة البند ---------- */
