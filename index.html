@@ -8543,7 +8543,7 @@ function srddItems(){return I.map((it,i)=>`<option value="${i+1}"${SRDD.n===i+1?
 function srddEvs(){const it=I[SRDD.n-1];if(!it)return`<option value="">اختر البند أولاً</option>`;return it.ev.map((e,j)=>`<option value="${j}"${SRDD.j===j?" selected":""}>${esc(String(e[0]).replace(/[.\s]+$/,""))}</option>`).join("")}
 function srddN(v){SRDD.n=+v||0;SRDD.j=0;const s=document.getElementById("srdj");if(s){s.innerHTML=srddEvs();s.disabled=!SRDD.n}const b=document.getElementById("srdgo");if(b)b.disabled=!SRDD.n}
 function srddGo(){if(!SRDD.n){toast("اختر البند أولاً");return}const j=+(document.getElementById("srdj")||{}).value||0;SRDD.j=j;sortTo(key(SRDD.n,j))}
-{const _sp=sortPage;sortPage=function(){const h=_sp.apply(this,arguments);if(h.indexOf('<div class="srtb">')<0)return h;const dd=`<div class="srdd"><label>البند<select onchange="srddN(this.value)"><option value="">— اختر البند —</option>${srddItems()}</select></label><label>النموذج<select id="srdj"${SRDD.n?"":" disabled"}>${srddEvs()}</select></label><button class="pri" id="srdgo" onclick="srddGo()"${SRDD.n?"":" disabled"}>نقل الصورة ←</button></div>`;return h.replace('<div class="srtb">',dd+'<div class="srtb">')}}
+{const _sp=sortPage;sortPage=function(){const h=_sp.apply(this,arguments);if(h.indexOf('<div class="srtb">')<0)return h;const dd=`<div class="srdd"><label>البند<select onchange="srddN(this.value)"><option value="">— اختر البند —</option>${srddItems()}</select></label><label>النموذج<select id="srdj"${SRDD.n?"":" disabled"}>${srddEvs()}</select></label><button class="pri" id="srdgo" onclick="srddGo()"${SRDD.n?"":" disabled"}>نقل الصورة ←</button></div>`;return h.replace('<p class="srtf">',dd+'<p class="srtf">')}}
 
 </script>
 <script src="js/config.js"></script>
