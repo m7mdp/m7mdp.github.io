@@ -2138,6 +2138,15 @@ html body .sheet.d25 .ft::after{content:"";display:block;height:8mm;background:v
 html body .sheet.d25 .ft .crd,html body .sheet.d25 .ft .crd *{color:var(--n25)!important;opacity:.7}
 html body .sheet.d25 legend{color:var(--g25)!important}
 html body .sheet.d25 .hd .hlgx{filter:none!important;opacity:1!important;background:transparent!important}
+html body .sheet.d25 .hd .lg1,html body .sheet.d25 .hd .lg{height:19mm!important;max-height:19mm!important}
+html body .sheet.d25 .hd .hlgx{height:20mm!important;max-height:20mm!important}
+html body .sheet.d25 .ft.f25{padding:5mm 10mm 0!important}
+html body .sheet.d25 .ft.f25::after{display:none!important}
+html body .sheet.d25 .ft.f25 td{text-align:center;border:0!important;padding:0 6mm}
+html body .sheet.d25 .ft.f25 td small{display:block;color:var(--g25);font-size:8.5pt;font-weight:700;margin-bottom:1mm}
+html body .sheet.d25 .ft.f25 td .fn{display:inline-block;font-weight:800;font-size:11pt;color:var(--n25);padding-bottom:4mm;border-bottom:1px dashed var(--b25);min-width:55mm}
+html body .sheet.d25 .ft.f25 .f25b{display:flex;justify-content:space-between;align-items:center;background:var(--n25);color:#fff;font-size:8pt;margin:4mm -10mm 0;padding:2.4mm 10mm}
+html body .sheet.d25 .ft.f25 .crd{margin-top:1mm}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8782,6 +8791,9 @@ DSN[25]={id:25,n:"الحديث الكحلي",d:"ترويسة كحلية بزاو
 /* شعار مدرسة السلام الإضافي: نسخة شفافة (بيضاء على الترويسات الداكنة، ملوّنة على الفاتحة) */
 function hdDark(){const d=DSN[TS.tpl]||{};return d.id===25||d.b==="dark"||d.b==="bar"||d.lay===3||d.lay===10}
 {const _hd=hd;hd=function(){let h=_hd.apply(this,arguments);try{if(klSalam()&&S.meta.logo2&&S.meta.logo2.url&&!S.meta.logo2Own)h=h.replace(/(<img src=")[^"]*(" class="hlgx")/,`$1${hdDark()?KL_SALAM.lw:KL_SALAM.lc}$2`)}catch(e){}return h}}
+/* تذييل هوية ٢٥: توقيعات بعنوان صغير وخط منقط + شريط سفلي فيه المدرسة والعام */
+{const _ft=ft;ft=function(){if((DSN[TS.tpl]||{}).id!==25)return _ft.apply(this,arguments);const yr=esc(S.meta.year||"1448هـ"),sem=esc(S.meta.sem||"الفصل الدراسي الأول");
+ return`<div class="ft f25"><table width="100%"><tr><td><small>${S.meta.tg==="f"?"المعلمة المنفذة":"المعلم المنفذ"}</small><span class="fn ftt">${FIX.t}</span></td><td><small>مدير المدرسة</small><span class="fn ftp">${FIX.pr}</span></td></tr></table>${crdBox()}<div class="f25b"><span>${FIX.sch}</span><span>العام الدراسي ${yr} — ${sem}</span></div></div>`}}
 
 </script>
 <script src="js/config.js"></script>
