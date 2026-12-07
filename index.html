@@ -2095,6 +2095,9 @@ html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right
 .gsin{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--a-line,#e3e7ee)}.gsin input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:inherit;min-height:40px}.gsin button{border:0;background:transparent;font-size:18px;cursor:pointer;color:inherit}
 .gsl{overflow:auto;padding:6px}.gsi{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;text-align:right;padding:10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.gsi b{display:block;font-weight:700}.gsi small{display:block;opacity:.65;font-size:12px}.gsi em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(47,122,143,.12);color:#2f7a8f}.gsi.on,.gsi:hover{background:rgba(47,122,143,.1)}.gic{font-size:20px;text-align:center}.gsh{padding:14px;text-align:center}
 .optb{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:#fff4d6;color:#8a6100;border:1px solid #f0d58a;margin-inline-start:6px;vertical-align:middle}
+.gmini{margin:auto;overflow:hidden;background:#fff;box-shadow:0 0 0 .3mm #cfd5dc}.gmz{transform-origin:top right}.gmz .gsheet{width:210mm;height:296mm;position:relative;overflow:hidden;background:#fff;color:#111;margin:0;border:0;break-after:auto!important;page-break-after:auto!important}
+.ai:has(.gmini){display:flex;align-items:center;justify-content:center}.aim:has(.gmini){display:flex;align-items:center;justify-content:center}
+.gatg{display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:14px}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8596,6 +8599,24 @@ function epEnsure(en){try{const G=genOf(en);if(!G.some(g=>g.t==="ep")){G.push(ge
  let h=_ep.apply(this,arguments);if(kk!=="e5_0")return h;return h.replace(/(>)(الخطة الإثرائية للطلاب المتميزين)(<)/,'$1$2 <em class="optb" title="شاهد إضافي يقوّي البند، وليس من شواهد بطاقة المدير">اختياري</em>$3')}}
 {const _te=anToEnr;anToEnr=function(){const r=_te.apply(this,arguments);try{epEnsure(rpEntry());touch()}catch(e){}return r}}
 GSTL.push(["location.hash='e5-0-0'","⭐","الخطة الإثرائية للطلاب المتميزين (اختياري)","إثرائية المتميزين المتفوقين البند ٥"]);
+
+/* ==========================================================================
+   (v18zh) الأوراق المولّدة تُطبع كمرفقات داخل «الشواهد والمرفقات» بنفس إطار الصور
+   ========================================================================== */
+function genAttOn(){return S.meta.genAtt!==false}
+let GAX=null;
+{const _es=entrySheet;entrySheet=function(it,j,en,k,tot){if(!genAttOn()||!en||!Array.isArray(en.gen)||!en.gen.length)return _es.apply(this,arguments);
+ const n=it.n,G=[];en.gen.forEach((g,i)=>{try{const h=genSheet(n,en,g);if(h)G.push(h)}catch(e){}});if(!G.length)return _es.apply(this,arguments);
+ const att0=en.att;GAX=G;en.att=(att0||[]).concat(G.map((_,i)=>({type:"image/x-gen",url:"about:blank#gen"+i,desc:""})));try{return _es.apply(this,arguments)}finally{en.att=att0;GAX=null}}}
+{const _ah=attHtml;attHtml=function(a){let h=_ah.apply(this,arguments);if(!GAX)return h;const G=GAX;
+ return h.replace(/<img src="about:blank#gen(\d+)" alt="">/g,(m,i)=>{const s=String(G[+i]||"").replace(/class="sheet /,'class="gsheet ').replace(/class="sheet"/,'class="gsheet"');return`<div class="gmini"><div class="gmz">${s}</div></div>`})}}
+/* لا تُطبع الأوراق المولّدة صفحات مستقلة حين تكون مرفقات */
+{const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments);if(!genAttOn()||!en||!Array.isArray(en.gen)||!en.gen.length)return a;const H=new Set();en.gen.forEach(g=>{try{H.add(genSheet(n,en,g))}catch(e){}});return a.filter(s=>!H.has(s))}}
+function gminiFit(root){(root||document).querySelectorAll(".gmini").forEach(m=>{const ai=m.closest(".ai")||m.parentElement;const z=m.querySelector(".gmz"),sh=z&&z.firstElementChild;if(!sh)return;z.style.zoom=1;const W=sh.offsetWidth||794,H=sh.offsetHeight||1119;const bw=(m.closest(".aim")||ai).clientWidth,bh=(m.closest(".aim")||ai).clientHeight;if(!bw||!bh)return;const f=Math.min(bw/W,bh/H)*0.98;z.style.zoom=f;m.style.width=(W*f)+"px";m.style.height=(H*f)+"px"})}
+{const _pp=phPlaceAll;phPlaceAll=function(root){const r=_pp.apply(this,arguments);try{gminiFit(root)}catch(e){}return r}}
+{const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);setTimeout(()=>{try{gminiFit(document.getElementById("app"))}catch(e){}},60);return r}}
+/* مفتاح في بطاقة الأوراق المولّدة */
+{const _ep=entryPage;entryPage=function(){let h=_ep.apply(this,arguments);if(h.indexOf("fe1")<0)return h;const t=`<label class="chk gatg"><input type="checkbox" ${genAttOn()?"checked":""} onchange="S.meta.genAtt=this.checked;touch();rr()"> اطبع الأوراق المولّدة كمرفقات داخل الشاهد (مثل الصور)</label>`;const i=h.indexOf('<button class="ab fe1"');const c=h.lastIndexOf('<div class="card',i);return c>=0?h.slice(0,c)+t+h.slice(c):h}}
 
 </script>
 <script src="js/config.js"></script>
