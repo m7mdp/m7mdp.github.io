@@ -8922,9 +8922,9 @@ function pdfJpeg(jb,w,h){const enc=new TextEncoder(),P=[],off=[];let len=0;const
  const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;obj(5,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
  const xr=len;let t=`xref\n0 6\n0000000000 65535 f \n`;for(let i=1;i<=5;i++)t+=String(off[i]).padStart(10,"0")+" 00000 n \n";push(t+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
  const out=new Uint8Array(len);let p=0;P.forEach(b=>{out.set(b,p);p+=b.length});return new Blob([out],{type:"application/pdf"})}
-async function wPdf(en){const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0;width:210mm;background:#fff";box.innerHTML=waSheet(en);document.body.appendChild(box);
+let wPdf=async function(en){const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0;width:210mm;background:#fff";box.innerHTML=waSheet(en);document.body.appendChild(box);
  try{await Promise.all([...box.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));try{await document.fonts.ready}catch(e){}const sh=box.firstElementChild;
-  const cv=await htmlToImage.toCanvas(sh,{pixelRatio:2,backgroundColor:"#fff",width:sh.offsetWidth,height:sh.offsetHeight});const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",.9));return pdfJpeg(new Uint8Array(await jb.arrayBuffer()),cv.width,cv.height)}finally{box.remove()}}
+  const cv=await htmlToImage.toCanvas(sh,{pixelRatio:2,backgroundColor:"#fff",width:sh.offsetWidth,height:sh.offsetHeight});const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",.9));return pdfJpeg(new Uint8Array(await jb.arrayBuffer()),cv.width,cv.height)}finally{box.remove()}};
 async function wSend(){const en=cur();if(!en||!en.wact)return;upProg("⏳ تجهيز ملف PDF…");let pdf=null;try{pdf=await wPdf(en)}catch(e){console.warn(e)}upProg("");if(!pdf){toast("تعذّر تجهيز الملف؛ استخدم «معاينة» ثم حفظ PDF");return}
  const name=`تقرير ${en.wact.name} - ${S.meta.actCls||""}.pdf`.replace(/[\\/:*?"<>|]/g,"-"),file=new File([pdf],name,{type:"application/pdf"});en.wact.sent=new Date().toISOString().slice(0,10);touch();
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:en.wact.name});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -8934,6 +8934,27 @@ async function wSend(){const en=cur();if(!en||!en.wact)return;upProg("⏳ تجه
 GSTL.push(["wStart()","📸","نشاط هذا الأسبوع","تقرير نشاط الأسبوع الأنشطة المدرسية واتساب"]);
 /* في تقرير النشاط: نُخفي نموذج التقرير العام ونُبقي المرفقات فقط */
 {const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);setTimeout(()=>{const w=document.querySelector("#app .wcard");if(!w)return;let n=w.nextElementSibling;while(n){if(n.classList.contains("card")&&!/المرفقات/.test((n.querySelector("b,h3")||{}).textContent||""))n.style.display="none";n=n.nextElementSibling}},30);return r}}
+/* PDF مرسوم مباشرة على Canvas (يعمل على سفاري الآيفون) */
+async function waImg(src){try{if(/^data:|^blob:/.test(src)){const b=await (await fetch(src)).blob();return await createImageBitmap(b)}const r=await fetch(src,{mode:"cors",cache:"force-cache"});if(r.ok)return await createImageBitmap(await r.blob())}catch(e){}
+ return await new Promise(res=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
+function waWrap(x,t,w){const out=[];String(t||"").split("\n").forEach(par=>{const ws=par.split(/\s+/);let line="";ws.forEach(word=>{const tr=line?line+" "+word:word;if(x.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr});out.push(line)});return out}
+async function waCanvas(en){const A=en.wact,W=1240,H=1754,mm=W/210,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.direction="rtl";
+ const ff=getComputedStyle(document.body).fontFamily||"sans-serif";try{await document.fonts.ready}catch(e){}const F=(s,b)=>x.font=`${b?"700 ":""}${s}px ${ff}`;
+ const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#20a879");g.addColorStop(1,"#1b7fb3");x.fillStyle=g;x.fillRect(0,0,W,2*mm);
+ const moe=await waImg(ACTIMG.moe);let y=5*mm;if(moe){const h=15*mm,w=h*moe.width/moe.height;x.drawImage(moe,(W-w)/2,y,w,h);y+=h+2*mm}
+ F(34,1);x.fillStyle="#111";x.textAlign="center";const tt="تقرير تنفيذ برنامج - الفصل الدراسي الأول - 1448 هـ";x.fillText(tt,W/2,y+30);const tw=x.measureText(tt).width;x.fillRect((W-tw)/2,y+38,tw,2);y+=60;
+ F(20);x.fillStyle="#555";x.textAlign="left";x.direction="rtl";x.fillText("رقم التقرير: "+(A.no||""),10*mm,y);y+=12;
+ const L=10*mm,R=W-10*mm,thW=42*mm,pad=2.3*mm,rows=[["اسم البرنامج / الفعالية",A.name],["الفترة",A.period],["نوع البرنامج",A.type],["الفئة المستهدفة",A.target],["العدد",A.count],["أهداف البرنامج",A.goals],["مقدم البرنامج",A.presenter],["إشراف",A.sup]];
+ rows.forEach(r=>{F(25);const lines=waWrap(x,r[1],R-L-thW-2*pad);F(25,1);const ll=waWrap(x,r[0],thW-2*pad);const lh=38,h=Math.max(lines.length,ll.length)*lh+2*pad;
+  x.fillStyle="#cfd3d6";x.fillRect(R-thW,y,thW,h);x.fillStyle="#dfe8f3";x.fillRect(L,y,R-L-thW,h);x.strokeStyle="#8fb2df";x.lineWidth=2;x.strokeRect(R-thW,y,thW,h);x.strokeRect(L,y,R-L-thW,h);
+  x.fillStyle="#111";x.textAlign="center";F(25,1);ll.forEach((t,i)=>x.fillText(t,R-thW/2,y+pad+28+i*lh));x.textAlign="right";F(25);lines.forEach((t,i)=>x.fillText(t,R-thW-pad,y+pad+28+i*lh));y+=h});
+ y+=3*mm;F(46,1);x.textAlign="center";x.fillStyle="#111";x.fillText("الشواهد:",W/2,y+40);y+=60;
+ const foot=await waImg(ACTIMG.foot),fh=foot?W*foot.height/foot.width:0,bot=H-fh-3*mm;
+ const im=(en.att||[]).filter(a=>/^image/.test(a.type||"")).slice(0,4),gap=3*mm,n=im.length,cols=n<=1?1:2,rws=n<=2?1:2,cw=(R-L-gap*(cols-1))/cols,ch=Math.max(40,(bot-y-gap*(rws-1))/rws);
+ for(let i=0;i<n;i++){const b=await waImg(im[i].url||im[i].data);const cx=R-(i%cols+1)*cw-(i%cols)*gap,cy=y+Math.floor(i/cols)*(ch+gap);x.fillStyle="#f4f6f8";x.fillRect(cx,cy,cw,ch);if(b){const s=Math.max(cw/b.width,ch/b.height),sw=cw/s,sh=ch/s;x.drawImage(b,(b.width-sw)/2,(b.height-sh)/2,sw,sh,cx,cy,cw,ch)}}
+ if(!n){x.strokeStyle="#aaa";x.setLineDash([8,6]);x.strokeRect(L,y,R-L,40);x.setLineDash([]);F(20);x.fillStyle="#666";x.fillText("لم تتم إضافة شواهد",W/2,y+28)}
+ if(foot)x.drawImage(foot,0,H-fh,W,fh);return cv}
+wPdf=async function(en){const cv=await waCanvas(en);const jb=await new Promise(r=>cv.toBlob(r,"image/jpeg",.9));return pdfJpeg(new Uint8Array(await jb.arrayBuffer()),cv.width,cv.height)};
 
 </script>
 <script src="js/config.js"></script>
