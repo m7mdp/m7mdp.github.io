@@ -2088,6 +2088,8 @@ html body:has(#app .lgx) #app{padding:0!important;margin:0!important;max-width:n
 html body.aui.wide.gate #mnav,html body.aui.wide:has(#app .lgx) #mnav,html body.aui.gate #mnav,html body.aui:has(#app .lgx) #mnav{display:none!important}
 html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right:0!important;padding-right:0!important}
 .lggo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:10px;border:1px solid #d7dce3;border-radius:14px;background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.lggo:hover{background:#f6f8fb}html.dark .lggo,body.dark .lggo{background:#fff;color:#1f2937}
+.srdd{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin:10px 0}.srdd label{display:grid;gap:4px;font-size:13px;font-weight:700}.srdd select{width:100%;min-height:44px}.srdd button{min-height:44px;white-space:nowrap}
+@media (max-width:600px){.srdd{grid-template-columns:1fr}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8535,6 +8537,13 @@ async function mdsImg(file){toast("🔎 جارٍ قراءة اللقطة… قد
 {const _mr=mdsRead;mdsRead=async function(file){if(file&&/^image\//.test(file.type)){const o=await mdsImg(file),ks=Object.keys(o);if(ks.length<4){toast("لم أستطع قراءة الأرقام من اللقطة بوضوح؛ الأفضل رفع ملف Excel من «طباعة التقرير»");return}
   const M=Object.assign({},S.meta.mds||{},o,{date:isoToday(),src:(S.meta.mds||{}).src||"منصة مدرستي – لقطة إحصائياتي"});S.meta.mds=M;mdsEnsure();touch();rr();modal(`<h3>✓ قُرئت ${dg(ks.length)} أرقام من اللقطة</h3><p class="sm">راجع الأرقام في شاهد «سجل التعلم الرقمي» قبل الطباعة، فقراءة الصور قد تخطئ أحياناً.</p><div class="bar"><button class="pri" onclick="mClose();location.hash='e7-0-0'">مراجعة الشاهد</button></div>`);return}return _mr.apply(this,arguments)}}
 {const _mi=mdsImp;mdsImp=function(){_mi.apply(this,arguments);document.querySelectorAll(".mdsg+.bar .pri").forEach(b=>b.setAttribute("onclick",b.getAttribute("onclick").replace("accept='.xlsx,.docx'","accept='.xlsx,.docx,image/*'")));const g=document.querySelector(".mdsg");if(g)g.insertAdjacentHTML("beforeend",`<div><b>٣) لقطة شاشة</b><p class="sm" style="margin:4px 0 0">تقدر ترفع صورة لصفحة «إحصائياتي» وأقرأ أرقامها، لكن ملف Excel أدق.</p></div>`)}}
+/* ---------- ٦) الفرز: البند في قائمة والنموذج في قائمة ---------- */
+let SRDD={n:0,j:0};
+function srddItems(){return I.map((it,i)=>`<option value="${i+1}"${SRDD.n===i+1?" selected":""}>${dg(i+1)} — ${esc(it.t||it.name||"")}</option>`).join("")}
+function srddEvs(){const it=I[SRDD.n-1];if(!it)return`<option value="">اختر البند أولاً</option>`;return it.ev.map((e,j)=>`<option value="${j}"${SRDD.j===j?" selected":""}>${esc(String(e[0]).replace(/[.\s]+$/,""))}</option>`).join("")}
+function srddN(v){SRDD.n=+v||0;SRDD.j=0;const s=document.getElementById("srdj");if(s){s.innerHTML=srddEvs();s.disabled=!SRDD.n}const b=document.getElementById("srdgo");if(b)b.disabled=!SRDD.n}
+function srddGo(){if(!SRDD.n){toast("اختر البند أولاً");return}const j=+(document.getElementById("srdj")||{}).value||0;SRDD.j=j;sortTo(key(SRDD.n,j))}
+{const _sp=sortPage;sortPage=function(){const h=_sp.apply(this,arguments);if(h.indexOf('<div class="srtb">')<0)return h;const dd=`<div class="srdd"><label>البند<select onchange="srddN(this.value)"><option value="">— اختر البند —</option>${srddItems()}</select></label><label>النموذج<select id="srdj"${SRDD.n?"":" disabled"}>${srddEvs()}</select></label><button class="pri" id="srdgo" onclick="srddGo()"${SRDD.n?"":" disabled"}>نقل الصورة ←</button></div>`;return h.replace('<div class="srtb">',dd+'<div class="srtb">')}}
 
 </script>
 <script src="js/config.js"></script>
