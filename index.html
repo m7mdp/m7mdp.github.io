@@ -2102,6 +2102,14 @@ html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right
 .gtrim{height:auto!important;min-height:0!important;padding-bottom:9mm!important;overflow:visible!important}
 .gtrim>.ft{position:relative!important;bottom:auto!important;top:auto!important;margin:6mm 0 0}
 .gtrim>.pg{padding-bottom:0!important}
+.at.atfl{position:relative!important;display:block!important;width:100%!important;padding:0!important}
+.at.atfl>.ai{box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.at.atfl>.ai img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain}
+#dzlive .at.atfl>.ai{cursor:move;touch-action:none;outline:1px dashed rgba(47,122,143,.45)}#dzlive .at.atfl>.ai.flsel{outline:2px solid #e9b949}
+.flr{position:absolute;left:-1px;bottom:-1px;width:22px;height:22px;background:#e9b949;border-radius:0 6px 0 0;cursor:nesw-resize;z-index:9;display:none}#dzlive .flr{display:block}
+.flg{position:absolute;inset:0;pointer-events:none;z-index:20}.flv{position:absolute;top:0;bottom:0;width:0;border-right:1.5px dashed #e0457b}.flh2{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #e0457b}
+.flbar{display:grid;gap:8px;margin:8px 0;padding:10px;border:1px solid rgba(127,140,160,.35);border-radius:12px}.flpre{display:flex;flex-wrap:wrap;gap:6px}.flpre button{border:1px solid rgba(127,140,160,.45);background:transparent;color:inherit;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}.flh{display:flex;gap:8px;align-items:center;font-size:13px}.flh input{flex:1}
+@media print{.flr,.flg{display:none!important}}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8618,7 +8626,7 @@ let GAX=null;
  const n=it.n,G=[];en.gen.forEach((g,i)=>{try{const h=genSheet(n,en,g);if(h)G.push(h)}catch(e){}});if(!G.length)return _es.apply(this,arguments);
  const att0=en.att;GAX=G;en.att=(att0||[]).concat(G.map((_,i)=>({type:"image/x-gen",url:"about:blank#gen"+i,desc:""})));try{return _es.apply(this,arguments)}finally{en.att=att0;GAX=null}}}
 {const _ah=attHtml;attHtml=function(a){let h=_ah.apply(this,arguments);if(!GAX)return h;const G=GAX;
- return h.replace(/<img src="about:blank#gen(\d+)" alt="">/g,(m,i)=>{const s=String(G[+i]||"").replace(/class="sheet /,'class="gsheet ').replace(/class="sheet"/,'class="gsheet"');return`<div class="gmini"><div class="gmz">${s}</div></div>`})}}
+ return h.replace(/<img src="about:blank#gen(\d+)" alt="">/g,(m,i)=>{const s=String(G[+i]||"").replace(/class="sheet /,'class="gsheet ').replace(/class="sheet"/,'class="gsheet"').replace(/<section\b/g,"<div").replace(/<\/section>/g,"</div>");return`<div class="gmini"><div class="gmz">${s}</div></div>`})}}
 /* لا تُطبع الأوراق المولّدة صفحات مستقلة حين تكون مرفقات */
 {const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments);if(!genAttOn()||!en||!Array.isArray(en.gen)||!en.gen.length)return a;const H=new Set();en.gen.forEach(g=>{try{H.add(genSheet(n,en,g))}catch(e){}});return a.filter(s=>!H.has(s))}}
 function gminiFit(root){(root||document).querySelectorAll(".gmini").forEach(m=>{const ai=m.closest(".ai")||m.parentElement;const z=m.querySelector(".gmz"),sh=z&&z.firstElementChild;if(!sh)return;z.style.zoom=1;const W=sh.offsetWidth||794,H=sh.offsetHeight||1119;const bw=(m.closest(".aim")||ai).clientWidth,bh=(m.closest(".aim")||ai).clientHeight;if(!bw||!bh)return;const f=Math.min(bw/W,bh/H)*0.98;z.style.zoom=f;m.style.width=(W*f)+"px";m.style.height=(H*f)+"px"})}
@@ -8662,6 +8670,51 @@ function genTrimOn(){return S.meta.genTrim!==false}
 {const _ah=attHtml;attHtml=function(){let h=_ah.apply(this,arguments);if(genTrimOn())h=h.replace(/class="gsheet /g,'class="gsheet gtrim ').replace(/class="gsheet"/g,'class="gsheet gtrim"');return h}}
 {const _gb=gen2Blob;gen2Blob=async function(html){if(genTrimOn())html=String(html).replace(/class="sheet /,'class="sheet gtrim ').replace(/class="sheet"/,'class="sheet gtrim"');return _gb.call(this,html)}}
 {const _ep=entryPage;entryPage=function(){let h=_ep.apply(this,arguments);return h.replace(/(<label class="chk gatg">[\s\S]*?<\/label>)/,`$1<label class="chk gatg"><input type="checkbox" ${genTrimOn()?"checked":""} onchange="S.meta.genTrim=this.checked;touch();rr()"> قص الفراغ أسفل الأوراق القصيرة (التوقيع تحت الكتابة مباشرة)</label>`)}}
+
+/* ==========================================================================
+   (v18zj) 🧩 الترتيب الحر للمرفقات: كل مرفق يتحرك ويتكبّر لوحده + ترتيبات سريعة + التصاق ذكي
+   ========================================================================== */
+let FLX=null;
+{const _es=entrySheet;entrySheet=function(it,j,en){const o=FLX;FLX=en&&en.fl&&en.fl.on?en.fl:null;try{return _es.apply(this,arguments)}finally{FLX=o}}}
+{const _ah=attHtml;attHtml=function(){let h=_ah.apply(this,arguments);if(!FLX)return h;const F=FLX;try{const t=document.createElement("template");t.innerHTML=h;const at=t.content.querySelector(".at");if(!at)return h;
+ at.classList.add("atfl");at.style.setProperty("height",(F.h||120)+"mm","important");const L=[...at.querySelectorAll(":scope > .ai")];flFix(F,L.length);
+ L.forEach((ai,i)=>{const b=F.it[i];ai.dataset.fl=i;ai.style.cssText+=`;position:absolute!important;right:${b.x}%!important;top:${b.y}%!important;width:${b.w}%!important;height:${b.h}%!important;margin:0!important;z-index:${b.z||1}`});return t.innerHTML}catch(e){return h}}}
+function flGrid(n,cols,rows){const g=2,c=Math.max(1,cols),r=Math.max(1,rows||Math.ceil(n/c)),w=(100-g*(c-1))/c,h=(100-g*(r-1))/r;return Array.from({length:n},(_,i)=>{const row=Math.floor(i/c),col=i%c,inRow=Math.min(c,n-row*c),off=(c-inRow)*(w+g)/2;return{x:+(off+col*(w+g)).toFixed(2),y:+(row*(h+g)).toFixed(2),w:+w.toFixed(2),h:+h.toFixed(2)}})}
+function flFix(F,n){F.it=F.it||[];if(F.it.length<n){const add=flGrid(n,n<=1?1:n<=4?2:3);for(let i=F.it.length;i<n;i++)F.it.push(add[i])}}
+function flEn(){return dzCur()}
+function flN(){const s=document.querySelector("#dzlive .at");return s?s.querySelectorAll(":scope > .ai").length:0}
+function flToggle(on){const en=flEn();if(!en)return;if(on){const n=Math.max(1,flN());en.fl=en.fl||{h:120,it:[]};en.fl.on=1;if(!en.fl.it.length)en.fl.it=flGrid(n,n<=1?1:n<=4?2:3)}else if(en.fl)en.fl.on=0;touch();dzLive();flBar()}
+function flPreset(k){const en=flEn();if(!en||!en.fl)return;const n=Math.max(1,flN());const P={row:[n,1],col:[1,n],g22:[2,Math.ceil(n/2)],g3:[3,Math.ceil(n/3)],big:null}[k];
+ if(k==="big"){const g=2,o=Math.max(1,n-1),sw=(100-g*(o-1))/o;en.fl.it=[{x:0,y:0,w:100,h:62}].concat(Array.from({length:n-1},(_,i)=>({x:+(i*(sw+g)).toFixed(2),y:64,w:+sw.toFixed(2),h:36})))}
+ else en.fl.it=flGrid(n,P[0],P[1]);touch();dzLive()}
+function flSame(){const en=flEn();if(!en||!en.fl)return;const s=FLS>=0?en.fl.it[FLS]:en.fl.it[0];if(!s)return;en.fl.it.forEach(b=>{b.w=s.w;b.h=s.h});touch();dzLive()}
+function flH(v){const en=flEn();if(!en||!en.fl)return;en.fl.h=+v;const at=document.querySelector("#dzlive .at.atfl");if(at){at.style.setProperty("height",v+"mm","important");gminiFit(at)}const o=document.getElementById("flhv");if(o)o.textContent=dg(v)+" مم"}
+function flFront(){const en=flEn();if(!en||!en.fl||FLS<0)return;const m=Math.max(...en.fl.it.map(b=>b.z||1));en.fl.it[FLS].z=m+1;touch();dzLive()}
+function flBar(){const p=document.getElementById("dzp");if(!p)return;let b=document.getElementById("flbar");const en=flEn(),on=!!(en&&en.fl&&en.fl.on);
+ const html=`<label class="chk flsw"><input type="checkbox" ${on?"checked":""} onchange="flToggle(this.checked)"> 🧩 ترتيب حر: حرّك كل مرفق وكبّره لوحده</label>${on?`<div class="flpre"><button type="button" onclick="flPreset('row')">▭▭▭ صف متساوٍ</button><button type="button" onclick="flPreset('g22')">⊞ اثنين × اثنين</button><button type="button" onclick="flPreset('g3')">▦ ثلاثة في السطر</button><button type="button" onclick="flPreset('col')">☰ عمود</button><button type="button" onclick="flPreset('big')">▣ كبير + صغار</button><button type="button" onclick="flSame()">⇔ نفس الحجم</button><button type="button" onclick="flFront()">⬆ للأمام</button></div><label class="flh">ارتفاع منطقة المرفقات <input type="range" min="40" max="230" step="5" value="${(en.fl.h||120)}" oninput="flH(this.value)" onchange="touch();dzLive()"><b id="flhv">${dg(en.fl.h||120)} مم</b></label><small class="sm">اسحب المرفق لتحريكه، واسحب الزاوية الصفراء لتكبيره. يلتصق تلقائياً بحواف ومنتصف المرفقات الأخرى.</small>`:""}`;
+ if(!b){b=document.createElement("div");b.id="flbar";b.className="flbar";const ed=p.querySelector(".dzed");p.insertBefore(b,ed||null)}b.innerHTML=html}
+let FLS=-1;
+function flBind(s){const at=s.querySelector(".at.atfl");if(!at)return;const en=flEn();if(!en||!en.fl)return;const F=en.fl;
+ at.querySelectorAll(":scope > .ai").forEach(ai=>{if(ai.querySelector(".flr"))return;const r=document.createElement("i");r.className="flr";ai.appendChild(r);ai.classList.toggle("flsel",+ai.dataset.fl===FLS);
+  ai.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const i=+ai.dataset.fl,b=F.it[i],R=at.getBoundingClientRect(),rs=e.target.classList.contains("flr");FLS=i;at.querySelectorAll(".flsel").forEach(x=>x.classList.remove("flsel"));ai.classList.add("flsel");
+   const st={x:e.clientX,y:e.clientY,b:{...b}};ai.setPointerCapture(e.pointerId);const gd=flGuides(at);
+   ai.onpointermove=ev=>{const dx=-(ev.clientX-st.x)/R.width*100,dy=(ev.clientY-st.y)/R.height*100;
+    if(rs){b.w=Math.max(8,Math.min(100-b.x,st.b.w+dx));b.h=Math.max(8,Math.min(100-b.y,st.b.h+dy));const sn=flSnap(F,i,{l:b.x+b.w,b:b.y+b.h},1);if(sn.l!=null)b.w=sn.l-b.x;if(sn.b!=null)b.h=sn.b-b.y}
+    else{b.x=Math.max(0,Math.min(100-b.w,st.b.x+dx));b.y=Math.max(0,Math.min(100-b.h,st.b.y+dy));const sn=flSnap(F,i,b,0);if(sn.x!=null)b.x=sn.x;if(sn.y!=null)b.y=sn.y}
+    ["x","y","w","h"].forEach(k=>b[k]=+b[k].toFixed(2));ai.style.setProperty("right",b.x+"%","important");ai.style.setProperty("top",b.y+"%","important");ai.style.setProperty("width",b.w+"%","important");ai.style.setProperty("height",b.h+"%","important");if(rs)gminiFit(ai);flShowG(gd,FLG)};
+   ai.onpointerup=()=>{ai.onpointermove=null;flShowG(gd,[]);touch();gminiFit(at)}}})}
+let FLG=[];
+function flSnap(F,i,b,rs){const T=2.2,o={},xs=[0,50,100],ys=[0,50,100];F.it.forEach((c,j)=>{if(j===i)return;xs.push(c.x,c.x+c.w,c.x+c.w/2);ys.push(c.y,c.y+c.h,c.y+c.h/2)});FLG=[];
+ const near=(v,arr)=>{let best=null;arr.forEach(a=>{if(Math.abs(a-v)<T&&(best==null||Math.abs(a-v)<Math.abs(best-v)))best=a});return best};
+ if(rs){const l=near(b.l,xs),bb=near(b.b,ys);if(l!=null){o.l=l;FLG.push(["v",l])}if(bb!=null){o.b=bb;FLG.push(["h",bb])}return o}
+ for(const[e,off]of[[b.x,0],[b.x+b.w/2,b.w/2],[b.x+b.w,b.w]]){const n=near(e,xs);if(n!=null){o.x=n-off;FLG.push(["v",n]);break}}
+ for(const[e,off]of[[b.y,0],[b.y+b.h/2,b.h/2],[b.y+b.h,b.h]]){const n=near(e,ys);if(n!=null){o.y=n-off;FLG.push(["h",n]);break}}return o}
+function flGuides(at){let g=at.querySelector(".flg");if(!g){g=document.createElement("div");g.className="flg";at.appendChild(g)}return g}
+function flShowG(g,L){g.innerHTML=L.map(x=>x[0]==="v"?`<i class="flv" style="right:${x[1]}%"></i>`:`<i class="flh2" style="top:${x[1]}%"></i>`).join("")}
+/* لا يتدخل التخطيط التلقائي ومقابض الحجم العام في الوضع الحر */
+{const _pp=phPlace;phPlace=function(s){if(s&&s.querySelector&&s.querySelector(".at.atfl")){try{gminiFit(s)}catch(e){}return}return _pp.apply(this,arguments)}}
+{const _dh=dzHandles;dzHandles=function(s){if(s&&s.querySelector(".at.atfl")){flBind(s);return}return _dh.apply(this,arguments)}}
+{const _dm=dzMount;dzMount=function(){const r=_dm.apply(this,arguments);flBar();return r}}
 
 </script>
 <script src="js/config.js"></script>
