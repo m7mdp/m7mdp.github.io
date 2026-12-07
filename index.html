@@ -8782,11 +8782,6 @@ DSN[25]={id:25,n:"الحديث الكحلي",d:"ترويسة كحلية بزاو
 /* شعار مدرسة السلام الإضافي: نسخة شفافة (بيضاء على الترويسات الداكنة، ملوّنة على الفاتحة) */
 function hdDark(){const d=DSN[TS.tpl]||{};return d.id===25||d.b==="dark"||d.b==="bar"||d.lay===3||d.lay===10}
 {const _hd=hd;hd=function(){let h=_hd.apply(this,arguments);try{if(klSalam()&&S.meta.logo2&&S.meta.logo2.url&&!S.meta.logo2Own)h=h.replace(/(<img src=")[^"]*(" class="hlgx")/,`$1${hdDark()?KL_SALAM.lw:KL_SALAM.lc}$2`)}catch(e){}return h}}
-/* على الترويسات الفاتحة: يُلوَّن الشعار بلون القالب الرئيسي ليتناسق مع الهوية */
-const KLT={};
-function klTint(col){if(KLT[col])return KLT[col];if(KLT[col]===undefined){KLT[col]=null;const im=new Image();im.onload=()=>{try{const cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;const x=cv.getContext("2d");x.drawImage(im,0,0);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,cv.width,cv.height);KLT[col]=cv.toDataURL("image/png");rr0v()}catch(e){KLT[col]=KL_SALAM.lc}};im.src=KL_SALAM.lw}return KL_SALAM.lc}
-function klLightCol(){const d=DSN[TS.tpl]||{},c=(TH&&(TH.hdc||TH.g1))||(d.c&&d.c[0])||"#1C3A4A";return lum(c)>.45?((d.c&&d.c[0])||"#1C3A4A"):c}
-{const _hd=hd;hd=function(){let h=_hd.apply(this,arguments);try{if(klSalam()&&S.meta.logo2&&S.meta.logo2.url&&!hdDark())h=h.replace(KL_SALAM.lc,klTint(klLightCol()))}catch(e){}return h}}
 
 </script>
 <script src="js/config.js"></script>
