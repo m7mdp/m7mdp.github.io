@@ -2112,6 +2112,9 @@ html body.aui.wide.gate #app,html body.aui.wide:has(#app .lgx) #app{margin-right
 @media print{.flr,.flg{display:none!important}}
 /* بلا ميلان أبداً للصور والمرفقات */
 html body .sheet .at .ai,html body .sheet .at .ai img,html body .sheet .at.fr-polaroid .ai img,html body .sheet.d24 .ai,html body .sheet.d24 .ai:nth-child(even),html body .sheet .at.fr-polaroid .ai:nth-child(odd) img,html body .sheet .at.fr-polaroid .ai:nth-child(even) img{transform:none!important;rotate:none!important}
+.at.atfl>.ai img{object-fit:contain!important;object-position:center!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+.at.atfl>.ai .aim{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dzsc>.sheet+.sheet{margin-top:6mm!important}.dzsc>.sheet{box-shadow:0 0 0 .4mm #cfd5dc}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8722,6 +8725,17 @@ function flShowG(g,L){g.innerHTML=L.map(x=>x[0]==="v"?`<i class="flv" style="rig
 {const _pp=phPlace;phPlace=function(s){if(s&&s.querySelector&&s.querySelector(".at.atfl")){try{gminiFit(s)}catch(e){}return}return _pp.apply(this,arguments)}}
 {const _dh=dzHandles;dzHandles=function(s){if(s&&s.querySelector(".at.atfl")){flBind(s);return}return _dh.apply(this,arguments)}}
 {const _dm=dzMount;dzMount=function(){const r=_dm.apply(this,arguments);flBar();return r}}
+/* ملء المساحة المتاحة: يضبط ارتفاع منطقة المرفقات ليبقى التقرير في صفحة واحدة */
+function flFitH(){const en=flEn();if(!en||!en.fl||!en.fl.on)return;const s=document.querySelector("#dzlive .sheet");if(!s)return;const at=s.querySelector(".at.atfl"),pg=s.querySelector(":scope > .pg");if(!at||!pg)return;
+ const pxmm=96/25.4,over=(pgBottom(pg)-pgLimit(s))/pxmm;let h=(en.fl.h||120)-Math.ceil(over)-2;h=Math.max(40,Math.min(260,Math.floor(h)));en.fl.h=h;touch();dzLive();flBar();
+ setTimeout(()=>{const s2=document.querySelector("#dzlive .sheet");if(s2&&!dzFits(s2)&&en.fl.h>40){en.fl.h=Math.max(40,en.fl.h-6);dzLive();flBar()}},120)}
+{const _t=flToggle;flToggle=function(on){_t.apply(this,arguments);if(on)setTimeout(flFitH,150)}}
+{const _b=flBar;flBar=function(){_b.apply(this,arguments);const b=document.getElementById("flbar");if(!b)return;const pre=b.querySelector(".flpre");if(pre&&!pre.querySelector(".flfit")){const x=document.createElement("button");x.type="button";x.className="flfit";x.textContent="📏 ملء المساحة المتاحة";x.onclick=flFitH;pre.prepend(x)}const r=b.querySelector(".flh input");if(r)r.max=260}}
+/* في الوضع الحر لا معنى لشريط «الحجم» العام: نخفيه ونعرض حالة الصفحة */
+{const _dl=dzLive;dzLive=function(){const r=_dl.apply(this,arguments);try{const en=flEn(),on=!!(en&&en.fl&&en.fl.on);document.querySelectorAll("#dzp .dzrs,#dzp .dzpad,#dzp .dzbtns").forEach(e=>e.style.display=on?"none":"")}catch(e){}return r}}
+/* المعاينة تعرض كل صفحات التقرير (وليس الأولى فقط) */
+dzSheetHtml=function(en,v){const kk=key(PAGEN.n,PAGEN.j);const it=I[PAGEN.n-1];const old={lay:en.lay,phk:en.phk,phx:en.phx,phy:en.phy};Object.assign(en,{lay:v.lay,phk:v.k,phx:v.x,phy:v.y});let h="";try{h=entrySheet(it,PAGEN.j,en,PAGEN.k,(S.ev[kk]||[]).length);try{h+=(extraA(PAGEN.n,PAGEN.j,en)||[]).join("")}catch(e){}}finally{Object.assign(en,old)}return h};
+{const _dl=dzLive;dzLive=function(){const r=_dl.apply(this,arguments);try{const el=document.getElementById("dzlive");if(el){const n=el.querySelectorAll(".dzsc > .sheet").length||1;el.style.aspectRatio=`210/${296*n+6*(n-1)}`}}catch(e){}return r}}
 
 </script>
 <script src="js/config.js"></script>
