@@ -8651,6 +8651,9 @@ function genRestore(){const en=cur();if(!en||!(en.genArc||[]).length)return;cons
 /* من المحرر الحر مباشرة: احفظ التعديل ثم حوّلها لمرفق */
 {const _o=feOpen;feOpen=function(){_o.apply(this,arguments);const tb=document.querySelector("#fem .fetb");if(!tb)return;const b=document.createElement("button");b.className="pri";b.textContent="📎 حفظ كمرفق";b.onclick=feSaveAtt;const sv=[...tb.querySelectorAll("button.pri")].pop();tb.insertBefore(b,sv||null)}}
 async function feSaveAtt(){if(!FE)return;const gi=FE.gi;feSave();await genToAttOne(gi)}
+/* لوحة «تصميم الصفحة» تشمل الأوراق المولّدة المعروضة كمرفقات */
+{const _di=dzImgs;dzImgs=function(en){const a=_di.apply(this,arguments)||[];if(!en||!genAttOn()||!Array.isArray(en.gen)||!en.gen.length)return a;return a.concat(en.gen.map((g,i)=>({type:"image/x-gen",url:"about:blank#gen"+i})))}}
+{const _dl=dzLive;dzLive=function(){const r=_dl.apply(this,arguments);try{const el=document.getElementById("dzlive");if(el){gminiFit(el);setTimeout(()=>gminiFit(el),80)}}catch(e){}return r}}
 
 </script>
 <script src="js/config.js"></script>
