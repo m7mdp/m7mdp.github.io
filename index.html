@@ -2163,6 +2163,29 @@ html body .sheet.d25 .ft.f25 .f25b .crd *{margin:0!important;padding:0!important
 html body .sheet.d25 .ft.f25 .f25b .bt{display:none!important}html body .sheet.d25 .ft.f25 .f25b .btw{padding:0!important;margin:0!important;background:none!important;height:auto!important;min-height:0!important}
 html body .sheet.d25 .ft.f25 td .fn{border-bottom:0!important;padding-bottom:0!important}html body .sheet.d25 .ft.f25{padding-bottom:8mm!important}
 html body .sheet.d25 .ft.f25 .f25b{background:linear-gradient(to left,var(--g25) 0 2.4mm,var(--n25) 2.4mm 100%)!important}
+/* شريط الحقوق الموحّد لكل القوالب */
+html body .sheet .ft:has(> .fxw){padding-bottom:8mm!important}
+html body .sheet .ft:has(> .fxw) td,html body .sheet .ft:has(> .fxw) .fn{border-bottom:0!important;text-decoration:none!important}
+html body .sheet .ft:has(> .fxw) .bt{display:none!important}
+html body .sheet .ft:has(> .fxw) .fxw{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;z-index:2;direction:ltr}
+html body .sheet .ft:has(> .fxw) .fxb{display:flex;justify-content:flex-start;padding:1mm 8mm;background:var(--hdc,var(--g1));line-height:1.3}
+html body .sheet .ft:has(> .fxw) .fxb .crd{position:static!important;margin:0!important;padding:0!important;border:0!important;background:none!important;direction:rtl;font-size:8pt;line-height:1.3!important;display:block!important}
+html body .sheet .ft:has(> .fxw) .fxb .crd,html body .sheet .ft:has(> .fxw) .fxb .crd *{color:#fff!important;opacity:1!important}
+/* تصحيحات الشريط الموحّد */
+html body .sheet .ft:has(> .fxw){background:transparent!important;color:var(--tx,#222)!important}
+html body .sheet .ft:has(> .fxw) td,html body .sheet .ft:has(> .fxw) .fn{color:var(--tx,#222)!important}
+html body .sheet .ft:has(> .fxw) .fxw{left:-60mm!important;right:-60mm!important;padding:0 60mm}
+html body .sheet .ft:has(> .fxw) .fxb{margin:0 -60mm;padding:1.1mm 68mm!important}
+html body .sheet .ft:has(> .fxw) .fxb .crd{font-size:9pt!important}
+html body .sheet.d25 .ft.f25 .f25b .crd{font-size:9pt!important}
+html body .sheet.t4::after,html body .sheet.t18::after{inset:4.5mm 4.5mm 6.5mm!important}
+html body .sheet.t13::after,html body .sheet.t21::after{inset:0 0 5.5mm!important}
+/* القالب ١٣ «الإطار السميك»: برواز موحّد بخط ذهبي داخلي وشريط بنفس اللون */
+html body .sheet.t13::after{border-color:var(--g1)!important;box-shadow:inset 0 0 0 2.2mm #fff,inset 0 0 0 2.6mm var(--ac,#c9a227)!important;border-radius:0 0 0 0}
+html body .sheet.t13 .ft:has(> .fxw) .fxb{background:var(--g1)!important;border-top:.7mm solid var(--ac,#c9a227);position:relative}
+html body .sheet.t13 .ft:has(> .fxw) .fxb::after{content:"◆";position:absolute;left:50%;top:-2.2mm;transform:translateX(-50%);font-size:9pt;color:var(--ac,#c9a227);background:#fff;padding:0 2mm;line-height:1}
+html body .sheet.t13 .ft:has(> .fxw) .fxb::after{display:none!important}
+html body .sheet .ft .fxb .btw{padding:0!important;margin:0!important;background:none!important;height:auto!important;min-height:0!important;display:block!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -8810,6 +8833,8 @@ function hdDark(){const d=DSN[TS.tpl]||{};return d.id===25||d.b==="dark"||d.b===
 /* تذييل هوية ٢٥: توقيعات بعنوان صغير وخط منقط + شريط سفلي فيه المدرسة والعام */
 {const _ft=ft;ft=function(){if((DSN[TS.tpl]||{}).id!==25)return _ft.apply(this,arguments);const yr=esc(S.meta.year||"1448هـ"),sem=esc(S.meta.sem||"الفصل الدراسي الأول");
  return`<div class="ft f25"><table width="100%"><tr><td><small>${S.meta.tg==="f"?"المعلمة المنفذة":"المعلم المنفذ"}</small>${(()=>{try{const g=sigSrc();return g?`<img class="tsig" src="${g}" alt="">`:""}catch(e){return""}})()}<span class="fn ftt">${FIX.t}</span></td><td><small>مدير المدرسة</small><span class="fn ftp">${FIX.pr}</span></td></tr></table><div class="f25w"><div class="f25b">${crdBox()}</div></div></div>`}}
+/* كل القوالب: شريط سفلي نحيف بعرض الصفحة بلون القالب، والحقوق يساره، والتوقيعات بلا خط منقط */
+{const _ft=ft;ft=function(){const h=_ft.apply(this,arguments);if((DSN[TS.tpl]||{}).id===25)return h;return h.replace(/<div class="btw"><div class="bt"><\/div>(<div class="crd">[\s\S]*?<\/div>)<\/div>/,'<div class="fxw"><div class="fxb"><div class="btw">$1</div></div></div>')}}
 
 </script>
 <script src="js/config.js"></script>
