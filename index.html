@@ -8624,13 +8624,18 @@ GSTL.push(["location.hash='e5-0-0'","⭐","الخطة الإثرائية للط�
    ========================================================================== */
 function genAttOn(){return S.meta.genAtt!==false}
 let GAX=null;
-{const _es=entrySheet;entrySheet=function(it,j,en,k,tot){if(!genAttOn()||!en||!Array.isArray(en.gen)||!en.gen.length)return _es.apply(this,arguments);
- const n=it.n,G=[];en.gen.forEach((g,i)=>{try{const h=genSheet(n,en,g);if(h)G.push(h)}catch(e){}});if(!G.length)return _es.apply(this,arguments);
+{const _es=entrySheet;entrySheet=function(it,j,en,k,tot){if(!genAttOn()||!en)return _es.apply(this,arguments);
+ const n=it.n,G=[];(Array.isArray(en.gen)?en.gen:[]).forEach((g,i)=>{try{const h=genSheet(n,en,g);if(h)G.push(h)}catch(e){}});
+ try{const kk=key(n,j);if((S.ev[kk]||[])[0]===en||!/e(2_0)$/.test(kk))xaAtts(n,j,en).forEach(h=>{const parts=String(h).split(/(?=<section class="sheet)/).filter(x=>/^<section/.test(x));parts.forEach(x=>G.push(x))})}catch(e){}
+ if(!G.length)return _es.apply(this,arguments);
  const att0=en.att;GAX=G;en.att=(att0||[]).concat(G.map((_,i)=>({type:"image/x-gen",url:"about:blank#gen"+i,desc:""})));try{return _es.apply(this,arguments)}finally{en.att=att0;GAX=null}}}
 {const _ah=attHtml;attHtml=function(a){let h=_ah.apply(this,arguments);if(!GAX)return h;const G=GAX;
  return h.replace(/<img src="about:blank#gen(\d+)" alt="">/g,(m,i)=>{const s=String(G[+i]||"").replace(/class="sheet /,'class="gsheet ').replace(/class="sheet"/,'class="gsheet"').replace(/<section\b/g,"<div").replace(/<\/section>/g,"</div>");return`<div class="gmini"><div class="gmz">${s}</div></div>`})}}
-/* لا تُطبع الأوراق المولّدة صفحات مستقلة حين تكون مرفقات */
-{const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments);if(!genAttOn()||!en||!Array.isArray(en.gen)||!en.gen.length)return a;const H=new Set();en.gen.forEach(g=>{try{H.add(genSheet(n,en,g))}catch(e){}});return a.filter(s=>!H.has(s))}}
+/* لا تُطبع الأوراق المولّدة (ومثيلاتها الرسمية الصغيرة كبطاقة الخروج) صفحات مستقلة حين تكون مرفقات */
+let XRAW=null;
+function xaIsAtt(h){h=String(h||"");return /<section class="sheet osh (half|rup)\b/.test(h)||(/<section class="sheet osh/.test(h)&&/ميثاق الفصل/.test(h))}
+function xaAtts(n,j,en){if(!XRAW)return[];let a=[];try{a=XRAW(n,j,en)||[]}catch(e){}return a.filter(xaIsAtt)}
+{const _ex=extraA;XRAW=_ex;extraA=function(n,j,en){const a=_ex.apply(this,arguments);if(!genAttOn()||!en)return a;const H=new Set();(Array.isArray(en.gen)?en.gen:[]).forEach(g=>{try{H.add(genSheet(n,en,g))}catch(e){}});return a.filter(s=>!H.has(s)&&!xaIsAtt(s))}}
 function gminiFit(root){(root||document).querySelectorAll(".gmini").forEach(m=>{const ai=m.closest(".ai")||m.parentElement;const z=m.querySelector(".gmz"),sh=z&&z.firstElementChild;if(!sh)return;z.style.zoom=1;const W=sh.offsetWidth||794,H=sh.offsetHeight||1119;const bw=(m.closest(".aim")||ai).clientWidth,bh=(m.closest(".aim")||ai).clientHeight;if(!bw||!bh)return;const f=Math.min(bw/W,bh/H)*0.98;z.style.zoom=f;m.style.width=(W*f)+"px";m.style.height=(H*f)+"px"})}
 {const _pp=phPlaceAll;phPlaceAll=function(root){const r=_pp.apply(this,arguments);try{gminiFit(root)}catch(e){}return r}}
 {const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);setTimeout(()=>{try{gminiFit(document.getElementById("app"))}catch(e){}},60);return r}}
@@ -8665,7 +8670,7 @@ function genRestore(){const en=cur();if(!en||!(en.genArc||[]).length)return;cons
 {const _o=feOpen;feOpen=function(){_o.apply(this,arguments);const tb=document.querySelector("#fem .fetb");if(!tb)return;const b=document.createElement("button");b.className="pri";b.textContent="📎 حفظ كمرفق";b.onclick=feSaveAtt;const sv=[...tb.querySelectorAll("button.pri")].pop();tb.insertBefore(b,sv||null)}}
 async function feSaveAtt(){if(!FE)return;const gi=FE.gi;feSave();await genToAttOne(gi)}
 /* لوحة «تصميم الصفحة» تشمل الأوراق المولّدة المعروضة كمرفقات */
-{const _di=dzImgs;dzImgs=function(en){const a=_di.apply(this,arguments)||[];if(!en||!genAttOn()||!Array.isArray(en.gen)||!en.gen.length)return a;return a.concat(en.gen.map((g,i)=>({type:"image/x-gen",url:"about:blank#gen"+i})))}}
+{const _di=dzImgs;dzImgs=function(en){const a=_di.apply(this,arguments)||[];if(!en||!genAttOn())return a;let x=0;try{x=xaAtts(PAGEN.n,PAGEN.j,en).length}catch(e){}const g=(Array.isArray(en.gen)?en.gen.length:0)+x;return g?a.concat(Array.from({length:g},(_,i)=>({type:"image/x-gen",url:"about:blank#gen"+i}))):a}}
 {const _dl=dzLive;dzLive=function(){const r=_dl.apply(this,arguments);try{const el=document.getElementById("dzlive");if(el){gminiFit(el);setTimeout(()=>gminiFit(el),80)}}catch(e){}return r}}
 /* قص الفراغ: الورقة تنتهي عند آخر محتوى، والتوقيعات تحته مباشرة */
 function genTrimOn(){return S.meta.genTrim!==false}
