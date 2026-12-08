@@ -2414,6 +2414,30 @@ body:not(.dk) #mnav a[data-h="all"] i em{background:#e9edf2!important;color:#3b4
 #mnav .snpr small{display:block;margin-top:5px;font-size:.78em;opacity:.7}
 #mnav a.sn2 i svg{width:24px;height:24px}
 body.aui.wide #mnav a[data-h="tasks"] i em{background:rgba(127,127,127,.18)!important;color:inherit!important}
+/* ترتيب ثابت لعناصر القائمة الجانبية في كل الأوضاع */
+body.aui.wide #mnav a{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important}
+body.aui.wide #mnav a>i{display:contents!important}
+body.aui.wide #mnav a>i>svg{order:0;flex:none;width:26px!important;height:26px!important}
+body.aui.wide #mnav a>span{order:1;flex:none;text-align:right}
+body.aui.wide #mnav a>i>em{order:2;position:static!important;margin:0!important;margin-inline-start:auto!important;transform:none!important}
+/* سفاري الجوال: سهم صفوف الإعدادات بحجم ثابت */
+.acr>i{flex:none!important;width:18px!important;height:18px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.acr>i svg{width:18px!important;height:18px!important;max-width:18px}
+.acr>b{min-width:0}
+/* تكبير الخطوط في واجهة التطبيق */
+body.aui .app{font-size:17px}
+body.aui .acr b{font-size:17px}
+body.aui .msec b{font-size:19px}
+body.aui .apr span{font-size:16.5px}
+body.aui #mnav a span{font-size:13.5px}
+body.aui.wide #mnav a span,body.aui.wide #mnav a{font-size:16.5px}
+body.aui .mcd .mcdb b{font-size:17px}
+body.aui .mcd small{font-size:14px}
+body.aui.wide #mnav a{height:40px!important}
+body.aui.wide #mnav a[data-h],body.aui.wide #mnav a.sn2{min-height:40px!important;height:40px!important}
+body.aui.wide #mnav{overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin}body.aui.wide #mnav .snf{margin-top:auto}
+body.aui.wide #mnav a[data-h="tasks"] i em,body.aui.wide #mnav a[data-h="tasks"]>i>em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important}
+#mnav a[data-h="all"] i em,#mnav a[data-h="tasks"] i em,body:not(.dark) #mnav a[data-h="all"] i em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important}
 
 /* ===== الشريط السفلي على الجوال والآيباد: الكاميرا في الوسط، اثنان يميناً واثنان يساراً ===== */
 body.aui:not(.wide) #mnav{grid-template-columns:repeat(5,1fr);align-items:end;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--a-card) 97%,transparent);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px)}
@@ -9286,7 +9310,7 @@ function navFixB(){try{const n=document.getElementById("mnav");if(!n||!document.
  const A=n.querySelector('a[data-h="all"]'),So=n.querySelector('a[data-h="sort"]');
  const tk=mk("#tasks",IC.chk||"✓","المهام",lf?dg(lf):"");tk.dataset.h="tasks";if(A)A.after(tk);
  const wk=mk("",IC.cam?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-5"/></svg>`:"🗓","نشاط هذا الأسبوع","","wStart()");if(So)So.after(wk);
- const f=n.querySelector(".snf");if(f){const b1=document.createElement("button");b1.className="sn2";b1.setAttribute("onclick","chkOpen()");b1.innerHTML="🔎 فحص ملفي";const b2=document.createElement("button");b2.className="sn2";b2.setAttribute("onclick","mdsImp()");b2.innerHTML="📥 استيراد من مدرستي";f.prepend(b2);f.prepend(b1)}
+
  const hs=location.hash.slice(1);n.querySelectorAll("a.sn2").forEach(a=>a.classList.toggle("on",!!(a.dataset.h&&hs.startsWith(a.dataset.h))))}catch(e){}}
 /* أيقونات الشريط السفلي بشكل أنعم */
 Object.assign(IC,{chat:SVG('<path d="M12 3.8c4.8 0 8.7 3.2 8.7 7.2s-3.9 7.2-8.7 7.2c-1.1 0-2.1-.2-3.1-.5L4.6 19.6l1.2-3.6C4.3 14.7 3.3 13 3.3 11c0-4 3.9-7.2 8.7-7.2z"/><path d="M12 7.7l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>'),
@@ -9294,7 +9318,7 @@ Object.assign(IC,{chat:SVG('<path d="M12 3.8c4.8 0 8.7 3.2 8.7 7.2s-3.9 7.2-8.7 
  cards:SVG('<rect x="3.4" y="7" width="13.2" height="13.4" rx="2.6"/><path d="M7.6 3.8h9.2a3 3 0 0 1 3 3v9"/><circle cx="7.9" cy="11.4" r="1.4"/><path d="M3.6 17.6l3.6-3.4 2.9 2.5 2.3-2 3.9 3.6"/>'),
  user:SVG('<circle cx="12" cy="8.3" r="3.9"/><path d="M4.6 20c.9-3.7 3.8-5.7 7.4-5.7s6.5 2 7.4 5.7"/>'),
  cam:SVG('<path d="M3.2 9.2a2.2 2.2 0 0 1 2.2-2.2h2l1.5-2.2a1.8 1.8 0 0 1 1.5-.8h3.2a1.8 1.8 0 0 1 1.5.8L16.6 7h2a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H5.4a2.2 2.2 0 0 1-2.2-2.2z"/><circle cx="12" cy="13.3" r="3.5"/>')});
-function navFix(){const n=document.getElementById("mnav");if(!n)return;navFixA();if(n.querySelector(".snpr"))return;navFixB()}
+function navFix(){const n=document.getElementById("mnav");if(!n)return;navFixA();if(n.querySelector(".snpr")){const A=n.querySelector('a[data-h="all"]'),So=n.querySelector('a[data-h="sort"]'),tk=n.querySelector('a.sn2[data-h="tasks"]'),wk=[...n.querySelectorAll("a.sn2")].find(a=>!a.dataset.h);if(A&&tk)A.after(tk);if(So&&wk)So.after(wk);return}navFixB()}
 {const _m=mNav2;mNav2=function(){const o=_m.apply(this,arguments);try{navFix()}catch(e){}return o}}
 {const _r9=rr;rr=function(){const o=_r9.apply(this,arguments);try{navFix()}catch(e){}return o}}
 try{new MutationObserver(()=>{try{navFix()}catch(e){}}).observe(document.body,{childList:true,subtree:false})}catch(e){}
@@ -9302,4 +9326,4 @@ try{new MutationObserver(()=>{try{navFix()}catch(e){}}).observe(document.body,{c
 </script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
-<script>__boot()</script></body></html>
+<script>__boot()</script><style>html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="all"] i em,html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="tasks"] i em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important;box-shadow:0 0 0 2px var(--a-card,#222)!important}</style></body></html>
