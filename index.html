@@ -2456,6 +2456,10 @@ body.aui:not(.wide) #mnav i em{top:-4px;left:4px;min-width:18px;height:18px;line
 body.aui:not(.wide) #mnav a[data-h="all"] i em{background:var(--a-card2)!important;color:var(--a-tx)!important;box-shadow:0 0 0 2px var(--a-card),inset 0 0 0 1px var(--a-line)}
 html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="all"] i em,html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="tasks"] i em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important;box-shadow:0 0 0 2px var(--a-card,#222)!important}
 .pcs .pcdot{color:#E8A23A;font-style:normal;font-weight:900;margin-inline-start:2px}
+@media print{html body #mnav,html body.aui #mnav,html body.aui.wide #mnav,#mnav *{display:none!important}html body.aui.wide{padding:0!important;margin:0!important}html body.aui.wide #pr{margin:0!important;right:0!important;left:0!important;width:auto!important}}
+html body.printing #mnav{display:none!important}
+html body.aui.wide.printing #mnav,html body.aui.printing #mnav{display:none!important}
+html body.aui.wide.printing{padding-right:0!important;padding-left:0!important}
 
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
@@ -9341,11 +9345,14 @@ async function prIOS(){const z=document.getElementById("prs");if(!z)return;const
  const oz=z.style.zoom;z.style.zoom="";try{for(let i=0;i<sh.length;i++){upProg(`⏳ تجهيز الصفحة ${dg(i+1)} من ${dg(sh.length)}…`);const box=document.createElement("div");box.id="prs";box.style.cssText="position:fixed;left:0;top:0;z-index:-5;background:#fff;direction:rtl;zoom:1";box.className=z.className;box.appendChild(sh[i].cloneNode(true));z.removeAttribute("id");document.body.appendChild(box);const s=box.firstChild,w=s.offsetWidth,h=s.offsetHeight;let url;
    try{url=await htmlToImage.toJpeg(s,{quality:.9,pixelRatio:2,backgroundColor:"#fff",width:w,height:h,cacheBust:false})}finally{box.remove();z.id="prs"}const b=await (await fetch(url)).arrayBuffer();pages.push({jb:new Uint8Array(b),w:w*2,h:h*2,land:w>h})}}
  catch(e){console.warn(e)}finally{z.style.zoom=oz;upProg("")}
- if(!pages.length){toast("تعذّر تجهيز الملف؛ استخدم «تنزيل ملف للطباعة»");return}
+ if(!pages.length){toast("تعذّر تجهيز الملف؛ جرّب مرة ثانية");return}
  const f=new File([pdfMulti(pages)],"ملف-الأداء.pdf",{type:"application/pdf"});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"ملف الأداء الوظيفي"});return}}catch(e){if(e&&e.name==="AbortError")return}
  saveFile("ملف-الأداء.pdf",f)}
 {const _pn=prNow;prNow=function(){if(isIOSApp()&&typeof htmlToImage!=="undefined")return prIOS();return _pn.apply(this,arguments)}}
+/* زر «تنزيل» ينزّل PDF بدل HTML */
+{const _pf=prFile;prFile=async function(){if(typeof htmlToImage==="undefined")return _pf.apply(this,arguments);const sv=navigator.canShare;try{navigator.canShare=()=>false;await prIOS()}finally{navigator.canShare=sv}}}
+{const _dp=doPrint;doPrint=function(){const o=_dp.apply(this,arguments);try{document.querySelectorAll('#pr .ptb button[onclick="prFile()"]').forEach(b=>b.textContent="⬇️ تنزيل PDF")}catch(e){}return o}}
 
 </script>
 <script src="js/config.js"></script>
