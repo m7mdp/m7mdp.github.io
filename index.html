@@ -2454,6 +2454,9 @@ body.aui:not(.wide) #mnav .mcam i{width:60px;height:60px;margin-top:-30px;border
 body.aui:not(.wide) #mnav .mcam svg{width:27px;height:27px;stroke-width:2}
 body.aui:not(.wide) #mnav i em{top:-4px;left:4px;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;font-size:10px;font-weight:700;background:#E5484D;color:#fff;box-shadow:0 0 0 2px var(--a-card)}
 body.aui:not(.wide) #mnav a[data-h="all"] i em{background:var(--a-card2)!important;color:var(--a-tx)!important;box-shadow:0 0 0 2px var(--a-card),inset 0 0 0 1px var(--a-line)}
+html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="all"] i em,html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="tasks"] i em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important;box-shadow:0 0 0 2px var(--a-card,#222)!important}
+.pcs .pcdot{color:#E8A23A;font-style:normal;font-weight:900;margin-inline-start:2px}
+
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
 const T="طلاب الصف الخامس الابتدائي",PA="أولياء أمور طلاب الصف الخامس",M="معلمو المدرسة",E=(...a)=>a;
@@ -8718,8 +8721,8 @@ function fmAll(rk,k){const F=fmOf(cur());const p=(FORMS[curKey()]||{parts:[]}).p
 {const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);const kk=key(n,j);if(kk!=="e2_4"&&kk!=="e2_0")return h;const F=FORMS[kk];if(!F)return h;F.parts.forEach(p=>{h=h.replace(`<b class="fmt">📝 ${p.t}</b>`,`$&<div class="fmq">⚡ اختر للكل: ${p.o.map((o,x)=>`<button type="button" class="ab" onclick="fmAll('${p.rk}',${x})">${o}</button>`).join("")}</div>`)});return h}}
 /* ---------- ٥) بطاقة متابعة تقييم أداء المعلم: نسخة المعلم ونسخة المدير ---------- */
 const PCARD=[[1,"أداء الواجبات الوظيفية",[["التقيد بالواجبات الوظيفية",["e1_0","e1_1","e1_2","e1_3"]],["يعزز الانتماء الوطني",["e1_4"]]]],[2,"التفاعل مع المجتمع المهني",[["المشاركة في مجتمعات التعلم المهنية",["e2_2"]],["تبادل الزيارات",["e2_0"]],["الدورات التدريبية",["e2_3"]],["المبادرات",["e2_1"]],["التأمل الذاتي",["e2_4"]]]],[3,"التفاعل مع أولياء الأمور",[["التواصل الفعال مع أولياء الأمور",["e3_0"]],["المشاركة في الجمعية العمومية",["e3_1"]],["تفعيل الخطة الأسبوعية",["e3_2"]],["نماذج من استمارة اجتماع معلم مع ولي الأمر",["e3_3"]]]],[4,"التنويع في استراتيجيات التدريس",[["استخدام استراتيجيات التدريس",["e4_0"]]]],[5,"تحسين نتائج المتعلمين",[["الخطة العلاجية للطلاب منخفضي التحصيل",["e5_0"]],["خطة تحليل المحتوى",["e5_4"]]]],[6,"إعداد خطة التعلم",[["توزيع المنهج",["e6_0"]],["استمارة أنماط الطلاب",["e6_1"]],["نماذج التحضير",["e6_2"]],["خطة الأنشطة الصفية وغير الصفية",["e6_3"]]]],[7,"توظيف التقنيات ووسائل التعليم",[["نماذج من دمج التقنية في التدريس",["e7_0","e7_1"]]]],[8,"تهيئة البيئة التعليمية",[["عمليات التحفيز الطلابي (مادي – معنوي)",["e8_0"]]]],[9,"الإدارة الصفية",[["ضبط سلوكيات الطلاب وإدارته",["e9_0"]],["انتظام الطلاب ومشاركتهم في الحصة",["e9_1"]],["خطة تعزيز الانضباط عند الطلاب",["e9_2"]]]],[10,"تحليل نتائج الطلاب",[["تحليل نتائج الاختبار",["e10_0","e10_1"]]]],[11,"تنويع أساليب التقويم",[["الاختبار التشخيصي",["e11_0"]],["نماذج من التقويم التكويني",["e11_1"]],["كشف تقويم الطلاب من خلال الملاحظة",["e11_2"]],["عينة من ملفات إنجاز الطلاب",["e11_3"]]]]];
-function pcStat(keys){const T=taskList();let done=0,tot=0,cnt=0;keys.forEach(k=>{const t=T.find(x=>key(x.it.n,x.j)===k);if(t){tot++;if(t.st==="done")done++}(S.ev[k]||[]).forEach(e=>{cnt+=(e.att||[]).filter(a=>!a.missing).length+(typeof genOf==="function"?genOf(e).length:0)})});return{ok:tot&&done===tot,cnt}}
-function pcSheet(mgr){const rows=[],imp=[];PCARD.forEach(([n,nm,L])=>L.forEach(([ev,ks],i)=>{const s=mgr?{ok:null,cnt:""}:pcStat(ks);if(!mgr&&!s.ok)imp.push(`${nm}: ${ev}`);rows.push(`<tr>${i===0?`<td class="c" rowspan="${L.length}">${dg(n)}</td><td rowspan="${L.length}"><b>${nm}</b></td>`:""}<td>${ev}</td><td class="c">${mgr?"":dg(s.cnt)}</td><td class="c">${mgr?"":s.ok?"✓":""}</td><td class="c">${mgr?"":s.ok?"":"✗"}</td><td></td></tr>`)}));
+function pcStat(keys){const T=taskList();let done=0,tot=0,cnt=0,ne=0;keys.forEach(k=>{const t=T.find(x=>key(x.it.n,x.j)===k);if(t){tot++;if(t.st==="done")done++}(S.ev[k]||[]).forEach(e=>{if(e)ne++;cnt+=(e&&e.att||[]).filter(a=>!a.missing).length+(typeof genOf==="function"&&e?genOf(e).length:0)})});const ok=cnt>0||ne>0;return{ok,cnt:Math.max(cnt,ok?ne:0),part:ok&&!(tot&&done===tot)}}
+function pcSheet(mgr){const rows=[],imp=[];PCARD.forEach(([n,nm,L])=>L.forEach(([ev,ks],i)=>{const s=mgr?{ok:null,cnt:""}:pcStat(ks);if(!mgr&&!s.ok)imp.push(`${nm}: ${ev}`);rows.push(`<tr>${i===0?`<td class="c" rowspan="${L.length}">${dg(n)}</td><td rowspan="${L.length}"><b>${nm}</b></td>`:""}<td>${ev}</td><td class="c">${mgr?"":dg(s.cnt)}</td><td class="c">${mgr?"":s.ok?`✓${s.part?'<i class="pcdot" title="ناقص صورة أو بيانات">•</i>':""}`:""}</td><td class="c">${mgr?"":s.ok?"":"✗"}</td><td></td></tr>`)}));
  return`<section class="sheet nocrd osh pcs">${oHd()}<div class="pcst">بطاقة متابعة تقييم أداء المعلم</div><div class="pcsv">${mgr?"نسخة المدير":"نسخة المعلم"}</div><div class="pg"><table class="ct pci"><tr><th>الاسم</th><td>${FIX.t}</td><th>المادة الدراسية</th><td>${FIX.sub}</td></tr><tr><th>رقم الهوية</th><td></td><th>رقم التقييم</th><td>١ ☐ &nbsp; ٢ ☐ &nbsp; ٣ ☐ &nbsp; ٤ ☐</td></tr></table>
  <table class="ct pct"><tr><th class="c n">م</th><th>عناصر التقييم</th><th>الشواهد المطلوبة</th><th class="c">العدد</th><th class="c">نفذ</th><th class="c">لم ينفذ</th><th style="width:18%">التغذية الراجعة</th></tr>${rows.join("")}</table>
  <div class="pcimp"><b>فرص التحسين والتطوير</b>${mgr?'<div class="gans"></div><div class="gans"></div><div class="gans"></div>':imp.length?`<ul>${imp.slice(0,6).map(x=>`<li>استكمال: ${esc(x)}</li>`).join("")}</ul>`:"<p>جميع الشواهد مستوفاة.</p>"}</div>
@@ -9302,6 +9305,7 @@ function navFixA(){try{const n=document.getElementById("mnav");if(!n)return;cons
  /* الشاشة العريضة: ملفي ثم الفرز ثم المساعد ثم حسابي. الجوال: المساعد وملفي يميناً، الكاميرا في الوسط، الفرز وحسابي يساراً */
  const L=document.body.classList.contains("wide")?[A,So,H,Ac]:[H,A,cam,So,Ac];L.forEach(x=>{if(x)n.insertBefore(x,end)})}catch(e){}}
 /* القائمة الجانبية: شريط تقدم مصغّر + المهام + نشاط الأسبوع + أدوات سفلية */
+/* القائمة الجانبية: شريط تقدم مصغّر + المهام + نشاط الأسبوع + أدوات سفلية */
 function navFixB(){try{const n=document.getElementById("mnav");if(!n||!document.body.classList.contains("wide"))return;
  n.querySelectorAll(".sn2").forEach(x=>x.remove());
  let D=null;try{D=statsData()}catch(e){}const T=D?D.T.length:0,dn=D?D.done:0,p=T?Math.round(dn/T*100):0,lf=D?D.left:0;
@@ -9322,8 +9326,28 @@ function navFix(){const n=document.getElementById("mnav");if(!n)return;navFixA()
 {const _m=mNav2;mNav2=function(){const o=_m.apply(this,arguments);try{navFix()}catch(e){}return o}}
 {const _r9=rr;rr=function(){const o=_r9.apply(this,arguments);try{navFix()}catch(e){}return o}}
 try{new MutationObserver(()=>{try{navFix()}catch(e){}}).observe(document.body,{childList:true,subtree:false})}catch(e){}
+/* طباعة الآيفون داخل التطبيق: window.print لا يعمل في وضع التطبيق المثبّت، فنصنع PDF ونفتح المشاركة */
+function isIOSApp(){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);return ios}
+function pdfMulti(pages){const enc=new TextEncoder(),P=[],off=[];let len=0;const push=x=>{const b=typeof x==="string"?enc.encode(x):x;P.push(b);len+=b.length};
+ const n=pages.length,ids=[];push("%PDF-1.4\n");const obj=(i,head,bin,tail)=>{off[i]=len;push(`${i} 0 obj\n${head}`);if(bin){push(bin);push(tail)}push("\nendobj\n")};
+ const kids=pages.map((_,k)=>`${3+k*3} 0 R`).join(" ");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+ pages.forEach((p,k)=>{const pi=3+k*3,ii=pi+1,ci=pi+2,W=p.land?841.89:595.28,H=p.land?595.28:841.89,cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  obj(pi,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${ii} 0 R >> >> /Contents ${ci} 0 R >>`);
+  obj(ii,`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jb.length} >>\nstream\n`,p.jb,"\nendstream");
+  obj(ci,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`)});
+ const tot=3+n*3,xo=len;push(`xref\n0 ${tot}\n0000000000 65535 f \n`);for(let i=1;i<tot;i++)push(String(off[i]).padStart(10,"0")+" 00000 n \n");push(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ return new Blob(P,{type:"application/pdf"})}
+async function prIOS(){const z=document.getElementById("prs");if(!z)return;const sh=[...z.querySelectorAll(".sheet")];if(!sh.length)return;upProg("⏳ تجهيز ملف PDF…");const pages=[];
+ const oz=z.style.zoom;z.style.zoom="";try{for(let i=0;i<sh.length;i++){upProg(`⏳ تجهيز الصفحة ${dg(i+1)} من ${dg(sh.length)}…`);const box=document.createElement("div");box.id="prs";box.style.cssText="position:fixed;left:0;top:0;z-index:-5;background:#fff;direction:rtl;zoom:1";box.className=z.className;box.appendChild(sh[i].cloneNode(true));z.removeAttribute("id");document.body.appendChild(box);const s=box.firstChild,w=s.offsetWidth,h=s.offsetHeight;let url;
+   try{url=await htmlToImage.toJpeg(s,{quality:.9,pixelRatio:2,backgroundColor:"#fff",width:w,height:h,cacheBust:false})}finally{box.remove();z.id="prs"}const b=await (await fetch(url)).arrayBuffer();pages.push({jb:new Uint8Array(b),w:w*2,h:h*2,land:w>h})}}
+ catch(e){console.warn(e)}finally{z.style.zoom=oz;upProg("")}
+ if(!pages.length){toast("تعذّر تجهيز الملف؛ استخدم «تنزيل ملف للطباعة»");return}
+ const f=new File([pdfMulti(pages)],"ملف-الأداء.pdf",{type:"application/pdf"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"ملف الأداء الوظيفي"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ saveFile("ملف-الأداء.pdf",f)}
+{const _pn=prNow;prNow=function(){if(isIOSApp()&&typeof htmlToImage!=="undefined")return prIOS();return _pn.apply(this,arguments)}}
 
 </script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
-<script>__boot()</script><style>html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="all"] i em,html body.aui:not(.zz1):not(.zz2) #mnav a[data-h="tasks"] i em{background:#E8A23A!important;color:#1b1b1b!important;font-weight:800!important;opacity:1!important;box-shadow:0 0 0 2px var(--a-card,#222)!important}</style></body></html>
+<script>__boot()</script></body></html>
