@@ -2401,7 +2401,7 @@ html body .dvm3 i.m3gold{top:178.8mm!important;height:42mm!important;background:
 .mcd .mpb{background:rgba(127,127,127,.28)!important;min-height:5px}
 .mcd small.mz{opacity:.75}
 #mnav a[data-h="all"] i em{background:rgba(255,255,255,.14)!important;color:inherit!important;font-weight:600}
-body:not(.dark) #mnav a[data-h="all"] i em{background:#e9edf2!important;color:#3b4654!important}
+body:not(.dk) #mnav a[data-h="all"] i em{background:#e9edf2!important;color:#3b4654!important}
 .msum.ms2{display:flex!important;align-items:center;gap:16px}
 .ms2 .ms2r text{font-size:12px;font-weight:800;fill:currentColor}
 .ms2 .ms2b{flex:1;display:grid;gap:4px}
@@ -2415,6 +2415,21 @@ body:not(.dark) #mnav a[data-h="all"] i em{background:#e9edf2!important;color:#3
 #mnav a.sn2 i svg{width:24px;height:24px}
 body.aui.wide #mnav a[data-h="tasks"] i em{background:rgba(127,127,127,.18)!important;color:inherit!important}
 
+/* ===== الشريط السفلي على الجوال والآيباد: الكاميرا في الوسط، اثنان يميناً واثنان يساراً ===== */
+body.aui:not(.wide) #mnav{grid-template-columns:repeat(5,1fr);align-items:end;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--a-card) 97%,transparent);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px)}
+body.aui:not(.wide) #mnav .snb,body.aui:not(.wide) #mnav .snf,body.aui:not(.wide) #mnav .sn2{display:none!important}
+body.aui:not(.wide) #mnav a[data-h="home"]{order:1}body.aui:not(.wide) #mnav a[data-h="all"]{order:2}body.aui:not(.wide) #mnav .mcam{order:3}body.aui:not(.wide) #mnav a[data-h="sort"]{order:4}body.aui:not(.wide) #mnav a[data-h="account"]{order:5}
+body.aui:not(.wide) #mnav a{gap:4px;min-height:54px;font-size:11.5px;font-weight:500;color:var(--a-sub);transition:color .2s}
+body.aui:not(.wide) #mnav a i{width:54px;height:32px;border-radius:16px;background:transparent!important;transition:background .25s,transform .2s}
+body.aui:not(.wide) #mnav a svg{width:24px;height:24px;stroke-width:1.8;transition:transform .25s}
+body.aui:not(.wide) #mnav a.on{color:var(--a-acc);font-weight:700}
+body.aui:not(.wide) #mnav a.on i{background:var(--a-accbg)!important}
+body.aui:not(.wide) #mnav a.on svg{fill:currentColor;fill-opacity:.16;stroke-width:2;transform:translateY(-1px)}
+body.aui:not(.wide) #mnav .mcam{gap:4px;min-height:54px;font-size:11.5px;justify-content:flex-end}
+body.aui:not(.wide) #mnav .mcam i{width:60px;height:60px;margin-top:-30px;border-radius:50%;background:linear-gradient(145deg,var(--a-gold1),var(--a-gold2));color:var(--a-on-gold);border:4px solid var(--a-bg);box-shadow:0 8px 20px rgba(232,162,58,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+body.aui:not(.wide) #mnav .mcam svg{width:27px;height:27px;stroke-width:2}
+body.aui:not(.wide) #mnav i em{top:-4px;left:4px;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:9px;font-size:10px;font-weight:700;background:#E5484D;color:#fff;box-shadow:0 0 0 2px var(--a-card)}
+body.aui:not(.wide) #mnav a[data-h="all"] i em{background:var(--a-card2)!important;color:var(--a-tx)!important;box-shadow:0 0 0 2px var(--a-card),inset 0 0 0 1px var(--a-line)}
 </style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
 const T="طلاب الصف الخامس الابتدائي",PA="أولياء أمور طلاب الصف الخامس",M="معلمو المدرسة",E=(...a)=>a;
@@ -9259,7 +9274,9 @@ function msumHtml(done,ph,da){const T=done+ph+da||1,p=Math.round(done/T*100),r=2
  return`<div class="msum ms2">${ring}<div class="ms2b"><div class="ms2t">إنجاز الملف <small>${dg(done)} من ${dg(T)} شاهداً</small></div>${row("#46A758",done,"منجز")}${row("#E8A23A",ph,"تحتاج صورة")}${row("#3E8BE8",da,"تحتاج إكمال")}</div></div>`}
 {const _ap2=allPage;allPage=function(){let h=_ap2.apply(this,arguments);try{const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=T.filter(t=>t.st==="photo").length,da=T.length-done-ph;h=h.replace(/<div class="msum">[\s\S]*?<\/div><\/div>/,msumHtml(done,ph,da))}catch(e){}return h}}
 /* القائمة الجانبية: ملفي أولاً ثم الفرز ثم المساعد ثم حسابي، والأرقام في طرف السطر */
-function navFixA(){try{const n=document.getElementById("mnav");if(n){const g=h=>n.querySelector(`a[data-h="${h}"]`),cam=n.querySelector(".mcam"),A=g("all"),So=g("sort"),H=g("home"),Ac=g("account");if(A&&So&&H&&Ac){const ref=cam&&getComputedStyle(cam).display!=="none"&&document.body.classList.contains("wide")?cam.nextSibling:null;[A,So,H,Ac].forEach(x=>n.insertBefore(x,Ac.nextSibling===x?x:(n.querySelector(".snf")||null)))}}}catch(e){}}
+function navFixA(){try{const n=document.getElementById("mnav");if(!n)return;const g=h=>n.querySelector(`a[data-h="${h}"]`),cam=n.querySelector(".mcam"),A=g("all"),So=g("sort"),H=g("home"),Ac=g("account"),end=n.querySelector(".snf")||null;if(!(A&&So&&H&&Ac))return;
+ /* الشاشة العريضة: ملفي ثم الفرز ثم المساعد ثم حسابي. الجوال: المساعد وملفي يميناً، الكاميرا في الوسط، الفرز وحسابي يساراً */
+ const L=document.body.classList.contains("wide")?[A,So,H,Ac]:[H,A,cam,So,Ac];L.forEach(x=>{if(x)n.insertBefore(x,end)})}catch(e){}}
 /* القائمة الجانبية: شريط تقدم مصغّر + المهام + نشاط الأسبوع + أدوات سفلية */
 function navFixB(){try{const n=document.getElementById("mnav");if(!n||!document.body.classList.contains("wide"))return;
  n.querySelectorAll(".sn2").forEach(x=>x.remove());
@@ -9271,7 +9288,13 @@ function navFixB(){try{const n=document.getElementById("mnav");if(!n||!document.
  const wk=mk("",IC.cam?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-5"/></svg>`:"🗓","نشاط هذا الأسبوع","","wStart()");if(So)So.after(wk);
  const f=n.querySelector(".snf");if(f){const b1=document.createElement("button");b1.className="sn2";b1.setAttribute("onclick","chkOpen()");b1.innerHTML="🔎 فحص ملفي";const b2=document.createElement("button");b2.className="sn2";b2.setAttribute("onclick","mdsImp()");b2.innerHTML="📥 استيراد من مدرستي";f.prepend(b2);f.prepend(b1)}
  const hs=location.hash.slice(1);n.querySelectorAll("a.sn2").forEach(a=>a.classList.toggle("on",!!(a.dataset.h&&hs.startsWith(a.dataset.h))))}catch(e){}}
-function navFix(){const n=document.getElementById("mnav");if(!n||n.querySelector(".snpr"))return;navFixA();navFixB()}
+/* أيقونات الشريط السفلي بشكل أنعم */
+Object.assign(IC,{chat:SVG('<path d="M12 3.8c4.8 0 8.7 3.2 8.7 7.2s-3.9 7.2-8.7 7.2c-1.1 0-2.1-.2-3.1-.5L4.6 19.6l1.2-3.6C4.3 14.7 3.3 13 3.3 11c0-4 3.9-7.2 8.7-7.2z"/><path d="M12 7.7l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>'),
+ folder:SVG('<path d="M3.2 7.6a2.4 2.4 0 0 1 2.4-2.4h3.5c.6 0 1.1.2 1.5.6l1.4 1.4h6.4a2.4 2.4 0 0 1 2.4 2.4v7.9a2.4 2.4 0 0 1-2.4 2.4H5.6a2.4 2.4 0 0 1-2.4-2.4z"/><path d="M12 10.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>'),
+ cards:SVG('<rect x="3.4" y="7" width="13.2" height="13.4" rx="2.6"/><path d="M7.6 3.8h9.2a3 3 0 0 1 3 3v9"/><circle cx="7.9" cy="11.4" r="1.4"/><path d="M3.6 17.6l3.6-3.4 2.9 2.5 2.3-2 3.9 3.6"/>'),
+ user:SVG('<circle cx="12" cy="8.3" r="3.9"/><path d="M4.6 20c.9-3.7 3.8-5.7 7.4-5.7s6.5 2 7.4 5.7"/>'),
+ cam:SVG('<path d="M3.2 9.2a2.2 2.2 0 0 1 2.2-2.2h2l1.5-2.2a1.8 1.8 0 0 1 1.5-.8h3.2a1.8 1.8 0 0 1 1.5.8L16.6 7h2a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H5.4a2.2 2.2 0 0 1-2.2-2.2z"/><circle cx="12" cy="13.3" r="3.5"/>')});
+function navFix(){const n=document.getElementById("mnav");if(!n)return;navFixA();if(n.querySelector(".snpr"))return;navFixB()}
 {const _m=mNav2;mNav2=function(){const o=_m.apply(this,arguments);try{navFix()}catch(e){}return o}}
 {const _r9=rr;rr=function(){const o=_r9.apply(this,arguments);try{navFix()}catch(e){}return o}}
 try{new MutationObserver(()=>{try{navFix()}catch(e){}}).observe(document.body,{childList:true,subtree:false})}catch(e){}
