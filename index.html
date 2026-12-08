@@ -2402,12 +2402,6 @@ html body .dvm3 i.m3gold{top:178.8mm!important;height:42mm!important;background:
 .mcd small.mz{opacity:.75}
 #mnav a[data-h="all"] i em{background:rgba(255,255,255,.14)!important;color:inherit!important;font-weight:600}
 body:not(.dark) #mnav a[data-h="all"] i em{background:#e9edf2!important;color:#3b4654!important}
-body.aui.wide #mnav a i{display:inline-flex;align-items:center}
-body.aui.wide #mnav a{display:flex!important;align-items:center}
-body.aui.wide #mnav a i em{order:9;margin-inline-start:auto}
-body.aui.wide #mnav a>i{position:static}
-body.aui.wide #mnav a>i em{position:absolute!important;left:14px;top:50%;transform:translateY(-50%);margin:0!important}
-body.aui.wide #mnav a{position:relative}
 .msum.ms2{display:flex!important;align-items:center;gap:16px}
 .ms2 .ms2r text{font-size:12px;font-weight:800;fill:currentColor}
 .ms2 .ms2b{flex:1;display:grid;gap:4px}
@@ -9265,9 +9259,9 @@ function msumHtml(done,ph,da){const T=done+ph+da||1,p=Math.round(done/T*100),r=2
  return`<div class="msum ms2">${ring}<div class="ms2b"><div class="ms2t">إنجاز الملف <small>${dg(done)} من ${dg(T)} شاهداً</small></div>${row("#46A758",done,"منجز")}${row("#E8A23A",ph,"تحتاج صورة")}${row("#3E8BE8",da,"تحتاج إكمال")}</div></div>`}
 {const _ap2=allPage;allPage=function(){let h=_ap2.apply(this,arguments);try{const T=taskList(),done=T.filter(t=>t.st==="done").length,ph=T.filter(t=>t.st==="photo").length,da=T.length-done-ph;h=h.replace(/<div class="msum">[\s\S]*?<\/div><\/div>/,msumHtml(done,ph,da))}catch(e){}return h}}
 /* القائمة الجانبية: ملفي أولاً ثم الفرز ثم المساعد ثم حسابي، والأرقام في طرف السطر */
-{const _r7=rr;rr=function(){const o=_r7.apply(this,arguments);try{const n=document.getElementById("mnav");if(n){const g=h=>n.querySelector(`a[data-h="${h}"]`),cam=n.querySelector(".mcam"),A=g("all"),So=g("sort"),H=g("home"),Ac=g("account");if(A&&So&&H&&Ac){const ref=cam&&getComputedStyle(cam).display!=="none"&&document.body.classList.contains("wide")?cam.nextSibling:null;[A,So,H,Ac].forEach(x=>n.insertBefore(x,Ac.nextSibling===x?x:(n.querySelector(".snf")||null)))}}}catch(e){}return o}}
+function navFixA(){try{const n=document.getElementById("mnav");if(n){const g=h=>n.querySelector(`a[data-h="${h}"]`),cam=n.querySelector(".mcam"),A=g("all"),So=g("sort"),H=g("home"),Ac=g("account");if(A&&So&&H&&Ac){const ref=cam&&getComputedStyle(cam).display!=="none"&&document.body.classList.contains("wide")?cam.nextSibling:null;[A,So,H,Ac].forEach(x=>n.insertBefore(x,Ac.nextSibling===x?x:(n.querySelector(".snf")||null)))}}}catch(e){}}
 /* القائمة الجانبية: شريط تقدم مصغّر + المهام + نشاط الأسبوع + أدوات سفلية */
-{const _r8=rr;rr=function(){const o=_r8.apply(this,arguments);try{const n=document.getElementById("mnav");if(!n||!document.body.classList.contains("wide"))return o;
+function navFixB(){try{const n=document.getElementById("mnav");if(!n||!document.body.classList.contains("wide"))return;
  n.querySelectorAll(".sn2").forEach(x=>x.remove());
  let D=null;try{D=statsData()}catch(e){}const T=D?D.T.length:0,dn=D?D.done:0,p=T?Math.round(dn/T*100):0,lf=D?D.left:0;
  const hb=n.querySelector(".snb");if(hb){const pr=document.createElement("div");pr.className="sn2 snpr";pr.innerHTML=`<div class="snpb"><i style="width:${p}%"></i></div><small>${dg(p)}٪ منجز${D&&D.days>0?` · ${dg(D.days)} يوماً لنهاية الفصل`:""}</small>`;hb.appendChild(pr)}
@@ -9276,7 +9270,11 @@ function msumHtml(done,ph,da){const T=done+ph+da||1,p=Math.round(done/T*100),r=2
  const tk=mk("#tasks",IC.chk||"✓","المهام",lf?dg(lf):"");tk.dataset.h="tasks";if(A)A.after(tk);
  const wk=mk("",IC.cam?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-5"/></svg>`:"🗓","نشاط هذا الأسبوع","","wStart()");if(So)So.after(wk);
  const f=n.querySelector(".snf");if(f){const b1=document.createElement("button");b1.className="sn2";b1.setAttribute("onclick","chkOpen()");b1.innerHTML="🔎 فحص ملفي";const b2=document.createElement("button");b2.className="sn2";b2.setAttribute("onclick","mdsImp()");b2.innerHTML="📥 استيراد من مدرستي";f.prepend(b2);f.prepend(b1)}
- const hs=location.hash.slice(1);n.querySelectorAll("a.sn2").forEach(a=>a.classList.toggle("on",!!(a.dataset.h&&hs.startsWith(a.dataset.h))))}catch(e){}return o}}
+ const hs=location.hash.slice(1);n.querySelectorAll("a.sn2").forEach(a=>a.classList.toggle("on",!!(a.dataset.h&&hs.startsWith(a.dataset.h))))}catch(e){}}
+function navFix(){const n=document.getElementById("mnav");if(!n||n.querySelector(".snpr"))return;navFixA();navFixB()}
+{const _m=mNav2;mNav2=function(){const o=_m.apply(this,arguments);try{navFix()}catch(e){}return o}}
+{const _r9=rr;rr=function(){const o=_r9.apply(this,arguments);try{navFix()}catch(e){}return o}}
+try{new MutationObserver(()=>{try{navFix()}catch(e){}}).observe(document.body,{childList:true,subtree:false})}catch(e){}
 
 </script>
 <script src="js/config.js"></script>
