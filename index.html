@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1f6f8b"><link rel="stylesheet" href="css/phase3-ui.css?v=11"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon.png?v=2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ملف الأداء"><title>ملف شواهد الأداء الوظيفي</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1f6f8b"><link rel="stylesheet" href="css/phase3-ui.css?v=12"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon.png?v=2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ملف الأداء"><title>ملف شواهد الأداء الوظيفي</title>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
@@ -2994,7 +2994,7 @@ function bind(){document.querySelectorAll("[data-m]").forEach(el=>el.onchange=el
  document.querySelectorAll("[data-fi]").forEach(el=>el.oninput=()=>{fmOf(en).info[el.dataset.fi]=el.value;touch()});document.querySelectorAll("[data-ft]").forEach(el=>el.oninput=()=>{fmOf(en).t[el.dataset.ft]=el.value;touch()})}
  const q=$("#q");if(q)q.oninput=()=>{
  const v=q.value.trim(),r=$("#res");if(!v){r.innerHTML="";return}
- const norm=t=>String(t==null?"":t).normalize("NFKD").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").toLowerCase();
+ const norm=t=>String(t==null?"":t).normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").toLowerCase();
  const nq=norm(v),out=[],seen=new Set();let count=0;
  const add=(href,label)=>{if(seen.has(href)||count>=24)return;seen.add(href);out.push('<a class="b" href="'+href+'">'+label+'</a>');count++};
  I.forEach(it=>{
