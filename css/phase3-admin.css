@@ -1,0 +1,17 @@
+/* المرحلة الثالثة — لوحة الإدارة: هوية متوافقة مع بقية المنصة */
+:root{--g1:#147F78;--g2:#28A58E;--pr:#168C80;--ink:#173B3A;--mu:#617977;--bd:#DCE8E6;--bg:#F3F7F7;--card:#fff;--ok:#16834b;--warn:#a86400;--bad:#b3392f;--navy:#123f43}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+.top{background:linear-gradient(115deg,var(--g1),var(--g2));box-shadow:0 8px 24px rgba(18,65,60,.10)}
+.tabs{background:var(--card);border-color:var(--bd)}
+button,input,select,textarea{border-radius:12px}
+button.pri{background:var(--pr);border-color:var(--pr)}
+.card,.panel,.box,.stat{border-radius:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--pr);outline:2px solid rgba(22,140,128,.18)}
+@media(prefers-color-scheme:dark){
+ body{background:#101F22;color:#E8F3F1}
+ .tabs{background:#192D30;border-color:#315052}
+ button{background:#192D30;color:#E8F3F1;border-color:#315052}
+ input,select,textarea{background:#192D30;color:#E8F3F1;border-color:#315052}
+ .card,.panel,.box,.stat{background:#192D30;color:#E8F3F1;border-color:#315052}
+ .log{color:#E8F3F1}
+}
