@@ -289,3 +289,15 @@ body.aui .search-results .b{display:inline-flex;align-items:center;max-width:100
 body.aui .search-results .b:hover{border-color:var(--a-acc);background:var(--a-accbg)}
 body.aui .search-results .b:focus-visible{outline:3px solid var(--a-acc);outline-offset:2px}
 @media(max-width:600px){body.aui .search-results{padding:10px}body.aui .search-results>div{display:grid;grid-template-columns:1fr;gap:7px}body.aui .search-results .b{width:100%;justify-content:flex-start}}
+
+
+/* Per-evidence report status breakdown */
+body.aui .ev-main{min-width:0;flex:1}
+body.aui .ev-counts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+body.aui .ev-count{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--a-line);border-radius:999px;background:var(--a-card2);color:var(--a-sub);font-size:.74rem;font-weight:700;line-height:1.5}
+body.aui .ev-count.ev-ok{color:#16734f;border-color:rgba(22,115,79,.22);background:rgba(22,115,79,.08)}
+body.aui .ev-count.ev-rdy{color:#8a6410;border-color:rgba(190,145,35,.25);background:rgba(190,145,35,.09)}
+body.aui .ev-count.ev-rev{color:#a65a18;border-color:rgba(166,90,24,.22);background:rgba(166,90,24,.08)}
+body.aui .ev-count.ev-inc{color:#a34444;border-color:rgba(163,68,68,.2);background:rgba(163,68,68,.07)}
+body.aui.dk .ev-count{color:var(--a-tx);background:var(--a-card2);border-color:var(--a-line)}
+@media(max-width:600px){body.aui .ev{align-items:flex-start;flex-wrap:wrap;gap:9px}body.aui .ev-main{flex-basis:calc(100% - 8px)}body.aui .ev .b{flex:1 1 100%;text-align:center}}
