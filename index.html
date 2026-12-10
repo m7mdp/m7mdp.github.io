@@ -2995,6 +2995,7 @@ function bind(){document.querySelectorAll("[data-m]").forEach(el=>el.onchange=el
  const q=$("#q");if(q)q.oninput=()=>{
  const v=q.value.trim(),r=$("#res");if(!v){r.innerHTML="";return}
  const norm=t=>String(t==null?"":t).normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").toLowerCase();
+ const searchable=(o,d=0)=>{if(o==null||d>5)return"";if(typeof o==="string")return o.length<=4000?o:"";if(typeof o==="number")return String(o);if(Array.isArray(o))return o.slice(0,80).map(x=>searchable(x,d+1)).join(" ");if(typeof o==="object")return Object.keys(o).filter(k=>!k.startsWith("_")&&!/^(data|url|src|blob|base64|preview|thumb|content)$/i.test(k)).slice(0,80).map(k=>searchable(o[k],d+1)).join(" ");return""};
  const nq=norm(v),out=[],seen=new Set();let count=0;
  const add=(href,label)=>{if(seen.has(href)||count>=24)return;seen.add(href);out.push('<a class="b" href="'+href+'">'+label+'</a>');count++};
  I.forEach(it=>{
@@ -3003,8 +3004,7 @@ function bind(){document.querySelectorAll("[data-m]").forEach(el=>el.onchange=el
    if(norm(e[0]).includes(nq)||norm(e[1]).includes(nq))add("#e"+it.n+"-"+j,esc(e[0]));
    const saved=S.ev[key(it.n,j)]||[];
    saved.forEach((en,k)=>{
-    const fields=[en.title,en.type,en.target,en.method,en.field,en.goals,en.axes,en.res,en.date];
-    if(fields.some(x=>norm(x).includes(nq)))add("#e"+it.n+"-"+j+"-"+k,esc(en.title||e[0])+" — تقرير "+(k+1));
+    if(norm(searchable(en)).includes(nq))add("#e"+it.n+"-"+j+"-"+k,esc(en.title||e[0])+" — تقرير "+(k+1));
    });
   });
  });
