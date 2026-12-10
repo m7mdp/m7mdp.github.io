@@ -15,3 +15,51 @@ input:focus,select:focus,textarea:focus{border-color:var(--pr);outline:2px solid
  .card,.panel,.box,.stat{background:#192D30;color:#E8F3F1;border-color:#315052}
  .log{color:#E8F3F1}
 }
+
+
+/* Phase 3 — admin responsive layout */
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-width:0;max-width:100%;overflow-x:clip}
+main{width:100%;min-width:0}
+main>*{min-width:0;max-width:100%}
+.card,.panel,.box,.stat,.mdb{min-width:0;max-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+td,th,p,small,b,label{overflow-wrap:anywhere}
+button,a,input,select,textarea{max-width:100%;touch-action:manipulation}
+@media (min-width:761px) and (max-width:1100px){
+ main{padding:14px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .top{gap:9px}
+ .top .sp{flex-basis:100%;height:0}
+}
+@media (max-width:760px){
+ main{padding:12px 10px}
+ .top{padding:10px 12px;gap:8px}
+ .top .sp{flex-basis:100%;height:0}
+ .tabs{padding:8px 10px;scrollbar-width:thin}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:10px 8px;min-width:0}
+ .stat b{font-size:1.55em}
+ .filters{display:grid;grid-template-columns:1fr;gap:8px}
+ .filters input,.filters select{width:100%;min-width:0}
+ table.resp{display:block;max-width:100%;overflow:visible}
+ table.resp tbody{display:block}
+ table.resp tr{max-width:100%;overflow-wrap:anywhere}
+ table.resp td{min-width:0;align-items:flex-start}
+ #md{padding:10px max(8px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .mdb{width:100%;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:14px}
+ .bar{gap:7px}
+ .bar button{flex:1 1 125px}
+}
+@media (max-width:380px){
+ main{padding:9px 7px}
+ .stats{gap:6px}
+ .stat{padding:9px 6px}
+ .stat b{font-size:1.35em}
+ .top img{height:34px}
+ .top b{font-size:1em}
+}
+@media (max-width:760px) and (orientation:landscape){
+ #md{align-items:flex-start}
+ .mdb{max-height:calc(100dvh - 16px)}
+}
