@@ -73,3 +73,6 @@ body.aui .tkg.done summary::-webkit-details-marker{display:none}
 body.aui.dk .tkg,body.aui.dk .mchip{background:var(--a-card);border-color:var(--a-line);color:var(--a-tx)}
 body.aui.dk .mchip.on{background:var(--a-accbg);color:var(--a-acc)}
 @media(max-width:700px){body.aui .tkg{padding:9px 11px}body.aui .tkr{gap:9px}}
+
+body.aui .tkprogress{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--a-sub);font-size:.92em;font-weight:650;margin:14px 2px 0}
+body.aui .tkprogress b{font-size:1.2em;color:var(--a-acc);font-variant-numeric:tabular-nums}
