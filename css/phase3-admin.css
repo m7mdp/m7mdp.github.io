@@ -119,3 +119,12 @@ body[data-admin-theme="light"] .top button{background:rgba(255,255,255,.16);colo
 
 body[data-admin-theme="dark"] :is(button,a,input,select,textarea):focus-visible{outline:3px solid #53CDBB;outline-offset:2px}
 body[data-admin-theme="light"] :is(button,a,input,select,textarea):focus-visible{outline:3px solid #168C80;outline-offset:2px}
+
+/* Touch-first devices: comfortable hit areas for tablets and phones */
+@media (pointer:coarse){
+  body :is(button,.btnl,.top a,.top button){min-height:44px}
+  body .tabs button{min-height:44px;padding-inline:14px}
+  body td .acts{gap:8px}
+  body td .acts button{min-height:44px;padding-inline:12px}
+  body .switch input{width:26px;height:26px}
+}
