@@ -137,3 +137,8 @@ body.aui.dk .tkstats small{color:var(--a-sub)}
 @media (prefers-reduced-motion:reduce){
  body.aui *,body.aui *::before,body.aui *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Accessible keyboard focus for actionable task rows */
+body.aui .tkr[role="button"]{cursor:pointer}
+body.aui .tkr[role="button"]:focus-visible{outline:3px solid var(--a-acc);outline-offset:3px;border-radius:10px}
+body.aui.dk .tkr[role="button"]:focus-visible{outline-color:var(--a-cy)}
