@@ -6195,11 +6195,12 @@ function bellOpen(){const L=notes();modal(`<h3>🔔 التنبيهات</h3>${L.l
 
 /* ---------- المهام ---------- */
 function taskList(){const T=[];I.forEach(it=>{if(typeof hid12==="function"&&it.n===12&&hid12())return;it.ev.forEach((e,j)=>{const a=entries(it.n,j)||[],kk=key(it.n,j),nm=String(e[0]).replace(/\.$/,"");const rd=a.findIndex(en=>["rdy","ok"].indexOf(en.st)>=0);
- if(rd>=0){T.push({it,j,nm,st:"done",k:rd});return}if(!a.length){T.push({it,j,nm,st:"new"});return}const k=0,en=a[0],img=(en.att||[]).some(x=>/image/.test(x.type||"")&&!x.missing),miss=(typeof stMissing==="function"?stMissing(en,kk):[])||[],mData=miss.filter(x=>!/صورة|مرفق/.test(x));
- T.push({it,j,nm,k,st:!img&&!mData.length&&!hidP(kk,"att")?"photo":"data",miss:mData})})});return T}
+if(rd>=0){T.push({it,j,nm,st:"done",k:rd});return}if(!a.length){T.push({it,j,nm,st:"new"});return}
+const candidates=a.map((en,k)=>{const miss=(typeof stMissing==="function"?stMissing(en,kk):[])||[],mData=miss.filter(x=>!/صورة|مرفق/.test(x)),img=(en.att||[]).some(x=>/image/.test(x.type||"")&&!x.missing);return{k,en,miss,mData,img}}).sort((x,y)=>x.miss.length-y.miss.length||y.img-x.img);
+const best=candidates[0];T.push({it,j,nm,k:best.k,st:!best.img&&!best.mData.length&&!hidP(kk,"att")?"photo":"data",miss:best.mData})})});return T}
 let TSORT="fast";
 function tasksPage(){const T=taskList(),done=T.filter(t=>t.st==="done"),photo=T.filter(t=>t.st==="photo"),data=T.filter(t=>t.st==="data"),nw=T.filter(t=>t.st==="new"),p=Math.round(done.length/(T.length||1)*100);
- const row=t=>`<div class="tkr" onclick="tkGo(${t.it.n},${t.j},'${t.st}')"><span class="tkb${t.st==="done"?" ok":""}">${t.st==="done"?"✓":""}</span><span class="tkn">${esc(t.nm)}<small>البند ${dg(t.it.n)}${t.st==="data"&&t.miss&&t.miss.length?` · ينقصه: ${esc(t.miss.slice(0,2).join("، "))}`:""}</small></span><span class="tka">${t.st==="photo"?IC.cam:t.st==="done"?"":SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}</span></div>`;
+ const row=t=>`<div class="tkr" onclick="tkGo(${t.it.n},${t.j},'${t.st}',${t.k||0})"><span class="tkb${t.st==="done"?" ok":""}">${t.st==="done"?"✓":""}</span><span class="tkn">${esc(t.nm)}<small>البند ${dg(t.it.n)}${t.st==="data"&&t.miss&&t.miss.length?` · ينقصه: ${esc(t.miss.slice(0,2).join("، "))}`:""}</small></span><span class="tka">${t.st==="photo"?IC.cam:t.st==="done"?"":SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}</span></div>`;
  const grp=(ic,t,L,cls)=>L.length?`<div class="tkg ${cls||""}"><div class="tkgh">${ic} ${t} · ${dg(L.length)}</div>${L.map(row).join("")}</div>`:"";
  const byItem=()=>I.map(it=>{const L=T.filter(t=>t.it===it&&t.st!=="done");return L.length?`<div class="tkg"><div class="tkgh">${dg(it.n)}. ${esc(it.name)}</div>${L.map(row).join("")}</div>`:""}).join("");
  return`<div class="app">${apHead("المهام",`${dg(T.length-done.length)} متبقية · ${dg(done.length)} منجزة`)}<div class="tkstats"><div><b>${dg(T.length)}</b><small>إجمالي البنود</small></div><div class="ok"><b>${dg(done.length)}</b><small>مكتملة</small></div><div class="warn"><b>${dg(photo.length+data.length)}</b><small>تحتاج استكمال</small></div><div class="new"><b>${dg(nw.length)}</b><small>لم تبدأ</small></div></div><div class="tkprogress"><span>نسبة إنجاز الشواهد</span><b>${dg(p)}٪</b></div><div class="tkbar" role="progressbar" aria-label="نسبة إنجاز الشواهد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div>
@@ -6207,7 +6208,7 @@ function tasksPage(){const T=taskList(),done=T.filter(t=>t.st==="done"),photo=T.
  ${TSORT==="fast"?grp("📷","تحتاج صورة فقط",photo,"fast")+grp("✏️","تحتاج بيانات",data)+grp("🆕","لم تبدأ بعد",nw):byItem()}
  ${done.length?`<details class="tkg done"><summary class="tkgh">✓ منجزة · ${dg(done.length)}</summary>${done.map(row).join("")}</details>`:""}
  ${!T.length?"<p class='sm c'>لا توجد مهام.</p>":""}</div>`}
-function tkGo(n,j,st){const a=S.ev[key(n,j)]=S.ev[key(n,j)]||[];if(st==="new"){addEntry(n,j);return}if(st==="photo"){photoTo(key(n,j),0);return}location.hash=`e${n}-${j}-0`}
+function tkGo(n,j,st,k){const a=S.ev[key(n,j)]=S.ev[key(n,j)]||[];if(st==="new"){addEntry(n,j);return}if(st==="photo"){photoTo(key(n,j),k||0);return}location.hash="#e"+n+"-"+j+"-"+(k||0)}
 /* التقاط صورة وإضافتها مباشرة لتقرير محدد */
 function photoTo(kk,k,cap){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;if(cap)f.setAttribute("capture","environment");f.onchange=async()=>{const files=[...f.files];if(!files.length)return;const en=(S.ev[kk]||[])[k];if(!en)return;en.att=en.att||[];toast("جارٍ رفع الصور…");let ok=0;
  for(const file of files){const r=await up(file);if(!r)continue;const a={id:r.id,url:r.url,path:r.path,type:file.type||"image/jpeg",name:file.name,desc:""};if(!r.path)delete a.path;en.att.push(a);ok++;try{const d=await exifDate(file);if(d)dateFromAtt(en,d)}catch(e){}}
