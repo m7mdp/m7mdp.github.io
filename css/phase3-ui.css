@@ -142,3 +142,7 @@ body.aui.dk .tkstats small{color:var(--a-sub)}
 body.aui .tkr[role="button"]{cursor:pointer}
 body.aui .tkr[role="button"]:focus-visible{outline:3px solid var(--a-acc);outline-offset:3px;border-radius:10px}
 body.aui.dk .tkr[role="button"]:focus-visible{outline-color:var(--a-cy)}
+
+/* Accessible keyboard focus for report template cards */
+.tcard[role="button"]{cursor:pointer}
+.tcard[role="button"]:focus-visible{outline:3px solid #168C80;outline-offset:3px;box-shadow:0 0 0 4px rgba(22,140,128,.14)}
