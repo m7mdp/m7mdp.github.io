@@ -85,3 +85,55 @@ body.aui .tkprogress b{font-size:1.2em;color:var(--a-acc);font-variant-numeric:t
 .tkstats .ok b{color:#16845d}.tkstats .warn b{color:#b7791f}.tkstats .new b{color:#64748b}
 @media(max-width:560px){.tkstats{gap:6px}.tkstats>div{padding:10px 7px;border-radius:11px}.tkstats b{font-size:18px}.tkstats small{font-size:10px}}
 :root[data-theme="dark"] .tkstats>div{background:var(--surface,#1c2432);border-color:var(--line,#344052)}
+
+
+/* Phase 3 — responsive system: desktop, laptop, tablet and mobile */
+body.aui,body.aui #app{min-width:0;max-width:100%;overflow-x:clip}
+body.aui #app>*{min-width:0;max-width:100%}
+body.aui :is(.card,.tb,.tkg,.mrow,.mcd,.aph,.adds2,.mdb,.pkl){min-width:0;max-width:100%}
+body.aui :is(button,a,input,select,textarea){max-width:100%;touch-action:manipulation}
+body.aui :is(p,small,b,strong,label,td,th,.tkn,.aph){overflow-wrap:anywhere}
+body.aui img,body.aui video,body.aui canvas{max-width:100%;height:auto}
+body.aui .tkstats>div{background:var(--a-card);border-color:var(--a-line)}
+body.aui .tkstats b{color:var(--a-tx)}
+body.aui .tkstats small{color:var(--a-sub)}
+body.aui.dk .tkstats>div{background:var(--a-card);border-color:var(--a-line)}
+body.aui.dk .tkstats b{color:var(--a-tx)}
+body.aui.dk .tkstats small{color:var(--a-sub)}
+@media (min-width:701px) and (max-width:1100px){
+ body.aui #app{padding-inline:18px}
+ body.aui .tkstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.aui .aph{gap:10px}
+}
+@media (max-width:700px){
+ body.aui #app{width:100%;padding:10px max(10px,env(safe-area-inset-left)) 18px max(10px,env(safe-area-inset-right))}
+ body.aui .tkstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.aui .tkstats>div{min-height:68px;justify-content:center}
+ body.aui .aph{display:flex;flex-wrap:wrap;gap:8px}
+ body.aui .aph>*{min-width:0}
+ body.aui .mchips{overflow-x:auto;flex-wrap:nowrap;padding:2px 0 6px;scrollbar-width:thin}
+ body.aui .mchip{flex:0 0 auto;min-height:42px}
+ body.aui .tkr{min-height:56px;padding-block:11px}
+ body.aui .tkn{font-size:14px}
+ body.aui .mdb{width:100%;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:16px}
+ body.aui #md{padding:12px max(10px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ body.aui .bar{flex-wrap:wrap}
+ body.aui .bar button{flex:1 1 130px;min-height:44px}
+ body.aui :is(input,select,textarea){font-size:16px}
+}
+@media (max-width:390px){
+ body.aui #app{padding-inline:8px}
+ body.aui .tkstats{gap:6px}
+ body.aui .tkstats>div{padding:9px 7px}
+ body.aui .tkstats b{font-size:17px}
+ body.aui .tkstats small{font-size:10px;white-space:normal}
+ body.aui .tkg{padding-inline:8px}
+ body.aui .tkr{gap:7px}
+}
+@media (max-width:700px) and (orientation:landscape){
+ body.aui #md{align-items:flex-start}
+ body.aui .mdb{max-height:calc(100dvh - 16px)}
+}
+@media (prefers-reduced-motion:reduce){
+ body.aui *,body.aui *::before,body.aui *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
