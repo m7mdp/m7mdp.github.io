@@ -1,0 +1,76 @@
+name: Validate development branch
+
+on:
+  push:
+    branches:
+      - development-redesign
+  pull_request:
+    branches:
+      - development-redesign
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check standalone JavaScript files
+        run: |
+          node --check js/config.js
+          node --check js/cloud.js
+      - name: Check inline JavaScript in HTML pages
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess, tempfile
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.items = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      a = dict(attrs)
+                      kind = (a.get("type") or "").lower().split(";")[0].strip()
+                      if "src" not in a and kind in ("", "text/javascript", "application/javascript", "module"):
+                          self.current = []
+                      else:
+                          self.current = None
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.items.append("".join(self.current))
+                      self.current = None
+
+          failed = False
+          for filename in ("index.html", "admin.html"):
+              parser = Scripts()
+              parser.feed(Path(filename).read_text(encoding="utf-8"))
+              for number, source in enumerate(parser.items, 1):
+                  if not source.strip():
+                      continue
+                  with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as f:
+                      f.write(source)
+                      f.flush()
+                      result = subprocess.run(["node", "--check", f.name], text=True, capture_output=True)
+                  if result.returncode:
+                      failed = True
+                      print(f"FAIL: {filename} inline script {number}")
+                      print(result.stdout + result.stderr)
+                  else:
+                      print(f"PASS: {filename} inline script {number}")
+          if failed:
+              raise SystemExit(1)
+          PY
