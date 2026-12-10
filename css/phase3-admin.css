@@ -63,3 +63,56 @@ button,a,input,select,textarea{max-width:100%;touch-action:manipulation}
  #md{align-items:flex-start}
  .mdb{max-height:calc(100dvh - 16px)}
 }
+
+
+/* Phase 3 — explicit day/night control for the admin panel */
+body[data-admin-theme="dark"]{
+ color-scheme:dark;
+ --ink:#E8F3F1;--mu:#A5BFBA;--bd:#315052;--bg:#101F22;--card:#192D30;--navy:#4CC4B2;
+ background:var(--bg);color:var(--ink)
+}
+body[data-admin-theme="dark"] .tabs{background:#192D30;border-color:#315052}
+body[data-admin-theme="dark"] .tabs button{background:#213A3C;color:#D7E8E4;border-color:#315052}
+body[data-admin-theme="dark"] .tabs button.on{background:#1C716C;color:#fff}
+body[data-admin-theme="dark"] .card,
+body[data-admin-theme="dark"] .stat,
+body[data-admin-theme="dark"] .gate,
+body[data-admin-theme="dark"] .mdb{background:#192D30;color:#E8F3F1;border-color:#315052}
+body[data-admin-theme="dark"] h2,
+body[data-admin-theme="dark"] .mdb h3{color:#75D2C2}
+body[data-admin-theme="dark"] th{background:#213A3C;color:#D7E8E4}
+body[data-admin-theme="dark"] td{border-color:#315052}
+body[data-admin-theme="dark"] table.resp tr{background:#192D30;border-color:#315052}
+body[data-admin-theme="dark"] input,
+body[data-admin-theme="dark"] select,
+body[data-admin-theme="dark"] textarea{background:#213A3C;color:#E8F3F1;border-color:#456365;color-scheme:dark}
+body[data-admin-theme="dark"] button:not(.top button){background:#213A3C;color:#E8F3F1;border-color:#456365}
+body[data-admin-theme="dark"] button.pri{background:#168C80;color:#fff;border-color:#168C80}
+body[data-admin-theme="dark"] .empty,
+body[data-admin-theme="dark"] .sm{color:#A5BFBA}
+body[data-admin-theme="dark"] .top button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+body[data-admin-theme="light"]{
+ color-scheme:light;
+ --ink:#173B3A;--mu:#617977;--bd:#DCE8E6;--bg:#F3F7F7;--card:#fff;--navy:#123f43;
+ background:var(--bg);color:var(--ink)
+}
+body[data-admin-theme="light"] .tabs{background:#fff;border-color:#DCE8E6}
+body[data-admin-theme="light"] .tabs button{background:#fff;color:#173B3A;border-color:transparent}
+body[data-admin-theme="light"] .tabs button.on{background:#123f43;color:#fff}
+body[data-admin-theme="light"] .card,
+body[data-admin-theme="light"] .stat,
+body[data-admin-theme="light"] .gate,
+body[data-admin-theme="light"] .mdb{background:#fff;color:#173B3A;border-color:#DCE8E6}
+body[data-admin-theme="light"] h2,
+body[data-admin-theme="light"] .mdb h3{color:#123f43}
+body[data-admin-theme="light"] th{background:#f4f8f9;color:#294a52}
+body[data-admin-theme="light"] td{border-color:#eaf0f2}
+body[data-admin-theme="light"] table.resp tr{background:#fff;border-color:#DCE8E6}
+body[data-admin-theme="light"] input,
+body[data-admin-theme="light"] select,
+body[data-admin-theme="light"] textarea{background:#fff;color:#173B3A;border-color:#c5d3d7;color-scheme:light}
+body[data-admin-theme="light"] button:not(.top button){background:#fff;color:#173B3A;border-color:#DCE8E6}
+body[data-admin-theme="light"] button.pri{background:#168C80;color:#fff;border-color:#168C80}
+body[data-admin-theme="light"] .top button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+#adminThemeToggle{white-space:nowrap;min-height:38px}
+@media(max-width:760px){#adminThemeToggle{flex:none}}
