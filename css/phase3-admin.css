@@ -116,3 +116,6 @@ body[data-admin-theme="light"] button.pri{background:#168C80;color:#fff;border-c
 body[data-admin-theme="light"] .top button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
 #adminThemeToggle{white-space:nowrap;min-height:38px}
 @media(max-width:760px){#adminThemeToggle{flex:none}}
+
+body[data-admin-theme="dark"] :is(button,a,input,select,textarea):focus-visible{outline:3px solid #53CDBB;outline-offset:2px}
+body[data-admin-theme="light"] :is(button,a,input,select,textarea):focus-visible{outline:3px solid #168C80;outline-offset:2px}
