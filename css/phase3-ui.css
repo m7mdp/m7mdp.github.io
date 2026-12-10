@@ -146,3 +146,9 @@ body.aui.dk .tkr[role="button"]:focus-visible{outline-color:var(--a-cy)}
 /* Accessible keyboard focus for report template cards */
 .tcard[role="button"]{cursor:pointer}
 .tcard[role="button"]:focus-visible{outline:3px solid #168C80;outline-offset:3px;box-shadow:0 0 0 4px rgba(22,140,128,.14)}
+
+/* Accessible image preview controls */
+img[role="button"]{cursor:zoom-in}
+img[role="button"]:focus-visible{outline:3px solid #168C80;outline-offset:3px;border-radius:4px}
+#zm .zmclose{position:absolute;top:14px;left:18px;z-index:1;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#zm .zmclose:focus-visible{outline:3px solid #fff;outline-offset:3px}
