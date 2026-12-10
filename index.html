@@ -2992,7 +2992,24 @@ function render(){const id=location.hash.slice(1)||"home";if(document.body.class
 function bind(){document.querySelectorAll("[data-m]").forEach(el=>el.onchange=el.oninput=()=>{S.meta[el.dataset.m]=el.value;touch();if(el.tagName==="SELECT")render()});
  const h=location.hash.slice(1);if(/^e\d+-\d+/.test(h)){const[n,j,k]=h.slice(1).split("-");const en=S.ev[key(+n,+j)][+(k||0)];document.querySelectorAll("[data-f]").forEach(el=>el.oninput=el.onchange=()=>{en[el.dataset.f]=el.value;if(el.dataset.f==="res")en._r=1;touch()});const q=(a,f)=>document.querySelectorAll(a).forEach(f);const RW=(at,k)=>q("[data-"+at+"]",el=>el.oninput=()=>{rpOf(en).rows[+el.dataset[at]][k]=el.value;touch()});RW("rpn","n");RW("rpo2","ao");RW("rpd","d");RW("rpr","r");q("[data-rpo]",el=>el.onchange=()=>{const i=+el.dataset.rpo,r=rpOf(en).rows[i],x=recs().find(z=>z[0]===el.value);r.o=el.value;el.closest(".chks").querySelectorAll(".chk").forEach(l=>l.classList.toggle("on",l.contains(el)));if(x){r.r=x[1];const t=document.querySelector('[data-rpr="'+i+'"]');if(t)t.value=G(x[1])}touch()});q("[data-rps]",el=>el.oninput=()=>{const R=rpOf(en),k=el.dataset.rps,v=el.value.trim(),def=k==="t"?S.meta.tname:k==="p"?S.meta.pname:"";if(!v||v===def)delete R[k];else R[k]=v;touch()});q("[data-ln]",el=>el.oninput=()=>{lsOf(en).rows[+el.dataset.ln].n=el.value;touch()});q("[data-ls]",el=>el.onchange=()=>{lsOf(en).rows[+el.dataset.ls].s=+el.value;touch();lsUpd()});q("[data-on]",el=>el.oninput=()=>{ocOf(en).rows[+el.dataset.on].n=el.value;touch()});q("[data-og]",el=>el.onchange=()=>{ocOf(en).rows[+el.dataset.og].g=el.value;touch()});q("[data-oc]",el=>el.oninput=()=>{ocOf(en).rows[+el.dataset.oc].c=el.value;touch()});q("[data-om]",el=>el.oninput=()=>{ocOf(en).rows[+el.dataset.om].o=el.value;touch()});q("[data-oo]",el=>el.onchange=()=>{const r=ocOf(en).rows[+el.dataset.oo],mi=el.parentNode.querySelector("[data-om]");if(el.value==="m"){r.m=1;r.o=mi.value;mi.style.display="";mi.focus()}else{r.m=0;r.o=el.value===""?"":lst("obs")[+el.value];mi.style.display="none";mi.value=""}touch()});
  document.querySelectorAll("[data-fi]").forEach(el=>el.oninput=()=>{fmOf(en).info[el.dataset.fi]=el.value;touch()});document.querySelectorAll("[data-ft]").forEach(el=>el.oninput=()=>{fmOf(en).t[el.dataset.ft]=el.value;touch()})}
- const q=$("#q");if(q)q.oninput=()=>{const v=q.value.trim(),r=$("#res");if(!v){r.innerHTML="";return}let h="";I.forEach(it=>{if(it.name.includes(v))h+=`<a class="b" href="#i${it.n}">البند ${it.n}: ${esc(it.name)}</a> `;it.ev.forEach((e,j)=>{if(e[0].includes(v))h+=`<a class="b" href="#e${it.n}-${j}">${esc(e[0])}</a> `})});r.innerHTML=h||"<div class=em>لا نتائج</div>"}}
+ const q=$("#q");if(q)q.oninput=()=>{
+ const v=q.value.trim(),r=$("#res");if(!v){r.innerHTML="";return}
+ const norm=t=>String(t==null?"":t).normalize("NFKD").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").toLowerCase();
+ const nq=norm(v),out=[],seen=new Set();let count=0;
+ const add=(href,label)=>{if(seen.has(href)||count>=24)return;seen.add(href);out.push('<a class="b" href="'+href+'">'+label+'</a>');count++};
+ I.forEach(it=>{
+  if(norm(it.name).includes(nq)||it.ex.some(x=>norm(x).includes(nq)))add("#i"+it.n,"البند "+it.n+": "+esc(it.name));
+  it.ev.forEach((e,j)=>{
+   if(norm(e[0]).includes(nq)||norm(e[1]).includes(nq))add("#e"+it.n+"-"+j,esc(e[0]));
+   const saved=S.ev[key(it.n,j)]||[];
+   saved.forEach((en,k)=>{
+    const fields=[en.title,en.type,en.target,en.method,en.field,en.goals,en.axes,en.res,en.date];
+    if(fields.some(x=>norm(x).includes(nq)))add("#e"+it.n+"-"+j+"-"+k,esc(en.title||e[0])+" — تقرير "+(k+1));
+   });
+  });
+ });
+ r.innerHTML=out.length?'<div class="search-results" aria-live="polite"><small>نتائج البحث: '+count+(count===24?"+":"")+'</small><div>'+out.join("")+'</div></div>':'<div class=em role="status">لا توجد نتائج مطابقة</div>';
+}}
 window.addEventListener("hashchange",render);
 function cur(){const[n,j,k]=location.hash.slice(2).split("-");return S.ev[key(+n,+j)][+(k||0)]}
 function addEntry(n,j){const a=S.ev[key(n,j)];a.push(newEntry(I[n-1],j));touch();location.hash=`e${n}-${j}-${a.length-1}`}
