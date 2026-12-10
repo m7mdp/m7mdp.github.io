@@ -225,3 +225,20 @@ body.aui.dk .nv .theme-toggle{background:#263f40;border-color:#496664;color:#f1f
 @media(max-width:600px){
  body.aui .nv .theme-toggle{flex:1 1 100%;min-height:44px}
 }
+
+
+/* Report template 4 — ivory and emerald formal stationery */
+.sheet.t4{--t4-ink:#203b35;--t4-green:#176b59;--t4-soft:#edf4ef;--t4-line:#cbd9d0;background:#fff;color:var(--t4-ink)}
+.sheet.t4 .hd{background:#fbfcf8;color:var(--t4-ink);border:0;border-right:5px solid var(--t4-green);border-bottom:1px solid var(--t4-line);border-radius:0;font-weight:600}
+.sheet.t4 .hd td{padding:10px 13px}
+.sheet.t4 .hd .lg{background:transparent}
+.sheet.t4 .rib{width:82%;margin:0 auto 7px;background:var(--t4-green);color:#fff;border:0;border-radius:0 0 12px 12px;box-shadow:0 4px 10px rgba(23,107,89,.12);letter-spacing:.01em}
+.sheet.t4 .sub{color:#62776c}
+.sheet.t4 .sec{background:var(--t4-soft);color:var(--t4-green);border:1px solid var(--t4-line);border-right:4px solid var(--t4-green);border-radius:5px;padding:5px 10px;font-weight:800}
+.sheet.t4 .f,.sheet.t4 .bx{background:#fff;border-color:var(--t4-line);border-radius:5px}
+.sheet.t4 .lb,.sheet.t4 .t2{color:var(--t4-green)}
+.sheet.t4 .ct th{background:var(--t4-soft);color:var(--t4-ink)}
+.sheet.t4 .ct th,.sheet.t4 .ct td{border-color:var(--t4-line)}
+.sheet.t4 .ft td{border-bottom:1px solid var(--t4-line);color:var(--t4-ink)}
+.sheet.t4 .bt{height:2.5mm;background:var(--t4-green);margin-top:3px}
+@media print{.sheet.t4{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
