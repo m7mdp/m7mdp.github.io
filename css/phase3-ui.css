@@ -76,3 +76,12 @@ body.aui.dk .mchip.on{background:var(--a-accbg);color:var(--a-acc)}
 
 body.aui .tkprogress{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--a-sub);font-size:.92em;font-weight:650;margin:14px 2px 0}
 body.aui .tkprogress b{font-size:1.2em;color:var(--a-acc);font-variant-numeric:tabular-nums}
+
+/* Phase 3 — task overview cards */
+.tkstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 12px}
+.tkstats>div{min-width:0;padding:12px 10px;border:1px solid var(--line,#e5eaf0);border-radius:14px;background:var(--surface,#fff);display:flex;flex-direction:column;gap:4px}
+.tkstats b{font-size:21px;line-height:1.2;font-weight:800;color:var(--text,#172033);font-variant-numeric:tabular-nums}
+.tkstats small{font-size:11px;color:var(--muted,#687386);white-space:nowrap}
+.tkstats .ok b{color:#16845d}.tkstats .warn b{color:#b7791f}.tkstats .new b{color:#64748b}
+@media(max-width:560px){.tkstats{gap:6px}.tkstats>div{padding:10px 7px;border-radius:11px}.tkstats b{font-size:18px}.tkstats small{font-size:10px}}
+:root[data-theme="dark"] .tkstats>div{background:var(--surface,#1c2432);border-color:var(--line,#344052)}
