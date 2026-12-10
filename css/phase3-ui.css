@@ -208,3 +208,20 @@ body.aui.dk .mqr{background:var(--a-card2);color:var(--a-tx);border-color:var(--
 @media(max-width:600px){body.aui #app{padding:9px}body.aui .nv{top:4px;border-radius:14px;padding:8px;gap:3px}body.aui .nv a{padding:8px 9px;font-size:.84rem}body.aui .sv{width:100%;text-align:center;margin:3px 0 0}body.aui #app>.c:first-of-type{padding:20px 16px;border-radius:19px;margin:10px 0 16px}body.aui .st{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.aui .st div{min-height:88px;padding:11px 7px}body.aui .bar button,body.aui .bar .b{flex:1 1 calc(50% - 8px);min-width:0}body.aui .aph{border-radius:17px;padding:12px}body.aui .apseg a{flex:1;text-align:center;padding:9px 8px}body.aui .mside .msum{padding:12px}body.aui .mst a{padding:9px 6px}body.aui .ihero{min-height:160px;border-radius:18px}body.aui .iacts{bottom:5px}}
 @media(min-width:601px) and (max-width:900px){body.aui .mfile{max-width:100%}}
 @media(prefers-reduced-motion:reduce){body.aui *,body.aui *:before,body.aui *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Navigation theme switch — persistent, accessible day/night control */
+body.aui .nv .theme-toggle{
+  flex:0 0 auto;min-height:42px;padding:8px 14px;margin:0;
+  border:1px solid rgba(255,255,255,.38);border-radius:12px;
+  background:rgba(255,255,255,.13);color:#fff;font:inherit;
+  font-size:.9rem;font-weight:800;white-space:nowrap;
+  box-shadow:none;cursor:pointer
+}
+body.aui .nv .theme-toggle:hover{background:rgba(255,255,255,.23);transform:translateY(-1px)}
+body.aui .nv .theme-toggle:focus-visible{outline:3px solid #f5d77b;outline-offset:3px}
+body.aui.dk .nv{background:rgba(25,41,43,.96);border:1px solid var(--a-line);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+body.aui.dk .nv .theme-toggle{background:#263f40;border-color:#496664;color:#f1faf7}
+@media(max-width:600px){
+ body.aui .nv .theme-toggle{flex:1 1 100%;min-height:44px}
+}
