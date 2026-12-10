@@ -128,3 +128,39 @@ body[data-admin-theme="light"] :is(button,a,input,select,textarea):focus-visible
   body td .acts button{min-height:44px;padding-inline:12px}
   body .switch input{width:26px;height:26px}
 }
+
+
+/* لوحة المدير — إعادة بناء الواجهة */
+body{background:#f2f6f5;color:#173936;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+body[data-admin-theme="dark"]{background:#101c1e;color:#e8f3f0;--bg:#101c1e;--card:#19292b;--bd:#30494a;--ink:#e8f3f0;--mu:#a8bfba;--navy:#d7efea}
+.top{position:relative;padding:18px clamp(16px,3vw,34px);background:linear-gradient(115deg,#0b514a,#087f70 65%,#20a58a);box-shadow:0 12px 30px rgba(9,65,56,.16);gap:14px}
+.top:after{content:"";position:absolute;left:4%;top:-90px;width:230px;height:230px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);pointer-events:none}
+.top b{font-size:1.2rem;letter-spacing:-.02em}.top img{height:46px;width:auto;position:relative;z-index:1}.top>*{position:relative;z-index:1}
+.tabs{padding:12px clamp(12px,3vw,30px);gap:8px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #dce8e4;box-shadow:0 5px 18px rgba(20,60,52,.045)}
+.tabs button{padding:9px 15px;border:1px solid #e0eae7;border-radius:12px;font-weight:700;color:#45645e}
+.tabs button.on{background:#0b675c;color:#fff;box-shadow:0 5px 12px rgba(11,103,92,.16)}
+main{max-width:1440px;padding:clamp(14px,2.5vw,30px)}
+.card{border:1px solid #dce8e4;border-radius:20px;padding:clamp(15px,2vw,22px);box-shadow:0 5px 18px rgba(22,58,51,.045),0 18px 44px rgba(22,58,51,.035);margin-bottom:16px}
+h2{font-size:1.15rem;color:#174c44;margin-bottom:14px}
+.stats{gap:12px}.stat{border:1px solid #dce8e4;border-radius:18px;padding:18px 12px;background:linear-gradient(145deg,#fff,#f7fbf9);box-shadow:0 5px 16px rgba(20,60,52,.04);min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.stat b{font-size:2rem;color:#087f70;line-height:1.25}
+.filters{gap:10px}.filters input,.filters select{border-radius:12px;border-color:#d5e3df;min-height:46px}
+button{border-radius:11px;transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(10,70,60,.10)}
+button.pri{background:linear-gradient(110deg,#087f70,#20a58a);border-color:transparent}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #e1ebe7;border-radius:14px;background:#fff}
+th{background:#edf5f2;color:#234d45;font-weight:800}th,td{padding:11px 10px;border-bottom:1px solid #edf2f0}
+tbody tr:hover{background:#f6fbf9}
+.gate{border:1px solid #dce8e4;border-radius:24px;padding:clamp(22px,4vw,34px);box-shadow:0 18px 50px rgba(15,61,74,.10)}
+.gate h2{font-size:1.35rem}
+input,select,textarea{border-radius:12px!important;border-color:#d2e0dc!important}
+#toast{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+body[data-admin-theme="dark"] .tabs,body[data-admin-theme="dark"] .card,body[data-admin-theme="dark"] .stat,body[data-admin-theme="dark"] .mdb,body[data-admin-theme="dark"] .gate{background:#19292b;color:#e8f3f0;border-color:#30494a}
+body[data-admin-theme="dark"] .tabs{background:#172729;border-color:#30494a}
+body[data-admin-theme="dark"] .tabs button{color:#c6d9d4;border-color:#30494a;background:#203537}
+body[data-admin-theme="dark"] .tabs button.on{background:#287d70;color:#fff}
+body[data-admin-theme="dark"] th{background:#223638;color:#e0f0eb}
+body[data-admin-theme="dark"] table{background:#19292b;border-color:#30494a}
+body[data-admin-theme="dark"] td{border-color:#30494a}
+body[data-admin-theme="dark"] tbody tr:hover{background:#203638}
+body[data-admin-theme="dark"] input,body[data-admin-theme="dark"] select,body[data-admin-theme="dark"] textarea{background:#132224!important;color:#e8f3f0!important;border-color:#385354!important}
+@media(max-width:760px){.top{padding:13px 12px}.top b{font-size:1rem}.tabs{padding:9px;gap:5px}.tabs button{padding:8px 11px;font-size:.88rem}main{padding:12px}.stats{gap:8px}.stat{padding:12px 8px;min-height:92px}.stat b{font-size:1.6rem}.card{border-radius:16px;padding:13px}}
