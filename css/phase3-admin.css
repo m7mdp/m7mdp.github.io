@@ -164,3 +164,31 @@ body[data-admin-theme="dark"] td{border-color:#30494a}
 body[data-admin-theme="dark"] tbody tr:hover{background:#203638}
 body[data-admin-theme="dark"] input,body[data-admin-theme="dark"] select,body[data-admin-theme="dark"] textarea{background:#132224!important;color:#e8f3f0!important;border-color:#385354!important}
 @media(max-width:760px){.top{padding:13px 12px}.top b{font-size:1rem}.tabs{padding:9px;gap:5px}.tabs button{padding:8px 11px;font-size:.88rem}main{padding:12px}.stats{gap:8px}.stat{padding:12px 8px;min-height:92px}.stat b{font-size:1.6rem}.card{border-radius:16px;padding:13px}}
+
+
+/* Dashboard quick actions — navigation shortcuts with clear hierarchy */
+.dash-actions{margin:18px 0 20px;padding:clamp(15px,2vw,22px);border:1px solid var(--bd);border-radius:20px;background:var(--card);box-shadow:0 8px 24px rgba(20,60,52,.045)}
+.dash-actions-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dash-actions-head h2{margin:0 0 3px}
+.dash-actions-head p{margin:0;color:var(--mu);font-size:.88rem}
+.dash-actions-head>span{padding:6px 11px;border-radius:999px;background:#e4f3ef;color:#17675d;font-size:.78rem;font-weight:800;white-space:nowrap}
+.dash-action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dash-action-grid>button{display:flex;align-items:center;gap:11px;min-width:0;min-height:76px;padding:12px;text-align:right;border:1px solid var(--bd);border-radius:15px;background:var(--bg);color:var(--ink);box-shadow:none}
+.dash-action-grid>button:hover{border-color:var(--pr);background:var(--card);transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,90,76,.09)}
+.dash-action-grid>button>span:nth-child(2){display:flex;flex:1;flex-direction:column;min-width:0;gap:2px}
+.dash-action-grid b{font-size:.9rem}
+.dash-action-grid small{color:var(--mu);font-size:.75rem;font-weight:400}
+.dash-action-grid strong{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:#dff2ed;color:#12685c;font-size:.85rem}
+.dash-action-grid i{color:var(--pr);font-style:normal;font-size:1.1rem}
+.dash-action-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#e1f2ee;color:#13796b;font-size:1.2rem}
+body[data-admin-theme="dark"] .dash-actions{background:var(--card);border-color:var(--bd)}
+body[data-admin-theme="dark"] .dash-actions-head>span,
+body[data-admin-theme="dark"] .dash-action-grid strong,
+body[data-admin-theme="dark"] .dash-action-icon{background:#244b47;color:#9be0d2}
+body[data-admin-theme="dark"] .dash-action-grid>button{background:#142426;border-color:#30494a;color:var(--ink)}
+body[data-admin-theme="dark"] .dash-action-grid>button:hover{background:#203638;border-color:#4cc4b2}
+body[data-admin-theme="light"] .dash-action-grid>button{background:#f7faf9}
+.dash-action-grid button:focus-visible{outline:3px solid var(--pr);outline-offset:3px}
+@media(max-width:1050px){.dash-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dash-actions{padding:13px;border-radius:16px}.dash-actions-head{align-items:flex-start}.dash-actions-head>span{font-size:.7rem}.dash-action-grid{grid-template-columns:1fr;gap:8px}.dash-action-grid>button{min-height:68px}}
+@media(prefers-reduced-motion:reduce){.dash-action-grid>button{transition:none}}
