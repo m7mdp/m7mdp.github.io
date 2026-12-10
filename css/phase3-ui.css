@@ -169,7 +169,7 @@ body.aui #app>.c:first-of-type:after{content:"";position:absolute;width:290px;he
 body.aui #app>.c:first-of-type h1{color:#fff;margin:0 0 10px;position:relative;z-index:1}
 body.aui #app>.c:first-of-type p{margin:5px 0;color:rgba(255,255,255,.9);position:relative;z-index:1}
 body.aui .card{background:var(--a-card);border:1px solid var(--a-line);border-radius:22px;padding:clamp(14px,2vw,22px);box-shadow:var(--a-sh);margin:14px 0}
-body.aui .st{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
+body.aui .st{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:18px 0}
 body.aui .st div{border:1px solid var(--a-line);border-radius:18px;background:var(--a-card);padding:16px 10px;box-shadow:var(--a-sh);font-size:.88rem;color:var(--a-sub);min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:5px}
 body.aui .st b{font-size:clamp(1.45rem,2.6vw,2rem);color:var(--a-acc);line-height:1.2}
 body.aui .bar{gap:8px;margin:16px 0}
