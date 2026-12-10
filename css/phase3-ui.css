@@ -1,0 +1,53 @@
+/* المرحلة الثالثة — الهوية البصرية الموحدة (تجريبي على فرع التطوير فقط) */
+body.aui{
+ --a-bg:#F3F7F7;--a-card:#FFFFFF;--a-card2:#EAF2F1;--a-line:#DCE8E6;
+ --a-tx:#173B3A;--a-sub:#617977;--a-acc:#168C80;--a-accbg:#DDF2EE;
+ --a-cy:#20A99B;--a-gold1:#F4D98A;--a-gold2:#D8A94E;--a-on-gold:#3B2A05;
+ --a-sh:0 2px 5px rgba(18,65,60,.045),0 10px 28px rgba(18,65,60,.055);
+ --g1:#147F78;--g2:#28A58E;--pr:#168C80;
+ background:var(--a-bg);color:var(--a-tx);
+}
+body.aui.dk{
+ --a-bg:#101F22;--a-card:#192D30;--a-card2:#213A3C;--a-line:#315052;
+ --a-tx:#E8F3F1;--a-sub:#A5BFBA;--a-acc:#4CC4B2;--a-accbg:#204A47;
+ --a-cy:#53CDBB;--a-gold1:#EBCB78;--a-gold2:#C89A43;--a-on-gold:#2B2110;
+ --a-sh:0 8px 28px rgba(0,0,0,.20);--g1:#1C716C;--g2:#258E80;--pr:#4CC4B2;
+}
+body.aui #app{max-width:1440px}
+body.aui .card,body.aui .tb,body.aui .st div,body.aui .mside>*,body.aui .mrow,body.aui .mcd{
+ border-radius:18px;box-shadow:var(--a-sh);transition:background .18s,border-color .18s,box-shadow .18s
+}
+body.aui .nv,body.aui #app>.nv,body.aui .aph{
+ background:linear-gradient(115deg,var(--g1),var(--g2));color:#fff;border:0;box-shadow:var(--a-sh)
+}
+body.aui .aph{border-radius:18px;padding:14px 18px}
+body.aui .apib{border-radius:13px}
+body.aui button.pri,body.aui .pri,body.aui .mcam{background:var(--a-acc);border-color:var(--a-acc);color:#fff}
+body.aui .chip,body.aui .mchk,body.aui .mck{border-radius:999px}
+body.aui .mpb{height:8px;border-radius:99px;overflow:hidden;background:var(--a-card2)}
+body.aui .mpb i{border-radius:99px;background:linear-gradient(90deg,var(--a-acc),var(--a-cy))}
+body.aui .rng .rf{stroke:var(--a-acc)}
+body.aui .rng .rb{stroke:var(--a-line)}
+body.aui .ihero{border-radius:22px;overflow:hidden}
+body.aui .msec{color:var(--a-tx)}
+body.aui .mflt button.on,body.aui .apseg a.on{background:var(--a-accbg);color:var(--a-acc)}
+body.aui .mside .msum{border:1px solid var(--a-line)}
+body.aui .mqr,body.aui .addg2>button,body.aui .pkl button{border-radius:14px}
+body.aui input,body.aui select,body.aui textarea{min-height:44px}
+body.aui :focus-visible{outline:3px solid color-mix(in srgb,var(--a-acc) 42%,transparent);outline-offset:2px}
+body.aui.dk .mrow,body.aui.dk .mcd,body.aui.dk .mquick,body.aui.dk .msum,
+body.aui.dk .adds2,body.aui.dk .mdb,body.aui.dk .pkl button{background:var(--a-card);color:var(--a-tx);border-color:var(--a-line)}
+body.aui.dk .mflt button{background:var(--a-card2);color:var(--a-sub);border-color:var(--a-line)}
+body.aui.dk .mflt button.on{background:var(--a-accbg);color:var(--a-acc)}
+body.aui.dk .mrow small,body.aui.dk .mcd small,body.aui.dk .mqr small{color:var(--a-sub)}
+body.aui.dk .mrow b,body.aui.dk .mcd b,body.aui.dk .mqr b{color:var(--a-tx)}
+body.aui.dk .sheet,body.aui.dk #pr .sheet{background:#fff!important;color:#17252a!important}
+@media(max-width:700px){
+ body.aui #app{padding:10px}
+ body.aui .aph{border-radius:15px;padding:11px}
+ body.aui .card,body.aui .mrow,body.aui .mcd{border-radius:15px}
+}
+@media print{
+ body.aui,body.aui.dk{background:#fff!important;color:#000!important}
+ body.aui .card,body.aui .tb{box-shadow:none!important}
+}
