@@ -9407,6 +9407,40 @@ function v19Free(){document.querySelectorAll("#pr .sheet > .pg .at.atfl").forEac
  const full=lim-pg.getBoundingClientRect().top;if(lim-top<full*0.6&&top-pg.getBoundingClientRect().top>40){let blk=at;while(blk.parentElement!==pg)blk=blk.parentElement;const ttl=blk.previousElementSibling&&/\bt2\b/.test(blk.previousElementSibling.className)?blk.previousElementSibling:null;let n=s.nextElementSibling;if(!(n&&n.classList.contains("pgc")))n=pgNew(s);const np=n.querySelector(":scope > .pg");const tail=[];let x=blk.nextElementSibling;while(x){tail.push(x);x=x.nextElementSibling}const ref=np.firstChild;if(ttl)np.insertBefore(ttl,ref);np.insertBefore(blk,ref);tail.forEach(t=>np.insertBefore(t,ref));lim=pgLimit(n);top=at.getBoundingClientRect().top}
  const av=lim-top-4;if(av>60)at.style.setProperty("height",av+"px","important")})}
 
+/* ===== v19 (2) إرفاق ملف PDF كملحق بعد التقرير ===== */
+const isApx=x=>x&&x.apx;
+{const _ah0=attHtml;attHtml=function(a){return _ah0.call(this,Array.isArray(a)?a.filter(x=>!isApx(x)):a)}}
+function v19ApxSheets(it,en){const A=(en&&en.att||[]).filter(isApx);if(!A.length)return[];const G={};A.forEach(x=>{(G[x.apx.g]=G[x.apx.g]||[]).push(x)});const out=[];let k=0;
+ Object.values(G).forEach(L=>{k++;const m=L[0].apx,t=esc(m.t||"ملحق"),src=m.src?esc(m.src):"";L.sort((a,b)=>a.apx.i-b.apx.i);
+  if(m.sep!==false)out.push(`<section class="sheet v19apx v19sep"><div class="v19sepb"><div class="sm">البند ${it.n} — ${esc(it.name)}</div><div class="v19sept">ملحق (${k})</div><div class="v19sepn">${t}</div>${src?`<div class="sm">المصدر: ${src} · ${L.length} ${L.length>2&&L.length<11?"صفحات":"صفحة"}</div>`:`<div class="sm">${L.length} ${L.length>2&&L.length<11?"صفحات":"صفحة"}</div>`}</div></section>`);
+  L.forEach((x,i)=>out.push(`<section class="sheet v19apx"><div class="v19apb"><span>البند ${it.n} · ملحق (${k}): ${t}</span><span>${i+1} / ${L.length}</span></div><div class="v19apg"><img src="${x.data||x.url}" alt="" style="${x.apx.r?`transform:rotate(${x.apx.r}deg)`:""}"></div></section>`))});return out}
+{const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments)||[];try{const it=I[n-1];if(it&&en)return a.concat(v19ApxSheets(it,en))}catch(e){}return a}}
+async function v19Pdf(){const en=cur();if(!en)return;const f=document.createElement("input");f.type="file";f.accept="application/pdf,.pdf";f.onchange=async()=>{const file=f.files[0];if(!file)return;let L,pdf;try{toast("جارٍ فتح ملف PDF…");L=await loadPdfJs();pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise}catch(e){toast("تعذر فتح الملف؛ قراءة PDF تحتاج اتصالاً بالإنترنت");return}
+ const N=Math.min(pdf.numPages,40),th=[];for(let i=1;i<=N;i++){const p=await pdf.getPage(i),vp=p.getViewport({scale:.35}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;th.push(c.toDataURL("image/jpeg",.7))}
+ window.__v19pdf={pdf,N,rot:{}};const nm=file.name.replace(/\.pdf$/i,"");
+ modal(`<h3>📄 إرفاق PDF كملحق</h3><label>عنوان الملحق<input id="v19at" value="${esc(nm)}"></label><label>المصدر (اختياري)<input id="v19as" placeholder="مثال: منصة مدرستي"></label><label class="chk"><input type="checkbox" id="v19sep" checked> إظهار صفحة فاصلة قبل الملحق</label><p class="sm">اختر الصفحات المطلوبة فقط (${N} صفحة). اضغط ↻ لتدوير صفحة بالعرض.</p><div class="v19pth">${th.map((d,i)=>`<label class="v19pt"><input type="checkbox" checked data-p="${i+1}"><img src="${d}" id="v19pi${i+1}"><span>${i+1}</span><button type="button" onclick="event.preventDefault();v19Rot(${i+1})">↻</button></label>`).join("")}</div><div class="bar"><button class="pri" onclick="v19PdfGo()">إرفاق الصفحات المختارة</button><button onclick="mClose()">إلغاء</button></div>`)};f.click()}
+function v19Rot(i){const R=window.__v19pdf.rot;R[i]=((R[i]||0)+90)%360;const im=$("#v19pi"+i);if(im)im.style.transform=`rotate(${R[i]}deg)`}
+async function v19PdfGo(){const P=window.__v19pdf,en=cur();if(!P||!en)return;const sel=[...document.querySelectorAll(".v19pth input:checked")].map(x=>+x.dataset.p);if(!sel.length)return toast("اختر صفحة واحدة على الأقل");
+ const t=($("#v19at")||{}).value||"ملحق",src=($("#v19as")||{}).value||"",sep=!!($("#v19sep")||{}).checked,g="a"+Date.now().toString(36);mClose();
+ let k=0;for(const p of sel){k++;toast(`جارٍ تجهيز الصفحة ${k} من ${sel.length}…`);const pg=await P.pdf.getPage(p),vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85)),file=new File([b],`ملحق-${p}.jpg`,{type:"image/jpeg"});const r=await up(file);if(r)en.att.push({id:r.id,url:r.url,path:r.path,data:r.data,name:file.name,type:"image/jpeg",desc:"",apx:{g,t,src,sep,i:k,r:P.rot[p]||0}})}
+ touch();render();toast("✓ أُرفق الملحق — يظهر بعد التقرير عند الطباعة")}
+{const _ep=entryPage;entryPage=function(){let h=_ep.apply(this,arguments);return h.replace('<button class="pri" onclick="addAtt()">','<button onclick="v19Pdf()">📄 إرفاق PDF كملحق</button><button class="pri" onclick="addAtt()">')}}
+(function(){const st=document.createElement("style");st.textContent=`
+.sheet.v19apx{display:flex;flex-direction:column}
+.sheet.v19apx::before{display:none!important}
+.v19apb{display:flex;justify-content:space-between;gap:8px;font-size:var(--r-ft);color:var(--mu,#5b6670);border-bottom:1px solid var(--cbd,#ccd);padding:4mm 10mm 2mm}
+.v19apg{flex:1;display:flex;align-items:center;justify-content:center;padding:4mm 8mm 10mm;min-height:0}
+.v19apg img{max-width:100%;max-height:255mm;object-fit:contain;border:1px solid #ddd}
+.v19sepb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm;text-align:center;border-top:6px solid var(--pr,#15445A)}
+.v19sept{font-size:calc(var(--r-m,16pt)*1.4);font-weight:700;color:var(--pr,#15445A)}
+.v19sepn{font-size:var(--r-lab);font-weight:600}
+.v19pth{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:50vh;overflow:auto;margin:8px 0}
+.v19pt{position:relative;display:block;border:1px solid #ccd;border-radius:8px;padding:6px;text-align:center;background:#fff;color:#223}
+.v19pt img{width:100%;height:auto;display:block;margin:4px 0}.v19pt input{position:absolute;top:6px;right:6px;width:20px;height:20px}
+.v19pt button{position:absolute;top:4px;left:4px;border:0;border-radius:6px;padding:2px 8px;background:#eef}
+`;document.head.appendChild(st)})();
+
 </script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
