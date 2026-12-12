@@ -9632,7 +9632,12 @@ html body .sheet[class] .fb .f>.lb+div,html body .sheet .f>.lb+div{display:block
 .sheet .v19mh{margin:5mm 0 2mm;padding:1.6mm 4mm;border-radius:2mm;background:var(--rib1,#15445A);color:#fff;font-weight:700;font-size:var(--r-lab);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 `;document.head.appendChild(st)})();
 /* (٧) شبكة أمان أخيرة: لا شيء يُقص تحت التذييل — تقسيم ثانٍ، ثم تصغير خفيف لتلك الصفحة فقط إن كان عنصراً واحداً لا يتجزأ */
-function v19Safe(){for(let g=0;g<3;g++){let ch=0;[...document.querySelectorAll("#pr .sheet")].forEach(s=>{const pg=s.querySelector(":scope > .pg");if(!pg||!s.querySelector(":scope > .ft"))return;const lim=pgLimit(s);if(pgBottom(pg)<=lim+1)return;pg.style.zoom="";try{_pgSplit18m(s,1)}catch(e){}if(pgBottom(pg)<=lim+1){ch=1;return}const t=pg.getBoundingClientRect().top,b=pgBottom(pg);pg.style.zoom=String(Math.max(.6,(lim-t-2)/(b-t)));ch=1});if(!ch)break}}
+function v19Safe(){for(let g=0;g<60;g++){let ch=0;for(const s of [...document.querySelectorAll("#pr .sheet")]){const pg=s.querySelector(":scope > .pg");if(!pg||!s.querySelector(":scope > .ft"))continue;const lim=pgLimit(s);if(pgBottom(pg)<=lim+1)continue;pg.style.zoom="";if(pgBottom(pg)<=lim+1)continue;
+ const kids=[...pg.children];let i=kids.findIndex(c=>c.getBoundingClientRect().bottom>lim+1);if(i<0)continue;while(i>0&&/\bt2\b/.test(kids[i-1].className))i--;
+ if(i>0){const n=pgNew(s),np=n.querySelector(":scope > .pg");kids.slice(i).forEach(c=>np.appendChild(c));ch=1;break}
+ /* أول عنصر (مع عنوانه) لا يتسع صفحة كاملة: إن كان بعده عناصر انقلها، ثم صغّر هذه الصفحة وحدها */
+ let j=1;while(j<kids.length&&/\bt2\b/.test(kids[j-1].className))j++;if(j<kids.length){const n=pgNew(s),np=n.querySelector(":scope > .pg");kids.slice(j).forEach(c=>np.appendChild(c));ch=1}
+ const t=pg.getBoundingClientRect().top,b2=pgBottom(pg);if(b2>lim+1)pg.style.zoom=String(Math.max(.5,(lim-t-2)/(b2-t)));if(ch)break}if(!ch)break}}
 {const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v19Safe();v19Empty()}catch(e){console.warn(e)}return r}}
 
 </script><!--/v19-->
