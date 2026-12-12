@@ -9495,6 +9495,53 @@ function v19MvBank(){const en=cur(),y=window.__v19mv,a=en&&en.att[y];if(!a)retur
 .v19mvp img{max-width:100%;max-height:180px;border-radius:8px;display:block;margin:0 auto 8px}
 `;document.head.appendChild(st)})();
 
+/* ===== v19 (4) الأغلفة العشرة، القوالب الخمسة، إصلاح هوية الوزارة، أطقم الألوان، شكل البطاقات ===== */
+const V19CV=[0,1,2,4,7,10,12,21,22,26],V19TP=[1,6,24,25,26];
+const v19CvOk=i=>V19CV.indexOf(+i)>=0||+i===(typeof cvId==="function"?+cvId():-1);
+const v19TpOk=t=>+t>=100||V19TP.indexOf(+t)>=0||+t===+TS.tpl;
+{const _pk=pkItems;pkItems=function(k){const r=_pk.apply(this,arguments)||[];if(k==="cv")return r.filter(x=>v19CvOk(x.id));if(k==="tpl")return r.filter(x=>v19TpOk(x.id));return r}}
+function v19Strip(h){if(typeof h!=="string")return h;const t=document.createElement("template");t.innerHTML=h;let ch=0;
+ t.content.querySelectorAll('[onclick^="cvSet("]').forEach(b=>{const m=/cvSet\((\d+)\)/.exec(b.getAttribute("onclick"));if(m&&!v19CvOk(m[1])&&!b.closest(".lxsec")){b.remove();ch=1}});
+ t.content.querySelectorAll('.tcard[data-t]').forEach(c=>{if(!v19TpOk(c.dataset.t)){c.remove();ch=1}});
+ if(!ch)return h;let o=t.innerHTML;o=o.replace(/الغلاف \((\d+|[٠-٩]+) تصميماً\)/g,`الغلاف (${V19CV.length} تصاميم)`).replace(/القوالب \((\d+|[٠-٩]+) تصميماً\)/g,`القوالب (${V19TP.length})`);return o}
+if(typeof cvGallery==="function"){const _g=cvGallery;cvGallery=function(){return v19Strip(_g.apply(this,arguments))}}
+{const _a=admin;admin=function(id){let h=_a.apply(this,arguments);if(id==="admin-tpl"||id==="admin-id"){h=v19Strip(h);if(id==="admin-tpl"){const add=v19PalCard()+v19CsCard(),i=h.indexOf('<div class="ac2');h=i>=0?h.slice(0,i)+add+h.slice(i):add+h}}return h}}
+/* أطقم الألوان: لمسة واحدة */
+const V19PAL=[["هوية الوزارة","#15445A","#07A869","#C1B48A"],["الزمردي","#0f5e4f","#2e9e7f","#c9a227"],["الكحلي الملكي","#1f2d4d","#3d5a80","#b08d57"],["الأزرق الهادئ","#1d4f91","#3b82c4","#9fb8d6"],["العنابي","#6b1f2b","#a8475a","#c9a227"],["الرمادي الرسمي","#2b2f33","#5b6670","#9aa3ab"]];
+function v19PalOf(a,b,ac){const d=DSN[1],o=d.c;d.c=[a,b,ac];let r={};try{r=mkPal(1)}finally{d.c=o}return Object.assign(r,{lab:a,hc:a,pr:a,th1:a,ac:b})}
+function v19PalSet(i){let p;if(i==="c"){const a=($("#v19pc")||{}).value||"#15445A";p=["خاص",a,c17m(a,"#ffffff",.25),c17m(a,"#c9a227",.6)]}else p=V19PAL[i];if(!p)return;S.meta.v19prev=JSON.stringify(Object.fromEntries(Object.keys(v19PalOf(p[1],p[2],p[3])).map(k=>[k,TH[k]])));S.meta.v19pal=i;setM(v19PalOf(p[1],p[2],p[3]));touch();rr();toast("✓ تم تطبيق طقم الألوان على كل التقارير")}
+function v19PalBack(){try{const o=JSON.parse(S.meta.v19prev||"null");if(!o)return toast("لا يوجد لون سابق");S.meta.v19prev="";S.meta.v19pal=null;setM(o);touch();rr();toast("↶ رجعت الألوان السابقة")}catch(e){}}
+function v19PalCard(){const cur=S.meta.v19pal;return`<div class="ac2 v19pal"><h3>🎨 الألوان — لمسة واحدة</h3><p class="sm">اختر طقماً جاهزاً من 3 ألوان متناسقة؛ يتطبق تلقائياً على العناوين والجداول والإطارات والترويسة والتذييل في كل التقارير.</p><div class="v19pg">${V19PAL.map((p,i)=>`<button type="button" class="v19pc${cur===i?" on":""}" onclick="v19PalSet(${i})"><span class="sw"><em style="background:${p[1]};flex:2"></em><em style="background:${p[2]}"></em><em style="background:${p[3]}"></em></span><b>${p[0]}</b></button>`).join("")}</div><div class="v19pr"><label>أو لونك الخاص <input type="color" id="v19pc" value="${esc(TH.pr||"#15445A")}"></label><button class="ab" onclick="v19PalSet('c')">تطبيق لوني</button><button class="ab" onclick="v19PalBack()">↶ رجوع للون السابق</button></div></div>`}
+/* شكل بطاقات الأرقام في التقارير */
+const V19CS=[["bd","حدود"],["gr","رمادي فاتح"],["id","لون الهوية"]];
+function v19Cs(){const v=S.meta.v19cs;return V19CS.some(x=>x[0]===v)?v:"bd"}
+function v19CsSet(v){S.meta.v19cs=v;touch();v19CsApply();document.querySelectorAll(".v19csb button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+function v19CsApply(){const c=document.body.classList;V19CS.forEach(x=>c.toggle("v19cs-"+x[0],v19Cs()===x[0]))}
+const v19CsBar=()=>`<span class="v19csb"><small>شكل البطاقات:</small>${V19CS.map(x=>`<button type="button" data-v="${x[0]}" class="${v19Cs()===x[0]?"on":""}" onclick="v19CsSet('${x[0]}')">${x[1]}</button>`).join("")}</span>`;
+function v19CsCard(){return`<div class="ac2"><h3>📊 شكل بطاقات الأرقام في التقارير</h3><p class="sm">مثل بطاقات تحليل أنماط التعلم ونتائج الطلاب. يظهر الاختيار أيضاً أعلى المعاينة ويتغير الشكل فوراً.</p>${v19CsBar()}</div>`}
+{const _dp=doPrint;doPrint=function(){const r=_dp.apply(this,arguments);try{v19CsApply();const tb=document.querySelector("#pr .ptb");if(tb&&document.querySelector("#pr .stcd,#pr .sttl")&&!tb.querySelector(".v19csb"))tb.insertAdjacentHTML("beforeend",v19CsBar())}catch(e){}return r}}
+setTimeout(()=>{try{v19CsApply()}catch(e){}},0);{const _r=render;render=function(){const r=_r.apply(this,arguments);try{v19CsApply()}catch(e){}return r}}
+(function(){const st=document.createElement("style");st.textContent=`
+.v19pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.v19pc{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:10px;border-radius:12px;border:1px solid var(--a-line,#d5dce3);background:var(--a-card,#fff);color:inherit;font:inherit;cursor:pointer}
+.v19pc.on{border:3px solid #07A869}.v19pc .sw{display:flex;height:36px;border-radius:8px;overflow:hidden}.v19pc .sw em{flex:1;display:block;height:100%}
+.v19pr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.v19pr input[type=color]{width:44px;height:36px;border:0;padding:0;vertical-align:middle}
+.v19csb{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.v19csb small{opacity:.85}
+.v19csb button{border-radius:8px;padding:6px 12px;border:1px solid #9aa;background:#fff;color:#223;font:inherit;cursor:pointer}.v19csb button.on{background:#07A869;color:#fff;border-color:#07A869}
+/* بطاقات الأرقام داخل الأوراق: مستقلة عن الوضع الداكن للتطبيق */
+html body .sheet .stcd>div,html body .sheet .sttl>div{color:#1f2a2e!important;border-radius:8px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html body .sheet .stcd small,html body .sheet .stcd span,html body .sheet .sttl small,html body .sheet .sttl span{color:#4b5866!important}
+html body .sheet .stcd b{color:var(--c,#15445A)!important}html body .sheet .sttl b{color:var(--pr,#15445A)!important}
+html body.v19cs-bd .sheet .stcd>div{background:#fff!important;border:2px solid var(--c,#2f7a8f)!important}
+html body.v19cs-bd .sheet .sttl>div{background:#fff!important;border:2px solid var(--pr,#15445A)!important}
+html body.v19cs-gr .sheet .stcd>div,html body.v19cs-gr .sheet .sttl>div{background:#eef1f3!important;border:0!important}
+html body.v19cs-id .sheet .stcd>div,html body.v19cs-id .sheet .sttl>div{background:color-mix(in srgb,var(--pr,#15445A) 9%,#fff)!important;border:0!important}
+/* هوية الوزارة: لسان العنوان يتسع حسب النص ولا يخرج منه */
+html body[class] .sheet.d26 .t2.t2,html body[class] .sheet.d26 .cb>div>.t2.t2,html body .sheet.d26 .t2.t2{display:block!important;width:fit-content!important;min-width:40%;max-width:100%;box-sizing:border-box;padding:1.6mm 5mm 1.6mm 9mm!important;font-size:var(--r-lab)!important;line-height:1.45;color:#fff!important;background:linear-gradient(90deg,#1f8f93,#15445A 65%)!important;background-size:auto!important;clip-path:polygon(5mm 0,100% 0,100% 100%,0 100%);border-radius:3mm 3mm 0 0!important;white-space:normal!important;overflow:visible!important}
+html body .sheet.d26 .t2.t2::before,html body .sheet.d26 .t2.t2::after{display:none!important}
+.sheet.d26 .t2+.bx{border-top:2.5px solid #07A869!important}
+`;document.head.appendChild(st)})();
+
 </script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
