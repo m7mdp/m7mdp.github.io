@@ -9606,6 +9606,32 @@ function v19ViCal(i){const v=viOf()[i];if(!v)return;const px=new Proxy(v,{set(t,
  h=h.replace(/(<a[^>]*href="#e2-0-(\d+)"[^>]*>)([^<]*)(<\/a>)/g,(m,a,i,t,c)=>{const e=(S.ev.e2_0||[])[+i];return e&&/^زيارة: /.test(e.title||"")?a+esc(e.title)+c:m})}catch(e){console.warn(e)}return h}}
 (function(){const st=document.createElement("style");st.textContent=`.v19vd{cursor:pointer;min-width:170px}`;document.head.appendChild(st)})();
 
+/* ===== v19.2 تحسينات: ملء صفحة النموذج الرسمي، قائمة إخفاء مختصرة، اسم المعلم ثابت في التبويب، حذف الصفحات الفارغة، القيمة لا تنقسم عن سطرها، دمج الأوراق القصيرة ===== */
+/* (١) النموذج الرسمي يملأ صفحته: أكبر تكبير ممكن دون تجاوز */
+{const _ps=pgSplit;pgSplit=function(s){const r=_ps.apply(this,arguments);try{if(s&&s.classList.contains("one")){const pg=s.querySelector(":scope > .pg");if(!pg)return r;const lim=pgLimit(s);const fits=()=>pgBottom(pg)<=lim+0.5;let lo=+(pg.style.zoom||1),hi=1;if(lo>=1)return r;for(let i=0;i<7;i++){const m=(lo+hi)/2;pg.style.zoom=String(m);if(fits())lo=m;else hi=m}pg.style.zoom=String(lo)}}catch(e){}return r}}
+/* (٢) قائمة الإخفاء: العناوين والجداول فقط، والأوراق الإضافية كصفحة كاملة دون تفاصيلها (مثل تعليقات الصور) */
+v19HideList=function(n,j,k){const en=cur();if(!en)return[];const it=I[n-1],save=en.v19hid;en.v19hid=[];let main="",ex=[];try{main=entrySheet(it,j,en,k,(S.ev[key(n,j)]||[]).length);ex=extraA(n,j,en)||[]}catch(e){}en.v19hid=save;const L=[];
+ const t=document.createElement("template");t.innerHTML=main;[...t.content.querySelectorAll("section.sheet")].forEach(s=>{const rib=v19N((s.querySelector(".rib")||{}).textContent),pg=s.querySelector(":scope > .pg");if(!pg)return;v19Blocks(pg).forEach(b=>{const e=b.els[0],isH=/\bt2\b/.test(e.className)||!!e.querySelector(".t2")||/\bfb\b/.test(e.className),isT=b.els.some(x=>x.tagName==="TABLE"||x.querySelector&&x.querySelector("table"));if(/atsec|\bat\b/.test(e.className)||e.querySelector(".at"))return;if(!(isH||isT))return;let l=b.l;if(l.length<3){const p=e.previousElementSibling;l=p?v19N(p.textContent):""}if(!l||l.length<3)l="جدول";if(/\bfb\b/.test(e.className))l="بيانات النشاط (نوع النشاط، المسؤول…)";else if(e.querySelectorAll(".t2").length>1)l=[...e.querySelectorAll(".t2")].map(x=>x.textContent.trim()).join(" + ");L.push({sig:rib+"|"+b.l,l:(isT&&!isH?"جدول: ":"")+l})})});
+ ex.forEach(h=>{if(typeof h!=="string")return;const t2=document.createElement("template");t2.innerHTML=h;[...t2.content.querySelectorAll("section.sheet")].forEach(s=>{const rib=v19N((s.querySelector(".rib")||{}).textContent);L.push({sig:"xS:"+rib,l:"📄 صفحة كاملة: "+(rib||"ورقة إضافية"),top:1})})});const seen={};return L.filter(x=>seen[x.sig]?0:(seen[x.sig]=1))};
+/* (٣) تبويب تبادل الزيارات يبقى باسم المعلم، والمفتوح يتلوّن فقط */
+{const _ep=entryPage;entryPage=function(n,j){let h=_ep.apply(this,arguments);if(!(+n===2&&+j===0))return h;try{h=h.replace(/(<a[^>]*href="#e2-0-(\d+)"[^>]*>)([^<]*)(<\/a>)/g,(m,a,i,t,c)=>{const e=(S.ev.e2_0||[])[+i],nm=e&&v19VName(e);return nm?a.replace(/title="[^"]*"/,`title="${esc(nm)}"`)+esc(nm)+c:m})}catch(e){}return h}}
+{const _r=render;render=function(){try{v19VFix()}catch(e){}return _r.apply(this,arguments)}}
+/* (٤) حذف أي صفحة «تابع» فارغة بعد كل الترحيل */
+function v19Empty(){document.querySelectorAll("#pr .sheet.pgc").forEach(s=>{const pg=s.querySelector(":scope > .pg");if(!pg)return;const real=[...pg.children].some(c=>(c.textContent||"").trim().length>2||c.querySelector&&c.querySelector("img,svg,canvas,table"));if(!real)s.remove()})}
+/* (٦) ورقة قصيرة تكمل في المساحة الفارغة من الصفحة السابقة لنفس البند */
+const V19NOMERGE=/\b(one|osh|pcov|lxcov|lxpg|cv|cover|icv|v19apx|toc|idc|exs|half|rup|schd|fu|fuland)\b/;
+function v19ItemOf(s){let x=s;while(x&&x.classList&&x.classList.contains("sheet")){const sb=x.querySelector(":scope > .sub");if(sb){const m=/البند\s*(\d+)/.exec(sb.textContent||"");return m?m[1]:""}x=x.previousElementSibling}return""}
+function v19Merge(){const ss=[...document.querySelectorAll("#pr .sheet")];for(let i=1;i<ss.length;i++){const s=ss[i],p=s.previousElementSibling;if(!p||!p.classList.contains("sheet")||!s.isConnected)continue;if(V19NOMERGE.test(s.className)||V19NOMERGE.test(p.className))continue;if(s.classList.contains("pgc")||s.querySelector(":scope > .pg > .fb, :scope > .pg .fb"))continue;
+ const pg=s.querySelector(":scope > .pg"),pp=p.querySelector(":scope > .pg");if(!pg||!pp||!s.querySelector(":scope > .ft")||!p.querySelector(":scope > .ft"))continue;const it=v19ItemOf(s);if(!it||it!==v19ItemOf(p))continue;
+ const lim=pgLimit(p),used=pgBottom(pp),top=pg.getBoundingClientRect().top,need=pgBottom(pg)-top+44;if(!(pg.children.length)||lim-used<need)continue;
+ const h=document.createElement("div");h.className="v19mh";h.textContent=(s.querySelector(":scope > .rib")||{}).textContent||"";pp.appendChild(h);[...pg.children].forEach(c=>pp.appendChild(c));if(pgBottom(pp)>lim+0.5){/* تراجع إن لم يتسع */[...pp.children].slice([...pp.children].indexOf(h)+1).forEach(c=>pg.appendChild(c));h.remove();continue}s.remove()}}
+{const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v19Merge();v19Empty()}catch(e){console.warn(e)}return r}}
+(function(){const st=document.createElement("style");st.textContent=`
+/* (٥) قيمة الحقل لا تنقسم: إن لم تتسع بجانب العنوان تنزل كاملة للسطر التالي */
+html body .sheet[class] .fb .f>.lb+div,html body .sheet .f>.lb+div{display:block!important;margin-top:.5mm}
+.sheet .v19mh{margin:5mm 0 2mm;padding:1.6mm 4mm;border-radius:2mm;background:var(--rib1,#15445A);color:#fff;font-weight:700;font-size:var(--r-lab);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+`;document.head.appendChild(st)})();
+
 </script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
