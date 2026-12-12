@@ -9542,6 +9542,21 @@ html body .sheet.d26 .t2.t2::before,html body .sheet.d26 .t2.t2::after{display:n
 .sheet.d26 .t2+.bx{border-top:2.5px solid #07A869!important}
 `;document.head.appendChild(st)})();
 
+/* ===== v19 (5أ) تبادل الزيارات: المواد حسب المرحلة، التقرير باسم المعلم المزار، تقويم هجري، الفرز حسب المعلم ===== */
+const V19VDEF="تقرير تبادل الزيارات بين المعلمين";
+function v19VName(en){const f=en&&typeof vfm==="function"?vfm(en):null;const v=f&&String(f.info.visited||"").trim();return v?"زيارة: "+v:""}
+function v19VFix(){const a=S.ev&&S.ev.e2_0;if(!Array.isArray(a))return;a.forEach(en=>{const nm=v19VName(en);if(nm&&(!en.title||en.title===V19VDEF||/^زيارة: /.test(en.title))&&en.title!==nm)en.title=nm})}
+{const _vs=vSet;vSet=function(k,v){const r=_vs.apply(this,arguments);if(k==="visited"){try{const en=cur();const nm=v19VName(en);if(nm&&(!en.title||en.title===V19VDEF||/^زيارة: /.test(en.title))){en.title=nm;const t=document.querySelector('a.on[href^="#e2-0-"]');if(t)t.textContent=nm}}catch(e){}}return r}}
+{const _vc=viCard;viCard=function(){const r=_vc.apply(this,arguments);try{v19VFix();touch()}catch(e){}return r}}
+function v19VStg(v){const f=vfm(cur());f.info.vstage=v;const L=SUBJ[v]||[];if(L.length&&L.indexOf(f.info.subj)<0)f.info.subj=L[0];touch();rr()}
+function v19ViCal(i){const v=viOf()[i];if(!v)return;const px=new Proxy(v,{set(t,k,val){t[k]=val;if(k==="di"){if(val){const d=fromIso(val);t.d=(d?d.toLocaleDateString("ar-SA",{weekday:"long"})+" ":"")+fmtDate(val,"h")}else t.d=""}return true}});const t=new Date();t.setHours(12,0,0,0);CAL={c:"h",v:fromIso(v.di)||t,o:px,k:"di",ck:"di_c",inp:"v19vd"+i};calDraw()}
+{const _dl=destList;destList=function(){const o=_dl.apply(this,arguments);try{v19VFix();const a=(S.ev&&S.ev.e2_0)||[],it=I[1];const add=a.filter(e=>/^زيارة: /.test(e.title||"")).map(e=>({id:"e2_0#"+e.title,l:`2. ${e.title}`,g:it?it.name:""}));if(add.length){const i=o.findIndex(d=>d.id==="e2_0");o.splice(i>=0?i+1:o.length,0,...add)}}catch(e){}return o}}
+{const _ep=entryPage;entryPage=function(n,j,k){try{if(+n===2&&+j===0)v19VFix()}catch(e){}let h=_ep.apply(this,arguments);if(!(+n===2&&+j===0))return h;try{const en=cur(),f=vfm(en),stg=f.info.vstage||(STAGES.find(s=>(SUBJ[s]||[]).indexOf(f.info.subj)>=0)||STAGES[0]),L=(SUBJ[stg]||[]).slice();if(f.info.subj&&L.indexOf(f.info.subj)<0)L.unshift(f.info.subj);
+ h=h.replace(/<label>المادة<select onchange="vSet\('subj',this.value\)">[\s\S]*?<\/select><\/label>/,`<label>المرحلة<select onchange="v19VStg(this.value)">${STAGES.map(s=>`<option${s===stg?" selected":""}>${s}</option>`).join("")}</select></label><label>المادة<select onchange="vSet('subj',this.value)">${L.map(s=>`<option${f.info.subj===s?" selected":""}>${esc(s)}</option>`).join("")}</select></label>`);
+ h=h.replace(/<input value="([^"]*)" placeholder="اليوم والتاريخ" onchange="viSet\((\d+),'d',this.value\)">/g,(m,v,i)=>`<input id="v19vd${i}" readonly value="${v}" placeholder="اضغط لاختيار التاريخ" onclick="v19ViCal(${i})" class="v19vd">`);
+ h=h.replace(/(<a[^>]*href="#e2-0-(\d+)"[^>]*>)([^<]*)(<\/a>)/g,(m,a,i,t,c)=>{const e=(S.ev.e2_0||[])[+i];return e&&/^زيارة: /.test(e.title||"")?a+esc(e.title)+c:m})}catch(e){console.warn(e)}return h}}
+(function(){const st=document.createElement("style");st.textContent=`.v19vd{cursor:pointer;min-width:170px}`;document.head.appendChild(st)})();
+
 </script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
