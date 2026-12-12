@@ -9370,9 +9370,9 @@ fontRows=function(){const fo=fontOpts();return FEL.filter(r=>r[1]!=="rN").map(([
 pgSoft=function(s,pg,lim){return pgBottom(pg)<=lim+0.5};
 pgShrink=function(){};
 /* النماذج ذات الصفحة الواحدة: لا تُصغَّر، بل تكمل في صفحة تالية */
-pgSplit=function(){return _pgSplit18m.apply(this,arguments)};
+pgSplit=function(s){if(s&&s.classList.contains("one")){const pg=s.querySelector(":scope > .pg");if(!pg)return;s.classList.add("v19one");pg.style.zoom="";const lim=pgLimit(s),t=pg.getBoundingClientRect().top,b=pgBottom(pg);if(b>lim+0.5)pg.style.zoom=String(Math.max(.72,(lim-t-2)/(b-t)));return}return _pgSplit18m.apply(this,arguments)};
 pgTidy=function(){[...document.querySelectorAll("#pr .sheet")].forEach(s=>{if(!s.isConnected)return;const pg=s.querySelector(":scope > .pg");if(!pg)return;const real=[...pg.children].filter(c=>c.textContent.trim().length>2||c.querySelector("img,svg,canvas,table"));if(!real.length&&s.classList.contains("pgc"))s.remove()})};
-{const _f=fit;fit=function(){const o=TH.fit;TH.fit=false;try{return _f.apply(this,arguments)}finally{TH.fit=o;try{v19Orph();v19Imgs()}catch(e){console.warn(e)}document.querySelectorAll("#pr .sheet > .pg").forEach(p=>{p.style.zoom=""})}}}
+{const _f=fit;fit=function(){const o=TH.fit;TH.fit=false;try{return _f.apply(this,arguments)}finally{TH.fit=o;try{v19Orph();v19Imgs()}catch(e){console.warn(e)}document.querySelectorAll("#pr .sheet > .pg").forEach(p=>{if(!p.closest(".one"))p.style.zoom=""})}}}
 /* عنوان بلا محتوى أسفل الصفحة ينتقل مع محتواه للصفحة التالية */
 function v19Orph(){const H=/\b(t2|sec|lb|v19h)\b/;document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s.nextElementSibling;if(!n||!n.classList.contains("pgc"))return;const pg=s.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;let last=pg.lastElementChild,moved=0;
  while(last&&!last.textContent.trim()&&!last.querySelector('img,svg,canvas,table')){const p=last.previousElementSibling;last.remove();last=p}
@@ -9381,6 +9381,10 @@ function v19Orph(){const H=/\b(t2|sec|lb|v19h)\b/;document.querySelectorAll("#pr
  while(last&&H.test(last.className)&&!last.querySelector("img,table")&&last.textContent.trim().length<80){const p=last.previousElementSibling;np.insertBefore(last,np.firstChild);last=p;moved=1}})}
 (function(){const st=document.createElement("style");st.textContent=`
 .sheet .pg table:not(.hd):not(.ohd) td,.sheet .pg table:not(.hd):not(.ohd) th{font-size:var(--r-tbl)!important;line-height:1.5}
+/* النماذج الرسمية ذات الصفحة الواحدة (مثل تبادل الزيارات): صفوف مضغوطة لتبقى في صفحة */
+.sheet.v19one .pg table td,.sheet.v19one .pg table th{padding-top:1px!important;padding-bottom:1px!important;line-height:1.3!important}
+.sheet.v19one .pg .t2,.sheet.v19one .pg .sec{margin-top:2mm!important;margin-bottom:1mm!important}
+.sheet.v19one .pg .bx{padding-top:1mm!important;padding-bottom:1mm!important;line-height:1.45}
 .sheet .pg table.fms:not(.hd):not(.ohd) td,.sheet .pg table.fms:not(.hd):not(.ohd) th,.sheet .ft,.sheet .ft td,.sheet .ft th,.sheet .ft .fn,.sheet .rfnm{font-size:var(--r-ft)!important}
 .fnrow.v19fn{grid-template-columns:minmax(120px,1.2fr) minmax(130px,1.4fr) 152px 96px}
 .v19sz{display:inline-flex;align-items:center;justify-content:space-between;border:2px solid #4aa3ff;border-radius:10px;overflow:hidden;width:152px;box-sizing:border-box}
