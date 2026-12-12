@@ -9441,6 +9441,60 @@ async function v19PdfGo(){const P=window.__v19pdf,en=cur();if(!P||!en)return;con
 .v19pt button{position:absolute;top:4px;left:4px;border:0;border-radius:6px;padding:2px 8px;background:#eef}
 `;document.head.appendChild(st)})();
 
+/* ===== v19 (3) الإخفاء قبل الطباعة، التراجع والإعادة، نقل الشاهد ===== */
+const v19N=t=>String(t||"").replace(/\s+/g," ").trim().slice(0,40);
+function v19Blocks(pg){const out=[],k=[...pg.children];for(let i=0;i<k.length;i++){const c=k[i];if(/\bt2\b/.test(c.className)&&k[i+1]&&!/\bt2\b/.test(k[i+1].className)){out.push({els:[c,k[i+1]],l:v19N(c.textContent)});i++;continue}
+ const h=c.querySelector(".t2,.sec,.lb,h3,h4,th");out.push({els:[c],l:v19N((h&&h.textContent)||c.textContent)||c.tagName})}return out}
+function v19HideHtml(html,en,tag){const H=en&&en.v19hid;if(!H||!H.length||!html)return html;const t=document.createElement("template");t.innerHTML=html;
+ [...t.content.querySelectorAll("section.sheet")].forEach((s,si)=>{const rib=v19N((s.querySelector(".rib")||{}).textContent);if(H.indexOf(tag+"S:"+rib)>=0){s.remove();return}const pg=s.querySelector(":scope > .pg");if(!pg)return;v19Blocks(pg).forEach(b=>{if(H.indexOf(tag+rib+"|"+b.l)>=0)b.els.forEach(e=>e.remove())})});return t.innerHTML}
+{const _es=entrySheet;entrySheet=function(it,j,en){return v19HideHtml(_es.apply(this,arguments),en,"")}}
+{const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments)||[];return a.map(h=>typeof h==="string"?v19HideHtml(h,en,"x"):h).filter(h=>!(typeof h==="string"&&!/class="sheet/.test(h)&&/<section/.test(h)===false&&h.trim()===""))}}
+function v19HideList(n,j,k){const en=cur();if(!en)return[];const it=I[n-1],save=en.v19hid;en.v19hid=[];let main="",ex=[];try{main=entrySheet(it,j,en,k,(S.ev[key(n,j)]||[]).length);ex=extraA(n,j,en)||[]}catch(e){}en.v19hid=save;const L=[];
+ const scan=(h,tag)=>{const t=document.createElement("template");t.innerHTML=h;[...t.content.querySelectorAll("section.sheet")].forEach(s=>{const rib=v19N((s.querySelector(".rib")||{}).textContent);if(tag==="x")L.push({sig:tag+"S:"+rib,l:"📄 صفحة كاملة: "+(rib||"ورقة إضافية"),top:1});const pg=s.querySelector(":scope > .pg");if(pg)v19Blocks(pg).forEach(b=>{if(b.l)L.push({sig:tag+rib+"|"+b.l,l:b.l})})})};
+ scan(main,"");ex.forEach(h=>{if(typeof h==="string")scan(h,"x")});const seen={};return L.filter(x=>seen[x.sig]?0:(seen[x.sig]=1))}
+function v19HidT(sig,on){const en=cur();if(!en)return;en.v19hid=en.v19hid||[];const i=en.v19hid.indexOf(sig);if(on&&i<0)en.v19hid.push(sig);if(!on&&i>=0)en.v19hid.splice(i,1);touch();rr()}
+function v19HidePanel(n,j,k){const en=cur();if(!en)return"";const L=v19HideList(n,j,k),H=en.v19hid||[];if(!L.length)return"";const nh=L.filter(x=>H.indexOf(x.sig)>=0).length;
+ return`<details class="card v19hp"${nh?" open":""}><summary><b>👁️ إخفاء أجزاء من التقرير المطبوع</b>${nh?` <span class="v19hc">${nh} مخفي</span>`:""}</summary><p class="sm">أطفئ أي جزء لإخفائه من الطباعة والمعاينة فقط — بياناتك لا تُحذف.</p>${L.map(x=>{const on=H.indexOf(x.sig)<0;return`<label class="v19hr${on?"":" off"}${x.top?" top":""}"><span>${esc(x.l)}</span><input type="checkbox" role="switch" ${on?"checked":""} onchange='v19HidT(${JSON.stringify(x.sig).replace(/'/g,"&#39;")},!this.checked)'><i></i></label>`}).join("")}${nh?`<button class="ab" onclick="cur().v19hid=[];touch();rr()">إظهار الكل</button>`:""}</details>`}
+/* ===== التراجع والإعادة: لكل تقرير حتى ٥٠ خطوة ===== */
+const V19U={k:"",last:"",u:[],r:[],lab:[],busy:0};
+function v19UKey(){return location.hash}
+function v19USync(){const en=curEn();const k=v19UKey();if(k!==V19U.k){V19U.k=k;V19U.u=[];V19U.r=[];V19U.lab=[];V19U.last=en?JSON.stringify(en):"";V19U.t0=Date.now()}}
+{const _t=touch;touch=function(){try{if(!V19U.busy){v19USync();const en=curEn();if(en){const j=JSON.stringify(en);if(V19U.last&&j!==V19U.last&&Date.now()-V19U.t0>1500){V19U.u.push({s:V19U.last,t:Date.now()});if(V19U.u.length>50)V19U.u.shift();V19U.r=[]}V19U.last=j;v19UBar()}}}catch(e){}return _t.apply(this,arguments)}}
+function v19Apply(js){const en=cur();if(!en)return;const o=JSON.parse(js);Object.keys(en).forEach(k=>{if(!(k in o))delete en[k]});Object.assign(en,o);V19U.busy=1;try{touch()}finally{V19U.busy=0}V19U.last=JSON.stringify(en);rr()}
+function v19Undo(){v19USync();const x=V19U.u.pop();if(!x)return toast("لا توجد خطوة للتراجع");V19U.r.push({s:V19U.last,t:Date.now()});v19Apply(x.s);toast("↶ تم التراجع خطوة")}
+function v19Redo(){const x=V19U.r.pop();if(!x)return toast("لا توجد خطوة للإعادة");V19U.u.push({s:V19U.last,t:Date.now()});v19Apply(x.s);toast("↷ تمت الإعادة")}
+function v19Hist(){v19USync();const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?"قبل ثوانٍ":s<3600?`قبل ${Math.round(s/60)} دقيقة`:"قبل ساعة أو أكثر"};const L=V19U.u.map((x,i)=>({i,t:x.t})).reverse();
+ modal(`<h3>🕘 سجل التعديلات</h3><p class="sm">اضغط أي خطوة للرجوع إليها.</p><div class="v19hl"><div class="v19hi cur">● الآن — آخر تعديل</div>${L.map(x=>`<button class="v19hi" onclick="v19Go(${x.i});mClose()">○ ${ago(x.t)} — خطوة ${x.i+1}</button>`).join("")}${!L.length?`<div class="sm">لا توجد تعديلات بعد في هذا التقرير.</div>`:""}</div><div class="bar"><button onclick="mClose()">إغلاق</button></div>`)}
+function v19Go(i){while(V19U.u.length>i+1){V19U.r.push({s:V19U.last,t:Date.now()});V19U.last=V19U.u.pop().s}v19Undo()}
+function v19UBar(){const b=$("#v19ub");if(!b)return;b.querySelector(".u").textContent=`↶ تراجع${V19U.u.length?` (${V19U.u.length})`:""}`;b.querySelector(".u").disabled=!V19U.u.length;b.querySelector(".r").disabled=!V19U.r.length}
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey))return;const t=e.target,ed=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));if(ed)return;if(!/^#e\d+-\d+/.test(location.hash))return;const k=e.key.toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();v19Undo()}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();v19Redo()}});
+/* ===== نقل الشاهد ===== */
+function v19Mv(y){const en=cur();if(!en||!en.att[y])return;const a=en.att[y];window.__v19mv=y;
+ modal(`<h3>↗ نقل الشاهد</h3><div class="v19mvp"><img src="${a.data||a.url}" alt=""></div><label>البند<select id="v19mi" onchange="v19MvE()">${I.map(it=>`<option value="${it.n}">${it.n} — ${esc(it.name)}</option>`).join("")}</select></label><label>الشاهد<select id="v19mj" onchange="v19MvR()"></select></label><label>التقرير<select id="v19mk"></select></label><label class="chk"><input type="checkbox" id="v19mc"> نسخ بدل النقل (تبقى في مكانها أيضاً)</label><div class="bar"><button class="pri" onclick="v19MvGo()">نقل</button><button onclick="v19MvBank()">↩ إرجاع إلى بنك الصور</button><button onclick="mClose()">إلغاء</button></div>`);
+ const[n]=location.hash.slice(2).split("-");$("#v19mi").value=n;v19MvE()}
+function v19MvE(){const n=+$("#v19mi").value,it=I[n-1];$("#v19mj").innerHTML=it.ev.map((e,j)=>`<option value="${j}">${esc(Array.isArray(e)?String(e[0]).replace(/\.$/,""):typeof e==="string"?e:(e.t||e.n||("الشاهد "+(j+1))))}</option>`).join("");const[,j]=location.hash.slice(2).split("-");if(+location.hash.slice(2).split("-")[0]===n)$("#v19mj").value=j;v19MvR()}
+function v19MvR(){const n=+$("#v19mi").value,j=+$("#v19mj").value,L=S.ev[key(n,j)]||[];$("#v19mk").innerHTML=L.map((e,k)=>`<option value="${k}">${esc(e.title||("تقرير "+(k+1)))}</option>`).join("")+`<option value="new">+ تقرير جديد</option>`}
+function v19MvGo(){const en=cur(),y=window.__v19mv,a=en&&en.att[y];if(!a)return;const n=+$("#v19mi").value,j=+$("#v19mj").value,kv=$("#v19mk").value,cp=$("#v19mc").checked;const L=S.ev[key(n,j)]=S.ev[key(n,j)]||[];let to;if(kv==="new"){to=newEntry(I[n-1],j);L.push(to)}else to=L[+kv];if(!to)return;if(to===en&&!cp)return toast("الشاهد موجود في هذا التقرير أصلاً");
+ to.att=to.att||[];to.att.push(cp?{...a}:a);if(!cp)en.att.splice(y,1);mClose();touch();rr();toast(`✓ ${cp?"نُسخ":"نُقل"} الشاهد إلى: البند ${n} — ${to.title||"تقرير"}`)}
+function v19MvBank(){const en=cur(),y=window.__v19mv,a=en&&en.att[y];if(!a)return;bankList().push({...a,src:"bank"});en.att.splice(y,1);mClose();touch();rr();toast("↩ أُرجع الشاهد إلى بنك الصور")}
+{const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);try{v19USync();
+ h=h.replace(/<button onclick="repAtt\((\d+)\)">استبدال<\/button>/g,(m,y)=>`<button onclick="v19Mv(${y})">↗ نقل</button>`+m);
+ const bar=`<div class="v19ub" id="v19ub"><button class="u" onclick="v19Undo()" ${V19U.u.length?"":"disabled"}>↶ تراجع${V19U.u.length?` (${V19U.u.length})`:""}</button><button class="r" onclick="v19Redo()" ${V19U.r.length?"":"disabled"}>↷ إعادة</button><button onclick="v19Hist()">🕘 السجل</button></div>`;
+ const hp=v19HidePanel(+n,+j,+(k||0));const sv=h.indexOf('onclick="save()"');let i=sv>0?h.lastIndexOf('<div class="bar',sv):-1;if(i>0)h=h.slice(0,i)+hp+h.slice(i);else h=h+hp;h=bar+h}catch(e){console.warn(e)}return h}}
+(function(){const st=document.createElement("style");st.textContent=`
+.v19ub{position:sticky;top:6px;z-index:30;display:flex;gap:8px;justify-content:flex-end;margin:4px 0 8px}
+.v19ub button{border-radius:10px;padding:8px 14px;border:1px solid var(--cbd,#ccd);background:var(--cd,#fff);color:inherit;font:inherit;cursor:pointer;min-height:40px}
+.v19ub .u:not(:disabled){background:#0f6b5c;color:#fff;border-color:#0f6b5c}.v19ub button:disabled{opacity:.45}
+.v19hp summary{cursor:pointer;list-style:revert}.v19hc{background:#fbe3e3;color:#a33;border-radius:12px;padding:1px 8px;font-size:.85em}
+.v19hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid var(--cbd,#e3e6ec);cursor:pointer}
+.v19hr.top{font-weight:700}.v19hr.off span{text-decoration:line-through;opacity:.6}
+.v19hr input{position:absolute;opacity:0;pointer-events:none}.v19hr i{flex:none;width:46px;height:26px;border-radius:13px;background:#c5ccd3;position:relative;transition:.2s}
+.v19hr i::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.v19hr input:checked+i{background:#0f9b6c}.v19hr input:checked+i::after{right:23px}
+.v19hl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}.v19hi{text-align:right;padding:10px;border-radius:8px;border:1px solid #dde;background:#fff;color:#223;font:inherit}.v19hi.cur{background:#e3f1ec}
+.v19mvp img{max-width:100%;max-height:180px;border-radius:8px;display:block;margin:0 auto 8px}
+`;document.head.appendChild(st)})();
+
 </script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
