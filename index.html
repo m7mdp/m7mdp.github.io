@@ -9639,6 +9639,11 @@ function v19Safe(){for(let g=0;g<60;g++){let ch=0;for(const s of [...document.qu
  let j=1;while(j<kids.length&&/\bt2\b/.test(kids[j-1].className))j++;if(j<kids.length){const n=pgNew(s),np=n.querySelector(":scope > .pg");kids.slice(j).forEach(c=>np.appendChild(c));ch=1}
  const t=pg.getBoundingClientRect().top,b2=pgBottom(pg);if(b2>lim+1)pg.style.zoom=String(Math.max(.5,(lim-t-2)/(b2-t)));if(ch)break}if(!ch)break}}
 {const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v19Safe();v19Empty()}catch(e){console.warn(e)}return r}}
+/* (٨) صفحة لا تحوي إلا عنواناً (مثل «الشواهد والمرفقات») تُدمج مع الصفحة التالية التي فيها محتواها */
+function v19HeadOnly(){document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s.nextElementSibling;if(!n||!n.classList.contains("pgc"))return;const pg=s.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;const kids=[...pg.children];if(!kids.length)return;
+ const only=kids.every(c=>!c.querySelector("img,table,svg,canvas")&&(c.textContent||"").trim().length<80);if(!only)return;
+ const f=np.firstElementChild;kids.reverse().forEach(c=>{if(f&&c.className&&c.className===f.className&&!/\bt2\b/.test(c.className)){[...c.childNodes].reverse().forEach(x=>f.insertBefore(x,f.firstChild));c.remove()}else np.insertBefore(c,np.firstChild)});if(!s.classList.contains("pgc")){/* انقل رأس الصفحة الأصلية للتالية */n.classList.remove("pgc");const sb=s.querySelector(":scope > .sub"),rb=s.querySelector(":scope > .rib"),nrb=n.querySelector(":scope > .rib");if(rb&&nrb)nrb.replaceWith(rb);if(sb&&rb)rb.after(sb)}s.remove()})}
+{const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v19HeadOnly();v19Safe();v19Empty()}catch(e){console.warn(e)}return r}}
 
 </script><!--/v19-->
 <script src="js/config.js"></script>
