@@ -9372,9 +9372,12 @@ pgShrink=function(){};
 /* النماذج ذات الصفحة الواحدة: لا تُصغَّر، بل تكمل في صفحة تالية */
 pgSplit=function(){return _pgSplit18m.apply(this,arguments)};
 pgTidy=function(){[...document.querySelectorAll("#pr .sheet")].forEach(s=>{if(!s.isConnected)return;const pg=s.querySelector(":scope > .pg");if(!pg)return;const real=[...pg.children].filter(c=>c.textContent.trim().length>2||c.querySelector("img,svg,canvas,table"));if(!real.length&&s.classList.contains("pgc"))s.remove()})};
-{const _f=fit;fit=function(){const o=TH.fit;TH.fit=false;try{return _f.apply(this,arguments)}finally{TH.fit=o;try{v19Orph()}catch(e){}document.querySelectorAll("#pr .sheet > .pg").forEach(p=>{p.style.zoom=""})}}}
+{const _f=fit;fit=function(){const o=TH.fit;TH.fit=false;try{return _f.apply(this,arguments)}finally{TH.fit=o;try{v19Orph();v19Imgs()}catch(e){console.warn(e)}document.querySelectorAll("#pr .sheet > .pg").forEach(p=>{p.style.zoom=""})}}}
 /* عنوان بلا محتوى أسفل الصفحة ينتقل مع محتواه للصفحة التالية */
-function v19Orph(){document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s.nextElementSibling;if(!n||!n.classList.contains("pgc"))return;const pg=s.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;let last=pg.lastElementChild;while(last&&/\b(t2|sec|lb|v19h)\b/.test(last.className)&&!last.querySelector("img,table")&&last.textContent.trim().length<80){const p=last.previousElementSibling;np.insertBefore(last,np.firstChild);last=p}})}
+function v19Orph(){const H=/\b(t2|sec|lb|v19h)\b/;document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s.nextElementSibling;if(!n||!n.classList.contains("pgc"))return;const pg=s.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;let last=pg.lastElementChild,moved=0;
+ /* قسم الشواهد بقي منه العنوان فقط */
+ if(last&&!last.querySelector("img,table,svg,canvas")&&last.textContent.trim().length<80&&np.firstElementChild&&np.firstElementChild.className===last.className&&!H.test(last.className)){moved=1;const f=np.firstElementChild;[...last.childNodes].reverse().forEach(c=>f.insertBefore(c,f.firstChild));const p=last.previousElementSibling;last.remove();last=p}
+ while(last&&H.test(last.className)&&!last.querySelector("img,table")&&last.textContent.trim().length<80){const p=last.previousElementSibling;np.insertBefore(last,np.firstChild);last=p;moved=1}})}
 (function(){const st=document.createElement("style");st.textContent=`
 .sheet .pg table:not(.hd):not(.ohd) td,.sheet .pg table:not(.hd):not(.ohd) th{font-size:var(--r-tbl)!important;line-height:1.5}
 .sheet .pg table.fms:not(.hd):not(.ohd) td,.sheet .pg table.fms:not(.hd):not(.ohd) th,.sheet .ft,.sheet .ft td,.sheet .ft th,.sheet .ft .fn,.sheet .rfnm{font-size:var(--r-ft)!important}
@@ -9384,6 +9387,25 @@ function v19Orph(){document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s
 .fnrow .v19sz input{width:60px!important;min-width:60px;flex:none;border:0!important;background:transparent;color:inherit;text-align:center;font-size:20px;font-weight:700;padding:0!important;height:42px;box-shadow:none!important}
 @media (max-width:700px){.fnrow.v19fn{grid-template-columns:1fr 1fr}.fnrow.v19fn select:first-of-type{grid-column:1/-1}}
 `;document.head.appendChild(st)})();
+
+/* الصور الزائدة عن الصفحة تنتقل لصفحة جديدة (تُكرر الحاوية) حتى لا تُقص ولا تُصغَّر */
+function v19Imgs(){v19Free();for(let g=0;g<40;g++){let did=0;for(const s of [...document.querySelectorAll("#pr .sheet")]){const pg=s.querySelector(":scope > .pg");if(!pg)continue;const lim=pgLimit(s);const at=[...pg.querySelectorAll(".at:not(.atfl)")].find(a=>[...a.children].some(c=>c.getBoundingClientRect().bottom>lim+0.5));if(!at)continue;
+ const ai=[...at.children];const i=ai.findIndex(c=>c.getBoundingClientRect().bottom>lim+0.5);if(i<0)continue;
+ let mv;if(i===0){/* حتى الصورة الأولى لا تتسع: انقل القسم كاملاً إن كان معه محتوى قبله */const top=at.getBoundingClientRect().top;if(top-pg.getBoundingClientRect().top>40){mv=ai}else{const k=(lim-top-4)/(ai[0].getBoundingClientRect().bottom-top);ai.forEach(c=>{const im=c.querySelector("img");if(im&&k>0){im.style.maxHeight=Math.floor((ai[0].getBoundingClientRect().height)*k)+"px";im.style.objectFit="contain"}});continue}}else{const t=ai[i].getBoundingClientRect().top;mv=ai.filter(c=>c.getBoundingClientRect().top>=t-1)}
+ let n=s.nextElementSibling;if(!(n&&n.classList.contains("pgc")))n=pgNew(s);const np=n.querySelector(":scope > .pg");
+ /* أعد بناء التسلسل: عنوان الشواهد (إن انتقل كل شيء) ثم حاوية الصور */
+ const sec=at.parentElement!==pg?at.parentElement:null;const wrap=(sec?sec.cloneNode(false):null),nat=at.cloneNode(false);const st0=(+at.dataset.v19s||0)+ai.length-mv.length;nat.dataset.v19s=st0;nat.style.counterReset='evn '+st0;mv.forEach(c=>nat.appendChild(c));
+ if(wrap){if(mv.length===ai.length){[...sec.children].filter(c=>c!==at&&!c.contains(at)).forEach(c=>wrap.appendChild(c))}wrap.appendChild(nat);np.insertBefore(wrap,np.firstChild)}else{if(mv.length===ai.length){const h=at.previousElementSibling;if(h&&/\bt2\b/.test(h.className))np.insertBefore(h,np.firstChild)}np.insertBefore(nat,h2(np))}
+ /* ما بعد الصور في الصفحة القديمة ينتقل خلفها */
+ let after=(sec||at).nextElementSibling;const anchor=wrap||nat;let ref=anchor.nextSibling;while(after){const x=after.nextElementSibling;np.insertBefore(after,ref);after=x}
+ if(!at.children.length){if(sec&&!sec.querySelector(".at > *"))sec.remove();else at.remove()}
+ did=1;break}if(!did)break}
+ function h2(np){const f=np.firstElementChild;return f&&/\bt2\b/.test(f.className)?f.nextSibling:np.firstChild}}
+
+/* التخطيط الحر: لا يُقص؛ ينتقل لصفحة جديدة إن ضاقت المساحة، ثم يُضبط ارتفاعه ليتسع داخل الصفحة */
+function v19Free(){document.querySelectorAll("#pr .sheet > .pg .at.atfl").forEach(at=>{const s=at.closest(".sheet"),pg=s.querySelector(":scope > .pg");let lim=pgLimit(s),top=at.getBoundingClientRect().top,h=at.getBoundingClientRect().height;if(top+h<=lim+0.5)return;
+ const full=lim-pg.getBoundingClientRect().top;if(lim-top<full*0.6&&top-pg.getBoundingClientRect().top>40){let blk=at;while(blk.parentElement!==pg)blk=blk.parentElement;const ttl=blk.previousElementSibling&&/\bt2\b/.test(blk.previousElementSibling.className)?blk.previousElementSibling:null;let n=s.nextElementSibling;if(!(n&&n.classList.contains("pgc")))n=pgNew(s);const np=n.querySelector(":scope > .pg");const tail=[];let x=blk.nextElementSibling;while(x){tail.push(x);x=x.nextElementSibling}const ref=np.firstChild;if(ttl)np.insertBefore(ttl,ref);np.insertBefore(blk,ref);tail.forEach(t=>np.insertBefore(t,ref));lim=pgLimit(n);top=at.getBoundingClientRect().top}
+ const av=lim-top-4;if(av>60)at.style.setProperty("height",av+"px","important")})}
 
 </script><!--/v19-->
 <script src="js/config.js"></script>
