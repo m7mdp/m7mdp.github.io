@@ -9356,6 +9356,36 @@ async function prIOS(){const z=document.getElementById("prs");if(!z)return;const
 {const _dp=doPrint;doPrint=function(){const o=_dp.apply(this,arguments);try{document.querySelectorAll('#pr .ptb button[onclick="prFile()"]').forEach(b=>b.textContent="⬇️ تنزيل PDF")}catch(e){}return o}}
 
 </script>
+<script id="v19">
+/* ===== v19 (1) سلّم الخطوط: 22/18/16/14/13 بوحدة px الحقيقية، جداول موحدة، بلا تصغير تلقائي ===== */
+const V19F={rTxt:12,rTbl:12,rLab:13.5,rM:16.5,rRib:16.5,rHd:10.5,rFt:9.75,rN:9.75};
+{const _n=normTs;normTs=function(x){const r=_n.apply(this,arguments);if(!(x&&x.v19)){Object.assign(r.cur,V19F);r.cur.fit=false;SV={cur:{...r.cur},tpl:r.tpl}}r.v19=1;return r}}
+Object.assign(TD,V19F,{fit:false});
+if(!TS.v19){Object.assign(TS.cur,V19F);TS.cur.fit=false;TS.v19=1;TH=TS.cur;SV={cur:{...TS.cur},tpl:TS.tpl}}
+const pxOf=pt=>Math.round((+pt||12)*4/3*2)/2, ptOf=px=>Math.round(px*0.75*100)/100;
+function v19Sz(z,d){let v=pxOf(TH[z])+d;v=Math.min(40,Math.max(9,v));const o={[z]:ptOf(v)};if(z==="rFt")o.rN=o.rFt;setM(o);fnPrev()}
+function v19SzIn(el,z){let v=parseFloat(String(el.value).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));if(!(v>=9&&v<=40)){toast("أدخل رقماً بين 9 و40");el.value=pxOf(TH[z]);return}const o={[z]:ptOf(v)};if(z==="rFt")o.rN=o.rFt;setM(o);fnPrev()}
+fontRows=function(){const fo=fontOpts();return FEL.filter(r=>r[1]!=="rN").map(([f,z,w,l,h])=>`<div class="fnrow v19fn"><b>${l}${z==="rTbl"?`<br><small class="sm">يُطبَّق على كل الجداول في كل التقارير</small>`:h?`<br><small class="sm">${h}</small>`:""}</b><select onchange="setM({${f}:this.value});fnPrev()" aria-label="خط ${l}">${fo.map(o=>`<option value="${o[0]}"${TH[f]===o[0]?" selected":""}>${esc(o[1])}</option>`).join("")}</select><span class="v19sz"><button type="button" onclick="v19Sz('${z}',-1)" aria-label="تصغير ${l}">−</button><input type="text" inputmode="decimal" dir="ltr" value="${pxOf(TH[z])}" onchange="v19SzIn(this,'${z}')" aria-label="حجم ${l}"><button type="button" onclick="v19Sz('${z}',1)" aria-label="تكبير ${l}">+</button></span><select onchange="setM({${w}:+this.value})" aria-label="سماكة ${l}">${FW3.map(o=>`<option value="${o[0]}"${+TH[w]===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select><div class="smp" style="font-family:${(FONTS[TH[f]]||FONTS.sys).s};font-size:${pxOf(TH[z])}px;font-weight:${TH[w]}">${l}: بسم الله الرحمن الرحيم — 123</div></div>`).join("")};
+/* بلا تصغير: ما لا يتسع ينتقل لصفحة جديدة */
+pgSoft=function(s,pg,lim){return pgBottom(pg)<=lim+0.5};
+pgShrink=function(){};
+/* النماذج ذات الصفحة الواحدة: لا تُصغَّر، بل تكمل في صفحة تالية */
+pgSplit=function(){return _pgSplit18m.apply(this,arguments)};
+pgTidy=function(){[...document.querySelectorAll("#pr .sheet")].forEach(s=>{if(!s.isConnected)return;const pg=s.querySelector(":scope > .pg");if(!pg)return;const real=[...pg.children].filter(c=>c.textContent.trim().length>2||c.querySelector("img,svg,canvas,table"));if(!real.length&&s.classList.contains("pgc"))s.remove()})};
+{const _f=fit;fit=function(){const o=TH.fit;TH.fit=false;try{return _f.apply(this,arguments)}finally{TH.fit=o;try{v19Orph()}catch(e){}document.querySelectorAll("#pr .sheet > .pg").forEach(p=>{p.style.zoom=""})}}}
+/* عنوان بلا محتوى أسفل الصفحة ينتقل مع محتواه للصفحة التالية */
+function v19Orph(){document.querySelectorAll("#pr .sheet").forEach(s=>{const n=s.nextElementSibling;if(!n||!n.classList.contains("pgc"))return;const pg=s.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(!pg||!np)return;let last=pg.lastElementChild;while(last&&/\b(t2|sec|lb|v19h)\b/.test(last.className)&&!last.querySelector("img,table")&&last.textContent.trim().length<80){const p=last.previousElementSibling;np.insertBefore(last,np.firstChild);last=p}})}
+(function(){const st=document.createElement("style");st.textContent=`
+.sheet .pg table:not(.hd):not(.ohd) td,.sheet .pg table:not(.hd):not(.ohd) th{font-size:var(--r-tbl)!important;line-height:1.5}
+.sheet .pg table.fms:not(.hd):not(.ohd) td,.sheet .pg table.fms:not(.hd):not(.ohd) th,.sheet .ft,.sheet .ft td,.sheet .ft th,.sheet .ft .fn,.sheet .rfnm{font-size:var(--r-ft)!important}
+.fnrow.v19fn{grid-template-columns:minmax(120px,1.2fr) minmax(130px,1.4fr) 152px 96px}
+.v19sz{display:inline-flex;align-items:center;justify-content:space-between;border:2px solid #4aa3ff;border-radius:10px;overflow:hidden;width:152px;box-sizing:border-box}
+.v19sz button{border:0;background:rgba(127,127,127,.2);color:inherit;font-size:22px;font-weight:700;line-height:1;width:42px;height:42px;cursor:pointer;flex:none;padding:0}
+.fnrow .v19sz input{width:60px!important;min-width:60px;flex:none;border:0!important;background:transparent;color:inherit;text-align:center;font-size:20px;font-weight:700;padding:0!important;height:42px;box-shadow:none!important}
+@media (max-width:700px){.fnrow.v19fn{grid-template-columns:1fr 1fr}.fnrow.v19fn select:first-of-type{grid-column:1/-1}}
+`;document.head.appendChild(st)})();
+
+</script><!--/v19-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
