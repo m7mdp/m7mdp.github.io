@@ -9850,6 +9850,24 @@ document.addEventListener("click",e=>{if(!e.target.closest(".v20tip,.v20i"))docu
 .v20cutl{border-top:2px dashed #888;margin:5mm 0;position:relative}.v20cutl:after{content:"✂";position:absolute;left:0;top:-12px;background:#fff;font-size:16px}
 `;document.head.appendChild(st)})();
 </script><!--/v20b-->
+<script id="v20c">
+/* ===== v20.2 الخطة العلاجية: إضافة أضعف الطلاب من كل فصل تلقائياً من تحليل النتائج (قابلة للتعديل) ===== */
+function v20RpN(){return Math.max(1,Math.min(10,+(S.meta.rpPer||3)))}
+function v20RpAuto(){try{const E=(S.ev.e5_0||[])[0];if(!E||typeof anAll!=="function")return 0;const A=anAll();if(!A.length)return 0;
+ const by={};A.forEach(e=>{const g=anOf(e).gk||"";by[g]=e});/* آخر تحليل لكل فصل */
+ const N=v20RpN(),sig=N+"|"+Object.keys(by).map(g=>g+":"+JSON.stringify(anOf(by[g]).scores||{}).length).join(",");const R=rpOf(E);if(R.v20sig===sig)return 0;
+ const rm=R.v20rm||[];let add=0;
+ Object.keys(by).forEach(g=>{anStats(by[g]).rows.filter(r=>r.p<90).sort((a,b)=>a.p-b.p).slice(0,N).forEach(x=>{const nm=(x.s.n||"").trim();if(!nm||rm.indexOf(nm)>=0||R.rows.some(r=>(r.n||"").trim()===nm))return;
+  const e=R.rows.find(r=>!(r.n||"").trim()&&!(r.a||[]).length&&!(r.p||[]).length);const row=e||rpRow();row.n=nm;row.b=x.p;row.sug=x.p;row.auto=1;row.cls=grpLabel(g);if(!e)R.rows.push(row);add++})});
+ R.v20sig=sig;if(add){try{rpAutoSk(E)}catch(e){}}return add}catch(e){console.warn(e);return 0}}
+{const _d=rpDel;rpDel=function(i){const R=rpOf(cur()),r=R.rows[i],nm=r&&(r.n||"").trim();const n0=R.rows.length;const res=_d.apply(this,arguments);if(nm&&R.rows.length<n0){R.v20rm=R.v20rm||[];if(R.v20rm.indexOf(nm)<0)R.v20rm.push(nm);touch()}return res}}
+{const _rd=render;render=function(){try{if(v20RpAuto())touch()}catch(e){}return _rd.apply(this,arguments)}}
+function v20RpSet(v){S.meta.rpPer=Math.max(1,Math.min(10,+v||3));touch();rr()}
+function v20RpReset(){const E=(S.ev.e5_0||[])[0];if(!E)return;const R=rpOf(E);R.v20rm=[];R.v20sig="";v20RpAuto();touch();rr();toast("✓ أُعيدت الإضافة التلقائية")}
+{const _p=rpPanel;rpPanel=function(en){let h=_p.apply(this,arguments);const n=(typeof anAll==="function"?anAll().length:0);
+ const bar=`<div class="sugb v20rpa">🔄 <b>يُضاف تلقائياً</b> أضعف <input type="number" min="1" max="10" class="thr" value="${v20RpN()}" onchange="v20RpSet(this.value)" aria-label="عدد الطلاب من كل فصل"> طلاب من كل فصل من تحليل النتائج (البند 10)${n?"":" — لا يوجد تحليل نتائج بعد"}. تقدر تعدّل أي طالب أو تحذفه أو تضيف غيره؛ ومن تحذفه لا يُضاف مرة أخرى. <button type="button" class="ab" onclick="v20RpReset()">↺ أعد الإضافة التلقائية</button></div>`;
+ return h.replace('<b>🎯 المهارات والدرجات (قبل وبعد)</b>','<b>🎯 المهارات والدرجات (قبل وبعد)</b>'+bar)}}
+</script><!--/v20c-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
