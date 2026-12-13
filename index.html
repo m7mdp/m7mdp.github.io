@@ -9728,6 +9728,128 @@ function v20Join(){document.querySelectorAll('#pr [data-v20cut="1"]').forEach(c=
 .v20op.on .v20mini i{background:#07A869}
 `;document.head.appendChild(st)})();
 </script><!--/v20-->
+<script id="v20b">
+/* ===== v20.1 تجزئة الفقرات الطويلة، حد واحد للشواهد، معاينة كل الصفحات، نماذج الخطة العلاجية، شرح الأزرار ===== */
+/* (١) الفقرة الطويلة تنقسم بين الصفحتين سطراً سطراً */
+const V20INL=/^(B|I|U|STRONG|EM|SPAN|BR|A|SMALL|SUP|SUB|MARK|FONT|BDI|WBR)$/;
+function v20Leaf(el){if(!el||el.nodeType!==1||/^(TABLE|IMG|SVG|CANVAS|TR|TD|TH|UL|OL)$/i.test(el.tagName))return false;if((el.textContent||"").trim().length<30)return false;return ![...el.children].some(c=>!V20INL.test(c.tagName))}
+function v20Txt(el,lim){try{const sh=el.closest(".sheet"),k=sh?pgK(sh):1;for(let a=el;a&&!(a.classList&&a.classList.contains("pg"));a=a.parentElement){const cs=getComputedStyle(a);lim-=(parseFloat(cs.paddingBottom)+parseFloat(cs.borderBottomWidth)+(a===el?parseFloat(cs.marginBottom):0))*k}lim-=2*k}catch(e){}const T=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.data.trim().length)T.push(n);if(!T.length)return null;
+ const r=document.createRange(),bot=(nd,i)=>{r.setStart(nd,i);r.setEnd(nd,Math.min(nd.data.length,i+1));const R=r.getClientRects();return R.length?R[R.length-1]:null};
+ let tn=null,ti=-1;for(const nd of T){r.selectNodeContents(nd);const b=r.getBoundingClientRect();if(b.bottom<=lim+0.5)continue;let lo=0,hi=nd.data.length-1;while(lo<hi){const m=(lo+hi)>>1,q=bot(nd,m);if(q&&q.bottom>lim+0.5)hi=m;else lo=m+1}tn=nd;ti=lo;break}
+ if(!tn)return null;let i=ti;while(i>0&&!/\s/.test(tn.data[i-1]))i--;if(i===0&&tn===T[0])return null;
+ const q0=bot(T[0],T[0].data.search(/\S/)),qb=i>0?bot(tn,i-1):(()=>{const pv=T[T.indexOf(tn)-1];return pv?bot(pv,pv.data.length-1):null})();if(!q0||!qb||qb.top-q0.top<q0.height*1.2)return null;/* سطران على الأقل في الصفحة */
+ const ext=document.createRange();ext.setStart(tn,i);ext.setEndAfter(el.lastChild);const fr=ext.extractContents();const c=el.cloneNode(false);c.dataset.v20cut="1";c.removeAttribute("id");c.appendChild(fr);
+ if(c.firstChild&&c.firstChild.nodeType===3)c.firstChild.data=c.firstChild.data.replace(/^\s+/,"");return c}
+{const _pc=pgCut;pgCut=function(el,lim){try{if(v20Leaf(el))return v20Txt(el,lim);
+ if(el&&el.children&&!/^(TABLE|UL|OL)$/i.test(el.tagName)&&getComputedStyle(el).display!=="grid"){const kids=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");const i=kids.findIndex(c=>c.getBoundingClientRect().bottom>lim+0.5);
+  if(i>=0&&v20Leaf(kids[i])){const sub=v20Txt(kids[i],lim);if(sub){const c=el.cloneNode(false);c.dataset.v20cut="1";c.appendChild(sub);kids.slice(i+1).forEach(x=>c.appendChild(x));return c}}}}catch(e){console.warn(e)}return _pc.apply(this,arguments)}}
+{const _ps=pgSplit;pgSplit=function(s,d){if(!d){try{v20Join()}catch(e){}}return _ps.apply(this,arguments)}}
+{const _sf=v19Safe;v19Safe=function(){for(let g=0;g<60;g++){let ch=0;for(const s of [...document.querySelectorAll("#pr .sheet")]){const pg=s.querySelector(":scope > .pg");if(!pg||!s.querySelector(":scope > .ft"))continue;pg.style.zoom="";const lim=pgLimit(s);if(pgBottom(pg)<=lim+1)continue;
+ const kids=[...pg.children],i=kids.findIndex(c=>c.getBoundingClientRect().bottom>lim+1);if(i<0)continue;let part=null;try{part=pgCut(kids[i],lim)}catch(e){}
+ if(part){let n=s.nextElementSibling;if(!(n&&n.classList.contains("pgc")))n=pgNew(s);const np=n.querySelector(":scope > .pg"),ref=np.firstChild;np.insertBefore(part,ref);kids.slice(i+1).forEach(c=>np.insertBefore(c,ref));ch=1;break}}if(!ch)break}return _sf.apply(this,arguments)}}
+/* الجزء الثاني من صندوق مقسوم: بلا حد علوي مكرر في الصفحة التالية لا يلزم؛ يبقى بحدوده كاملة لوضوح القراءة */
+
+/* (٣) معاينة كل صفحات التقرير أثناء التحرير */
+let V20PV={m:"row",z:0,t:0};try{V20PV.m=localStorage.getItem("v20pvm")||"row"}catch(e){}
+function v20PvHtml(){return`<div class="v20pvb"><b>👁 معاينة التقرير <span id="v20pvn"></span></b><span class="v20sp"></span><button type="button" class="${V20PV.m==="row"?"on":""}" onclick="v20PvMode('row')">صفحات جنب بعض</button><button type="button" class="${V20PV.m==="col"?"on":""}" onclick="v20PvMode('col')">صفحة تحت صفحة</button><button type="button" onclick="v20PvZ(-1)" aria-label="تصغير">−</button><button type="button" onclick="v20PvZ(1)" aria-label="تكبير">+</button><button type="button" onclick="v20PvFull()">⛶ ملء الشاشة</button></div><div class="v20pv v20m-${V20PV.m}" id="v20pv"><div class="sm" style="padding:20px">جارٍ تجهيز المعاينة…</div></div>`}
+function v20PvMode(m){V20PV.m=m;try{localStorage.setItem("v20pvm",m)}catch(e){}const b=document.getElementById("dzlive");if(b){b.innerHTML=v20PvHtml();v20Prev()}}
+function v20PvZ(d){V20PV.z=Math.max(-3,Math.min(4,V20PV.z+d));v20PvScale()}
+function v20PvFull(){const p=document.getElementById("dzlive");if(!p)return;p.classList.toggle("v20fs");v20PvScale()}
+function v20PvScale(){const box=document.getElementById("v20pv");if(!box)return;const W=794,full=box.closest(".v20fs");const base=V20PV.m==="col"||full?Math.min(1,(box.clientWidth-24)/W):Math.max(.25,(box.clientHeight-24)/1123);const k=Math.max(.15,Math.min(1.2,base*(1+V20PV.z*.18)));box.style.setProperty("--v20k",String(k))}
+function v20Prev(){clearTimeout(V20PV.t);V20PV.t=setTimeout(v20PrevNow,250)}
+function v20PrevNow(){const box=document.getElementById("v20pv");if(!box||!PAGEN)return;if(document.body.classList.contains("printing"))return;const pr=document.getElementById("pr");if(!pr)return;
+ let h="";try{h=G(entryFull(PAGEN.n,PAGEN.j,PAGEN.k))}catch(e){box.innerHTML='<div class="sm">تعذرت المعاينة</div>';return}
+ const srcs=[...new Set((h.match(/<img[^>]+src="([^"]+)"/g)||[]).map(x=>x.replace(/^.*src="|"$/g,"")))];
+ Promise.all(srcs.map(u=>new Promise(ok=>{const i=new Image();i.onload=i.onerror=ok;i.src=u;setTimeout(ok,3000)}))).then(()=>{if(!document.getElementById("v20pv"))return;
+  /* تخطيط متزامن بنفس مسار الطباعة ثم إرجاع كل شيء كما كان (بلا وميض) */
+  const keep=pr.innerHTML,sy=scrollY,B=document.body,wasL=B.classList.contains("land");B.classList.add("printing");B.classList.toggle("land",!!TH.land);pr.innerHTML=`<div id="prs">${h}</div>`;let out="",n=0;
+  try{fit();const ss=[...pr.querySelectorAll("#prs > .sheet, #prs .sheet")].filter((x,i,A)=>!A.some(y=>y!==x&&y.contains(x)));n=ss.length;out=ss.map(x=>x.outerHTML).join("")}catch(e){console.warn(e)}
+  finally{pr.innerHTML=keep;B.classList.remove("printing");B.classList.toggle("land",wasL);scrollTo(0,sy)}
+  const bx=document.getElementById("v20pv");if(!bx)return;bx.innerHTML=`<div class="v20pvs">${out.replace(/ id="[^"]*"/g,"")}</div>`;const c=document.getElementById("v20pvn");if(c)c.textContent="— "+dg(n)+" "+(n>2&&n<11?"صفحات":"صفحة");v20PvScale()})}
+dzLive=function(){const el=document.getElementById("dzlive");if(!el)return;if(!document.getElementById("v20pv"))el.innerHTML=v20PvHtml();v20Prev()};
+{const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);try{if(h.indexOf('id="dzp"')<0){const i=h.indexOf('<div id="atts"');if(i>0&&PAGEN){h=h.slice(0,i)+`<div class="dzp" id="dzp"><div class="dzed"><div class="dzlive" id="dzlive"></div></div></div>`+h.slice(i);setTimeout(()=>{try{dzLive()}catch(e){}},40)}}}catch(e){}return h}}
+{const _t=touch;touch=function(){const r=_t.apply(this,arguments);if(document.getElementById("v20pv"))v20Prev();return r}}
+addEventListener("resize",()=>v20PvScale());
+
+/* (٤) نماذج الخطة العلاجية: جدول موحّد + بطاقات فردية نصف صفحة، وخطة إثرائية بجدول */
+GEN.rpt="الخطة العلاجية — جدول المتابعة";GEN.rpc="بطاقات المتابعة العلاجية الفردية";GEN.ept="الخطة الإثرائية — جدول الأنشطة";
+GMAP.e5_0=(GMAP.e5_0||[]);["rpt","rpc","ept"].forEach(t=>{if(GMAP.e5_0.indexOf(t)<0)GMAP.e5_0.push(t)});
+const V20ST={m:"أتقن",i:"تحسّن",f:"يحتاج متابعة"};
+function v20RpRows(en){try{return rpOf(en).rows.filter(r=>(r.n||"").trim())}catch(e){return[]}}
+function v20Weak(r){return[...(r.a||[]),r.ao].filter(x=>x&&String(x).trim()).join("، ")}
+function v20RptBody(en){const L=v20RpRows(en),rows=L.length?L:Array(6).fill({});const num=v=>v===""||v==null?"":dg(v);
+ const T=`<table class="ct"><tr><th class="c">م</th><th>الطالب</th><th>جانب الضعف</th><th>الإجراء العلاجي</th><th>فترة المتابعة</th><th class="c">قبل</th><th class="c">بعد</th><th class="c">الحالة</th></tr>${rows.map((r,i)=>{const s=r.n?rpRes(r):"";return`<tr><td class="c">${dg(i+1)}</td><td>${esc(r.n||"")}</td><td>${esc(r.n?v20Weak(r):"")}</td><td>${esc((r.p||[]).join("، "))}</td><td>${esc(r.d||"")}</td><td class="c">${num(r.b)}</td><td class="c">${num(r.af)}</td><td class="c">${s?V20ST[s]:""}</td></tr>`}).join("")}</table>`;
+ const D=L.filter(r=>r.b!==""&&r.b!=null&&r.af!==""&&r.af!=null);let S2="";if(D.length){const ab=Math.round(D.reduce((a,r)=>a+ +r.b,0)/D.length),aa=Math.round(D.reduce((a,r)=>a+ +r.af,0)/D.length),c={m:0,i:0,f:0};D.forEach(r=>c[rpRes(r)]++);
+  const MX=Math.max(...D.map(r=>Math.max(+r.b,+r.af)))<=10?10:Math.max(...D.map(r=>Math.max(+r.b,+r.af)))<=20?20:100;const bar=(v,col)=>`<span class="v20bar"><i style="width:${Math.max(0,Math.min(100,v/MX*100))}%;background:${col}"></i></span>`;
+  S2=`<div class="sec">نتيجة الخطة</div><div class="bx v20sum"><div><b>متوسط الدرجة قبل:</b> ${bar(ab,"#b9c6cf")} ${dg(ab)}</div><div><b>متوسط الدرجة بعد:</b> ${bar(aa,"var(--pr,#15445A)")} ${dg(aa)}</div><div>أتقن: <b>${dg(c.m)}</b> · تحسّن: <b>${dg(c.i)}</b> · يحتاج متابعة: <b>${dg(c.f)}</b> — من ${dg(D.length)} ${D.length>2&&D.length<11?"طلاب":"طالب"}</div></div>`}
+ return`<div class="sec">الطلاب المستهدفون والإجراءات</div>${T}${S2}<div class="sec">التواصل مع أولياء الأمور</div><p>أُشعر أولياء أمور الطلاب المشمولين بالخطة بمستوى أبنائهم وطرق دعمهم في المنزل.</p>`}
+function v20RpcCard(r){return`<div class="v20hh"><table class="ohd v20mh"><tr><td>مدرسة السلام الابتدائية</td><td><b>بطاقة متابعة علاجية</b></td><td>${esc(subjNow()||"")}</td></tr></table>
+ <div class="v20ln">اسم الطالب: <u>${esc(r.n||"")||"&nbsp;".repeat(40)}</u> &nbsp; الفصل: <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></div>
+ <div class="v20ln">المهارة: <u>${esc(v20Weak(r))||"&nbsp;".repeat(50)}</u></div><div class="v20ln">الهدف: يتقن المهارة بنسبة ٨٠٪ خلال فترة المتابعة.</div>
+ <table class="ct"><tr><th class="c">الأسبوع</th><th>التدريب</th><th class="c">النتيجة</th><th>توقيع ولي الأمر</th></tr>${[1,2,3,4].map(w=>`<tr><td class="c">${dg(w)}</td><td></td><td></td><td></td></tr>`).join("")}</table></div>`}
+function v20RpcSheets(en){const L=v20RpRows(en);const rows=L.length?L:[{},{}];const out=[];for(let i=0;i<rows.length;i+=2)out.push(`<section class="sheet osh v20hs">${v20RpcCard(rows[i])}<div class="v20cutl"></div>${v20RpcCard(rows[i+1]||rows[i])}</section>`);return out.join("")}
+function v20EptBody(){const N=(typeof epNames==="function"?epNames():[]);const rows=N.length?N:Array(6).fill("");
+ return`<table class="ct"><tr><th class="c">م</th><th>الطالب</th><th>مجال التميز</th><th>النشاط الإثرائي</th><th>المخرج المتوقع</th><th>التاريخ</th><th class="c">التقدير</th></tr>${rows.map((n,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${esc(n)}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</table>
+ <div class="sec">أنشطة مقترحة</div><p>• مسابقة تلاوة الفصل (تسجيل صوتي). • بحث مصغّر يُعرض على الزملاء (لوحة حائطية). • الطالب المعلّم: يشرح لمجموعته. • أسئلة تفكير عليا بعد كل درس.</p>`}
+{const _gb=genBody;genBody=function(g){if(g&&g.t==="ept")return v20EptBody(g);return _gb.apply(this,arguments)}}
+{const _gs=genSheet;genSheet=function(n,en,g){if(g&&g.t==="rpt")return oSheet(GEN.rpt,v20RptBody(en),{stu:false,sub:`${esc(subjNow())} — المعلم: ${FIX.t}`,sign:true});if(g&&g.t==="rpc")return v20RpcSheets(en);if(g&&g.t==="ept")return oSheet(GEN.ept,v20EptBody(g),{stu:false,sub:`${esc(subjNow())} — المعلم: ${FIX.t}`,sign:true});return _gs.apply(this,arguments)}}
+
+/* (٥) شرح الأزرار غير الواضحة */
+const V20H=[
+[/نسخ الاستدلال والقرارات|أضف التحليل والقرارات/,"ينسخ ملخّص تحليل النتائج (نقاط القوة والضعف والقرارات المقترحة) إلى خانة «النتائج المسجلة» في هذا التقرير فيظهر في الطباعة. لا يحذف ما كتبته، ويمكنك تعديله بعد النسخ.","↧ أضف التحليل والقرارات إلى «النتائج المسجلة»"],
+[/تعبئة من التحليل/,"يملأ الجدول بأسماء الطلاب ونتائجهم من آخر تحليل نتائج حفظته في البند ١٠."],
+[/تعبئة الملف كاملاً|✓ تعبئة الملف/,"يكتب نصوصاً جاهزة مناسبة لمادتك في الحقول الفارغة لكل التقارير. لا يغيّر ما كتبته بنفسك."],
+[/جهّز البند/,"يملأ الحقول الفارغة في تقارير هذا البند بنصوص جاهزة، ويقترح الأوراق المناسبة له."],
+[/ولّد الشواهد الجاهزة|أكمل الشواهد الجاهزة|ولّده/,"ينشئ أوراقاً جاهزة (أوراق عمل، خطط، نماذج) تُضاف للتقرير كشواهد تطبعها أو توزعها."],
+[/دروس الفترة/,"يجلب دروس هذه الفترة من التقويم لتختار منها موضوع الورقة."],
+[/إرفاق PDF كملحق/,"يضيف صفحات من ملف PDF بعد التقرير كملحق مستقل (تختار الصفحات وتدوّرها)، ولا تختلط مع الصور."],
+[/مسح ذكي/,"يحسّن صورة الورقة المصوّرة: يقصّ الحواف ويجعل الخلفية بيضاء والكتابة أوضح."],
+[/قسّمها إلى شاهدين/,"يقسم الصور المدموجة في هذا الشاهد إلى شاهدين منفصلين."],
+[/↗ نقل|^نقل$/,"ينقل هذا الشاهد إلى بند أو تقرير آخر، أو ينسخه، أو يعيده إلى بنك الصور."],
+[/إرجاع إلى بنك الصور/,"يزيل الصورة من هذا التقرير ويعيدها إلى بنك الصور لتستخدمها لاحقاً. لا تُحذف."],
+[/تمييز|⭐ متميز/,"يجعل الصورة في أول الشواهد ويبرزها في التقرير."],
+[/غلاف ملف/,"يجعل هذه الصورة صورة غلاف لملف الإنجاز بدل أن تظهر في التقرير."],
+[/اعتماد التقرير|✓ اعتماد$/,"يثبّت التقرير كمكتمل في قائمة المهام. يمكنك إلغاء الاعتماد لاحقاً."],
+[/انقل المهارات إلى جدول الفاقد/,"ينقل المهارات الضعيفة من التحليل إلى جدول الفاقد التعليمي في نفس البند."],
+[/للخطة العلاجية/,"يضيف الطلاب الأقل من الحد المحدد إلى جدول الخطة العلاجية في البند ٥."],
+[/للخطة الإثرائية/,"يضيف الطلاب المتقدمين إلى قائمة الخطة الإثرائية في البند ٥."],
+[/استرجاع الأوراق المولّدة|استرجاع المحذوف/,"يعيد ما حذفته سابقاً من هذا التقرير."],
+[/تصدير Word بالباركود/,"ملف Word يحوي رمز QR في كل صفحة يفتح الشاهد إلكترونياً."],
+[/▦ QR/,"يضيف رمز QR يفتح نسخة إلكترونية من هذا التقرير للاطلاع فقط."],
+[/طبّق القسم على المجموعة|تقرير جديد للمجموعة/,"يطبّق هذا القسم على كل التقارير المتشابهة في المجموعة دفعة واحدة."],
+[/قبل للجميع|بعد للجميع|قبل للفارغة|بعد للفارغة/,"يعبّئ عمود الدرجة (قبل/بعد) بنفس القيمة لكل الطلاب أو للخانات الفارغة فقط."],
+[/تحرير حر/,"يفتح التقرير لتعديل نصوصه مباشرة كما ستُطبع."],
+[/اكتشاف تلقائي/,"يتعرّف على أعمدة الملف المستورد (الاسم، الدرجة…) تلقائياً."]];
+function v20Help(root){(root||document).querySelectorAll("button,.ab").forEach(b=>{if(b.dataset.v20h||b.closest("#pr,#v20pv,.v20tip"))return;const t=(b.textContent||"").trim();if(!t)return;const h=V20H.find(x=>x[0].test(t));b.dataset.v20h="1";if(!h)return;
+ if(h[2]&&!b.querySelector("svg"))b.textContent=h[2];const i=document.createElement("span");i.className="v20i";i.textContent="i";i.setAttribute("role","button");i.setAttribute("tabindex","0");i.setAttribute("aria-label","ما عمل هذا الزر؟");i.onclick=e=>{e.preventDefault();e.stopPropagation();v20Tip(i,h[1])};b.after(i)})}
+function v20Tip(el,txt){document.querySelectorAll(".v20tip").forEach(x=>x.remove());const d=document.createElement("div");d.className="v20tip";d.innerHTML=`${esc(txt)}<button type="button" onclick="this.parentNode.remove()">حسناً</button>`;document.body.appendChild(d);const r=el.getBoundingClientRect();const w=Math.min(340,innerWidth-16);d.style.width=w+"px";d.style.top=(r.bottom+8+scrollY)+"px";d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px"}
+document.addEventListener("click",e=>{if(!e.target.closest(".v20tip,.v20i"))document.querySelectorAll(".v20tip").forEach(x=>x.remove())});
+{const _rr=rr;rr=function(){const r=_rr.apply(this,arguments);setTimeout(()=>{try{v20Help()}catch(e){}},80);return r}}
+{const _rd=render;render=function(){const r=_rd.apply(this,arguments);setTimeout(()=>{try{v20Help()}catch(e){}},80);return r}}
+{const _m=window.modal;if(typeof _m==="function")modal=function(){const r=_m.apply(this,arguments);setTimeout(()=>{try{v20Help()}catch(e){}},60);return r}}
+
+(function(){const st=document.createElement("style");st.textContent=`
+.sheet .at.v20g>.ai,.sheet .at.v20g>.ai .aim,.sheet .at.v20g>.ai img,.sheet .at.v20g>.ai .cap{border:0!important;box-shadow:none!important;background:transparent!important;outline:0!important}
+.sheet .at.v20g>.ai img{border-radius:3px}
+.dzp .dzed{display:block!important;width:100%!important}#dzlive{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:auto!important}
+#dzlive .v20pvb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}#dzlive .v20sp{flex:1}
+#dzlive .v20pvb button{border:1px solid var(--bd,#9fb3bd);background:var(--card,#fff);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;min-height:34px;cursor:pointer}#dzlive .v20pvb button.on{background:#15445A;color:#fff;border-color:#15445A}
+.v20pv{height:min(62vh,520px);overflow:auto;background:#dfe7eb;border-radius:10px;padding:10px;-webkit-overflow-scrolling:touch}
+.v20pvs{zoom:var(--v20k,.3);display:flex;gap:28px}.v20m-col .v20pvs{flex-direction:column;align-items:center}
+.v20pvs .sheet{flex:none;margin:0!important;box-shadow:0 2px 10px #0003;pointer-events:none}
+#dzlive.v20fs{position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);padding:10px;margin:0}#dzlive.v20fs .v20pv{height:calc(100vh - 70px)}
+@media (max-width:700px){.v20pv{height:56vh}}
+.v20i{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#15445A;color:#fff;font:700 12px/20px serif;align-items:center;justify-content:center;cursor:pointer;margin:0 4px;vertical-align:middle;flex:none}
+.v20tip{position:absolute;z-index:10000;background:#15445A;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.8;box-shadow:0 6px 20px #0004}
+.v20tip button{display:block;margin-top:6px;margin-inline-start:auto;background:#fff;color:#15445A;border:0;border-radius:6px;padding:3px 12px;font:inherit}
+.v20bar{display:inline-block;width:45%;height:9px;background:#eef2f4;border-radius:5px;vertical-align:middle;margin:0 6px;overflow:hidden}.v20bar i{display:block;height:100%}
+.v20sum>div{margin:1mm 0}.sheet.v20hs .pgno{display:none!important}
+.sheet.v20hs{display:flex;flex-direction:column;padding:8mm 12mm!important}.sheet.v20hs::before,.sheet.v20hs::after{display:none!important}
+.v20hh{flex:1;display:flex;flex-direction:column;gap:2.5mm;font-size:15px;line-height:1.7}.v20hh table.ct td{height:10mm}
+.v20mh{width:100%;border-bottom:2px solid var(--pr,#15445A)}.v20mh td{font-size:13px;text-align:center}.v20mh td:first-child{text-align:right}.v20mh td:last-child{text-align:left}
+.v20cutl{border-top:2px dashed #888;margin:5mm 0;position:relative}.v20cutl:after{content:"✂";position:absolute;left:0;top:-12px;background:#fff;font-size:16px}
+`;document.head.appendChild(st)})();
+</script><!--/v20b-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
