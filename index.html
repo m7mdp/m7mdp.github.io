@@ -9692,7 +9692,9 @@ var v20Cut;{const _pc=pgCut;v20Cut=function(el,lim){const top=el&&el.tagName==="
   const mpos=new Map();moved[0]&&[...moved[0].cells].forEach(td=>mpos.set(td,pos.get(td)[1]));
   all.slice(0,cut).forEach(r=>[...r.cells].forEach(td=>{const[ri,col]=pos.get(td),rs=td.rowSpan||1;if(ri+rs>cut){const left=ri+rs-cut;td.rowSpan=cut-ri;const k=td.cloneNode(true);k.rowSpan=left;const ref=[...moved[0].cells].find(x=>mpos.get(x)>col);moved[0].insertBefore(k,ref||null);mpos.set(k,col)}}))}}catch(e){console.warn(e)}}return c}}
 function v20Shrink(at,lim){const s=at.closest(".sheet"),ai=[...at.children];if(!ai.length||!s)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;const aim=ai[0].querySelector(".aim")||ai[0],ah=aim.getBoundingClientRect().height,nh=ah-(r0.bottom-lim+4),k=pgK(s);if(nh>=Math.max(ah*0.55,190*k)){const t=r0.top;ai.filter(c=>Math.abs(c.getBoundingClientRect().top-t)<2).forEach(c=>{const m=c.querySelector(".aim")||c;m.style.setProperty("height",(nh/k)+"px","important")})}}
-{const _pc=pgCut;pgCut=function(el,lim){if(el&&el.classList&&el.classList.contains("v20g")){try{v20Shrink(el,lim)}catch(e){}}
+function v20Nil(){const d=document.createElement("div");d.className="v20nil";d.style.display="none";return d}
+{const _pc=pgCut;pgCut=function(el,lim){if(el&&el.classList&&el.classList.contains("v20g")){try{v20Shrink(el,lim)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();[...el.children].forEach(c=>c.style.removeProperty("--v20h"))}
+ else if(el&&el.querySelector){const g=el.querySelector(".at.v20g");if(g){try{const ex=Math.max(0,el.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom);v20Shrink(g,lim-ex)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();[...g.children].forEach(c=>c.style.removeProperty("--v20h"))}}
  else if(el&&el.querySelector&&el.querySelector(".at.v20g")){const kids=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");if(kids.length===1){const sub=pgCut(kids[0],lim);if(sub){const c=el.cloneNode(false);c.dataset.v20cut="1";c.appendChild(sub);return c}return null}}
  return v20Cut.apply(this,arguments)}}
 
@@ -9765,7 +9767,7 @@ function v20PrevNow(){const box=document.getElementById("v20pv");if(!box||!PAGEN
   const keep=pr.innerHTML,sy=scrollY,B=document.body,wasL=B.classList.contains("land");B.classList.add("printing");B.classList.toggle("land",!!TH.land);pr.innerHTML=`<div id="prs">${h}</div>`;let out="",n=0;
   try{fit();const ss=[...pr.querySelectorAll("#prs > .sheet, #prs .sheet")].filter((x,i,A)=>!A.some(y=>y!==x&&y.contains(x)));n=ss.length;out=ss.map(x=>x.outerHTML).join("")}catch(e){console.warn(e)}
   finally{pr.innerHTML=keep;B.classList.remove("printing");B.classList.toggle("land",wasL);scrollTo(0,sy)}
-  const bx=document.getElementById("v20pv");if(!bx)return;bx.innerHTML=`<div class="v20pvs">${out.replace(/ id="[^"]*"/g,"")}</div>`;const c=document.getElementById("v20pvn");if(c)c.textContent="— "+dg(n)+" "+(n>2&&n<11?"صفحات":"صفحة");v20PvScale()})}
+  const bx=document.getElementById("v20pv");if(!bx)return;bx.innerHTML=`<div class="v20pvs">${out.replace(/ id="[^"]*"/g,"")}</div>`;const c=document.getElementById("v20pvn");if(c)c.textContent="— "+(n===2?"صفحتان":dg(n)+" "+(n>2&&n<11?"صفحات":"صفحة"));v20PvScale()})}
 dzLive=function(){const el=document.getElementById("dzlive");if(!el)return;if(!document.getElementById("v20pv"))el.innerHTML=v20PvHtml();v20Prev()};
 {const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);try{if(h.indexOf('id="dzp"')<0){const i=h.indexOf('<div id="atts"');if(i>0&&PAGEN){h=h.slice(0,i)+`<div class="dzp" id="dzp"><div class="dzed"><div class="dzlive" id="dzlive"></div></div></div>`+h.slice(i);setTimeout(()=>{try{dzLive()}catch(e){}},40)}}}catch(e){}return h}}
 {const _t=touch;touch=function(){const r=_t.apply(this,arguments);if(document.getElementById("v20pv"))v20Prev();return r}}
@@ -9904,6 +9906,66 @@ function v20Ws(g){const L=v20Lsn(g);switch(g.t){
 .sheet.v20e8 .pgno,.sheet.v20hs .ft,.sheet.v20hs .btw{display:none!important}
 `;document.head.appendChild(st)})();
 </script><!--/v20d-->
+<script id="v20e">
+/* ===== v20.5 لوحة معاينة أوضح، حدود كاملة، صور بلا إطار والوصف ملاصق، أحجام صور حسب مساحة الصفحة، دمج ذكي، تثبيت موضع الشاشة ===== */
+/* (ج) ارتفاع الصور يُحسب من مساحة الصفحة الفعلية ليتسع العدد المختار */
+const V20RW={"1":1,"2v":2,"2h":1,"3h":1,"4":2,"6":3,"9":3};
+function v20Size(){document.querySelectorAll("#pr .at.v20g > .ai").forEach(c=>c.style.removeProperty("--v20h"));document.querySelectorAll("#pr .at.v20g").forEach(at=>{const s=at.closest(".sheet"),pg=s&&s.querySelector(":scope > .pg");if(!pg)return;const k=pgK(s)||1;const L=(/v20-(\w+)/.exec(at.className)||[])[1]||"4",R=V20RW[L]||2;
+ at.style.removeProperty("--v20h");const def=parseFloat(getComputedStyle(at).getPropertyValue("--v20h"))*(/mm/.test(getComputedStyle(at).getPropertyValue("--v20h"))?3.7795:1)||260;
+ const H=(pgLimit(s)-pg.getBoundingClientRect().top)/k-125,h=Math.floor((H-R*48)/R);if(h>80&&h<def)at.style.setProperty("--v20h",h+"px")})}
+{const _f=fit;fit=function(){try{v20Size()}catch(e){console.warn(e)}const r=_f.apply(this,arguments);try{v20Fix()}catch(e){console.warn(e)}return r}}
+/* بداية الصور في المساحة المتبقية: يُصغَّر الصف الأول حتى 45% بدل نقله */
+v20Shrink=function(at,lim){const s=at.closest(".sheet"),ai=[...at.children];if(!ai.length||!s)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;
+ /* يُصغَّر فقط إن كانت كل الصور في صف واحد (فتبقى أحجامها متساوية)، وإلا تنتقل كاملة لصفحة جديدة */
+ if(ai.some(c=>Math.abs(c.getBoundingClientRect().top-r0.top)>2))return;const im=ai[0].querySelector("img"),ih=im?im.getBoundingClientRect().height:0;if(!ih)return;const nh=ih-(r0.bottom-lim+4),k=pgK(s)||1;
+ if(nh>=Math.max(100*k,ih*0.4))ai.forEach(c=>c.style.setProperty("--v20h",(nh/k)+"px"))};
+/* بعد الترحيل: حدود كاملة لكل مربع، ثم دمج الأوراق التي تتسع في فراغ الصفحة السابقة (حتى التقرير الرئيسي إن اتسع كاملاً) */
+/* الدمج يتم مرة واحدة في النهاية بعد استقرار الصور (يمنع اختلاط الترتيب) */
+v19Merge=function(){};
+function v20Fix(){document.querySelectorAll("#pr .v20nil").forEach(x=>x.remove());document.querySelectorAll("#pr .pg .bx").forEach(b=>{const cs=getComputedStyle(b);if(cs.borderTopStyle==="none"&&cs.borderRightStyle!=="none"){b.style.setProperty("border-top",cs.borderRightWidth+" "+cs.borderRightStyle+" "+cs.borderRightColor,"important")}});
+ if([...document.querySelectorAll("#pr img")].some(im=>!im.complete||!im.naturalWidth&&!/svg/.test(im.src)))return;const ss=[...document.querySelectorAll("#pr .sheet")];for(let i=1;i<ss.length;i++){const s=ss[i],p=s.previousElementSibling;if(!s.isConnected||!p||!p.classList.contains("sheet"))continue;if(V19NOMERGE.test(s.className)||V19NOMERGE.test(p.className)||s.classList.contains("pgc"))continue;
+  const pg=s.querySelector(":scope > .pg"),pp=p.querySelector(":scope > .pg");if(!pg||!pp||!pg.children.length||!s.querySelector(":scope > .ft")||!p.querySelector(":scope > .ft"))continue;const it=v19ItemOf(s);if(!it||it!==v19ItemOf(p))continue;
+  /* لا يُبدأ تقرير تتبعه صفحات «تابع» إلا إن اتسع كاملاً */const nx=s.nextElementSibling;if(nx&&nx.classList.contains("pgc"))continue;
+  if((pp.style.zoom&&pp.style.zoom!=="1")||(pg.style.zoom&&pg.style.zoom!=="1"))continue;const lim=pgLimit(p),top=pg.getBoundingClientRect().top,need=pgBottom(pg)-top+44;if(lim-pgBottom(pp)<need)continue;
+  const h=document.createElement("div");h.className="v19mh";h.textContent=(s.querySelector(":scope > .rib")||{}).textContent||"";const sub=s.querySelector(":scope > .sub");pp.appendChild(h);if(sub&&s.querySelector(".fb")){const sb=sub.cloneNode(true);sb.className="v20msub";pp.appendChild(sb)}
+  [...pg.children].forEach(c=>pp.appendChild(c));if(pgBottom(pp)>lim+0.5){const kk=[...pp.children],ix=kk.indexOf(h);kk.slice(ix+1).filter(c=>!c.classList.contains("v20msub")).forEach(c=>pg.appendChild(c));kk.slice(ix).forEach(c=>{if(c.parentNode===pp&&(c===h||c.classList.contains("v20msub")))c.remove()});continue}s.remove()}
+ try{v19Empty()}catch(e){}try{v20Join()}catch(e){}try{if(typeof pgNumber==="function")pgNumber()}catch(e){}}
+
+/* (أ) لوحة المعاينة: أزرار واضحة، تبديل «ملء/تصغير الشاشة»، صفحات أكبر، الجوال تحت بعض */
+try{if(!localStorage.getItem("v20pvm")&&innerWidth<700)V20PV.m="col"}catch(e){}
+v20PvHtml=function(){const fs=!!document.querySelector("#dzlive.v20fs");return`<div class="v20pvb"><b>👁 معاينة التقرير <span id="v20pvn"></span></b><span class="v20sp"></span><span class="v20pvg"><button type="button" class="${V20PV.m==="row"?"on":""}" onclick="v20PvMode('row')">▥ جنب بعض</button><button type="button" class="${V20PV.m==="col"?"on":""}" onclick="v20PvMode('col')">☰ تحت بعض</button><button type="button" onclick="v20PvZ(-1)">− تصغير</button><button type="button" onclick="v20PvZ(1)">+ تكبير</button><button type="button" id="v20fsb" onclick="v20PvFull()">${fs?"✕ تصغير الشاشة":"⛶ ملء الشاشة"}</button></span></div><div class="v20pv v20m-${V20PV.m}" id="v20pv"><div class="sm" style="padding:20px">جارٍ تجهيز المعاينة…</div></div>`};
+v20PvFull=function(){const p=document.getElementById("dzlive");if(!p)return;const on=p.classList.toggle("v20fs");document.body.classList.toggle("v20noscroll",on);const b=document.getElementById("v20fsb");if(b)b.textContent=on?"✕ تصغير الشاشة":"⛶ ملء الشاشة";v20PvScale()};
+v20PvScale=function(){const box=document.getElementById("v20pv");if(!box)return;const W=794,Hh=1123,full=!!box.closest(".v20fs");let base;
+ if(V20PV.m==="col")base=(box.clientWidth-28)/W;else base=(box.clientHeight-28)/Hh;if(full&&V20PV.m==="row")base=Math.min(base,(box.clientWidth-28)/W);
+ const k=Math.max(.15,Math.min(1.6,base*(1+V20PV.z*.2)));box.style.setProperty("--v20k",String(k))};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector("#dzlive.v20fs"))v20PvFull()});
+
+/* (د) الشاشة تبقى مكانها بعد أي تعديل في نفس الصفحة (حذف صورة، اختيار عبارة…) */
+let V20LH=location.hash;
+{const _rd=render;render=function(){const same=location.hash===V20LH,y=scrollY;V20LH=location.hash;const r=_rd.apply(this,arguments);if(same&&y>0){const back=()=>{if(Math.abs(scrollY-y)>2)scrollTo(0,y)};back();requestAnimationFrame(back);setTimeout(back,80);setTimeout(back,300)}return r}}
+
+(function(){const st=document.createElement("style");st.textContent=`
+/* (ب) صور بلا أي إطار داخلي، والوصف ملاصق للصورة */
+.sheet .at.v20g{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+html body .sheet .at.v20g>.ai>.aim{height:auto!important;max-height:none!important;display:block!important;text-align:center;line-height:0}
+html body .sheet .at.v20g>.ai .aim img,html body .sheet .at.v20g>.ai>img{max-height:var(--v20h,72mm)!important;max-width:100%!important;width:auto!important;height:auto!important;display:inline-block!important;object-fit:contain!important;margin:0 auto!important}
+.sheet .at.v20g>.ai .cap{margin-top:1mm!important;padding:0 1mm!important;line-height:1.45!important}
+.sheet .v20msub{text-align:center;font-weight:700;margin:0 0 2mm}
+/* لوحة المعاينة بألوان ثابتة واضحة في الوضعين */
+#dzlive .v20pvb{background:#eef3f5;border:1px solid #c9d6dc;border-radius:12px;padding:8px 10px;color:#15445A;position:sticky;top:0;z-index:5}
+#dzlive .v20pvb b{color:#15445A}#dzlive .v20pvg{display:flex;flex-wrap:wrap;gap:6px}
+#dzlive .v20pvb button{background:#fff!important;color:#15445A!important;border:1.5px solid #15445A!important;border-radius:9px;padding:6px 12px;font:inherit;font-weight:600;min-height:38px;opacity:1!important}
+#dzlive .v20pvb button.on{background:#15445A!important;color:#fff!important}
+.v20pv{height:min(78vh,880px)!important}.v20m-col.v20pv{height:min(82vh,900px)!important}
+#dzlive.v20fs{background:#dfe7eb!important}#dzlive.v20fs .v20pv{height:calc(100vh - 86px)!important}body.v20noscroll{overflow:hidden}
+@media (max-width:700px){#dzlive .v20pvb button{padding:5px 8px;font-size:13px;min-height:36px}#dzlive .v20pvb{justify-content:center}}
+/* شريط التراجع/الإعادة لا يغطي المحتوى */
+.v19ub{background:var(--bg,#f4f6f8);padding:6px 4px;border-radius:12px;box-shadow:0 6px 10px -8px #0006}.v19ub button:disabled{opacity:1!important;color:#8a949c!important}
+/* شريط «للاطلاع فقط» واضح */
+.viewbar{background:#fff1c9!important;color:#3d2a00!important;font-weight:600}.viewbar b{color:#000!important}
+.viewbar a{display:inline-block;margin-inline-start:8px;background:#15445A;color:#fff!important;border-radius:8px;padding:3px 12px;text-decoration:none!important}
+`;document.head.appendChild(st)})();
+</script><!--/v20e-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
