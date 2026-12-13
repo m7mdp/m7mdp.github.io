@@ -9693,8 +9693,8 @@ var v20Cut;{const _pc=pgCut;v20Cut=function(el,lim){const top=el&&el.tagName==="
   all.slice(0,cut).forEach(r=>[...r.cells].forEach(td=>{const[ri,col]=pos.get(td),rs=td.rowSpan||1;if(ri+rs>cut){const left=ri+rs-cut;td.rowSpan=cut-ri;const k=td.cloneNode(true);k.rowSpan=left;const ref=[...moved[0].cells].find(x=>mpos.get(x)>col);moved[0].insertBefore(k,ref||null);mpos.set(k,col)}}))}}catch(e){console.warn(e)}}return c}}
 function v20Shrink(at,lim){const s=at.closest(".sheet"),ai=[...at.children];if(!ai.length||!s)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;const aim=ai[0].querySelector(".aim")||ai[0],ah=aim.getBoundingClientRect().height,nh=ah-(r0.bottom-lim+4),k=pgK(s);if(nh>=Math.max(ah*0.55,190*k)){const t=r0.top;ai.filter(c=>Math.abs(c.getBoundingClientRect().top-t)<2).forEach(c=>{const m=c.querySelector(".aim")||c;m.style.setProperty("height",(nh/k)+"px","important")})}}
 function v20Nil(){const d=document.createElement("div");d.className="v20nil";d.style.display="none";return d}
-{const _pc=pgCut;pgCut=function(el,lim){if(el&&el.classList&&el.classList.contains("v20g")){try{v20Shrink(el,lim)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();[...el.children].forEach(c=>c.style.removeProperty("--v20h"))}
- else if(el&&el.querySelector){const g=el.querySelector(".at.v20g");if(g){try{const ex=Math.max(0,el.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom);v20Shrink(g,lim-ex)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();[...g.children].forEach(c=>c.style.removeProperty("--v20h"))}}
+{const _pc=pgCut;pgCut=function(el,lim){if(el&&el.classList&&el.classList.contains("v20g")){try{v20Shrink(el,lim)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();if(!(el.children[0]&&el.children[0].getBoundingClientRect().bottom<=lim+0.5))[...el.children].forEach(c=>c.style.removeProperty("--v20h"))}
+ else if(el&&el.querySelector){const g=el.querySelector(".at.v20g");if(g){let ex=0;try{ex=Math.max(0,el.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom);v20Shrink(g,lim-ex)}catch(e){}if(el.getBoundingClientRect().bottom<=lim+0.5)return v20Nil();if(g.children[0]&&g.children[0].getBoundingClientRect().bottom<=lim-ex+0.5){const Q=".at.v20g > *",ai=[...el.querySelectorAll(Q)],L=lim-ex+0.5,f0=ai.findIndex(x=>x.getBoundingClientRect().bottom>L);if(f0>0){const c=el.cloneNode(true),ci=[...c.querySelectorAll(Q)];ci.forEach((x,i)=>{if(i<f0)x.remove();else x.style.removeProperty("--v20h")});ai.slice(f0).forEach(x=>x.remove());[el,c].forEach(r=>r.querySelectorAll(".at.v20g").forEach(a=>{if(!a.children.length)a.remove()}));c.dataset.v20cut="1";return c}}[...g.children].forEach(c=>c.style.removeProperty("--v20h"))}}
  else if(el&&el.querySelector&&el.querySelector(".at.v20g")){const kids=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");if(kids.length===1){const sub=pgCut(kids[0],lim);if(sub){const c=el.cloneNode(false);c.dataset.v20cut="1";c.appendChild(sub);return c}return null}}
  return v20Cut.apply(this,arguments)}}
 
@@ -9917,7 +9917,7 @@ function v20Size(){document.querySelectorAll("#pr .at.v20g > .ai").forEach(c=>c.
 /* بداية الصور في المساحة المتبقية: يُصغَّر الصف الأول حتى 45% بدل نقله */
 v20Shrink=function(at,lim){const s=at.closest(".sheet"),ai=[...at.children];if(!ai.length||!s)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;
  /* يُصغَّر فقط إن كانت كل الصور في صف واحد (فتبقى أحجامها متساوية)، وإلا تنتقل كاملة لصفحة جديدة */
- if(ai.some(c=>Math.abs(c.getBoundingClientRect().top-r0.top)>2))return;const im=ai[0].querySelector("img"),ih=im?im.getBoundingClientRect().height:0;if(!ih)return;const nh=ih-(r0.bottom-lim+4),k=pgK(s)||1;
+ const im=ai[0].querySelector("img"),ih=im?im.getBoundingClientRect().height:0;if(!ih)return;const nh=ih-(r0.bottom-lim+4),k=pgK(s)||1;
  if(nh>=Math.max(100*k,ih*0.4))ai.forEach(c=>c.style.setProperty("--v20h",(nh/k)+"px"))};
 /* بعد الترحيل: حدود كاملة لكل مربع، ثم دمج الأوراق التي تتسع في فراغ الصفحة السابقة (حتى التقرير الرئيسي إن اتسع كاملاً) */
 /* الدمج يتم مرة واحدة في النهاية بعد استقرار الصور (يمنع اختلاط الترتيب) */
@@ -10011,6 +10011,13 @@ function v20RpSet(){const E=cur();if(!E)return;const R=rpOf(E);(window.__v20R||[
 .v20ld{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#4b2fc9;color:#fff;padding:10px 18px;border-radius:20px;z-index:99999;box-shadow:0 6px 18px #0004}
 .v20opt{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.v20ql li{margin:6px 0}
 `;document.head.appendChild(st)})();
+
+/* v20.7: الشواهد تملأ الصفحة حتى نهايتها — تُكبَّر صور كل صفحة بقدر الفراغ المتبقي أسفلها */
+function v20Fill(){document.querySelectorAll("#pr .sheet").forEach(s=>{const pg=s.querySelector(":scope > .pg");if(!pg)return;const at=[...pg.querySelectorAll(".at.v20g")].pop();if(!at||!at.children.length)return;const k=pgK(s)||1,lim=pgLimit(s),last=()=>pg.lastElementChild.getBoundingClientRect().bottom;
+ if(last()>lim)return;const ai=[...at.children],tops=new Set(ai.map(c=>Math.round(c.getBoundingClientRect().top/4)));const R=tops.size||1;let free=lim-last()-6;if(free<14)return;
+ const im=ai.map(c=>c.querySelector("img")),h0=Math.max(...im.map(x=>x?x.getBoundingClientRect().height:0));if(!h0)return;
+ const set=h=>ai.forEach(c=>c.style.setProperty("--v20h",(h/k)+"px"));let h=h0+free/R;set(h);let n=0;while(last()>lim&&n++<12){h-=Math.max(4,(last()-lim)/R);set(h)}if(last()>lim||h<h0)set(h0)})}
+{const _x=v20Fix;v20Fix=function(){const r=_x.apply(this,arguments);if(![...document.querySelectorAll("#pr img")].some(im=>!im.complete))try{v20Fill()}catch(e){console.warn(e)}return r}}
 </script><!--/v20f-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
