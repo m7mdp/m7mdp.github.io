@@ -9875,6 +9875,35 @@ function v20RpReset(){const E=(S.ev.e5_0||[])[0];if(!E)return;const R=rpOf(E);R.
  const bar=`<div class="sugb v20rpa">🔄 <b>يُضاف تلقائياً</b> أضعف <input type="number" min="1" max="10" class="thr" value="${v20RpN()}" onchange="v20RpSet(this.value)" aria-label="عدد الطلاب من كل فصل"> طلاب من كل فصل من تحليل النتائج (البند 10)${n?"":" — لا يوجد تحليل نتائج بعد"}. تقدر تعدّل أي طالب أو تحذفه أو تضيف غيره؛ ومن تحذفه لا يُضاف مرة أخرى. <button type="button" class="ab" onclick="v20RpReset()">↺ أعد الإضافة التلقائية</button></div>`;
  return h.replace('<b>🎯 المهارات والدرجات (قبل وبعد)</b>','<b>🎯 المهارات والدرجات (قبل وبعد)</b>'+bar)}}
 </script><!--/v20c-->
+<script id="v20d">
+/* ===== v20.4 أوراق الطلاب الستة (اختيارية): بحجمها الحقيقي، بلا اسم المصمم ولا رقم صفحة ===== */
+GEN.et8="بطاقة خروج صغيرة (٨ في الورقة)";GEN.wsf="ورقة عمل فقه (نصف صفحة ×٢)";GEN.wsh="ورقة عمل حديث (نصف صفحة ×٢)";GEN.wst="ورقة تلاوة وتجويد (نصف صفحة ×٢)";GEN.qz5="اختبار قصير ٥ أسئلة (نصف صفحة ×٢)";GEN.cmap="خريطة مفاهيم للدرس (صفحة كاملة)";
+[["e11_1","et8"],["e11_0","qz5"],["e4_0","wsf"],["e4_0","wsh"],["e4_0","cmap"],["e5_0","wst"],["e6_2","cmap"]].forEach(([k,t])=>{GMAP[k]=GMAP[k]||[];if(GMAP[k].indexOf(t)<0)GMAP[k].push(t)});
+const V20L_="………………";
+function v20Hd(t,r){return`<table class="ohd v20mh"><tr><td>${esc(FIX.sch||"المدرسة")}</td><td><b>${t}</b></td><td>${r||esc(S.meta.gr||"")}</td></tr></table><div class="v20ln">الاسم: <u>${"&nbsp;".repeat(38)}</u> &nbsp; الفصل: <u>${"&nbsp;".repeat(10)}</u></div>`}
+const v20Box='<span class="v20bx"></span>';
+function v20Half(card){return`<section class="sheet osh v20hs"><div class="v20hh">${card}</div><div class="v20cutl"></div><div class="v20hh">${card}</div></section>`}
+function v20Lsn(g){return esc((g&&g.l)||"")}
+function v20Ws(g){const L=v20Lsn(g);switch(g.t){
+ case"et8":{const c=`<div class="v20et"><b>بطاقة خروج${L?" — "+L:""}</b><div>اسمي: ${V20L_} الفصل: ……</div><div>١) أهم ما تعلمته اليوم:</div><div class="v20dl"></div><div>٢) ضع ✓ أو ✗: (&nbsp;&nbsp;) ${V20L_}${V20L_}</div><div>فهمي للدرس: 😀 &nbsp; 🙂 &nbsp; 😐</div></div>`;return`<section class="sheet osh v20hs v20e8">${c.repeat(8)}</section>`}
+ case"wsf":return v20Half(`${v20Hd("ورقة عمل: "+(L||"صفة الوضوء"))}<div class="v20q"><b>١) رتّب بالأرقام:</b></div><div class="v20ch">${["النية","غسل الوجه","غسل اليدين إلى المرفقين","مسح الرأس","غسل الرجلين"].map(x=>`<span>${x} ${v20Box}</span>`).join("")}</div><div class="v20q"><b>٢) ضع ✓ أو ✗:</b> (&nbsp;&nbsp;) ${V20L_}${V20L_} &nbsp;&nbsp; (&nbsp;&nbsp;) ${V20L_}${V20L_}</div><div class="v20q"><b>٣) أكمل:</b> ${V20L_}${V20L_} و ${V20L_}${V20L_}</div>`);
+ case"wsh":return v20Half(`${v20Hd("ورقة عمل: "+(L||"حديث النية"))}<div class="v20hq">قال ﷺ: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى» (متفق عليه)</div><div class="v20q"><b>١) راوي الحديث:</b> ${V20L_}${V20L_}</div><div class="v20q"><b>٢) فائدة أستفيدها:</b> ${V20L_}${V20L_}${V20L_}</div><div class="v20q"><b>٣) صِل بخط:</b></div><table class="ct"><tr><td>يذاكر ليرضي الله</td><td class="c">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•</td><td>نية غير صالحة</td></tr><tr><td>يصلي ليمدحه الناس</td><td class="c">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•</td><td>نية صالحة</td></tr></table>`);
+ case"wst":return v20Half(`${v20Hd("ورقة تجويد: "+(L||"أحكام النون الساكنة"))}<div class="v20q"><b>١) ضع كل كلمة في عمود حكمها:</b></div><div class="v20ch">${["مِنْ هادٍ","مَنْ يقول","مِنْ ربهم","أنْبئهم","مِنْ قبل","مِنْ ماء"].map(x=>`<span>${x}</span>`).join("")}</div><table class="ct"><tr><th>إظهار</th><th>إدغام</th><th>إقلاب</th><th>إخفاء</th></tr><tr><td class="v20tall"></td><td></td><td></td><td></td></tr></table><div class="v20q"><b>٢) قراءتي:</b> أجدت ${v20Box} &nbsp; أحتاج تدريبًا ${v20Box}</div>`);
+ case"qz5":return v20Half(`${v20Hd("اختبار قصير"+(L?": "+L:""),"الدرجة: ____ / ٥")}${[1,2,3].map(i=>`<div class="v20q"><b>${dg(i)})</b> ${V20L_}${V20L_}${V20L_} ؟ &nbsp; (أ) ${V20L_} &nbsp; (ب) ${V20L_} &nbsp; (ج) ${V20L_}</div>`).join("")}<div class="v20q"><b>٤)</b> ضع ✓ أو ✗: (&nbsp;&nbsp;) ${V20L_}${V20L_}${V20L_}</div><div class="v20q"><b>٥)</b> أكمل: ${V20L_}${V20L_}${V20L_}</div>`);
+ case"cmap":return`<section class="sheet osh v20hs">${v20Hd("خريطة مفاهيم"+(L?": "+L:""),"المجموعة: ……")}<div class="v20cm"><div class="v20cc">${L||"عنوان الدرس"}</div><div class="v20cg">${["التعريف","الأدلة","الأمثلة","الفوائد","ما أطبّقه","سؤال عندي"].map(x=>`<div><b>${x}</b></div>`).join("")}</div></div></section>`}return""}
+{const _gs=genSheet;genSheet=function(n,en,g){if(g&&/^(et8|wsf|wsh|wst|qz5|cmap)$/.test(g.t))return v20Ws(g);return _gs.apply(this,arguments)}}
+{const _gb=genBody;genBody=function(g){if(g&&/^(et8|wsf|wsh|wst|qz5|cmap)$/.test(g.t)){const h=v20Ws(g);return h.replace(/^<section[^>]*>|<\/section>$/g,"")}return _gb.apply(this,arguments)}}
+(function(){const st=document.createElement("style");st.textContent=`
+.v20ln{font-size:14px}.v20q{margin:1.5mm 0}.v20ch{display:flex;flex-wrap:wrap;gap:2mm}.v20ch span{border:1px solid #8aa0aa;border-radius:12px;padding:0 3mm;display:inline-flex;align-items:center;gap:2mm}
+.v20bx{display:inline-block;width:6mm;height:5mm;border:1px solid #444;border-radius:1mm;vertical-align:middle}
+.v20hq{background:#f1f6f8;border-radius:2mm;padding:2mm 4mm;text-align:center;font-weight:600}.v20tall{height:16mm}
+.sheet.v20e8{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:0;padding:6mm!important}
+.v20et{border:1px dashed #888;padding:3mm 4mm;font-size:13px;line-height:1.75;display:flex;flex-direction:column}.v20et b{color:var(--pr,#15445A)}.v20dl{border-bottom:1px dotted #555;height:6mm}
+.v20cm{flex:1;display:flex;flex-direction:column;gap:6mm;padding-top:4mm}.v20cc{align-self:center;border:2px solid #07A869;border-radius:50%;padding:8mm 14mm;font-weight:700;font-size:18px;color:#067647}
+.v20cg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5mm}.v20cg div{border:1.5px solid var(--pr,#15445A);border-radius:4mm;padding:3mm;min-height:45mm}.v20cg b{color:var(--pr,#15445A)}
+.sheet.v20e8 .pgno,.sheet.v20hs .ft,.sheet.v20hs .btw{display:none!important}
+`;document.head.appendChild(st)})();
+</script><!--/v20d-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
