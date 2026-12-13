@@ -9966,6 +9966,52 @@ html body .sheet .at.v20g>.ai .aim img,html body .sheet .at.v20g>.ai>img{max-hei
 .viewbar a{display:inline-block;margin-inline-start:8px;background:#15445A;color:#fff!important;border-radius:8px;padding:3px 12px;text-decoration:none!important}
 `;document.head.appendChild(st)})();
 </script><!--/v20e-->
+<script id="v20f">
+/* ===== v20.6 أوراق اختيارية فعلاً + المساعد الذكي (كتابة التقرير، تحسين الصياغة، أسئلة الأوراق، اقتراح علاجي) ===== */
+const V20OPT=["rpt","rpc","ept","et8","wsf","wsh","wst","qz5","cmap"];
+/* (١) لا تُضاف الأوراق الجديدة تلقائياً؛ تُضاف بزر خاص */
+{const _gf=genFor;genFor=function(kk,auto){const T=GMAP[kk];if(!T)return _gf.apply(this,arguments);const keep=T.slice();GMAP[kk]=T.filter(t=>V20OPT.indexOf(t)<0);try{if(!GMAP[kk].length){GMAP[kk]=keep;return}return _gf.apply(this,arguments)}finally{GMAP[kk]=keep}}}
+function v20AddWs(kk,t){const en=cur();if(!en)return;const G=genOf(en);G.push(genNew(kk,t,G.length));touch();rr();toast("✓ أُضيفت: "+(GEN[t]||""))}
+function v20AiQ(i){const en=cur(),g=genOf(en)[i];if(!g)return;v20Ask({mode:"questions",kind:GEN[g.t]||g.t,type:g.t,lesson:g.l||"",subject:(typeof subjNow==="function"?subjNow():"")||"",grade:S.meta.gr||"الخامس الابتدائي",n:g.t==="qz5"?5:g.t==="et8"?2:4},r=>{const Q=(r.questions||[]).filter(q=>q&&q.t);if(!Q.length)return toast("لم يصل اقتراح، جرّب مرة أخرى");
+ modal(`<h3>✨ أسئلة مقترحة — ${esc(g.l||"")}</h3><ol class="v20ql">${Q.map(q=>`<li>${esc(q.t)}${q.o&&q.o.length?`<div class="sm">${q.o.map((o,j)=>"("+"أبجد"[j]+") "+esc(o)).join(" &nbsp; ")}</div>`:""}</li>`).join("")}</ol><div class="bar"><button class="ab p" onclick="v20QSet(${i})">✓ ضعها في الورقة</button><button class="ab" onclick="mClose();v20AiQ(${i})">↻ أسئلة أخرى</button><button class="ab" onclick="mClose()">إلغاء</button></div>`);window.__v20Q=Q})}
+function v20QSet(i){const en=cur(),g=genOf(en)[i];if(!g)return;g.q=(window.__v20Q||[]).slice(0,8);mClose();touch();rr();toast("✓ وُضعت الأسئلة في الورقة")}
+function v20QHtml(g,n){const Q=(g.q||[]).slice(0,n||8);return Q.map((q,i)=>`<div class="v20q"><b>${dg(i+1)})</b> ${esc(q.t)}${q.o&&q.o.length?" &nbsp; "+q.o.map((o,j)=>"("+"أبجد"[j]+") "+esc(o)).join(" &nbsp; "):""}${q.o&&q.o.length?"":` ${"…".repeat(12)}`}</div>`).join("")}
+{const _w=v20Ws;v20Ws=function(g){if(!g||!g.q||!g.q.length)return _w.apply(this,arguments);const L=v20Lsn(g);
+ if(g.t==="et8"){const c=`<div class="v20et"><b>بطاقة خروج${L?" — "+L:""}</b><div>اسمي: ${V20L_} الفصل: ……</div>${v20QHtml(g,2)}<div>فهمي للدرس: 😀 &nbsp; 🙂 &nbsp; 😐</div></div>`;return`<section class="sheet osh v20hs v20e8">${c.repeat(8)}</section>`}
+ if(g.t==="cmap")return _w.apply(this,arguments);
+ const tt={wsf:"ورقة عمل",wsh:"ورقة عمل",wst:"ورقة تجويد",qz5:"اختبار قصير"}[g.t]||"ورقة عمل";return v20Half(`${v20Hd(tt+(L?": "+L:""),g.t==="qz5"?"الدرجة: ____ / "+dg(Math.min(g.q.length,8)):"")}${v20QHtml(g,g.t==="qz5"?5:6)}`)}}
+{const _gp=genPanel;genPanel=function(kk,en){let h=_gp.apply(this,arguments);const G=en?genOf(en):[];let i=0;
+ h=h.replace(/<span class="gact">/g,m=>{const g=G[i++];return g&&/^(et8|wsf|wsh|wst|qz5)$/.test(g.t)?m+`<button class="ab v20ai" onclick="v20AiQ(${i-1})">✨ أسئلة من الدرس</button>`:m});
+ const O=(GMAP[kk]||[]).filter(t=>V20OPT.indexOf(t)>=0&&!G.some(g=>g.t===t));
+ if(O.length){const add=`<div class="v20opt"><b>➕ أوراق اختيارية:</b> ${O.map(t=>`<button class="ab" onclick="v20AddWs('${kk}','${t}')">${esc(GEN[t])}</button>`).join("")}</div>`;
+  if(h)h=h.replace(/<\/div>$/,add+"</div>");else h=`<div class="card gpan">${add}</div>`}return h}}
+
+/* (٢) المساعد: طلب عام مع إخفاء أسماء الطلاب */
+function v20Mask(t){let s=String(t||"");try{(S.roster||[]).forEach((x,i)=>{const n=(x.n||"").trim();if(n.length>2)s=s.split(n).join("طالب"+(i+1))})}catch(e){}return s}
+async function v20Ask(body,cb){if(!window.CLOUD||!CLOUD.fn){toast("المساعد يحتاج تسجيل الدخول والاتصال بالإنترنت");return}
+ const ld=document.createElement("div");ld.className="v20ld";ld.textContent="✨ المساعد يكتب…";document.body.appendChild(ld);
+ let r=null;try{r=await Promise.race([CLOUD.fn("assist",JSON.parse(v20Mask(JSON.stringify(body)))),new Promise(ok=>setTimeout(()=>ok(null),45000))])}catch(e){}ld.remove();
+ if(!r){toast("المساعد غير متاح الآن (قد يكون الحد اليومي انتهى). جرّب لاحقاً.");return}cb(r)}
+function v20Ctx(en){const it=I[PAGEN.n-1]||{};return{item:it.name||"",title:en.title||"",type:en.type||"",method:en.method||"",field:en.field||"",target:en.target||"",subject:(typeof subjNow==="function"?subjNow():"")||"",grade:S.meta.gr||"",caps:(en.att||[]).map(a=>a.desc||"").filter(Boolean).slice(0,12),goals:en.goals||"",axes:en.axes||"",res:en.res||""}}
+function v20Write(polish){const en=cur();if(!en)return;v20Ask(Object.assign({mode:polish?"polish":"write"},v20Ctx(en)),r=>{const F=[["goals","الأهداف"],["axes","محاور التنفيذ"],["res","النتائج المسجلة"]];const V={};
+ F.forEach(([k])=>{let v=r[k];if(Array.isArray(v))v=v.filter(Boolean).join("\n");if(v&&String(v).trim())V[k]=String(v).trim().slice(0,1500)});if(!Object.keys(V).length)return toast("لم يصل اقتراح، جرّب مرة أخرى");window.__v20W=V;
+ modal(`<h3>✨ ${polish?"صياغة محسّنة":"اقتراح المساعد"} — ${esc(en.title||"")}</h3><p class="sm">راجع كل جزء، واعتمد ما يناسبك. لن يتغير شيء قبل الاعتماد.</p>${F.filter(([k])=>V[k]).map(([k,l])=>`<div class="v20sg"><b>${l}</b><textarea id="v20w_${k}" rows="${Math.min(8,V[k].split("\n").length+1)}">${esc(V[k])}</textarea><button class="ab p" onclick="v20WSet('${k}')">✓ اعتماد ${l}</button></div>`).join("")}
+ <div class="bar"><button class="ab p" onclick="v20WSet()">✓ اعتماد الكل</button><button class="ab" onclick="mClose();v20Write(${polish?1:0})">↻ اقتراح آخر</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)})}
+function v20WSet(k){const en=cur();if(!en)return;const K=k?[k]:Object.keys(window.__v20W||{});K.forEach(x=>{const t=document.getElementById("v20w_"+x);if(t)en[x]=t.value.trim()});touch();if(!k)mClose();else{const b=document.getElementById("v20w_"+k);if(b)b.closest(".v20sg").classList.add("done")}if(!k)rr();toast("✓ اعتُمد")}
+{const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);try{if(typeof h==="string"&&cur()&&h.indexOf("v20aib")<0){const b=`<div class="v20aib"><button class="ab v20ai" onclick="v20Write(0)">✨ اكتب التقرير بالمساعد</button><button class="ab v20ai" onclick="v20Write(1)">✨ حسّن صياغة ما كتبته</button><span class="sm">يقترح فقط، وأنت تعتمد.</span></div>`;const i=h.indexOf('<div class="fb');const at=i>=0?i:h.indexOf('<div class="card');h=at>=0?h.slice(0,at)+b+h.slice(at):b+h}}catch(e){}return h}}
+/* (٣) اقتراح علاجي لكل طالب في الخطة */
+function v20RpAi(){const E=cur();if(!E)return;const R=rpOf(E),rows=R.rows.map((r,i)=>({i,sk:v20Weak(r)||(r.sk||""),b:r.b})).filter((x,i)=>(R.rows[i].n||"").trim()).slice(0,20);if(!rows.length)return toast("لا يوجد طلاب في الخطة بعد");
+ v20Ask({mode:"rp",subject:(typeof subjNow==="function"?subjNow():"")||"",grade:S.meta.gr||"",rows:rows.map(x=>({id:x.i,skill:x.sk,before:x.b}))},r=>{const A=(r.rows||[]).filter(x=>x&&x.p);if(!A.length)return toast("لم يصل اقتراح");window.__v20R=A;
+  modal(`<h3>✨ إجراءات علاجية مقترحة</h3>${A.map(x=>`<div class="v20sg"><b>الطالب (${dg((+x.id)+1)})${R.rows[x.id]&&R.rows[x.id].n?" — "+esc(R.rows[x.id].n):""}</b><div>${esc(x.p)}</div></div>`).join("")}<div class="bar"><button class="ab p" onclick="v20RpSet()">✓ أضفها للخطة</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)})}
+function v20RpSet(){const E=cur();if(!E)return;const R=rpOf(E);(window.__v20R||[]).forEach(x=>{const r=R.rows[+x.id];if(!r)return;r.p=Array.isArray(r.p)?r.p:[];const t=String(x.p).trim();if(t&&r.p.indexOf(t)<0)r.p.push(t)});mClose();touch();rr();toast("✓ أُضيفت الإجراءات")}
+{const _p=rpPanel;rpPanel=function(en){return _p.apply(this,arguments).replace('<div class="sugb v20rpa">','<div class="v20aib"><button type="button" class="ab v20ai" onclick="v20RpAi()">✨ اقترح إجراءً علاجياً لكل طالب</button></div><div class="sugb v20rpa">')}}
+(function(){const st=document.createElement("style");st.textContent=`
+.v20aib{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ab.v20ai{background:#f3efff!important;color:#4b2fc9!important;border:1.5px solid #8f74ff!important;font-weight:700}
+.v20sg{border:1px dashed #a08cff;border-radius:10px;padding:8px;margin:8px 0;background:#faf8ff;color:#222}.v20sg textarea{width:100%;box-sizing:border-box;margin:6px 0;font:inherit}.v20sg.done{border-style:solid;border-color:#07A869;background:#effbf4}
+.v20ld{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#4b2fc9;color:#fff;padding:10px 18px;border-radius:20px;z-index:99999;box-shadow:0 6px 18px #0004}
+.v20opt{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.v20ql li{margin:6px 0}
+`;document.head.appendChild(st)})();
+</script><!--/v20f-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
