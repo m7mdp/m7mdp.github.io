@@ -9646,6 +9646,26 @@ function v19HeadOnly(){document.querySelectorAll("#pr .sheet").forEach(s=>{const
 {const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v19HeadOnly();v19Safe();v19Empty()}catch(e){console.warn(e)}return r}}
 
 </script><!--/v19-->
+<script id="v19w">
+/* ===== v19.6 تصدير Word: ملاحق PDF + الرسوم البيانية اليدوية ===== */
+{const _sv=svgToImg;svgToImg=async function(root){
+ /* (أ) تثبيت تدوير صفحات الملحق داخل الصورة نفسها */
+ for(const im of [...root.querySelectorAll(".v19apg img")]){const m=/rotate\((-?\d+)deg\)/.exec(im.getAttribute("style")||"");const r=m?((+m[1]%360)+360)%360:0;if(!r)continue;try{if(!im.complete)await new Promise(ok=>{im.onload=im.onerror=ok});const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)continue;const sw=r%180?h:w,sh=r%180?w:h,c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,sw,sh);x.translate(sw/2,sh/2);x.rotate(r*Math.PI/180);x.drawImage(im,-w/2,-h/2);const src=c.toDataURL("image/jpeg",.9);await new Promise(ok=>{im.onload=im.onerror=ok;im.removeAttribute("style");im.src=src})}catch(e){console.warn(e)}}
+ /* (ب) الرسوم اليدوية: تحويلها لصورة بنسبة أبعادها الصحيحة (لا تُمطّ مربعة) */
+ for(const sv of [...root.querySelectorAll(".v19chb svg,.v19pie svg")]){try{const vb=(sv.getAttribute("viewBox")||"0 0 220 220").split(/[\s,]+/).map(Number),vw=vb[2]||220,vh=vb[3]||220;const dw=sv.closest(".v19pie")?190:600,dh=Math.round(dw*vh/vw);
+  const cl=sv.cloneNode(true);cl.setAttribute("width",vw);cl.setAttribute("height",vh);cl.removeAttribute("style");cl.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(cl))});
+  const k=3,c=document.createElement("canvas");c.width=dw*k;c.height=dh*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  const ni=document.createElement("img");await new Promise(ok=>{ni.onload=ni.onerror=ok;ni.src=c.toDataURL("image/png")});ni.width=dw;ni.height=dh;sv.parentNode.replaceChild(ni,sv)}catch(e){console.warn(e)}}
+ return _sv.apply(this,arguments)}}
+/* مفتاح الرسم الدائري بألوانه */
+{const _wB=wBlocks;wBlocks=function(el,ctx){if(!el||!el.querySelector||!el.querySelector(".v19lg"))return _wB(el,ctx);let o="";for(const n of el.childNodes){if(n.nodeType===1&&n.classList.contains("v19lg")){[...n.children].forEach(d=>{const i=d.querySelector("i"),cm=/#[0-9a-f]{6}/i.exec((i&&i.getAttribute("style"))||"");o+=wP(wR("■  ",{c:cm?cm[0]:"#15445A"})+wR(d.textContent.replace(/\s+/g," ").trim(),{}),{jc:"center",af:20})})}else o+=_wB({childNodes:[n]},ctx)}return o}}
+/* صفحات الملحق والصفحة الفاصلة */
+{const _ws=wSheet;wSheet=function(sh){if(!sh.classList.contains("v19apx"))return _ws.apply(this,arguments);const t=s=>s?s.textContent.replace(/\s+/g," ").trim():"";
+ if(sh.classList.contains("v19sep")){const b=sh.querySelector(".v19sepb");if(!b)return"";let o=wP("",{bf:4200,af:0});[...b.children].forEach(c=>{const cl=c.classList;if(cl.contains("v19sept"))o+=wP(wR(t(c),{b:1,c:TH.g1||"#15445A",sz:hpt((+TH.rRib||16)*1.4)}),{jc:"center",bf:120,af:120});else if(cl.contains("v19sepn"))o+=wP(wR(t(c),{b:1,sz:hpt(TH.rLab)}),{jc:"center",af:120});else o+=wP(wR(t(c),{c:TH.mu,sz:hpt(TH.rFt)}),{jc:"center",af:80})});return o}
+ const hd=[...sh.querySelectorAll(".v19apb span")].map(t).filter(Boolean).join("   —   "),im=sh.querySelector(".v19apg img");
+ return wP(wR(hd,{c:TH.mu,sz:hpt(TH.rFt)}),{af:120})+(im?wP(wImg(im,6500000,8900000),{jc:"center",af:0}):"")}}
+</script><!--/v19w-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
