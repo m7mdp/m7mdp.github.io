@@ -9666,6 +9666,68 @@ function v19HeadOnly(){document.querySelectorAll("#pr .sheet").forEach(s=>{const
  const hd=[...sh.querySelectorAll(".v19apb span")].map(t).filter(Boolean).join("   —   "),im=sh.querySelector(".v19apg img");
  return wP(wR(hd,{c:TH.mu,sz:hpt(TH.rFt)}),{af:120})+(im?wP(wImg(im,6500000,8900000),{jc:"center",af:0}):"")}}
 </script><!--/v19w-->
+<script id="v20">
+/* ===== v20 عرض الشواهد بخيارات واضحة + إصلاح الصناديق المقسومة والجداول ذات الدمج + المساحات الفارغة ===== */
+const V20L=[["auto","تلقائي","حسب عدد الصور",[2,"1"]],["1","صورة كبيرة","واحدة في الصفحة",[1,"1"]],["2v","صورتان تحت بعض","للصور العرضية",[1,"2"]],["2h","صورتان جنب بعض","لصور الجوال",[2,"1"]],["3h","٣ جنب بعض","لصور الجوال",[3,"1"]],["4","٤ صور","٢×٢",[2,"2"]],["6","٦ صور","٢×٣",[2,"3"]],["9","٩ صور","٣×٣",[3,"3"]]];
+function v20Auto(n){return n<=1?"1":n===2?"2h":n===3?"3h":n===4?"4":"6"}
+let V20EN=null;
+{const _es=entrySheet;entrySheet=function(it,j,en){if(!en)return _es.apply(this,arguments);
+ /* التخطيطات القديمة (الترتيب الحر، المكان والحجم، بجانب النتائج) تُتجاهل في العرض ولا تُحذف من البيانات */
+ const keep={fl:en.fl,lay:en.lay,phk:en.phk,phx:en.phx,phy:en.phy};const o=V20EN;V20EN=en;
+ try{if(en.fl&&en.fl.on)en.fl={...en.fl,on:0};en.lay="";delete en.phk;delete en.phx;delete en.phy;return _es.apply(this,arguments)}
+ finally{V20EN=o;Object.assign(en,keep);for(const k in keep)if(keep[k]===undefined)delete en[k]}}}
+{const _ah=attHtml;attHtml=function(a){let h=_ah.apply(this,arguments);if(typeof h!=="string")return h;const i=h.indexOf('<div class="at ');if(i<0)return h;
+ const n=(h.match(/<div class="ai[" ]/g)||[]).length;let L=(V20EN&&V20EN.v20lay)||"auto";if(L==="auto")L=v20Auto(n);
+ return h.slice(0,i)+`<div class="at v20g v20-${L} `+h.slice(i+15)}}
+/* لوحة الاختيار في صفحة التقرير */
+dzIdeas=function(){const box=document.getElementById("dzideas");if(!box)return;const en=dzCur();if(!en)return;const cur=en.v20lay||"auto",n=dzImgs(en).length;
+ box.className="v20pick";box.innerHTML=V20L.map(([k,t,s,[c,r]])=>`<button type="button" class="v20op${k===cur?" on":""}" onclick="v20Set('${k}')" aria-pressed="${k===cur}"><span class="v20mini" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${+r},1fr)">${k==="auto"?'<b>A</b>':"<i></i>".repeat(c*+r)}</span><b>${k===cur?"✓ ":""}${t}</b><small>${k==="auto"?"الآن: "+(V20L.find(x=>x[0]===v20Auto(n))||[])[1]:s}</small></button>`).join("")};
+function v20Set(k){const en=dzCur();if(!en)return;if(k==="auto")delete en.v20lay;else en.v20lay=k;touch();dzIdeas();try{dzLive()}catch(e){}}
+{const _dp=dzPanel;dzPanel=function(){return _dp.apply(this,arguments).replace(/اختر فكرة جاهزة، ثم حرّك الصور أو كبّرها في المعاينة/,"اختر طريقة عرض الصور؛ الزائد ينتقل للصفحة التالية بنفس الحجم")}}
+
+/* قص الجداول ذات الخلايا المدموجة رأسياً: تُكرَّر الخلية المدموجة في الجزء المنقول */
+function v20Grid(rows){const G=[],pos=new Map();rows.forEach((r,ri)=>{G[ri]=G[ri]||[];let c=0;[...r.cells].forEach(td=>{while(G[ri][c])c++;pos.set(td,[ri,c]);const rs=Math.max(1,td.rowSpan||1),cs=Math.max(1,td.colSpan||1);for(let y=0;y<rs;y++)for(let x=0;x<cs;x++){G[ri+y]=G[ri+y]||[];G[ri+y][c+x]=td}c+=cs})});return pos}
+var v20Cut;{const _pc=pgCut;v20Cut=function(el,lim){const top=el&&el.tagName==="TABLE"?[...el.rows]:null;const c=_pc.apply(this,arguments);if(c&&c.nodeType===1){c.dataset.v20cut="1";
+ if(top&&c.tagName==="TABLE")try{const stay=[...el.rows],moved=[...c.rows].filter(r=>stay.indexOf(r)<0&&top.indexOf(r)>=0);if(moved.length){const all=top.filter(r=>stay.indexOf(r)>=0||moved.indexOf(r)>=0),pos=v20Grid(all),cut=all.indexOf(moved[0]);
+  const mpos=new Map();moved[0]&&[...moved[0].cells].forEach(td=>mpos.set(td,pos.get(td)[1]));
+  all.slice(0,cut).forEach(r=>[...r.cells].forEach(td=>{const[ri,col]=pos.get(td),rs=td.rowSpan||1;if(ri+rs>cut){const left=ri+rs-cut;td.rowSpan=cut-ri;const k=td.cloneNode(true);k.rowSpan=left;const ref=[...moved[0].cells].find(x=>mpos.get(x)>col);moved[0].insertBefore(k,ref||null);mpos.set(k,col)}}))}}catch(e){console.warn(e)}}return c}}
+function v20Shrink(at,lim){const s=at.closest(".sheet"),ai=[...at.children];if(!ai.length||!s)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;const aim=ai[0].querySelector(".aim")||ai[0],ah=aim.getBoundingClientRect().height,nh=ah-(r0.bottom-lim+4),k=pgK(s);if(nh>=Math.max(ah*0.55,190*k)){const t=r0.top;ai.filter(c=>Math.abs(c.getBoundingClientRect().top-t)<2).forEach(c=>{const m=c.querySelector(".aim")||c;m.style.setProperty("height",(nh/k)+"px","important")})}}
+{const _pc=pgCut;pgCut=function(el,lim){if(el&&el.classList&&el.classList.contains("v20g")){try{v20Shrink(el,lim)}catch(e){}}
+ else if(el&&el.querySelector&&el.querySelector(".at.v20g")){const kids=[...el.children].filter(c=>getComputedStyle(c).position!=="absolute");if(kids.length===1){const sub=pgCut(kids[0],lim);if(sub){const c=el.cloneNode(false);c.dataset.v20cut="1";c.appendChild(sub);return c}return null}}
+ return v20Cut.apply(this,arguments)}}
+
+/* أجزاء الصندوق الواحد التي عادت لنفس الصفحة تُدمج صندوقاً واحداً */
+function v20Join(){document.querySelectorAll('#pr [data-v20cut="1"]').forEach(c=>{const p=c.previousElementSibling;if(!p||p.tagName!==c.tagName||p.className!==c.className)return;if(p.closest(".sheet")!==c.closest(".sheet"))return;
+ if(c.tagName==="TABLE"){const tb=p.tBodies[p.tBodies.length-1]||p;[...c.rows].filter(r=>r.parentNode.tagName!=="THEAD").forEach(r=>tb.appendChild(r))}else{const f=c.firstElementChild,l=p.lastElementChild;if(f&&l&&f.dataset.v20cut==="1"&&f.tagName===l.tagName&&f.className===l.className){[...f.childNodes].forEach(x=>l.appendChild(x));f.remove()}[...c.childNodes].forEach(x=>p.appendChild(x))}c.remove()})}
+
+/* الصور: إن بقيت مساحة معقولة قبل التذييل تبدأ الصور فيها مصغّرة قليلاً بدل ترك نصف صفحة فارغة */
+{const _vi=v19Imgs;v19Imgs=function(){try{document.querySelectorAll("#pr .sheet > .pg .at.v20g").forEach(at=>{const s=at.closest(".sheet"),lim=pgLimit(s),ai=[...at.children];if(!ai.length)return;const r0=ai[0].getBoundingClientRect();if(r0.bottom<=lim+0.5)return;
+  const aim=ai[0].querySelector(".aim")||ai[0],ah=aim.getBoundingClientRect().height,over=r0.bottom-lim+4,nh=ah-over,k=pgK(s);if(nh>=Math.max(ah*0.55,190*k)){const t=r0.top;ai.filter(c=>Math.abs(c.getBoundingClientRect().top-t)<2).forEach(c=>{const m=c.querySelector(".aim")||c;m.style.setProperty("height",(nh/k)+"px","important")})}})}catch(e){console.warn(e)}return _vi.apply(this,arguments)}}
+{const _f=fit;fit=function(){const r=_f.apply(this,arguments);try{v20Join()}catch(e){console.warn(e)}return r}}
+
+(function(){const st=document.createElement("style");st.textContent=`
+.sheet .at.v20g{display:grid!important;gap:3mm;justify-content:stretch;align-items:start;grid-template-columns:repeat(var(--v20c,2),1fr);margin:2mm 0;padding:0!important}
+.sheet .at.v20g>.ai{width:auto!important;height:auto!important;max-width:none!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;break-inside:avoid;page-break-inside:avoid;margin:0!important}
+.sheet .at.v20g>.ai>img,.sheet .at.v20g>.ai>.aim{height:var(--v20h,72mm)!important;width:100%!important;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sheet .at.v20g>.ai>img,.sheet .at.v20g>.ai .aim img{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;margin:auto}
+.sheet .at.v20g>.ai>img{width:100%!important;height:var(--v20h,72mm)!important}
+.sheet .at.v20g>.ai .cap{text-align:center;white-space:normal;overflow:visible;line-height:1.5;padding:1mm 2mm}
+.sheet .at.v20-1{--v20c:1;--v20h:150mm}.sheet .at.v20-1>.ai{width:82%!important;justify-self:center}
+.sheet .at.v20-2v{--v20c:1;--v20h:100mm}.sheet .at.v20-2v>.ai{width:82%!important;justify-self:center}
+.sheet .at.v20-2h{--v20c:2;--v20h:95mm}.sheet .at.v20-3h{--v20c:3;--v20h:82mm}
+.sheet .at.v20-4{--v20c:2;--v20h:70mm}.sheet .at.v20-6{--v20c:2;--v20h:52mm}.sheet .at.v20-9{--v20c:3;--v20h:46mm}
+.sheet.pcs .pg table.ct td,.sheet.pcs .pg table.ct th{padding:.6mm 1.5mm!important;font-size:12.5px!important;line-height:1.35!important}
+.sheet.pcs .pcimp{font-size:12.5px!important;padding:1.5mm 3mm!important;margin:2mm 0!important}.sheet.pcs .pcimp li{margin:0!important;line-height:1.4!important}
+.dzp .atsec.dzbad .bx{outline:none!important}
+.dzp .dzctl,.dzp .flsw,#flbar,.dzp .flpre,.dzp .dzov,.dzp .dzst{display:none!important}
+.v20pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;padding:8px 2px}
+.v20op{border:2px solid var(--bd,#cfd8dc);border-radius:12px;background:var(--card,#fff);color:inherit;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;min-height:44px}
+.v20op small{opacity:.75;font-size:.78em}.v20op.on{border-color:#07A869;background:rgba(7,168,105,.10);box-shadow:0 0 0 3px rgba(7,168,105,.25)}.v20op.on b{color:#067647}
+.v20mini{display:grid;gap:2px;width:38px;height:52px;border:1px solid #9fb3bd;border-radius:3px;padding:2px;box-sizing:border-box;background:#fff}
+.v20mini i{background:#9fb3bd;border-radius:1px}.v20mini b{grid-column:1/-1;grid-row:1/-1;display:flex;align-items:center;justify-content:center;color:#15445A}
+.v20op.on .v20mini i{background:#07A869}
+`;document.head.appendChild(st)})();
+</script><!--/v20-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
