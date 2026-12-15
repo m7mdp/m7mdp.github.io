@@ -9947,7 +9947,7 @@ let V20LH=location.hash;
 (function(){const st=document.createElement("style");st.textContent=`
 /* (ب) صور بلا أي إطار داخلي، والوصف ملاصق للصورة */
 .sheet .at.v20g{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
-html body .sheet .at.v20g>.ai>.aim{height:auto!important;max-height:none!important;display:block!important;text-align:center;line-height:0}
+html body .sheet .at.v20g>.ai>.aim{height:auto!important;max-height:none!important;display:block!important;text-align:center;line-height:0} html body .sheet .at.v20g>.ai>.aim:has(.gmini){line-height:inherit}
 html body .sheet .at.v20g>.ai .aim img,html body .sheet .at.v20g>.ai>img{max-height:var(--v20h,72mm)!important;max-width:100%!important;width:auto!important;height:auto!important;display:inline-block!important;object-fit:contain!important;margin:0 auto!important}
 .sheet .at.v20g>.ai .cap{margin-top:1mm!important;padding:0 1mm!important;line-height:1.45!important}
 .sheet .v20msub{text-align:center;font-weight:700;margin:0 0 2mm}
@@ -10028,6 +10028,9 @@ function v20Break(){document.querySelectorAll("#pr .at.v20new").forEach(at=>{con
 function v20Pl(v){const en=dzCur();if(!en)return;if(v==="new")en.v20pl="new";else delete en.v20pl;touch();dzIdeas();try{dzLive()}catch(e){}}
 {const _di=dzIdeas;dzIdeas=function(){_di.apply(this,arguments);const box=document.getElementById("dzideas"),en=dzCur();if(!box||!en)return;const nw=en.v20pl==="new";
  box.insertAdjacentHTML("beforeend",`<div class="v20pl"><div class="v20plt">🖼 مكان الصور في هذا التقرير</div><button type="button" class="v20op${nw?"":" on"}" onclick="v20Pl('auto')"><b>${nw?"":"✓ "}تلقائي</b><small>تبدأ تحت التقرير إن اتسعت بحجم مقروء، وإلا في صفحة جديدة</small></button><button type="button" class="v20op${nw?" on":""}" onclick="v20Pl('new')"><b>${nw?"✓ ":""}صفحة مستقلة بحجم كبير</b><small>دائماً في صفحة جديدة تملؤها — للأوراق والجداول المصوّرة</small></button></div>`)}}
+
+/* v20.9: تصغير الأوراق المولّدة داخل الشواهد بـ transform بدل zoom — المتصفح يفرض حداً أدنى لحجم الخط مع zoom فيتراكب الكلام */
+gminiFit=function(root){(root||document).querySelectorAll(".gmini").forEach(m=>{const ai=m.closest(".ai")||m.parentElement;const z=m.querySelector(".gmz"),sh=z&&z.firstElementChild;if(!sh)return;z.style.zoom="";z.style.transform="";const W=sh.offsetWidth||794,H=sh.offsetHeight||1119;const bx=m.closest(".aim")||ai,bw=bx.clientWidth,bh=bx.clientHeight;if(!bw||!bh)return;const f=Math.min(bw/W,bh/H)*0.98;z.style.width=W+"px";z.style.transformOrigin="top right";z.style.transform="scale("+f+")";m.style.width=(W*f)+"px";m.style.height=(H*f)+"px";m.style.position="relative";z.style.position="absolute";z.style.top="0";z.style.right="0"})};
 </script><style id="v20pl">.v20pl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.v20plt{grid-column:1/-1;font-weight:700}.v20pl .v20op{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right;padding:10px}.v20pl small{font-size:12px;opacity:.8}@media(max-width:600px){.v20pl{grid-template-columns:1fr}}</style><!--/v20f-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
