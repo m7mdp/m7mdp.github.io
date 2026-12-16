@@ -10035,6 +10035,31 @@ function v20Pl(v){const en=dzCur();if(!en)return;if(v==="new")en.v20pl="new";els
 /* v20.9: تصغير الأوراق المولّدة داخل الشواهد بـ transform بدل zoom — المتصفح يفرض حداً أدنى لحجم الخط مع zoom فيتراكب الكلام */
 gminiFit=function(root){(root||document).querySelectorAll(".gmini").forEach(m=>{const ai=m.closest(".ai")||m.parentElement;const z=m.querySelector(".gmz"),sh=z&&z.firstElementChild;if(!sh)return;z.style.zoom="";z.style.transform="";const W=sh.offsetWidth||794,H=sh.offsetHeight||1119;const bx=m.closest(".aim")||ai,bw=bx.clientWidth,bh=bx.clientHeight;if(!bw||!bh)return;const f=Math.min(bw/W,bh/H)*0.98;z.style.width=W+"px";z.style.transformOrigin="top right";z.style.transform="scale("+f+")";m.style.width=(W*f)+"px";m.style.height=(H*f)+"px";m.style.position="relative";z.style.position="absolute";z.style.top="0";z.style.right="0"})};
 </script><style id="v20pl">.v20pl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.v20plt{grid-column:1/-1;font-weight:700}.v20pl .v20op{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right;padding:10px}.v20pl small{font-size:12px;opacity:.8}@media(max-width:600px){.v20pl{grid-template-columns:1fr}}</style><!--/v20f-->
+<style id="v22s">.rgin{cursor:pointer}.cg button.mid{background:color-mix(in srgb,var(--pr) 22%,transparent);border-radius:0}.cg button.now{outline:1px dashed var(--pr);outline-offset:-2px}.rgt{text-align:center;font-size:.86em;min-height:1.6em;margin:8px 0}.ca button.ok{background:linear-gradient(to right,var(--g1),var(--g2));color:#fff}html.dark .rpcol>b,body.dark .rpcol>b,.rpcol>b{color:var(--a-tx,var(--lab))}</style>
+<script id="v22">
+/* ===== v22 تواريخ المتابعة في الخطة العلاجية: تقويم تفاعلي (من – إلى) بدل الكتابة ===== */
+let RG=null;
+function rgParse(t){const L=[];String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/(\d{4})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/g,(m,y,mo,d)=>{y=+y;mo=+mo;d=+d;const s=y<1700?h2g(y,mo,d):y+"-"+p2(mo)+"-"+p2(d);if(s&&fromIso(s))L.push({s,c:y<1700?"h":"g"})});return L.slice(0,2)}
+function rgFmt(s,c){return fmtDate(s,c).replace(/\s*(هـ|م)$/,"")}
+function rgTxt(){const{a,b,c}=RG;return a?rgFmt(a,c)+(b&&b!==a?" – "+rgFmt(b,c):""):""}
+function rgOpen(i){const r=rpOf(cur()).rows[i];if(!r)return;const L=rgParse(r.d),t=new Date();t.setHours(12,0,0,0);RG={i,r,c:L[0]?L[0].c:"h",a:L[0]?L[0].s:"",b:L[1]?L[1].s:""};if(RG.b&&RG.b<RG.a)[RG.a,RG.b]=[RG.b,RG.a];RG.v=fromIso(RG.a)||t;rgDraw()}
+function rgDraw(){let o=$("#cal");if(!o){o=document.createElement("div");o.id="cal";document.body.appendChild(o);o.onclick=e=>{if(e.target===o&&RG)rgClose()}}
+ const{c,v,a,b}=RG,days=[];let first,title;
+ if(c==="h"){const h=hp(v);first=new Date(v);first.setDate(first.getDate()-(h.day-1));const d=new Date(first);while(hp(d).month===h.month&&days.length<31){days.push(new Date(d));d.setDate(d.getDate()+1)}title=HM[h.month-1]+" "+h.year+" هـ"}
+ else{first=new Date(v.getFullYear(),v.getMonth(),1,12);const d=new Date(first);while(d.getMonth()===first.getMonth()){days.push(new Date(d));d.setDate(d.getDate()+1)}title=GM[first.getMonth()]+" "+first.getFullYear()+" م"}
+ RG.first=first;RG.days=days;const td=iso(new Date());
+ const cells=Array(first.getDay()).fill("<i></i>").concat(days.map((d,k)=>{const s=iso(d),cl=s===a||s===b?"on":a&&b&&s>a&&s<b?"mid":"";return`<button type="button" class="${cl}${s===td?" now":""}" onclick="rgPick(${k})">${c==="h"?hp(d).day:d.getDate()}</button>`}));
+ const msg=!a?"اختر تاريخ البداية":!b?`من <b>${rgFmt(a,c)}</b> — اختر تاريخ النهاية`:`من <b>${rgFmt(a,c)}</b> إلى <b>${rgFmt(b,c)}</b>`;
+ o.innerHTML=`<div class="cbx"><div class="cm"><button type="button" class="${c==="g"?"on":""}" onclick="rgMode('g')">ميلادي</button><button type="button" class="${c==="h"?"on":""}" onclick="rgMode('h')">هجري</button></div><div class="cn"><button type="button" onclick="rgNav(-1)" aria-label="الشهر السابق">›</button><b>${title}</b><button type="button" onclick="rgNav(1)" aria-label="الشهر التالي">‹</button></div><div class="cg">${WD.map(w=>`<small>${w}</small>`).join("")}${cells.join("")}</div><div class="rgt">${msg}</div><div class="ca"><button type="button" class="ok" onclick="rgOk()">تم</button><button type="button" onclick="rgClear()">مسح</button><button type="button" onclick="rgClose()">إغلاق</button></div></div>`}
+function rgNav(k){const{c,first}=RG;if(c==="g")RG.v=new Date(first.getFullYear(),first.getMonth()+k,1,12);else{const v=new Date(first);v.setDate(v.getDate()+(k>0?30:-1));RG.v=v}rgDraw()}
+function rgMode(c){RG.c=c;rgDraw()}
+function rgPick(k){const s=iso(RG.days[k]);if(!RG.a||RG.b){RG.a=s;RG.b=""}else if(s<RG.a){RG.b=RG.a;RG.a=s}else RG.b=s;rgDraw()}
+function rgSet(t){const el=document.querySelector(`[data-rpd="${RG.i}"]`);RG.r.d=t;if(el)el.value=t;touch();rgClose()}
+function rgOk(){if(!RG.a){toast("اختر التاريخ أولاً");return}rgSet(rgTxt())}
+function rgClear(){rgSet("")}
+function rgClose(){RG=null;calClose()}
+{const _rf=rpForm;rpForm=function(){return _rf.apply(this,arguments).replace(/<input data-rpd="(\d+)" value="([^"]*)" placeholder="[^"]*">/g,(m,i,v)=>`<input data-rpd="${i}" class="rgin" value="${v}" readonly onclick="rgOpen(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rgOpen(${i})}" placeholder="📅 اضغط لاختيار من – إلى">`)}}
+</script><!--/v22-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
