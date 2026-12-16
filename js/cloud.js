@@ -324,7 +324,8 @@
   C.shareDel = async function (id) { if (!sb || !USER) return false; var r = await sb.from("share_links").delete().eq("id", id); return !r.error; };
   C.fn = async function (name, body) {
     if (!sb || !USER || OFFLINE_MODE || VIEW_OK) return null;
-    try { var r = await sb.functions.invoke(name, { body: body }); if (r.error) return null; return r.data && !r.data.error ? r.data : null; } catch (e) { return null; }
+    C.fnErr = "";
+    try { var r = await sb.functions.invoke(name, { body: body }); if (r.error) { C.fnErr = (r.error.context && r.error.context.status) || "net"; return null; } return r.data && !r.data.error ? r.data : null; } catch (e) { return null; }
   };
   C.snapNow = async function () { SYNC.snapDay = ""; await snapDaily(); return SYNC.snapDay === today(); };
 

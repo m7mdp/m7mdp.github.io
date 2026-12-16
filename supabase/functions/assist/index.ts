@@ -15,17 +15,20 @@ const S = (v: unknown, n: number) => String(v ?? "").slice(0, n);
 
 type R = { out?: any; err?: Response; rate?: boolean };
 
-async function gemini(key: string, sys: string, user: string, temp: number): Promise<R> {
+async function gemini(key: string, sys: string, user: string, temp: number, signal: AbortSignal, low = true): Promise<R> {
   const model = Deno.env.get("GEMINI_MODEL") || "gemini-flash-latest";
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
+    signal,
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { temperature: temp, responseMimeType: "application/json" },
+      generationConfig: { temperature: temp, responseMimeType: "application/json", ...(low ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
     }),
   });
+  // نموذج لا يدعم ضبط التفكير: أعد المحاولة دونه
+  if (r.status === 400 && low) { await r.body?.cancel(); return gemini(key, sys, user, temp, signal, false); }
   if (r.status === 429) return { rate: true, err: J({ error: "rate_limited" }, 429) };
   if (!r.ok) return { err: J({ error: "upstream", status: r.status }, 502) };
   const d = await r.json();
@@ -33,9 +36,10 @@ async function gemini(key: string, sys: string, user: string, temp: number): Pro
   try { return { out: JSON.parse(t || "{}") }; } catch { return { out: {} }; }
 }
 
-async function groq(key: string, sys: string, user: string, temp: number): Promise<R> {
+async function groq(key: string, sys: string, user: string, temp: number, signal: AbortSignal): Promise<R> {
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
+    signal,
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({ model: "openai/gpt-oss-120b", temperature: temp, response_format: { type: "json_object" }, messages: [{ role: "system", content: sys }, { role: "user", content: user }] }),
   });
@@ -45,13 +49,37 @@ async function groq(key: string, sys: string, user: string, temp: number): Promi
   try { return { out: JSON.parse(d?.choices?.[0]?.message?.content || "{}") }; } catch { return { out: {} }; }
 }
 
-/* يحاول Gemini أولاً، فإن فشل أو انتهى حده ينتقل إلى Groq */
+/* Gemini أولاً؛ إن فشل، أو لم يرد خلال 12 ثانية، يعمل Groq بالتوازي ويُؤخذ أول رد صالح. الحد الكلي 50 ثانية */
+const HEDGE_MS = 12000, TOTAL_MS = 50000;
 async function ask(sys: string, user: string, temp = 0.4): Promise<R> {
   const gk = Deno.env.get("GEMINI_API_KEY"), qk = Deno.env.get("GROQ_API_KEY");
-  let last: R = { err: J({ error: "not_configured" }, 503) };
-  if (gk) { try { last = await gemini(gk, sys, user, temp); if (!last.err) return last; } catch { last = { err: J({ error: "upstream" }, 502) }; } }
-  if (qk) { try { last = await groq(qk, sys, user, temp); if (!last.err) return last; } catch { last = { err: J({ error: "upstream" }, 502) }; } }
-  return last;
+  const ac = new AbortController();
+  const t0 = Date.now();
+  return await new Promise<R>((resolve) => {
+    let done = false, pending = 0, groqStarted = false, last: R = { err: J({ error: "not_configured" }, 503) };
+    const timers: number[] = [];
+    const finish = (r: R, who: string) => {
+      if (done) return; done = true; timers.forEach(clearTimeout);
+      console.log(`assist ${who} ${r.err ? "error " + r.err.status : "ok"} ${Date.now() - t0}ms`);
+      resolve(r); ac.abort();
+    };
+    const run = (who: string, p: Promise<R>) => {
+      pending++;
+      p.catch((): R => ({ err: J({ error: "upstream" }, 502) })).then((r) => {
+        pending--; if (done) return;
+        if (!r.err && r.out && Object.keys(r.out).length) return finish(r, who);
+        console.log(`assist ${who} failed ${r.err ? r.err.status : "empty"} ${Date.now() - t0}ms`);
+        last = r.err ? r : { err: J({ error: "empty_reply" }, 502) };
+        startGroq();
+        if (!pending) finish(last, who);
+      });
+    };
+    const startGroq = () => { if (groqStarted || done || !qk) return; groqStarted = true; run("groq", groq(qk, sys, user, temp, ac.signal)); };
+    timers.push(setTimeout(() => finish({ err: J({ error: "timeout" }, 504) }, "timeout"), TOTAL_MS));
+    if (gk) { run("gemini", gemini(gk, sys, user, temp, ac.signal)); timers.push(setTimeout(startGroq, HEDGE_MS)); }
+    else if (qk) startGroq();
+    else finish(last, "none");
+  });
 }
 
 const BASE = "أنت مساعد خبير لمعلم سعودي في المرحلة الابتدائية. اكتب بالعربية الفصحى السهلة، بصيغة المتكلم (المعلم) عند الحاجة. لا تختلق أرقاماً أو أسماء أو تواريخ غير موجودة في المدخلات، ولا تذكر أسماء طلاب أبداً (قد تصلك رموز مثل «طالب3» فلا تكررها). ";
