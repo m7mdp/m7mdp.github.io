@@ -10227,6 +10227,92 @@ function v28VImgs(en){const A=(en&&en.att||[]).filter(a=>/^image\//.test(a.type|
  h=h.replace('<b class="fmt">📝 بيانات الزيارة</b>','<b class="fmt">١. بيانات الزيارة</b>').replace('<b class="fmt">📋 مجالات الزيارة</b><div class="rt">','<b class="fmt">٢. التقييم</b><button type="button" class="pri v28all" onclick="vAll()">⚡ ممتاز للكل، ثم عدّل المختلف</button><div class="rt">').replace('<button type="button" onclick="vAll()">تحديد «ممتاز» للجميع</button>','').replace('<b class="fmt">⭐ التقييم العام والملاحظات</b>','<b class="fmt">٣. الملاحظات والتوصيات</b>');
  return h}}
 </script><!--/v28-->
+<style id="v29css">.bd.img,.st17 .bd.img{background:#6a4fb3!important;color:#fff!important;display:inline-block!important;padding:4px 12px}.st17.s-img{border-color:#c4b6e8;background:#f8f5ff}body.aui.dk .st17.s-img{background:#2b2540;border-color:#5a4a8a}.tlp h3{margin:0 0 4px}.tlg{margin:10px 0}.tlt{font-weight:700;font-size:14px;margin-bottom:6px}.tlt span{background:#1f4d47;color:#bfeee6;border-radius:8px;padding:1px 8px;font-size:12px}.tlr{display:flex;flex-wrap:wrap;gap:8px}.tlr button{display:flex;align-items:center;gap:7px;border:1px solid var(--bd,#c9d6dc);border-radius:12px;padding:8px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.tlr button span{font-size:20px}.tlr em{display:flex;gap:3px}.tld{width:8px;height:8px;border-radius:50%;background:#9aa3ad55;display:inline-block}.tld.on{background:#26a69a}.addg2 .tlbtn{grid-column:1/-1}</style>
+<script id="v29">
+/* v27: حالة «ينقصه صورة شاهد» منفصلة عن «يحتاج بيانات إضافية»، والتقرير الذي يولّد الموقع شاهده لا يحتاج صورة */
+ST.img="ينقصه صورة شاهد";
+const V27G=new WeakMap();
+function v27Gen(en,kk){const c=V27G.get(en);if(c&&Date.now()-c.t<3000)return c.v;let v=false;const m=/^e(\d+)_(\d+)$/.exec(kk||"");
+ if(m){try{const c={...en},a=(extraA(+m[1],+m[2],c)||[]).concat(XRAW?(XRAW(+m[1],+m[2],c)||[]):[]);v=a.some(h=>typeof h==="string"&&/class="sheet/.test(h))}catch(e){}}V27G.set(en,{t:Date.now(),v});return v}
+{const _m=stMissing;stMissing=function(en,kk){const r=_m.apply(this,arguments);const i=r.indexOf("صورة أو مرفق الشاهد");if(i>=0&&v27Gen(en,kk))r.splice(i,1);return r}}
+stCalc=function(en,kk){if(!en)return"inc";const m=stMissing(en,kk);if(m.length)return m.every(x=>/صورة|مرفق/.test(x))?"img":"inc";if(en.auto)return"rev";return en.appr?"ok":"rdy"};
+evSt=function(i,j){const a=entries(i,j);if(!a)return"inc";const s=a.map(x=>x.st);if(s.every(x=>x==="ok"))return"ok";if(s.indexOf("inc")>=0)return"inc";if(s.indexOf("img")>=0)return"img";if(s.indexOf("rev")>=0)return"rev";return"rdy"};
+{const _s=stats;stats=function(){const r=_s.apply(this,arguments);let n=0;I.forEach(it=>it.ev.forEach((_,j)=>{if(evSt(it.n,j)==="img")n++}));r.img=n;r.inc=Math.max(0,r.inc-n);return r}}
+{const _b=stBox;stBox=function(en,kk){let h=_b.apply(this,arguments).replace(/(<details class="st17r"><summary>[^<]*<\/summary><ul><li>[\s\S]*?<\/li>)/,"$1<li><b>ينقصه صورة شاهد</b>: البيانات مكتملة وينقص صورة الشاهد فقط. التقارير التي يُخرج الموقع ورقتها (مثل بطاقة الملاحظة وتحليل النتائج والخطة العلاجية) لا تحتاج صورة.</li>");if(stCalc(en,kk)!=="img")return h;
+ return h.replace(/<small>[^<]*<\/small>/,"<small>البيانات مكتملة، وينقصه صورة الشاهد فقط.</small>").replace(/<button class="ab p" ([^>]*)onclick="stAppr\(1\)">/,'<button class="ab p" disabled title="أضف صورة الشاهد أولاً" onclick="stAppr(1)">')}}
+{const _h=home;home=function(){const s=stats();return _h.apply(this,arguments).replace(/(<b>\d+<\/b>يحتاج بيانات(?:<small>[^<]*<\/small>)?<\/div>)/,`$1<div class="clk" onclick="stList('img')"><b>${s.img}</b>${ST.img}<small>عرض ←</small></div>`)}}
+
+/* v29: شواهد من أدوات تطبيق الإدارة الصفية — صورة فقط، تُضاف داخل الشاهد الرسمي (حد صورتين) */
+const EFF=a=>"ولمس المعلم أثراً واضحاً وكبيراً في الطلاب انعكس على سلوكهم وتفاعلهم وتحصيلهم داخل الصف. وقد بذل المعلم جهداً كبيراً في "+a+"، حرصاً منه على تحقيق أهداف الدرس وإيصال المعرفة لجميع الطلاب بأفضل صورة.";
+const TOOLS=[
+{k:"quiet",ic:"🔇",n:"مقياس الهدوء",it:9,ev:"ضبط سلوك",st:"إدارة الصف بالانضباط الذاتي",
+ g:"تعزيز الانضباط الذاتي لدى الطلاب، وتهيئة بيئة صفية هادئة تساعد على التركيز والتعلم.",
+ x:"يُعرض مقياس الهدوء على السبورة أثناء الحصة، فيمتلئ الكأس كلما حافظ الطلاب على الهدوء ويكتمل بتحقيق الهدف، ويُعزَّز الصف عند اكتمال الكؤوس.",
+ r:"أسهم توظيف «مقياس الهدوء» في تحويل ضبط الصف من توجيه مباشر إلى انضباط ذاتي نابع من الطلاب أنفسهم؛ إذ أصبحوا يراقبون مستوى أصواتهم ويتعاونون للمحافظة على الهدوء لتحقيق هدف الصف المشترك، فقلّت المقاطعات والأحاديث الجانبية، وزاد زمن التعلم الفعلي داخل الحصة، وارتفع تركيز الطلاب وانتباههم للشرح، كما عزّز روح المسؤولية الجماعية والتنافس الإيجابي بينهم، ومنحهم شعوراً بالإنجاز عند اكتمال الكؤوس. "+EFF("ضبط إعدادات المقياس بما يناسب طبيعة كل نشاط، ومتابعة مستوى الهدوء طوال الحصة وتعزيز الطلاب عند تحقيق الهدف")},
+{k:"minute",ic:"⌛",n:"الدقيقة الواحدة",it:9,ev:"انتظام مشاركة",st:"شد الانتباه وتنشيط المشاركة",
+ g:"شد انتباه الطلاب وتنشيط مشاركتهم في الحصة باستثمار الوقت بفاعلية.",
+ x:"يُطرح سؤال أو نشاط قصير مع مؤقت دقيقة واحدة ظاهر للطلاب، ويتسابقون في الإجابة خلال الوقت المحدد.",
+ r:"أسهم استخدام «الدقيقة الواحدة» في رفع مستوى انتباه الطلاب وتركيزهم، إذ جعل المؤقت الظاهر كل طالب حريصاً على التفكير والإجابة بسرعة ودقة، فارتفعت المشاركة وتنوعت الإجابات، وتعوّد الطلاب على إدارة الوقت واستثماره، كما أضفى على الحصة جواً من الحماس والتشويق، ومنح الطلاب الثقة بأنفسهم والجرأة على المشاركة والتعبير عن آرائهم. "+EFF("إعداد الأسئلة والأنشطة القصيرة المناسبة لكل درس، وتنظيم وقتها وإدارتها داخل الحصة")},
+{k:"names",ic:"🎡",n:"قرعة الأسماء",it:9,ev:"انتظام مشاركة",st:"توزيع المشاركة بعدل",
+ g:"توزيع فرص المشاركة على جميع الطلاب بعدل، وإبقاء الجميع في حالة انتباه واستعداد.",
+ x:"تُدار عجلة الأسماء لاختيار الطالب الذي يجيب أو يشارك، بحيث يحصل كل طالب على دوره في المشاركة.",
+ r:"أسهمت «قرعة الأسماء» في تحقيق العدالة في توزيع فرص المشاركة، فلم تعد مقتصرة على عدد محدود من الطلاب، وأصبح كل طالب مستعداً للإجابة في أي لحظة، مما رفع مستوى الانتباه والمتابعة طوال الحصة، وشجّع الطلاب الأقل مشاركة على التفاعل، ومنحهم الثقة بأنفسهم والجرأة على التعبير عن آرائهم، وأضفى على الحصة جواً من الحماس والتشويق. "+EFF("متابعة مشاركة جميع الطلاب وتنويع الأسئلة بما يناسب مستوياتهم")},
+{k:"star",ic:"⭐",n:"نجم الأسبوع",it:5,ev:"تكريم الطلاب",st:"تكريم الطالب المتميز أسبوعياً",
+ g:"تكريم الطالب المتميز أسبوعياً، وتحفيز بقية الطلاب على الاجتهاد والتميز.",
+ x:"يُختار نجم الأسبوع بناءً على نقاطه ودرجاته وتقييماته طوال الأسبوع، وتُعرض بطاقته أمام زملائه في الصف وتُرسل لولي أمره.",
+ r:"أسهم تكريم «نجم الأسبوع» في رفع دافعية الطلاب نحو التعلم والاجتهاد، إذ أصبح كل طالب يسعى إلى التميز طوال الأسبوع لينال هذا اللقب، وعزّز ثقة الطالب المكرَّم بنفسه وشعوره بالتقدير، كما أسهم إرسال البطاقة لولي الأمر في تقوية الشراكة بين المدرسة والأسرة، ونشر روح المنافسة الإيجابية والتقدير المتبادل بين الطلاب. "+EFF("متابعة أداء الطلاب وتقييمهم طوال الأسبوع واختيار المتميز منهم بعدل وموضوعية")},
+{k:"honor",ic:"🏅",n:"لوحة الشرف",it:5,ev:"تكريم الطلاب",st:"تكريم الطلاب الأوائل",
+ g:"تكريم الطلاب الأوائل في الصف وإبراز تميزهم، وتحفيز زملائهم على المنافسة الإيجابية.",
+ x:"تُعد لوحة شرف بأسماء الطلاب الأوائل وفق مجموع نقاطهم ودرجاتهم، وتُطبع وتُعرض في الصف.",
+ r:"أسهمت «لوحة الشرف» في إبراز الطلاب المتميزين وتقدير جهودهم أمام زملائهم، مما عزّز ثقتهم بأنفسهم وشعورهم بالفخر، وأشعل روح المنافسة الإيجابية بين الطلاب للوصول إلى اللوحة، فارتفعت دافعيتهم نحو التعلم والاجتهاد، وأصبحت اللوحة حافزاً دائماً معروضاً في بيئة الصف. "+EFF("رصد نقاط الطلاب ودرجاتهم بدقة وإعداد اللوحة وعرضها بصورة لائقة")},
+{k:"lead",ic:"🥇",n:"لوحة التصدر",it:8,ev:"تحفيز",st:"التحفيز المعنوي المستمر",
+ g:"تحفيز الطلاب معنوياً بشكل مستمر، وتهيئتهم نفسياً للتعلم في بيئة يسودها التقدير.",
+ x:"تُعرض لوحة التصدر التي ترتب الطلاب حسب درجاتهم واختباراتهم ونقاطهم، ويطّلع عليها الطلاب لمعرفة مراكزهم.",
+ r:"أسهمت «لوحة التصدر» في خلق بيئة صفية محفزة يسودها التقدير، إذ أصبح كل طالب يتابع تقدمه ويسعى إلى تحسين ترتيبه، فارتفعت دافعيتهم وروح المنافسة الإيجابية بينهم، وشعر المتصدرون بالتقدير والفخر، وتحفّز غيرهم لبذل مزيد من الجهد، مما انعكس على مشاركتهم وتحصيلهم. "+EFF("رصد درجات الطلاب ونقاطهم أولاً بأول وعرض اللوحة وتحديثها بانتظام")},
+{k:"challenge",ic:"🏆",n:"تحدي الأسئلة",it:4,ev:"استراتيجيات التدريس",st:"التعلم باللعب والتعلم التعاوني",
+ g:"مراجعة الدرس بأسلوب تنافسي ممتع، وإشراك جميع الطلاب عبر العمل في فريقين.",
+ x:"يتسابق فريقان إلى نقاط الفوز، ويُسحب الطالب بالدور العادل، وتُرصد نقاط الإجابات في درجة «المهام الأدائية والمشاركة والتفاعل».",
+ r:"أسهم توظيف لعبة «تحدي الأسئلة» في رفع دافعية الطلاب نحو التعلم، وحوّل المراجعة إلى موقف تعليمي ممتع يسوده التنافس الإيجابي؛ إذ شارك جميع الطلاب في الإجابة بفضل خاصية «الدور العادل»، فلم تقتصر المشاركة على المتميزين. كما عزّز العمل في فريقين روح التعاون وتحمّل المسؤولية المشتركة، وقوّى العلاقات الاجتماعية بين الطلاب فزاد تعارفهم وتآلفهم فيما بينهم، ومنحهم الثقة بأنفسهم والجرأة على المشاركة والتعبير عن آرائهم، وأسهم في تثبيت المفاهيم وتصحيح الأخطاء فورياً، ومكّن المعلم من تشخيص مستوى الفهم ومعالجة جوانب الضعف داخل الحصة نفسها، إضافة إلى رصد مشاركة الطلاب في درجة «المهام الأدائية والمشاركة والتفاعل» بصورة عادلة وموضوعية. "+EFF("إعداد الأسئلة وتنويع مستوياتها، وتنظيم الفرق وإدارة التحدي ومتابعة رصد النقاط")},
+{k:"exit",ic:"🎫",n:"بطاقة الخروج",it:11,ev:"التقويم التكويني",st:"التقويم التكويني ببطاقة الخروج",
+ g:"قياس فهم الطلاب في نهاية الحصة، والحصول على تغذية راجعة سريعة تُبنى عليها الحصة التالية.",
+ x:"يجيب الطلاب في نهاية الحصة عن سؤال أو سؤالين قصيرين في بطاقة الخروج، ويراجع المعلم الإجابات لتحديد مستوى الفهم.",
+ r:"أسهم استخدام «بطاقة الخروج» في تشخيص مستوى فهم الطلاب لأهداف الدرس بصورة سريعة ودقيقة، فأصبح المعلم يعرف من أتقن ومن يحتاج إلى دعم قبل انتهاء الحصة، وبنى على نتائجها تخطيط الحصة التالية ومعالجة جوانب الضعف مبكراً، كما عوّدت الطلاب على مراجعة ما تعلموه وتحمّل مسؤولية تعلمهم، ومنحت كل طالب فرصة للتعبير عن فهمه حتى الأقل مشاركة. "+EFF("إعداد أسئلة البطاقة المناسبة لكل درس ومراجعة إجابات الطلاب وتحليلها")},
+{k:"tashih",ic:"✅",n:"تصحيحي",it:7,ev:"دمج التقنية",grp:"tech",st:"التصحيح الآلي لأوراق الطلاب",
+ g:"توظيف التقنية في تصحيح أوراق الطلاب ورصد نتائجهم بسرعة ودقة.",x:"تُصحَّح أوراق الطلاب آلياً عبر خدمة «تصحيحي» في تطبيق الإدارة الصفية، وتُرصد النتائج مباشرة."},
+{k:"import",ic:"📥",n:"استيراد الدرجات",it:7,ev:"دمج التقنية",grp:"tech",st:"استيراد الدرجات رقمياً",
+ g:"توظيف التقنية في نقل الدرجات وتنظيمها بدقة وتوفير الوقت.",x:"تُستورد درجات الطلاب من نظام نور أو من ملف أو صورة إلى تطبيق الإدارة الصفية وتُراجع قبل الحفظ."},
+{k:"sync",ic:"🔄",n:"مزامنة مدرستي",it:7,ev:"دمج التقنية",grp:"tech",st:"المزامنة مع منصة مدرستي",
+ g:"ربط الواجبات والاختبارات في منصة مدرستي بتقييم الطلاب.",x:"تُزامَن الواجبات والاختبارات من منصة مدرستي مع تطبيق الإدارة الصفية، ويُقيَّم الطلاب بناءً على درجاتهم فيها."}];
+const TECH_R="أسهم دمج التقنية عبر تطبيق الإدارة الصفية في رفع كفاءة العمل التعليمي، إذ اختصر زمن التصحيح والرصد ونقل الدرجات، وقلّل الأخطاء البشرية، ووفّر نتائج دقيقة وفورية يُبنى عليها تحليل مستوى الطلاب ومعالجة جوانب الضعف مبكراً، كما ربط بين منصة مدرستي وتقييم الطلاب بصورة منظمة، مما أتاح للمعلم وقتاً أكبر للتدريس ومتابعة الطلاب. "+EFF("توظيف هذه الأدوات التقنية ومراجعة البيانات والنتائج بدقة");
+function tlKK(t){const f=it=>it.ev.findIndex(e=>e[0].indexOf(t.ev)>=0);let it=I[t.it-1],j=it?f(it):-1;if(j<0){it=I.find(x=>f(x)>=0);j=it?f(it):-1}return j<0?"":"e"+it.n+"_"+j}
+function tlGrade(){let g=[];try{g=Object.keys(spGroups()).map(k=>edGrade(k)).filter(Boolean)}catch(e){}if(!g.length&&S.meta.gr)g=[S.meta.gr];g=g.filter((x,i)=>g.indexOf(x)===i);return g.length?"طلاب "+g.map(x=>/^الصف/.test(x)?x:"الصف "+x).join(" و"):"طلاب الفصل"}
+function tlKey(t){return t.grp||t.k}
+function tlEnt(t){const kk=tlKK(t);return kk?((S.ev[kk]||[]).find(e=>e&&e.v29===tlKey(t))||null):null}
+function tlUses(t){const e=tlEnt(t);return e?((e.v29u||{})[t.k]||0):0}
+function tlFill(en,t){const kk=tlKK(t),ts=t.grp?TOOLS.filter(x=>x.grp===t.grp&&((en.v29u||{})[x.k]||x===t)):[t];
+ const app=" (تطبيق الإدارة الصفية)";
+ en.type=ts.length>1?ts.map(x=>x.st).join("، ")+" — الأدوات: "+ts.map(x=>x.n).join("، ")+app:t.st+" — الأداة: "+t.n+app;
+ en.method="تطبيق الإدارة الصفية";en.target=tlGrade().replace(/^طلاب /,"طلاب ");
+ en.goals=ts.map(x=>x.g).join("\n");
+ en.axes=ts.map(x=>x.x).join("\n")+"\nطُبّقت بمعدل حصة واحدة أسبوعياً على "+tlGrade()+".";
+ en.res=t.grp?TECH_R:t.r}
+function tlPick(){const G={};TOOLS.forEach(t=>{const kk=tlKK(t);if(!kk)return;(G[kk]=G[kk]||[]).push(t)});
+ const dots=c=>[0,1,2].map(i=>`<i class="tld${i<c?" on":""}"></i>`).join("");
+ modal(`<div class="tlp"><h3>من أدوات تطبيق الإدارة الصفية</h3><p class="sm">اختر الأداة ثم ارفع صورتها، ويُكتب التقرير داخل الشاهد الرسمي تلقائياً.</p>${Object.keys(G).map(kk=>{const m=/^e(\d+)_(\d+)$/.exec(kk),ev=I[+m[1]-1].ev[+m[2]];return`<div class="tlg"><div class="tlt"><span>البند ${m[1]}</span> ${esc(ev[0].replace(/[.\s]+$/,""))}</div><div class="tlr">${G[kk].map(t=>`<button onclick="mClose();tlGo('${t.k}')"><span>${t.ic}</span><b>${t.n}</b><em>${dots(tlUses(t))}</em></button>`).join("")}</div></div>`}).join("")}
+ <p class="sm">النقاط تحت كل أداة: كم مرة وثّقتها (يكفي ٢–٣). لكل أداة صورتان على الأكثر.</p><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
+function tlGo(k){const t=TOOLS.find(x=>x.k===k);if(!t)return;const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>tlSave(t,[...f.files].slice(0,2));f.click()}
+async function tlSave(t,files){if(!files.length)return;const kk=tlKK(t);if(!kk)return toast("الشاهد غير موجود");modal(`<h3>جارٍ الحفظ…</h3>`);
+ const m=/^e(\d+)_(\d+)$/.exec(kk);S.ev[kk]=S.ev[kk]||[];let en=tlEnt(t);
+ if(!en){en=newEntry0(I[+m[1]-1],+m[2]);en.v29=tlKey(t);en.v29u={};S.ev[kk].push(en)}
+ en.att=en.att||[];let ok=0;for(const file of files){const r=await up(file);if(!r)continue;const a={id:r.id,url:r.url,path:r.path,type:file.type||"image/jpeg",name:file.name,desc:t.n};if(!r.path)delete a.path;en.att.push(a);ok++}
+ const mine=en.att.filter(a=>a&&a.v29),cap=t.grp?2:2;
+ en.att.slice(-ok).forEach(a=>a.v29=t.k);
+ const tag=en.att.filter(a=>a&&a.v29);if(tag.length>cap)en.att=en.att.filter(a=>!(a&&a.v29)||tag.slice(-cap).indexOf(a)>=0);
+ en.v29u=en.v29u||{};en.v29u[t.k]=(en.v29u[t.k]||0)+(ok?1:0);tlFill(en,t);en.auto=0;
+ mClose();touch();rr();toast(ok?"✓ أُضيفت إلى «"+en.title+"»":"لم تُرفع الصورة")}
+{const _a=addSheet;addSheet=function(){_a.apply(this,arguments);const g=document.querySelector("#md .addg2");if(g&&!document.querySelector("#md .tlbtn")){const b=document.createElement("button");b.className="tlbtn";b.innerHTML='<span class="aic" style="--c:#0f6e56">🗂️</span><b>أدوات الإدارة الصفية</b><small>مقياس الهدوء، نجم الأسبوع، تحدي الأسئلة…</small>';b.onclick=()=>{mClose();tlPick()};g.insertBefore(b,g.firstChild)}}}
+
+</script><!--/v29-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
