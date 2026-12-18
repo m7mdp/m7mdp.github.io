@@ -10287,29 +10287,35 @@ const TECH_R="أسهم دمج التقنية عبر تطبيق الإدارة ا
 function tlKK(t){const f=it=>it.ev.findIndex(e=>e[0].indexOf(t.ev)>=0);let it=I[t.it-1],j=it?f(it):-1;if(j<0){it=I.find(x=>f(x)>=0);j=it?f(it):-1}return j<0?"":"e"+it.n+"_"+j}
 function tlGrade(){let g=[];try{g=Object.keys(spGroups()).map(k=>edGrade(k)).filter(Boolean)}catch(e){}if(!g.length&&S.meta.gr)g=[S.meta.gr];g=g.filter((x,i)=>g.indexOf(x)===i);return g.length?"طلاب "+g.map(x=>/^الصف/.test(x)?x:"الصف "+x).join(" و"):"طلاب الفصل"}
 function tlKey(t){return t.grp||t.k}
-function tlEnt(t){const kk=tlKK(t);return kk?((S.ev[kk]||[]).find(e=>e&&e.v29===tlKey(t))||null):null}
+function tlEnt(t){const kk=tlKK(t);if(!kk)return null;const A=S.ev[kk]||[];return A.find(e=>e&&e.v29u)||null}
+function tlTarget(t){const kk=tlKK(t);const A=S.ev[kk]=S.ev[kk]||[];const m=/^#e(\d+)-(\d+)-(\d+)/.exec(location.hash||"");
+ if(m&&"e"+m[1]+"_"+m[2]===kk&&A[+m[3]])return A[+m[3]];return A.find(e=>e&&e.v29u)||A[0]||null}
+function tlPristine(en,kk){const m=/^e(\d+)_(\d+)$/.exec(kk),d=newEntry0(I[+m[1]-1],+m[2]);return !(en.att||[]).length&&(en.goals||"")===d.goals&&(en.res||"")===(d.res||"")}
+function tlFirst(x){return(x||"").split(/(?<=\.)\s/)[0]}
 function tlUses(t){const e=tlEnt(t);return e?((e.v29u||{})[t.k]||0):0}
-function tlFill(en,t){const kk=tlKK(t),ts=t.grp?TOOLS.filter(x=>x.grp===t.grp&&((en.v29u||{})[x.k]||x===t)):[t];
+function tlFill(en,t){const kk=tlKK(t),ks=Object.keys(en.v29u||{});const ts=TOOLS.filter(x=>tlKK(x)===kk&&(ks.indexOf(x.k)>=0||x===t));
  const app=" (تطبيق الإدارة الصفية)";
- en.type=ts.length>1?ts.map(x=>x.st).join("، ")+" — الأدوات: "+ts.map(x=>x.n).join("، ")+app:t.st+" — الأداة: "+t.n+app;
- en.method="تطبيق الإدارة الصفية";en.target=tlGrade().replace(/^طلاب /,"طلاب ");
- en.goals=ts.map(x=>x.g).join("\n");
+ en.type=ts.length>1?ts.map(x=>x.st).filter((v,i,a)=>a.indexOf(v)===i).join("، ")+" — الأدوات: "+ts.map(x=>x.n).join("، ")+app:t.st+" — الأداة: "+t.n+app;
+ en.method="تطبيق الإدارة الصفية";en.target=tlGrade();
+ en.goals=ts.map(x=>x.g).filter((v,i,a)=>a.indexOf(v)===i).join("\n");
  en.axes=ts.map(x=>x.x).join("\n")+"\nطُبّقت بمعدل حصة واحدة أسبوعياً على "+tlGrade()+".";
- en.res=t.grp?TECH_R:t.r}
+ if(t.grp)en.res=TECH_R;else{const main=ts[0],rest=ts.slice(1);en.res=rest.length?main.r.replace(/\s*ولمس المعلم[\s\S]*$/,"")+" "+rest.map(x=>tlFirst(x.r)).join(" ")+" "+main.r.slice(main.r.indexOf("ولمس المعلم")):main.r}}
 function tlPick(){const G={};TOOLS.forEach(t=>{const kk=tlKK(t);if(!kk)return;(G[kk]=G[kk]||[]).push(t)});
  const dots=c=>[0,1,2].map(i=>`<i class="tld${i<c?" on":""}"></i>`).join("");
  modal(`<div class="tlp"><h3>من أدوات تطبيق الإدارة الصفية</h3><p class="sm">اختر الأداة ثم ارفع صورتها، ويُكتب التقرير داخل الشاهد الرسمي تلقائياً.</p>${Object.keys(G).map(kk=>{const m=/^e(\d+)_(\d+)$/.exec(kk),ev=I[+m[1]-1].ev[+m[2]];return`<div class="tlg"><div class="tlt"><span>البند ${m[1]}</span> ${esc(ev[0].replace(/[.\s]+$/,""))}</div><div class="tlr">${G[kk].map(t=>`<button onclick="mClose();tlGo('${t.k}')"><span>${t.ic}</span><b>${t.n}</b><em>${dots(tlUses(t))}</em></button>`).join("")}</div></div>`}).join("")}
  <p class="sm">النقاط تحت كل أداة: كم مرة وثّقتها (يكفي ٢–٣). لكل أداة صورتان على الأكثر.</p><button class="ab" onclick="mClose()">إغلاق</button></div>`)}
 function tlGo(k){const t=TOOLS.find(x=>x.k===k);if(!t)return;const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>tlSave(t,[...f.files].slice(0,2));f.click()}
 async function tlSave(t,files){if(!files.length)return;const kk=tlKK(t);if(!kk)return toast("الشاهد غير موجود");modal(`<h3>جارٍ الحفظ…</h3>`);
- const m=/^e(\d+)_(\d+)$/.exec(kk);S.ev[kk]=S.ev[kk]||[];let en=tlEnt(t);
- if(!en){en=newEntry0(I[+m[1]-1],+m[2]);en.v29=tlKey(t);en.v29u={};S.ev[kk].push(en)}
- en.att=en.att||[];let ok=0;for(const file of files){const r=await up(file);if(!r)continue;const a={id:r.id,url:r.url,path:r.path,type:file.type||"image/jpeg",name:file.name,desc:t.n};if(!r.path)delete a.path;en.att.push(a);ok++}
- const mine=en.att.filter(a=>a&&a.v29),cap=t.grp?2:2;
- en.att.slice(-ok).forEach(a=>a.v29=t.k);
- const tag=en.att.filter(a=>a&&a.v29);if(tag.length>cap)en.att=en.att.filter(a=>!(a&&a.v29)||tag.slice(-cap).indexOf(a)>=0);
- en.v29u=en.v29u||{};en.v29u[t.k]=(en.v29u[t.k]||0)+(ok?1:0);tlFill(en,t);en.auto=0;
- mClose();touch();rr();toast(ok?"✓ أُضيفت إلى «"+en.title+"»":"لم تُرفع الصورة")}
+ const m=/^e(\d+)_(\d+)$/.exec(kk);let en=tlTarget(t),fresh=false;
+ if(!en){en=newEntry0(I[+m[1]-1],+m[2]);S.ev[kk].push(en);fresh=true}else if(!en.v29u&&tlPristine(en,kk))fresh=true;
+ en.att=en.att||[];let ok=0;for(const file of files){const r=await up(file);if(!r)continue;const a={id:r.id,url:r.url,path:r.path,type:file.type||"image/jpeg",name:file.name,desc:t.n,v29:t.k};if(!r.path)delete a.path;en.att.push(a);ok++}
+ const mine=en.att.filter(a=>a&&a.v29===t.k);if(mine.length>2)en.att=en.att.filter(a=>!(a&&a.v29===t.k)||mine.slice(-2).indexOf(a)>=0);
+ const first=!(en.v29u&&en.v29u[t.k]);en.v29u=en.v29u||{};en.v29u[t.k]=(en.v29u[t.k]||0)+(ok?1:0);
+ if(fresh||en.v29full){en.v29full=1;tlFill(en,t)}else if(first){const has=x=>((en.type||"")+(en.axes||"")+(en.res||"")).indexOf(x)>=0;
+  const app=" (تطبيق الإدارة الصفية)";if(!has(t.n))en.type=(en.type||"")+" — الأداة: "+t.n+app;
+  if(!has(t.x))en.axes=(en.axes||"").replace(/\s+$/,"")+"\n"+t.x+(has("حصة واحدة أسبوعياً")?"":" وطُبّقت بمعدل حصة واحدة أسبوعياً على "+tlGrade()+".");
+  const ir=t.grp?tlFirst(TECH_R):tlFirst(t.r);if(!has(ir)&&!(t.grp&&has(tlFirst(TECH_R))))en.res=(en.res||"").replace(/\s+$/,"")+(en.res?" ":"")+ir}
+ en.auto=0;mClose();touch();rr();toast(ok?"✓ أُضيفت إلى «"+en.title+"»":"لم تُرفع الصورة")}
 {const _a=addSheet;addSheet=function(){_a.apply(this,arguments);const g=document.querySelector("#md .addg2");if(g&&!document.querySelector("#md .tlbtn")){const b=document.createElement("button");b.className="tlbtn";b.innerHTML='<span class="aic" style="--c:#0f6e56">🗂️</span><b>أدوات الإدارة الصفية</b><small>مقياس الهدوء، نجم الأسبوع، تحدي الأسئلة…</small>';b.onclick=()=>{mClose();tlPick()};g.insertBefore(b,g.firstChild)}}}
 
 {const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);const kk=key(n,j),ts=TOOLS.filter(t=>tlKK(t)===kk);if(!ts.length)return h;
