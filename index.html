@@ -10079,6 +10079,26 @@ function rgClear(){rgSet("")}
 function rgClose(){RG=null;calClose()}
 {const _rf=rpForm;rpForm=function(){return _rf.apply(this,arguments).replace(/<input data-rpd="(\d+)" value="([^"]*)" placeholder="[^"]*">/g,(m,i,v)=>`<input data-rpd="${i}" class="rgin" value="${v}" readonly onclick="rgOpen(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rgOpen(${i})}" placeholder="📅 اضغط لاختيار من – إلى">`)}}
 </script><!--/v22-->
+<script id="v27ob">
+/* v27: تعبئة بطاقة الملاحظة تلقائياً من البيانات (الحفظ، الاختبار، السلوك) */
+function obTest(gk){const L=anAll().filter(e=>anOf(e).gk===gk);const pick=L.find(e=>/قبلي/.test(anOf(e).type||""));if(!pick)return null;const m={};anStats(pick).rows.forEach(r=>{m[sid(r.s)]=+r.v});return m}
+function obPer(gk){const R=(S.meta.edara||{})[gk]||{},m={};(R.per||[]).forEach(p=>{m[p.n]=p});return m}
+function obFill(gk){const O=obOf(cur()),T=obTest(gk)||{},P=obPer(gk),cr=O.cr;
+ stuOf(gk).forEach(s=>{const id=sid(s),r={},p=P[s.n],t=T[id];
+  cr.forEach((c,i)=>{let v;
+   if(/الحفظ/.test(c)){const k=p?p.nomem||0:rpNomem(s.n);v=k>=3?0:k>=1?1:2}
+   else if(/التجويد/.test(c)){if(t!=null)v=t<=13?1:2}
+   else if(/الفهم/.test(c)){if(t!=null)v=t<=13?0:2}
+   else if(/المشاركة/.test(c)){if(p){const b=Math.max(0,(p.neg||0)-(p.nomem||0)-(p.late||0)),g=Math.max(0,(p.pos||0)-(p.mem||0));v=b>=3?0:g>0?2:1}else v=1}
+   else if(/التلاوة/.test(c))v=t!=null&&t<10?0:2;
+   if(v!==undefined)r[i]=v});
+  O.m[id]=r});
+ (O.auto=O.auto||{})[gk]=1;touch()}
+function obRefill(){const O=obOf(cur());if(!confirm("تُعاد تعبئة الجدول من البيانات وتُمسح علامات هذا الفصل اليدوية. متابعة؟"))return;obFill(O.gk);rr()}
+{const _op=obPanel;obPanel=function(en){const O=obOf(en);if(!O.gk){const G=spGroups();if(Object.keys(G).length)O.gk=gSort(Object.keys(G))[0]}
+ if(O.gk&&!(O.auto||{})[O.gk]&&stuOf(O.gk).length)obFill(O.gk);
+ return _op(en).replace('<p class="sm">اضغط على الخانة','<p class="sm">عُبّئ الجدول تلقائياً: الحفظ من مرات «لم يحفظ»، والتلاوة والتجويد والفهم من درجة الاختبار القبلي، والمشاركة من سجل السلوك. <button type="button" class="ab" onclick="obRefill()">🔄 إعادة التعبئة من البيانات</button><br>اضغط على الخانة')}}
+</script><!--/v27ob-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
