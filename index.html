@@ -10079,6 +10079,7 @@ function rgClear(){rgSet("")}
 function rgClose(){RG=null;calClose()}
 {const _rf=rpForm;rpForm=function(){return _rf.apply(this,arguments).replace(/<input data-rpd="(\d+)" value="([^"]*)" placeholder="[^"]*">/g,(m,i,v)=>`<input data-rpd="${i}" class="rgin" value="${v}" readonly onclick="rgOpen(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rgOpen(${i})}" placeholder="📅 اضغط لاختيار من – إلى">`)}}
 </script><!--/v22-->
+<style id="v27pvcss">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.v20pvs{zoom:1!important;gap:12px!important}.v20pg{flex:none;position:relative;overflow:hidden}.v20pg>.sheet{position:absolute;top:0;right:0;transform-origin:top right}.v20m-col .v20pvs{align-items:center}</style>
 <script id="v27ob">
 /* v27: تعبئة بطاقة الملاحظة تلقائياً من البيانات (الحفظ، الاختبار، السلوك) */
 function obTest(gk){const L=anAll().filter(e=>anOf(e).gk===gk);const pick=L.find(e=>/قبلي/.test(anOf(e).type||""));if(!pick)return null;const m={};anStats(pick).rows.forEach(r=>{m[sid(r.s)]=+r.v});return m}
@@ -10098,6 +10099,12 @@ function obRefill(){const O=obOf(cur());if(!confirm("تُعاد تعبئة ال�
 {const _op=obPanel;obPanel=function(en){const O=obOf(en);if(!O.gk){const G=spGroups();if(Object.keys(G).length)O.gk=gSort(Object.keys(G))[0]}
  if(O.gk&&!(O.auto||{})[O.gk]&&stuOf(O.gk).length)obFill(O.gk);
  return _op(en).replace('<p class="sm">اضغط على الخانة','<p class="sm">عُبّئ الجدول تلقائياً: الحفظ من مرات «لم يحفظ»، والتلاوة والتجويد والفهم من درجة الاختبار القبلي، والمشاركة من سجل السلوك. <button type="button" class="ab" onclick="obRefill()">🔄 إعادة التعبئة من البيانات</button><br>اضغط على الخانة')}}
+
+/* v27: معاينة الصفحات بالتحجيم (transform) بدل zoom — zoom في سفاري الآيباد يكبّر الخط ويضيّق الصفحة */
+{const _sc=v20PvScale;v20PvScale=function(){_sc.apply(this,arguments);const box=document.getElementById("v20pv");if(!box)return;const st=box.querySelector(".v20pvs");if(!st)return;
+ const k=+getComputedStyle(box).getPropertyValue("--v20k")||.3;st.style.zoom="1";
+ [...st.children].forEach(c=>{let w=c;if(!c.classList.contains("v20pg")){w=document.createElement("div");w.className="v20pg";st.insertBefore(w,c);w.appendChild(c)}
+  const sh=w.firstElementChild;sh.style.transform="none";const W=sh.offsetWidth||794,H=sh.offsetHeight||1123;sh.style.transform="scale("+k+")";w.style.width=W*k+"px";w.style.height=H*k+"px"})}}
 </script><!--/v27ob-->
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
