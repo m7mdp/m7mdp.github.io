@@ -10314,7 +10314,7 @@ async function tlSave(t,files){if(!files.length)return;const kk=tlKK(t);if(!kk)r
  if(fresh||en.v29full){en.v29full=1;tlFill(en,t)}else if(first){const has=x=>((en.type||"")+(en.axes||"")+(en.res||"")).indexOf(x)>=0;
   const app=" (تطبيق الإدارة الصفية)";if(!has(t.n))en.type=(en.type||"")+" — الأداة: "+t.n+app;
   if(!has(t.x))en.axes=(en.axes||"").replace(/\s+$/,"")+"\n"+t.x+(has("حصة واحدة أسبوعياً")?"":" وطُبّقت بمعدل حصة واحدة أسبوعياً على "+tlGrade()+".");
-  const ir=t.grp?tlFirst(TECH_R):tlFirst(t.r);if(!has(ir)&&!(t.grp&&has(tlFirst(TECH_R))))en.res=(en.res||"").replace(/\s+$/,"")+(en.res?" ":"")+ir}
+  const src=t.grp?TECH_R:t.r,ef=src.indexOf("وقد بذل")>=0?" "+src.slice(src.indexOf("وقد بذل")):"",ir=tlFirst(src)+(has("وقد بذل المعلم")?"":ef);if(!has(ir)&&!(t.grp&&has(tlFirst(TECH_R))))en.res=(en.res||"").replace(/\s+$/,"")+(en.res?" ":"")+ir}
  en.auto=0;mClose();touch();rr();toast(ok?"✓ أُضيفت إلى «"+en.title+"»":"لم تُرفع الصورة")}
 {const _a=addSheet;addSheet=function(){_a.apply(this,arguments);const g=document.querySelector("#md .addg2");if(g&&!document.querySelector("#md .tlbtn")){const b=document.createElement("button");b.className="tlbtn";b.innerHTML='<span class="aic" style="--c:#0f6e56">🗂️</span><b>أدوات الإدارة الصفية</b><small>مقياس الهدوء، نجم الأسبوع، تحدي الأسئلة…</small>';b.onclick=()=>{mClose();tlPick()};g.insertBefore(b,g.firstChild)}}}
 
