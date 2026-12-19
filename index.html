@@ -10365,6 +10365,15 @@ stp=function(d){const en=cur();const v=Math.max(0,Math.min(999,(parseInt(en.cnt)
 function v32Cnt(){const en=cur();if(!en)return;const r=prompt("عدد المشاركين / الطلاب",toEn(String(en.cnt||"")));if(r===null)return;const v=parseInt(toEn(r).trim());if(isNaN(v))return toast("اكتب رقماً");en.cnt=String(Math.max(0,Math.min(999,v)));const e=$("#cn");if(e)e.textContent=en.cnt;touch()}
 {const _c=cntCtl;cntCtl=function(){return _c.apply(this,arguments).replace('<b id="cn">','<b id="cn" role="button" tabindex="0" title="اضغط لكتابة العدد" onclick="v32Cnt()">')}}
 </script><!--/v32-->
+<script id="v33">
+/* v33: عدد المشاركين الافتراضي = كل طلاب المعلم في التقارير التي لا تخص فصلاً معيناً */
+function v33Tot(){try{return ros().length}catch(e){return 0}}
+function v33Cls(en){return!!(en&&((en.an&&en.an.gk)||en.gk||en.cls||(en.fm&&en.fm.info&&en.fm.info.cls)||/فصل\s*[0-9٠-٩]|(خامس|سادس|رابع|ثالث|ثاني|أول)\s*\/\s*[0-9٠-٩]/.test(en.title||"")))}
+function v33Ok(kk){const m=/^e(\d+)_(\d+)$/.exec(kk||"");return!!m&&+m[1]!==2&&+m[1]!==3&&!CNTL[kk]}
+function v33Mig(){const t=v33Tot();if(!t||!S||!S.ev)return;let ch=0;for(const kk in S.ev){if(!v33Ok(kk))continue;(S.ev[kk]||[]).forEach(en=>{if(!en||en.v33)return;if(String(en.cnt)==="36"&&!v33Cls(en)){en.cnt=String(t);ch=1}en.v33=1})}if(ch)touch()}
+{const _ne=newEntry;newEntry=function(it,j){const o=_ne.apply(this,arguments),t=v33Tot();try{if(o&&t&&v33Ok(key(it.n,j))&&!v33Cls(o)&&(o.cnt==="36"||o.cnt===""||o.cnt===classCnt()))o.cnt=String(t);if(o)o.v33=1}catch(e){}return o}}
+{const _r=render;render=function(){try{v33Mig()}catch(e){console.warn(e)}return _r.apply(this,arguments)}}
+</script><!--/v33-->
 
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
