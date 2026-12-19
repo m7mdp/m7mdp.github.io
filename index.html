@@ -10321,6 +10321,43 @@ async function tlSave(t,files){if(!files.length)return;const kk=tlKK(t);if(!kk)r
 {const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);const kk=key(n,j),ts=TOOLS.filter(t=>tlKK(t)===kk);if(!ts.length)return h;
  return`<div class="card tlin"><b>🗂️ أضف من أدوات الإدارة الصفية</b><div class="tlr">${ts.map(t=>`<button onclick="tlGo('${t.k}')"><span>${t.ic}</span><b>${t.n}</b></button>`).join("")}</div><small class="sm">ارفع صورة الأداة، ويُكتب التقرير هنا تلقائياً (صورتان على الأكثر).</small></div>`+h}}
 </script><!--/v29-->
+<style id="v30css">.v30w{border:1.5px solid #e0a43a;background:#fff8e8;color:#5a3b00;border-radius:12px;padding:10px 14px;margin:0 0 12px}.v30w b{display:block;margin-bottom:4px}.v30w ul{margin:0;padding-inline-start:20px}.v30w li{margin:2px 0}body.aui.dk .v30w{background:#3a2f17;color:#ffe3a8;border-color:#a8792a}
+.v30sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.v30sg>div{border:1px solid var(--bd,#c9d6dc);border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.v30sg small{opacity:.75}.v30sg .im{height:54px;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px}.v30sg .im img{max-height:50px;max-width:100%}.v30sg .im.no{background:transparent;border:1px dashed #c9a24a;color:#b07a10;font-size:13px}.v30sg .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.v30sg button{font:inherit;font-size:13px}
+@media(max-width:640px){.v30sg{grid-template-columns:1fr}}
+.sheet.v28vs .v28sg .v28s td img.v30i{position:absolute;left:4px;top:2px;height:11mm;max-width:60%;object-fit:contain}</style>
+<script id="v30">
+/* v30: تبادل الزيارات في صفحة واحدة دائماً، تواقيع الثلاثة، وتنبيه بالنواقص */
+const v30Src=g=>g?(g.data||g.url||""):"";
+function v30Sigs(en){const f=vfm(en);return{vr:sigSrc(),vd:v30Src(f.sgv),pr:v30Src(S.meta.sigPr)}}
+function v30Miss(en){const f=vfm(en),m=[];if(!(f.info.visited||"").trim())m.push("اسم المعلم المزار");if(!f.info.cls)m.push("الصف والفصل");if(!f.info.vdate)m.push("تاريخ الزيارة");if(!(f.info.topic||"").trim())m.push("موضوع الدرس");
+ const s=v30Sigs(en);if(!s.vr)m.push("توقيعك (المعلم الزائر)");if(!s.vd)m.push("توقيع المعلم المزار");if(!s.pr)m.push("توقيع مدير المدرسة");return m}
+{const _q=FORMREQ.e2_0;FORMREQ.e2_0=function(en){const m=_q.apply(this,arguments)||[],s=v30Sigs(en);if(!s.vr)m.push("توقيع المعلم الزائر");if(!s.vd)m.push("توقيع المعلم المزار");if(!s.pr)m.push("توقيع مدير المدرسة");return m}}
+/* التواقيع في الورقة */
+{const _vs=visitSheet;visitSheet=function(n,j,en){let h=_vs.apply(this,arguments);const s=v30Sigs(en),im=x=>x?`<img class="v30i" src="${x}" alt="">`:"";
+ return h.replace(/<td>التوقيع:<\/td><td>التوقيع:<\/td><\/tr>/,`<td>التوقيع:${im(s.vd)}</td><td>التوقيع:${im(s.pr)}</td></tr>`)}}
+/* لوحة التوقيع لأي شخص */
+function v30Sig(t){window.__v30t=t;sigPad();setTimeout(()=>{const m=document.querySelector("#md .sigw");if(!m)return;m.querySelector("h3").textContent=t==="pr"?"✍️ توقيع مدير المدرسة":"✍️ توقيع المعلم المزار";const p=m.querySelector("p.sm");if(p)p.textContent="يوقّع بإصبعه داخل المساحة البيضاء، ثم اضغط حفظ."+(t==="pr"?" يُحفظ توقيع المدير مرة واحدة ويظهر في كل تقارير الزيارات.":"");const b=m.querySelector(".bar .pri");if(b)b.setAttribute("onclick","v30SigSave()")},40)}
+async function v30SigSave(){const c=$("#sgc");if(!c||c._n<5){toast("ارسم التوقيع أولاً");return}
+ const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let i=0;i<c.width;i++){if(d[(y*c.width+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ const p=8,w=Math.max(1,x1-x0+p*2),h=Math.max(1,y1-y0+p*2),o=document.createElement("canvas");o.width=w;o.height=h;const ox=o.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,w,h);ox.drawImage(c,x0-p,y0-p,w,h,0,0,w,h);
+ const bl=await new Promise(r=>o.toBlob(r,"image/png"));const r=await up(new File([bl],"signature.png",{type:"image/png"}));if(!r)return;
+ const t=window.__v30t,g={id:r.id,url:r.url,path:r.path,type:"image/png",name:t==="pr"?"توقيع مدير المدرسة":"توقيع المعلم المزار"};if(!r.path)delete g.path;
+ if(t==="pr")S.meta.sigPr=g;else vfm(cur()).sgv=g;touch();mClose();rr();toast("✓ حُفظ التوقيع")}
+function v30Del(t){if(!confirm("حذف هذا التوقيع؟"))return;if(t==="pr")delete S.meta.sigPr;else if(t==="vd")delete vfm(cur()).sgv;touch();rr()}
+/* المحرر: تنبيه بالنواقص + قسم التواقيع */
+{const _ve=visitEditor;visitEditor=function(en){let h=_ve.apply(this,arguments);const m=v30Miss(en),s=v30Sigs(en),f=vfm(en);
+ const warn=m.length?`<div class="v30w" role="alert"><b>⚠️ قبل الطباعة أكمل ما يلي:</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+ const slot=(t,who,name,src,act)=>`<div><b>${who}</b><small>${esc(name||"—")}</small><div class="im${src?"":" no"}">${src?`<img src="${src}" alt="">`:"لم يوقّع بعد"}</div><div class="bar">${act}</div></div>`;
+ const sg=`<div class="card fm"><b class="fmt">٤. التواقيع</b><div class="v30sg">${slot("vr","المعلم الزائر",S.meta.tname,s.vr,s.vr?`<button type="button" class="ab" onclick="sigPad()">✍️ إعادة</button>`:`<button type="button" class="pri" onclick="sigPad()">✍️ وقّع</button>`)}${slot("vd","المعلم المزار",f.info.visited,s.vd,`<button type="button" class="${s.vd?"ab":"pri"}" onclick="v30Sig('vd')">✍️ ${s.vd?"إعادة":"وقّع"}</button>${s.vd?`<button type="button" class="ab" onclick="v30Del('vd')">حذف</button>`:""}`)}${slot("pr","مدير المدرسة",S.meta.pname,s.pr,`<button type="button" class="${s.pr?"ab":"pri"}" onclick="v30Sig('pr')">✍️ ${s.pr?"إعادة":"وقّع"}</button>${s.pr?`<button type="button" class="ab" onclick="v30Del('pr')">حذف</button>`:""}`)}</div><p class="sm">توقيعك من «توقيع المعلم» في الإعدادات. توقيع المدير يُحفظ مرة واحدة لكل الزيارات، وتوقيع المعلم المزار لكل زيارة.</p></div>`;
+ return warn+h+sg}}
+/* صفحة واحدة: الفحص الأخير لا يقسم الأوراق ذات الصفحة الواحدة، ثم تُضغط لتتسع */
+function v30Fit(){document.querySelectorAll("#pr .sheet.one").forEach(s=>{const pg=s.querySelector(":scope > .pg");if(!pg)return;const lim=pgLimit(s),ok=()=>pgBottom(pg)<=lim+0.5;if(ok())return;pg.style.zoom="";if(ok())return;
+ if(s.classList.contains("v28np")){s.classList.remove("v28np");if(ok())return}
+ let lo=.55,hi=1;for(let i=0;i<14;i++){const m=(lo+hi)/2;pg.style.zoom=String(m);if(ok())lo=m;else hi=m}pg.style.zoom=String(lo)})}
+{const _sf=v19Safe;v19Safe=function(){const F=[];document.querySelectorAll("#pr .sheet.one > .ft").forEach(e=>{e.classList.remove("ft");e.classList.add("v30ft");F.push(e)});
+ try{return _sf.apply(this,arguments)}finally{F.forEach(e=>{e.classList.remove("v30ft");e.classList.add("ft")});try{v30Fit()}catch(e){console.warn(e)}}}}
+</script><!--/v30-->
+
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
