@@ -10358,6 +10358,13 @@ function v30Fit(){document.querySelectorAll("#pr .sheet.one").forEach(s=>{const 
  try{return _sf.apply(this,arguments)}finally{F.forEach(e=>{e.classList.remove("v30ft");e.classList.add("ft")});try{v30Fit()}catch(e){console.warn(e)}}}}
 </script><!--/v30-->
 <style id="v31css">/* v31: ألوان كشف المتابعة في الورقة لا تتأثر بالوضع الداكن */body.dk .sheet .vok{color:#2f7a4f;background:#eef8f0}body.dk .sheet .vst{color:#9a6400;background:#fff3d6}body.dk .sheet .vab{color:#a32d2d;background:#fdeceb}body.dk .sheet .vlt{color:#6a4bb8;background:#f1ecfb}</style><!--/v31-->
+<style id="v32css">.stp b#cn{cursor:pointer;border-bottom:1px dashed currentColor}</style>
+<script id="v32">
+/* v32: عدد المشاركين حتى 999 (كل الفصول)، والضغط على الرقم يكتبه مباشرة */
+stp=function(d){const en=cur();const v=Math.max(0,Math.min(999,(parseInt(en.cnt)||0)+d));en.cnt=String(v);$("#cn").textContent=v;touch()};
+function v32Cnt(){const en=cur();if(!en)return;const r=prompt("عدد المشاركين / الطلاب",toEn(String(en.cnt||"")));if(r===null)return;const v=parseInt(toEn(r).trim());if(isNaN(v))return toast("اكتب رقماً");en.cnt=String(Math.max(0,Math.min(999,v)));const e=$("#cn");if(e)e.textContent=en.cnt;touch()}
+{const _c=cntCtl;cntCtl=function(){return _c.apply(this,arguments).replace('<b id="cn">','<b id="cn" role="button" tabindex="0" title="اضغط لكتابة العدد" onclick="v32Cnt()">')}}
+</script><!--/v32-->
 
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
