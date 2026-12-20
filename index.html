@@ -10531,6 +10531,13 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
 /* عند فتح التقرير تُعرف أبعاد صوره مسبقاً (للطباعة أيضاً)، ثم تُحدَّث لوحة الاختيار */
 {const _ep=entryPage;entryPage=function(n,j,k){const h=_ep.apply(this,arguments);try{const en=(S.ev[key(n,j)]||[])[k];const U=v39Imgs(en).map(v39Src).filter(u=>u&&!V39D.has(u));if(U.length)Promise.all(U.map(v39Load)).then(()=>{try{dzIdeas()}catch(e){}})}catch(e){}return h}}
 </script>
+<style id="v40css">
+/* v40 (2026-12-20) — البند 14: صفحة «تابع» التي لا تحوي إلا الشواهد تستغل مساحتها: يختفي مكان التواقيع الفارغ (المخفية أصلاً في صفحات التابع) وتقل الحواف، فتكبر الصور */
+.sheet.pgc:has(> .pg > .atsec:only-child) > .ft.nn table{display:none!important}
+.sheet.pgc:has(> .pg > .atsec:only-child) > .pg{padding-top:4px!important}
+.sheet.pgc:has(> .pg > .atsec:only-child) .atsec > .bx{padding-top:4px!important;padding-bottom:4px!important}
+.sheet.pgc:has(> .pg > .atsec:only-child) .at.v20g{margin-top:0!important;margin-bottom:0!important}
+</style>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
