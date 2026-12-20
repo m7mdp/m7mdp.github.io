@@ -10503,6 +10503,17 @@ function v37Break(){let n0=0;document.querySelectorAll("#pr .at.v37brk").forEach
 /* قبل التقسيم إلى صفحات؛ الصفحة الجديدة لا تستقبل فائض ما قبلها ولا تُدمج معه */
 {const _vb=v20Break;v20Break=function(){try{_vb.apply(this,arguments)}catch(e){console.warn(e)}try{v37Break()}catch(e){console.warn(e)}}}
 </script>
+<script id="v38">
+/* v38 (2026-12-20): بطاقة «أضف من تطبيق الإدارة الصفية» — الأداة المرتبطة بتقرير معيّن (تحدي الأسئلة ← استراتيجية التعلم باللعب) تظهر في تقريرها فقط وتُضاف إليه دائماً */
+(function(){const t=(typeof TOOLS!=="undefined"?TOOLS:[]).find(x=>x.k==="challenge");if(t){t.rp=/التعلم\s*باللعب/;t.rpn="استراتيجية التعلم باللعب"}})();
+function v38Match(en,rp){return !!en&&rp.test(String(en.title||""))}
+{const _tt=tlTarget;tlTarget=function(t){if(!t||!t.rp)return _tt.apply(this,arguments);const kk=tlKK(t);if(!kk)return null;const A=S.ev[kk]=S.ev[kk]||[];
+ const f=A.find(e=>v38Match(e,t.rp));if(f)return f;let en=null;try{const p=(PRE[kk]||[]).find(r=>t.rp.test(String(r[0]||"")));if(p)en=preEntry(kk,p)}catch(e){}
+ if(!en){const m=/^e(\d+)_(\d+)$/.exec(kk);en=newEntry0(I[+m[1]-1],+m[2]);en.title=t.rpn||en.title}A.push(en);return en}}
+{const _ep=entryPage;entryPage=function(n,j,k){let h=_ep.apply(this,arguments);try{if(typeof h!=="string"||h.indexOf('class="card tlin"')<0)return h;const kk=key(n,j),en=(S.ev[kk]||[])[k];
+ const ts=TOOLS.filter(t=>tlKK(t)===kk&&(!t.rp||v38Match(en,t.rp)));h=h.replace(/<div class="card tlin">[\s\S]*?<\/small><\/div>/,"");if(!ts.length)return h;const one=ts.length===1&&ts[0].rp;
+ return`<div class="card tlin"><b>📱 أضف من تطبيق الإدارة الصفية</b><div class="tlr">${ts.map(t=>`<button onclick="tlGo('${t.k}')"><span>${t.ic}</span><b>${t.n}</b></button>`).join("")}</div><small class="sm">${one?`ارفع صورة الأداة، وتُضاف إلى تقرير «${esc(ts[0].rpn)}» تلقائياً (صورتان على الأكثر).`:"ارفع صورة الأداة، ويُكتب التقرير هنا تلقائياً (صورتان على الأكثر)."}</small></div>`+h}catch(e){console.warn(e);return h}}}
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
