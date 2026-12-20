@@ -10514,6 +10514,23 @@ function v38Match(en,rp){return !!en&&rp.test(String(en.title||""))}
  const ts=TOOLS.filter(t=>tlKK(t)===kk&&(!t.rp||v38Match(en,t.rp)));h=h.replace(/<div class="card tlin">[\s\S]*?<\/small><\/div>/,"");if(!ts.length)return h;const one=ts.length===1&&ts[0].rp;
  return`<div class="card tlin"><b>📱 أضف من تطبيق الإدارة الصفية</b><div class="tlr">${ts.map(t=>`<button onclick="tlGo('${t.k}')"><span>${t.ic}</span><b>${t.n}</b></button>`).join("")}</div><small class="sm">${one?`ارفع صورة الأداة، وتُضاف إلى تقرير «${esc(ts[0].rpn)}» تلقائياً (صورتان على الأكثر).`:"ارفع صورة الأداة، ويُكتب التقرير هنا تلقائياً (صورتان على الأكثر)."}</small></div>`+h}catch(e){console.warn(e);return h}}}
 </script>
+<script id="v39">
+/* v39 (2026-12-20): صور الشواهد بحجمها الصحيح في المعاينة، وصورتان أفقيتان تُعرضان تحت بعض تلقائياً */
+const V39D=new Map();let V39A=null;
+function v39Src(x){return x&&(x.data||x.url)||""}
+function v39Load(u){return new Promise(r=>{if(!u||V39D.has(u))return r();const im=new Image();let done=false;const ok=()=>{if(done)return;done=true;if(im.naturalWidth)V39D.set(u,[im.naturalWidth,im.naturalHeight]);r()};im.onload=ok;im.onerror=ok;setTimeout(ok,6000);try{im.decoding="async"}catch(e){}im.src=u;if(im.complete&&im.naturalWidth)ok()})}
+function v39Imgs(en){return((en&&en.att)||[]).filter(x=>x&&/^image\//.test(x.type||"")&&x.type!=="image/x-gen"&&!x.v37k)}
+function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
+/* تلقائي: صورتان أفقيتان ← «صورتان تحت بعض» (ما اختاره المعلم بيده لا يتغير) */
+{const _au=v20Auto;v20Auto=function(n){try{if(n===2&&V39A){const im=V39A.filter(x=>x&&/^image\//.test(x.type||"")&&x.type!=="image/x-gen"&&!x.v37k);if(im.length===2&&im.every(v39Land))return"2v"}}catch(e){}return _au.apply(this,arguments)}}
+{const _ah=attHtml;attHtml=function(a){const o=V39A;V39A=Array.isArray(a)?a:null;try{return _ah.apply(this,arguments)}finally{V39A=o}}}
+/* المعاينة داخل صفحة التقرير كانت تُقاس قبل تحميل الصور فتبقى صغيرة؛ تُحمَّل الصور أولاً */
+{const _pn=v20PrevNow;v20PrevNow=function(){const args=arguments,self=this;let en=null;try{en=typeof dzCur==="function"?dzCur():cur()}catch(e){}
+ const U=v39Imgs(en).map(v39Src).filter(u=>u&&!V39D.has(u));if(!U.length)return _pn.apply(self,args);Promise.all(U.map(v39Load)).then(()=>_pn.apply(self,args))}}
+{const _dz=dzIdeas;dzIdeas=function(){const o=V39A;try{const en=dzCur();V39A=en&&en.att||null}catch(e){}try{return _dz.apply(this,arguments)}finally{V39A=o}}}
+/* عند فتح التقرير تُعرف أبعاد صوره مسبقاً (للطباعة أيضاً)، ثم تُحدَّث لوحة الاختيار */
+{const _ep=entryPage;entryPage=function(n,j,k){const h=_ep.apply(this,arguments);try{const en=(S.ev[key(n,j)]||[])[k];const U=v39Imgs(en).map(v39Src).filter(u=>u&&!V39D.has(u));if(U.length)Promise.all(U.map(v39Load)).then(()=>{try{dzIdeas()}catch(e){}})}catch(e){}return h}}
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
