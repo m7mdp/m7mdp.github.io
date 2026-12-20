@@ -10415,9 +10415,9 @@ body.dk .v37mb{background:#232428;color:#e8e8ea}
 .v37x{border:0;background:transparent;font-size:20px;color:inherit;cursor:pointer}
 .v37tabs{display:flex;gap:8px;flex-wrap:wrap}.v37tabs button{border:1px solid #c9d2da;border-radius:12px;padding:7px 14px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .v37tabs button.on{background:#2f7de1!important;border-color:#2f7de1!important;color:#fff!important}
-.v37g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;overflow:auto;min-height:120px}
-.v37c{position:relative;border-radius:12px;overflow:hidden;border:3px solid transparent;background:#e9edf0;aspect-ratio:3/4}
-.v37c.on{border-color:#2f7de1}.v37c img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.v37g{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;flex:1 1 auto;min-height:120px;overflow:auto}
+.v37c{position:relative;flex:0 0 calc((100% - 40px)/5);border-radius:12px;overflow:hidden;border:3px solid transparent;background:#e9edf0}.v37c::before{content:"";display:block;padding-top:133%}
+.v37c.on{border-color:#2f7de1}.v37c img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:cover;display:block;cursor:pointer}
 .v37k{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:#2f7de1;color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
 .v37u{position:absolute;top:6px;right:6px;border:0!important;border-radius:10px!important;padding:3px 9px!important;background:#16a34a!important;color:#fff!important;min-height:0!important;width:auto!important;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .v37ul{border:1px solid #c9d2da;border-radius:14px;padding:10px}.v37ul a{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;text-decoration:none;color:inherit;background:rgba(127,140,150,.12);margin-top:6px}
@@ -10433,7 +10433,7 @@ body.dk .v37mb{background:#232428;color:#e8e8ea}
 .v37ov{position:absolute;inset:0 0 auto 0;height:var(--v37h,160px)!important;z-index:4;border:0!important;background:rgba(47,125,225,.08)!important;padding:0!important;cursor:pointer;display:block;width:100%}
 .v37ov i{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);color:#fff;font-style:normal;display:grid;place-items:center}
 .aiw2.v37on .v37ov i{background:#2f7de1}
-@media (max-width:600px){.v37g{grid-template-columns:repeat(3,1fr)}.v37act button{flex:1 1 45%}}
+@media (max-width:900px){.v37c{flex-basis:calc((100% - 30px)/4)}}@media (max-width:600px){.v37c{flex-basis:calc((100% - 20px)/3)}.v37act button{flex:1 1 45%}}
 </style>
 <script id="v37b">
 /* v37 (2026-12-20) — البند 9: إضافة الصور «من الفرز» (بنك الصور) مع عدّاد الاستخدام، والبند 12: شكل كل صورة أو مجموعة */
@@ -10446,12 +10446,12 @@ function v37BankClose(){const d=document.getElementById("v37bm");if(d)d.remove()
 function v37BankTog(i){const k=V37B.sel.indexOf(i);if(k>=0)V37B.sel.splice(k,1);else{if(V37B.inp&&!V37B.inp.multiple)V37B.sel=[];V37B.sel.push(i)}v37BankDraw()}
 function v37BankUses(i){V37B.up=V37B.up===i?-1:i;v37BankDraw()}
 function v37BankDraw(){let d=document.getElementById("v37bm");if(!d){d=document.createElement("div");d.id="v37bm";d.className="v37m";d.onclick=e=>{if(e.target===d)v37BankClose()};document.body.appendChild(d)}
- const B=bankList().map((a,i)=>({a,i,u:v37Uses(a)})),nu=B.filter(o=>!o.u.length).length,L=V37B.tab==="new"?B.filter(o=>!o.u.length):B,add=V37B.mode==="add";
+ const B=bankList().map((a,i)=>({a,i,u:v37Uses(a)})),nu=B.filter(o=>!o.u.length).length,L=V37B.tab==="new"?B.filter(o=>!o.u.length):V37B.tab==="used"?B.filter(o=>o.u.length):B,add=V37B.mode==="add";
  const up=V37B.up>=0&&B[V37B.up]?B[V37B.up]:null;
  d.innerHTML=`<div class="v37mb" role="dialog" aria-modal="true" aria-label="صور الفرز"><div class="v37mh"><b>🗂 ${add?"اختر من الفرز":"صور الفرز"}</b><button type="button" class="v37x" onclick="v37BankClose()" aria-label="إغلاق">✕</button></div>
- <div class="v37tabs"><button type="button" class="${V37B.tab==="new"?"on":""}" onclick="V37B.tab='new';v37BankDraw()">غير المستخدمة (${dg(nu)})</button><button type="button" class="${V37B.tab==="all"?"on":""}" onclick="V37B.tab='all';v37BankDraw()">عرض الكل (${dg(B.length)})</button></div>
- ${up?`<div class="v37ul"><b>✓ مستخدمة في ${up.u.length===1?"تقرير واحد":up.u.length===2?"تقريرين":dg(up.u.length)+" تقارير"}</b>${up.u.map(o=>`<a href="#e${o.n}-${o.j}-${o.k}" onclick="v37BankClose()"><b>البند ${dg(o.n)}: ${esc(o.t)}</b><span>فتح ←</span></a>`).join("")}</div>`:""}
- <div class="v37g">${L.length?L.map(o=>{const on=V37B.sel.indexOf(o.i)>=0;return`<div class="v37c${on?" on":""}"><img src="${esc(o.a.data||o.a.url||"")}" alt="${esc(o.a.name||"")}" loading="lazy" onclick="${add?`v37BankTog(${o.i})`:"zoomImg(this.src)"}">${on?`<i class="v37k">✓</i>`:""}${o.u.length?`<button type="button" class="v37u" onclick="v37BankUses(${o.i})" title="أين استُخدمت؟">✓ ${dg(o.u.length)}</button>`:""}</div>`}).join(""):`<p class="sm">${V37B.tab==="new"&&B.length?"كل صور الفرز مستخدمة. اضغط «عرض الكل» لإعادة استخدام صورة.":"لا توجد صور في الفرز بعد."}</p>`}</div>
+ <div class="v37tabs"><button type="button" class="${V37B.tab==="new"?"on":""}" onclick="V37B.tab='new';v37BankDraw()">غير المستخدمة (${dg(nu)})</button><button type="button" class="${V37B.tab==="used"?"on":""}" onclick="V37B.tab='used';v37BankDraw()">المستخدمة (${dg(B.length-nu)})</button><button type="button" class="${V37B.tab==="all"?"on":""}" onclick="V37B.tab='all';v37BankDraw()">الكل (${dg(B.length)})</button></div>
+ ${up?`<div class="v37ul"><b>✓ استُخدمت ${up.u.length===1?"مرة واحدة":up.u.length===2?"مرتين":dg(up.u.length)+" مرات"} — في ${up.u.length===1?"تقرير واحد":up.u.length===2?"تقريرين":dg(up.u.length)+" تقارير"}</b>${up.u.map(o=>`<a href="#e${o.n}-${o.j}-${o.k}" onclick="v37BankClose()"><b>البند ${dg(o.n)}: ${esc(o.t)}</b><span>فتح ←</span></a>`).join("")}</div>`:""}
+ <div class="v37g">${L.length?L.map(o=>{const on=V37B.sel.indexOf(o.i)>=0;return`<div class="v37c${on?" on":""}"><img src="${esc(o.a.data||o.a.url||"")}" alt="${esc(o.a.name||"")}" loading="lazy" onclick="${add?`v37BankTog(${o.i})`:"zoomImg(this.src)"}">${on?`<i class="v37k">✓</i>`:""}${o.u.length?`<button type="button" class="v37u" onclick="v37BankUses(${o.i})" title="أين استُخدمت؟">✓ ${dg(o.u.length)}</button>`:""}</div>`}).join(""):`<p class="sm">${!B.length?"لا توجد صور في الفرز بعد.":V37B.tab==="new"?"كل صور الفرز مستخدمة. اضغط «المستخدمة» أو «الكل» لإعادة استخدام صورة.":"لم تستخدم أي صورة من الفرز بعد."}</p>`}</div>
  <div class="v37f"><button type="button" class="ab" onclick="v37BankClose()">${add?"إلغاء":"إغلاق"}</button>${add?`<button type="button" class="pri" onclick="v37BankAdd()" ${V37B.sel.length?"":"disabled"}>إضافة (${dg(V37B.sel.length)})</button>`:""}</div></div>`}
 async function v37BankAdd(){const inp=V37B.inp,A=V37B.sel.map(i=>bankList()[i]).filter(Boolean);if(!inp||!A.length)return;toast("جارٍ إضافة الصور من الفرز…");const dt=new DataTransfer();
  for(const a of A){try{const r=await fetch(a.data||a.url);const b=await r.blob();const nm=String(a.name||"صورة").replace(/[\\/:*?"<>|]+/g,"_");const f=new File([b],/\.\w{2,4}$/.test(nm)?nm:nm+".jpg",{type:b.type||a.type||"image/jpeg",lastModified:Date.now()});V37BK.set(f.name+"|"+f.size,a);dt.items.add(f)}catch(e){console.warn(e)}}
