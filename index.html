@@ -10403,6 +10403,106 @@ let V37XA=null;
  xs.forEach(s=>{const l=v37Lab(s),r=v37Rib(s);const sig=(!r&&H.indexOf("xS:")>=0)?"xS:":"xS:"+l;if(out.some(x=>x.sig===sig||x.sig==="xS:"+l))return;out.push({sig,l:"📄 ورقة: "+(l||"ورقة إضافية"),top:1})});
  return out}}
 </script>
+<style id="v37bcss">
+/* البند 9: «من الفرز» */
+.v37m{position:fixed;inset:0;z-index:9999;background:rgba(10,14,20,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.v37mb{background:var(--card,#fff);color:inherit;border-radius:20px;max-width:760px;width:100%;max-height:88vh;display:flex;flex-direction:column;gap:10px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+body.dk .v37mb{background:#232428;color:#e8e8ea}
+.v37sm{max-width:380px}.v37sm>b{font-size:17px}
+.v37o{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;border:1.5px solid #d6dde3;border-radius:14px;padding:12px 14px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.v37o small{font-weight:400;opacity:.75}.v37gold{background:#e9b949!important;border-color:#e9b949!important;color:#1a1a1a!important}.v37gold small{color:#3a2f10!important;opacity:1}
+.v37mh{display:flex;justify-content:space-between;align-items:center}.v37mh b{font-size:17px}
+.v37x{border:0;background:transparent;font-size:20px;color:inherit;cursor:pointer}
+.v37tabs{display:flex;gap:8px;flex-wrap:wrap}.v37tabs button{border:1px solid #c9d2da;border-radius:12px;padding:7px 14px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.v37tabs button.on{background:#2f7de1!important;border-color:#2f7de1!important;color:#fff!important}
+.v37g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;overflow:auto;min-height:120px}
+.v37c{position:relative;border-radius:12px;overflow:hidden;border:3px solid transparent;background:#e9edf0;aspect-ratio:3/4}
+.v37c.on{border-color:#2f7de1}.v37c img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.v37k{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:#2f7de1;color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.v37u{position:absolute;top:6px;right:6px;border:0!important;border-radius:10px!important;padding:3px 9px!important;background:#16a34a!important;color:#fff!important;min-height:0!important;width:auto!important;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.v37ul{border:1px solid #c9d2da;border-radius:14px;padding:10px}.v37ul a{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;text-decoration:none;color:inherit;background:rgba(127,140,150,.12);margin-top:6px}
+.v37ul a span{color:#2f7de1;white-space:nowrap}
+.v37f{display:flex;justify-content:space-between;gap:8px}
+/* البند 12: شكل كل صورة */
+.v37bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.v37bar .ab.on{background:#2f7de1;color:#fff;border-color:#2f7de1}.v37bar small{opacity:.75}
+.v37act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(127,140,150,.12);border-radius:14px;padding:10px;margin-bottom:8px}.v37act span{width:100%;font-size:14px;opacity:.85}
+.v37act button{border:1px solid #c9d2da;border-radius:12px;padding:8px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.v37act button.v37p{background:#e9b949!important;border-color:#e9b949!important;color:#1a1a1a!important;font-weight:700}
+.aiw2.v37t{position:relative}.aiw2.v37on .ai{outline:3px solid #2f7de1;outline-offset:2px;border-radius:10px}
+.v37b{position:absolute;top:6px;right:6px;z-index:3;border-radius:9px;padding:2px 8px;font-size:12px;font-weight:700;background:#c4b5fd;color:#1a1a1a}.v37b.f{background:#f87171;color:#fff}
+.v37ov{position:absolute;inset:0 0 auto 0;height:var(--v37h,160px)!important;z-index:4;border:0!important;background:rgba(47,125,225,.08)!important;padding:0!important;cursor:pointer;display:block;width:100%}
+.v37ov i{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);color:#fff;font-style:normal;display:grid;place-items:center}
+.aiw2.v37on .v37ov i{background:#2f7de1}
+@media (max-width:600px){.v37g{grid-template-columns:repeat(3,1fr)}.v37act button{flex:1 1 45%}}
+</style>
+<script id="v37b">
+/* v37 (2026-12-20) — البند 9: إضافة الصور «من الفرز» (بنك الصور) مع عدّاد الاستخدام، والبند 12: شكل كل صورة أو مجموعة */
+/* ---------- البند 9 ---------- */
+function v37Same(a,x){if(!a||!x||a===x)return false;if(a.path)return x.path===a.path;if(a.id&&x.id===a.id)return true;const u=a.data||a.url;return !!u&&(x.data||x.url)===u}
+function v37Uses(a){const out=[];if(!a)return out;Object.keys(S.ev||{}).forEach(kk=>{const m=/^e(\d+)_(\d+)$/.exec(kk);if(!m)return;(S.ev[kk]||[]).forEach((en,k)=>{if(en&&Array.isArray(en.att)&&en.att.some(x=>v37Same(a,x))){let t=en.title||"";if(!t)try{t=I[+m[1]-1].ev[+m[2]][0]}catch(e){}out.push({n:+m[1],j:+m[2],k,t})}})});return out}
+const V37B={inp:null,mode:"add",tab:"new",sel:[],up:-1};const V37BK=new Map();let V37CL=null;
+function v37BankOpen(inp,mode){V37B.inp=inp||null;V37B.mode=mode||"add";V37B.sel=[];V37B.up=-1;V37B.tab=bankList().some(a=>!v37Uses(a).length)?"new":"all";v37BankDraw()}
+function v37BankClose(){const d=document.getElementById("v37bm");if(d)d.remove();V37B.inp=null}
+function v37BankTog(i){const k=V37B.sel.indexOf(i);if(k>=0)V37B.sel.splice(k,1);else{if(V37B.inp&&!V37B.inp.multiple)V37B.sel=[];V37B.sel.push(i)}v37BankDraw()}
+function v37BankUses(i){V37B.up=V37B.up===i?-1:i;v37BankDraw()}
+function v37BankDraw(){let d=document.getElementById("v37bm");if(!d){d=document.createElement("div");d.id="v37bm";d.className="v37m";d.onclick=e=>{if(e.target===d)v37BankClose()};document.body.appendChild(d)}
+ const B=bankList().map((a,i)=>({a,i,u:v37Uses(a)})),nu=B.filter(o=>!o.u.length).length,L=V37B.tab==="new"?B.filter(o=>!o.u.length):B,add=V37B.mode==="add";
+ const up=V37B.up>=0&&B[V37B.up]?B[V37B.up]:null;
+ d.innerHTML=`<div class="v37mb" role="dialog" aria-modal="true" aria-label="صور الفرز"><div class="v37mh"><b>🗂 ${add?"اختر من الفرز":"صور الفرز"}</b><button type="button" class="v37x" onclick="v37BankClose()" aria-label="إغلاق">✕</button></div>
+ <div class="v37tabs"><button type="button" class="${V37B.tab==="new"?"on":""}" onclick="V37B.tab='new';v37BankDraw()">غير المستخدمة (${dg(nu)})</button><button type="button" class="${V37B.tab==="all"?"on":""}" onclick="V37B.tab='all';v37BankDraw()">عرض الكل (${dg(B.length)})</button></div>
+ ${up?`<div class="v37ul"><b>✓ مستخدمة في ${up.u.length===1?"تقرير واحد":up.u.length===2?"تقريرين":dg(up.u.length)+" تقارير"}</b>${up.u.map(o=>`<a href="#e${o.n}-${o.j}-${o.k}" onclick="v37BankClose()"><b>البند ${dg(o.n)}: ${esc(o.t)}</b><span>فتح ←</span></a>`).join("")}</div>`:""}
+ <div class="v37g">${L.length?L.map(o=>{const on=V37B.sel.indexOf(o.i)>=0;return`<div class="v37c${on?" on":""}"><img src="${esc(o.a.data||o.a.url||"")}" alt="${esc(o.a.name||"")}" loading="lazy" onclick="${add?`v37BankTog(${o.i})`:"zoomImg(this.src)"}">${on?`<i class="v37k">✓</i>`:""}${o.u.length?`<button type="button" class="v37u" onclick="v37BankUses(${o.i})" title="أين استُخدمت؟">✓ ${dg(o.u.length)}</button>`:""}</div>`}).join(""):`<p class="sm">${V37B.tab==="new"&&B.length?"كل صور الفرز مستخدمة. اضغط «عرض الكل» لإعادة استخدام صورة.":"لا توجد صور في الفرز بعد."}</p>`}</div>
+ <div class="v37f"><button type="button" class="ab" onclick="v37BankClose()">${add?"إلغاء":"إغلاق"}</button>${add?`<button type="button" class="pri" onclick="v37BankAdd()" ${V37B.sel.length?"":"disabled"}>إضافة (${dg(V37B.sel.length)})</button>`:""}</div></div>`}
+async function v37BankAdd(){const inp=V37B.inp,A=V37B.sel.map(i=>bankList()[i]).filter(Boolean);if(!inp||!A.length)return;toast("جارٍ إضافة الصور من الفرز…");const dt=new DataTransfer();
+ for(const a of A){try{const r=await fetch(a.data||a.url);const b=await r.blob();const nm=String(a.name||"صورة").replace(/[\\/:*?"<>|]+/g,"_");const f=new File([b],/\.\w{2,4}$/.test(nm)?nm:nm+".jpg",{type:b.type||a.type||"image/jpeg",lastModified:Date.now()});V37BK.set(f.name+"|"+f.size,a);dt.items.add(f)}catch(e){console.warn(e)}}
+ if(!dt.files.length){toast("تعذر تحميل الصور من الفرز؛ تحقق من الاتصال");return}v37BankClose();try{inp.files=dt.files}catch(e){}inp.dispatchEvent(new Event("change",{bubbles:true}))}
+/* الصورة المأخوذة من الفرز لا تُرفع مرة ثانية: يُستخدم نفس الملف المحفوظ */
+{const _up=up;up=async function(file){try{const k=file&&(file.name+"|"+file.size),a=k&&V37BK.get(k);if(a){V37BK.delete(k);const r={id:a.path||a.id||("b"+Date.now().toString(36)),url:a.url||a.data,path:a.path};if(!r.path)delete r.path;if(r.url)return r}}catch(e){}return _up.apply(this,arguments)}}
+function v37Menu(inp){let d=document.getElementById("v37mn");if(d)d.remove();d=document.createElement("div");d.id="v37mn";d.className="v37m";
+ d.innerHTML=`<div class="v37mb v37sm" role="dialog" aria-modal="true" aria-label="إضافة صورة"><b>إضافة صورة</b><button type="button" class="v37o v37gold" id="v37ob">🗂 من الفرز <small>${dg(bankList().length)} ${bankList().length===1?"صورة":"صور"}</small></button><button type="button" class="v37o" id="v37od">📱 من الجهاز <small>مكتبة الصور، التقاط صورة، اختيار ملفات</small></button><button type="button" class="ab" id="v37oc">إلغاء</button></div>`;document.body.appendChild(d);
+ d.querySelector("#v37ob").onclick=()=>{d.remove();v37BankOpen(inp,"add")};d.querySelector("#v37od").onclick=()=>{d.remove();V37CL.call(inp)};d.querySelector("#v37oc").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()}}
+function v37ImgIn(i){const a=String(i.accept||"").toLowerCase();return !a||/image/.test(a)}
+{const _cl=HTMLInputElement.prototype.click;V37CL=_cl;HTMLInputElement.prototype.click=function(){try{if(this.type==="file"&&!this.hasAttribute("capture")&&v37ImgIn(this)&&!/^#(sort|admin-import)/.test(location.hash)&&typeof bankList==="function"&&bankList().length){v37Menu(this);return}}catch(e){}return _cl.apply(this,arguments)}}
+/* صفحة الفرز: عرض صور البنك وأين استُخدمت؛ والفرز يتخطى المستخدم منها */
+{const _sp=sortPage;sortPage=function(){let h=_sp.apply(this,arguments);try{if(bankList().length)h=h.replace('<button class="pri" onclick="bankSort()">',`<button class="ab" onclick="v37BankOpen(null,'view')">🖼 عرض الصور وأين استُخدمت</button><button class="pri" onclick="bankSort()">`)}catch(e){}return h}}
+{const _bs=bankSort;bankSort=function(){const all=S.meta.unc;if(!Array.isArray(all))return _bs.apply(this,arguments);S.meta.unc=all.filter(a=>!v37Uses(a).length);try{return _bs.apply(this,arguments)}finally{S.meta.unc=all}}}
+
+/* ---------- البند 12: صفحة كاملة / صورتين جنب بعض / دمج / فك ---------- */
+const V37S={on:false,sel:[],h:"",bar:""};
+function v37IsIm(x){return !!x&&/^image\//.test(x.type||"")&&x.type!=="image/x-gen"}
+function v37GL(k){return k==="full"?"⬜ كاملة":/^p:/.test(k||"")?"▥ "+k.slice(2):""}
+function v37Chk(){if(V37S.h!==location.hash){V37S.on=false;V37S.sel=[];V37S.h=location.hash}}
+function v37SelTog(){v37Chk();V37S.on=!V37S.on;V37S.sel=[];rr()}
+function v37Tog(y){v37Chk();const i=V37S.sel.indexOf(y);if(i<0)V37S.sel.push(y);else V37S.sel.splice(i,1);rr()}
+function v37NextG(en){const L="أبجدهوزحطي",u=new Set((en.att||[]).map(x=>x&&x.v37k).filter(k=>/^p:/.test(k||"")).map(k=>k.slice(2)));for(const c of L)if(!u.has(c))return c;return String(u.size+1)}
+function v37Act(k){const en=cur();if(!en)return;const Y=V37S.sel.slice().sort((a,b)=>a-b).filter(y=>v37IsIm((en.att||[])[y]));if(!Y.length){toast("حدّد صورة أو أكثر أولاً");return}
+ if(k==="col"){if(Y.length<2){toast("حدّد صورتين أو أكثر للدمج");return}if(Y.length>9){toast("الحد الأعلى للدمج ٩ صور");return}V37S.on=false;V37S.sel=[];colOpen();if(COL){COL.src.forEach(s=>{s.on=Y.indexOf(s.ref)>=0});COL.lay=0;try{colPick()}catch(e){}}return}
+ if(k==="pair"&&Y.length<2){toast("حدّد صورتين أو أكثر");return}
+ const g=k==="pair"?"p:"+v37NextG(en):k==="full"?"full":"";Y.forEach(y=>{if(g)en.att[y].v37k=g;else delete en.att[y].v37k});V37S.on=false;V37S.sel=[];touch();rr();
+ toast(k==="full"?(Y.length===1?"✓ الصورة صفحة كاملة":"✓ كل صورة صفحة كاملة"):k==="pair"?"✓ تُعرض صورتين جنب بعض":"✓ رجعت للترتيب التلقائي")}
+{const _ae=attEditor;attEditor=function(en){let h=_ae.apply(this,arguments);try{v37Chk();const A=(en&&en.att)||[];if(!A.some(v37IsIm))return h;let y=-1;
+ h=h.replace(/<div class="aiw2">/g,()=>{y++;const x=A[y],k=x&&x.v37k,sel=V37S.sel.indexOf(y)>=0,on=V37S.on&&v37IsIm(x);return`<div class="aiw2 v37t${sel?" v37on":""}">`+(k&&v37IsIm(x)?`<span class="v37b${k==="full"?" f":""}">${v37GL(k)}</span>`:"")+(on?`<button type="button" class="v37ov" onclick="v37Tog(${y})" aria-pressed="${sel}" aria-label="تحديد الصورة ${y+1}"><i>${sel?"✓":""}</i></button>`:"")});
+ const bar=`<div class="v37bar"><button type="button" class="ab${V37S.on?" on":""}" onclick="v37SelTog()">${V37S.on?"✕ إنهاء التحديد":"✓ تحديد"}</button><small>${V37S.on?"اضغط على الصور، ثم اختر ماذا تفعل بها":"لعرض صورة في صفحة كاملة، أو صورتين جنب بعض، أو دمج صور في صورة واحدة"}</small></div>`+(V37S.on?`<div class="v37act"><span>${V37S.sel.length?`حدّدت ${dg(V37S.sel.length)} ${V37S.sel.length===1?"صورة":"صور"} — ماذا تفعل بها؟`:"اضغط على الصور لتحديدها"}</span><button type="button" onclick="v37Act('full')">⬜ صفحة كاملة</button><button type="button" onclick="v37Act('pair')">▥ صورتين جنب بعض</button><button type="button" class="v37p" onclick="v37Act('col')">🧩 دمجها في صورة وحدة</button><button type="button" onclick="v37Act('')">↩ فك</button></div>`:"");
+ V37S.bar=bar}catch(e){console.warn(e)}return h}}
+/* شريط التحديد فوق شبكة الصور مباشرة (بعد أن تضيف الطبقات الأخرى لوحاتها) */
+{const _ep=entryPage;entryPage=function(){let h=_ep.apply(this,arguments);try{const b=V37S.bar;V37S.bar="";if(b&&typeof h==="string"){const i=h.indexOf('<div id="atts"');if(i>=0)h=h.slice(0,i)+b+h.slice(i)}}catch(e){}return h}}
+/* في التقرير المطبوع: الصور العادية أولاً، ثم مجموعات «صورتين جنب بعض»، ثم الصفحات الكاملة */
+{const _ah=attHtml;attHtml=function(a){if(!Array.isArray(a)||!a.some(x=>x&&x.v37k&&v37IsIm(x)))return _ah.apply(this,arguments);
+ const auto=[],G={},go=[],full=[];a.forEach(x=>{const k=x&&x.v37k;if(!k||!v37IsIm(x))auto.push(x);else if(k==="full")full.push(x);else{if(!G[k]){G[k]=[];go.push(k)}G[k].push(x)}});
+ const en=V20EN,had=en&&Object.prototype.hasOwnProperty.call(en,"v20lay"),sv=en&&en.v20lay;
+ const run=(arr,lay)=>{if(!arr.length)return"";if(en&&lay)en.v20lay=lay;try{return _ah.call(this,arr)}finally{if(en){if(had)en.v20lay=sv;else delete en.v20lay}}};
+ const brk=x=>x.replace('<div class="at ','<div class="at v37brk ');
+ let h=run(auto,null);go.forEach(k=>{h+=brk(run(G[k],G[k].length>2?"4":"2h"))});full.forEach(x=>{h+=brk(run([x],"1"))});return h}}
+/* كل مجموعة وكل صفحة كاملة تبدأ صفحة جديدة (مع ترويسة القسم وإطاره) */
+function v37Real(ch){for(let i=0;i<ch.length;i++){let p=ch[i].previousElementSibling;while(p){if(!/\bt2\b/.test(p.className||"")&&p.offsetHeight>2)return true;p=p.previousElementSibling}}return false}
+function v37Break(){let n0=0;document.querySelectorAll("#pr .at.v37brk").forEach(at=>{const s=at.closest(".sheet"),pg=s&&s.querySelector(":scope > .pg");if(!pg||!pg.contains(at))return;
+ const ch=[];let x=at;while(x&&x!==pg){ch.unshift(x);x=x.parentElement}if(x!==pg||!v37Real(ch))return;n0++;
+ const n=pgNew(s),np=n.querySelector(":scope > .pg");n.classList.remove("pgc");n.classList.add("idc","v37pg");
+ let par=np;ch.forEach((el,i)=>{const t2=el.previousElementSibling;if(t2&&/\bt2\b/.test(t2.className||"")){const c=t2.cloneNode(true);c.dataset.v20cut="1";par.appendChild(c)}if(i===ch.length-1){let y=el;while(y){const nx=y.nextElementSibling;par.appendChild(y);y=nx}return}const c=el.cloneNode(false);c.dataset.v20cut="1";par.appendChild(c);let y=el.nextElementSibling;while(y){const nx=y.nextElementSibling;par.appendChild(y);y=nx}par=c})});
+ return n0}
+/* قبل التقسيم إلى صفحات؛ الصفحة الجديدة لا تستقبل فائض ما قبلها ولا تُدمج معه */
+{const _vb=v20Break;v20Break=function(){try{_vb.apply(this,arguments)}catch(e){console.warn(e)}try{v37Break()}catch(e){console.warn(e)}}}
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
