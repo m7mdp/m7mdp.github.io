@@ -10383,6 +10383,26 @@ function v33Mig(){const t=v33Tot();if(!t||!S||!S.ev)return;let ch=0;for(const kk
 </script><!--/v35-->
 <style id="v36css">/* v36: نافذة «المساعد يقترح» — اسم .sgi يتعارض مع أيقونة 36px في لوحة الإحصائيات فتنضغط الصياغات */.sgl .sgi{width:auto!important;height:auto!important;display:grid!important;align-items:start;justify-content:stretch;flex:initial;background:transparent!important;color:inherit!important;filter:none!important;border-radius:12px}.sgl .sgi span{display:block}</style><!--/v36-->
 
+<style id="v37css">
+/* v37 (البند 10): لا إطار داخلي حول صور الشواهد؛ يبقى إطار القسم (.bx) فقط */
+/* قالب 26 كان يفرض إطارًا عبر html body .sheet.d26 .at، فتلزم أولوية أعلى */
+html body section.sheet[class] .at.v20g{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+</style>
+<script id="v37">
+/* v37 (2026-12-20) — البند 11: الأوراق الرسمية المعروضة كمرفقات (مثل «قواعد فصلنا» و«ميثاق الفصل») تحترم الإخفاء */
+function v37Sec(h){const t=document.createElement("template");t.innerHTML=String(h||"");return t.content.querySelector("section.sheet")}
+function v37Rib(s){return s?v19N((s.querySelector(".rib")||{}).textContent||""):""}
+function v37Lab(s){if(!s)return"";const q=s.querySelector(".rib")||s.querySelector(".rupt")||s.querySelector("h1,h2,h3,.t2");return v19N((q||{}).textContent||"")}
+function v37Hid(en,s){const H=en&&en.v19hid;if(!H||!H.length||!s)return false;const l=v37Lab(s);return(l&&H.indexOf("xS:"+l)>=0)||(!v37Rib(s)&&H.indexOf("xS:")>=0)}
+let V37XA=null;
+{const _xa=xaAtts;V37XA=_xa;xaAtts=function(n,j,en){const a=_xa.apply(this,arguments)||[];if(!en||!en.v19hid||!en.v19hid.length)return a;
+ return a.map(h=>String(h).split(/(?=<section class="sheet)/).filter(x=>!/^<section/.test(x)||!v37Hid(en,v37Sec(x))).join("")).filter(h=>/<section/.test(h))}}
+{const _hl=v19HideList;v19HideList=function(n,j,k){const L=_hl.apply(this,arguments)||[];const en=cur();if(!en)return L;const H=en.v19hid||[];
+ let xs=[];try{const it=I[n-1],kk=key(n,j);if(V37XA&&((S.ev[kk]||[])[0]===en||!/e(2_0)$/.test(kk)))V37XA(n,j,en).forEach(h=>String(h).split(/(?=<section class="sheet)/).forEach(x=>{const s=v37Sec(x);if(s)xs.push(s)}))}catch(e){}
+ const out=L.map(x=>{if(x.sig==="xS:"&&!/[^\s]/.test((x.l||"").replace(/📄 صفحة كاملة: |ورقة إضافية/g,"")))return x;return x});
+ xs.forEach(s=>{const l=v37Lab(s),r=v37Rib(s);const sig=(!r&&H.indexOf("xS:")>=0)?"xS:":"xS:"+l;if(out.some(x=>x.sig===sig||x.sig==="xS:"+l))return;out.push({sig,l:"📄 ورقة: "+(l||"ورقة إضافية"),top:1})});
+ return out}}
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
