@@ -10587,6 +10587,15 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
 .v42pv img{height:84px;width:64px;object-fit:cover;border-radius:8px;cursor:zoom-in}
 .v42pv img.one{height:auto;width:auto;max-height:150px;max-width:100%;border-radius:10px}
 .v42pv em{font-style:normal;font-weight:bold}
+/* الكمبيوتر والآيباد: شبكة صور */
+@media(min-width:700px){
+.v42l{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.v42c{flex-direction:column;padding:10px}
+.v42t{width:100%;height:210px}
+.v42b{gap:8px}
+.v42u+.v42row{flex-direction:column}
+.v42u a{display:block;margin:3px 0}
+}
 .v37c .v42z{position:absolute;bottom:4px;left:4px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 7px;cursor:zoom-in}
 </style>
 <script id="v42">
@@ -10612,7 +10621,9 @@ const V42={tab:"new",sel:[],selOn:false};
 function v42Rec(){return (S.meta.v42rec||[]).filter(d=>/^e\d+_\d+/.test(d)||d==="crs").slice(0,4)}
 function v42List(){const B=bankList().map((a,i)=>({a,i,u:v42Used(a)}));return{B,nw:B.filter(o=>!o.u.length),us:B.filter(o=>o.u.length)}}
 function v42Date(a){try{return a.tm?new Date(a.tm).toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}):""}catch(e){return""}}
-function v42Page(){const {B,nw,us}=v42List(),t=V42.tab==="used"&&us.length?"used":V42.tab==="all"?"all":"new",L=t==="new"?nw:t==="used"?us:B;V42.tab=t;V42.L=L.map(o=>o.i);
+/* إرجاع الصور القديمة: صور نُقلت من الفرز/البنك إلى التقارير قبل v42 كانت تُحذف من البنك؛ تعود إلى «صوري» (تظهر في «مستخدمة» مع أماكنها). مرة واحدة، دون تغيير أي تقرير */
+function v42Mig(){try{if(S.meta.v42bf)return 0;const B=bankList(),add=[];Object.keys(S.ev||{}).forEach(kk=>{if(!/^e\d+_\d+$/.test(kk))return;(S.ev[kk]||[]).forEach(en=>(en&&en.att||[]).forEach(a=>{if(!a||!/^image\//.test(a.type||"")||a.type==="image/x-gen")return;if(a.src!=="import"&&a.src!=="bank")return;if(B.some(b=>v37Same(b,a))||add.some(b=>v37Same(b,a)))return;const c=Object.assign({},a,{src:"bank",desc:"",v42bf:1});delete c.box;delete c.v37k;delete c.v20k;add.push(c)}))});add.forEach(c=>B.push(c));S.meta.v42bf=1;if(add.length)setTimeout(()=>{try{touch();mNav2()}catch(e){}},0);return add.length}catch(e){return 0}}
+function v42Page(){v42Mig();const {B,nw,us}=v42List(),t=V42.tab==="used"&&us.length?"used":V42.tab==="all"?"all":"new",L=t==="new"?nw:t==="used"?us:B;V42.tab=t;V42.L=L.map(o=>o.i);
  const card=o=>{const a=o.a,src=esc(a.data||a.url||"");const on=V42.sel.indexOf(o.i)>=0;return`<div class="v42c${on?" on":""}${V42.selOn?" v42sel":""}"${V42.selOn?` onclick="v42Tog(${o.i})"`:""}>${V42.selOn?`<button type="button" class="v42ck${on?" on":""}" onclick="event.stopPropagation();v42Tog(${o.i})" aria-label="تحديد الصورة">${on?"✓":""}</button>`:""}<button type="button" class="v42t" onclick="event.stopPropagation();v42View(${o.i})" aria-label="تكبير الصورة"><img src="${src}" alt="" loading="lazy"><i>🔍</i></button><div class="v42b"><span class="v42n">${esc(a.name||"صورة")}${v42Date(a)?" · "+esc(v42Date(a)):""}</span>
  ${o.u.length?`<div class="v42u">مستخدمة في:<br>${o.u.map(x=>x.j<0?`<a href="#all">${esc(x.t)}</a>`:`<a href="#e${x.n}-${x.j}-${x.k}">البند ${dg(x.n)}: ${esc(x.t)}</a>`).join(" ")}</div><div class="v42row"><button class="ab" onclick="v42Put(${o.i})">＋ ضعها في مكان آخر</button><button class="ab" onclick="v42Back(${o.i})">↩ إرجاعها للانتظار</button></div>`
  :`<div class="v42row"><button class="pri" onclick="v42Put(${o.i})">ضعها في… ←</button><button class="ab" style="flex:0 0 46px" onclick="v42Del(${o.i})" aria-label="حذف نهائي">🗑</button></div>`}</div></div>`};
