@@ -10567,6 +10567,9 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
 .v42o button small{display:block;color:var(--a-sub,#6b6b76);font-size:.85em}
 .v42o button.best{border:2px solid #22a08d;background:rgba(34,160,141,.12)}
 .v42o .lb{font-size:.82em;color:var(--a-sub,#6b6b76);margin-top:4px}
+.v42f{display:grid;gap:10px;margin:12px 0}
+.v42f label{display:grid;gap:5px;font-weight:700;font-size:.92em}
+.v42f select{width:100%;min-height:46px;font:inherit;border-radius:12px}
 .v37c .v42z{position:absolute;bottom:4px;left:4px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 7px;cursor:zoom-in}
 </style>
 <script id="v42">
@@ -10576,8 +10579,8 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
    3) صفحة «صوري» بثلاث خانات: بانتظار الترتيب / مستخدمة / الكل، وزر واحد «ضعها في…»، والضغط على الصورة يكبّرها.
    تغليف فقط؛ لا يُحذف شيء من الكود القديم. */
 (function(){
-/* (1) التعرف = اقتراح فقط داخل الفرز */
-{const _ic=impClassify;impClassify=async function(it){const r=await _ic.apply(this,arguments);try{if((location.hash||"")==="#sort"&&it&&it.dest&&it.dest!=="none"){it.v42s=it.dest;it.dest="none";it.cap=""}}catch(e){}return r}}
+/* (1) لا تعرّف ولا اقتراح داخل الفرز: المعلم يختار بنفسه */
+{const _ic=impClassify;impClassify=async function(it){if((location.hash||"")==="#sort"&&it){it.dest="none";it.why="";it.cap="";return}return _ic.apply(this,arguments)}}
 
 /* (2) نقل صورة من «صوري» إلى تقرير لا يحذفها من «صوري» */
 {const _sa=simpApply;simpApply=async function(){const A=bankList(),keep=[];(SIMP.items||[]).forEach(x=>{if(x.bk&&x.inc&&x.dest&&x.dest!=="none"){const a=A.find(b=>b.id===x.bk);if(a){if(x.dest==="crs")a.v42c=1;keep.push(a)}}});const r=await _sa.apply(this,arguments);const B=bankList();let ch=0;keep.forEach(a=>{if(B.indexOf(a)<0){B.push(a);ch=1}});if(ch){touch();try{rr()}catch(e){}}return r}}
@@ -10593,20 +10596,23 @@ function v42Rec(){return (S.meta.v42rec||[]).filter(d=>/^e\d+_\d+/.test(d)||d===
 function v42List(){const B=bankList().map((a,i)=>({a,i,u:v42Used(a)}));return{B,nw:B.filter(o=>!o.u.length),us:B.filter(o=>o.u.length)}}
 function v42Date(a){try{return a.tm?new Date(a.tm).toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}):""}catch(e){return""}}
 function v42Page(){const {B,nw,us}=v42List(),t=V42.tab==="used"&&us.length?"used":V42.tab==="all"?"all":"new",L=t==="new"?nw:t==="used"?us:B;V42.tab=t;V42.L=L.map(o=>o.i);
- const card=o=>{const a=o.a,s=!o.u.length?v42Sug(a):null,src=esc(a.data||a.url||"");return`<div class="v42c"><button type="button" class="v42t" onclick="v42View(${o.i})" aria-label="تكبير الصورة"><img src="${src}" alt="" loading="lazy"><i>🔍</i></button><div class="v42b"><span class="v42n">${esc(a.name||"صورة")}${v42Date(a)?" · "+esc(v42Date(a)):""}</span>
+ const card=o=>{const a=o.a,src=esc(a.data||a.url||"");return`<div class="v42c"><button type="button" class="v42t" onclick="v42View(${o.i})" aria-label="تكبير الصورة"><img src="${src}" alt="" loading="lazy"><i>🔍</i></button><div class="v42b"><span class="v42n">${esc(a.name||"صورة")}${v42Date(a)?" · "+esc(v42Date(a)):""}</span>
  ${o.u.length?`<div class="v42u">مستخدمة في:<br>${o.u.map(x=>x.j<0?`<a href="#all">${esc(x.t)}</a>`:`<a href="#e${x.n}-${x.j}-${x.k}">البند ${dg(x.n)}: ${esc(x.t)}</a>`).join(" ")}</div><div class="v42row"><button class="ab" onclick="v42Put(${o.i})">＋ ضعها في مكان آخر</button><button class="ab" onclick="v42Back(${o.i})">↩ إرجاعها للانتظار</button></div>`
- :`${s?`<div class="v42s">💡 مقترح: <b>${esc(shortNm(dLabel(s.d)))}</b><small>مجرد اقتراح؛ لا تنتقل إلا إذا اخترتها</small></div>`:""}<div class="v42row"><button class="pri" onclick="v42Put(${o.i})">ضعها في… ←</button><button class="ab" style="flex:0 0 46px" onclick="v42Del(${o.i})" aria-label="حذف نهائي">🗑</button></div>`}</div></div>`};
+ :`<div class="v42row"><button class="pri" onclick="v42Put(${o.i})">ضعها في… ←</button><button class="ab" style="flex:0 0 46px" onclick="v42Del(${o.i})" aria-label="حذف نهائي">🗑</button></div>`}</div></div>`};
  return`<div class="app srt">${apHead("صوري",`${dg(B.length)} صورة`)}<div class="v42">
  <div class="v42tabs"><button class="${t==="new"?"on":""}" onclick="V42.tab='new';rr()">بانتظار الترتيب<b>${dg(nw.length)}</b></button><button class="${t==="used"?"on":""}" onclick="V42.tab='used';rr()">مستخدمة<b>${dg(us.length)}</b></button><button class="${t==="all"?"on":""}" onclick="V42.tab='all';rr()">الكل<b>${dg(B.length)}</b></button></div>
  <div class="v42act"><button class="ab" onclick="sortPick()">📷 أضف صوراً من الجوال</button>${nw.length>1?`<button class="ab" onclick="bankSort()">⚡ رتّب بسرعة (بطاقة بطاقة)</button>`:""}</div>
  <div class="v42l">${L.length?L.map(card).join(""):`<p class="v42e">${!B.length?"لا توجد صور بعد. اضغط «أضف صوراً من الجوال».":t==="new"?"✔ كل صورك مرتبة. الصور المستخدمة في خانة «مستخدمة».":"لم تستخدم أي صورة بعد."}</p>`}</div></div></div>`}
 function v42View(i){const L=(V42.L&&V42.L.indexOf(i)>=0?V42.L:[i]).map(k=>bankList()[k]).filter(Boolean);const a=bankList()[i];sxView(L.map(x=>x.data||x.url),Math.max(0,L.indexOf(a)))}
-function v42Put(i){const a=bankList()[i];if(!a)return;window.__v42i=i;const s=v42Sug(a),rec=v42Rec().filter(d=>!s||d!==s.d);
- const ob=(d,cl,sub)=>`<button class="${cl||""}" onclick="v42Go('${d}')"><b>${cl?"⭐ المقترح: ":""}${esc(shortNm(dLabel(d)))}</b>${sub?`<small>${esc(sub)}</small>`:""}</button>`;
- modal(`<h3>ضع الصورة في…</h3><div style="display:flex;justify-content:center"><img src="${esc(a.data||a.url||"")}" alt="" style="max-height:150px;max-width:100%;border-radius:10px;cursor:zoom-in" onclick="v42View(${i})"></div><div class="v42o">${s?ob(s.d,"best","اقتراح من نص الصورة — تأكد منه"):""}${rec.length?`<span class="lb">آخر الأماكن</span>${rec.map(d=>ob(d)).join("")}`:""}<button onclick="sxPick('لأي بند هذه الصورة؟',d=>v42Go(d))"><b>🔎 بند آخر…</b><small>ابحث باسم الشاهد أو رقم البند</small></button></div><div class="bar"><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
-function v42Go(d){const i=window.__v42i,a=bankList()[i];if(!a||!d||d==="none")return;const kk=d.split("#")[0],A=S.ev[kk]||[];
- if(d.indexOf("#")<0&&A.length>1){modal(`<h3>أي تقرير في «${esc(shortNm(dLabel(d)))}»؟</h3><div class="v42o">${A.map((en,k)=>`<button onclick="v42Do('${d}',${k})"><b>${esc(en.title||("تقرير "+dg(k+1)))}</b><small>${dg((en.att||[]).length)} مرفقات</small></button>`).join("")}</div><div class="bar"><button class="ab" onclick="v42Put(${i})">رجوع</button></div>`);return}
- v42Do(d,-1)}
+function v42Put(i){const a=bankList()[i];if(!a)return;window.__v42i=i;
+ modal(`<h3>ضع الصورة في…</h3><div style="display:flex;justify-content:center"><img src="${esc(a.data||a.url||"")}" alt="" style="max-height:150px;max-width:100%;border-radius:10px;cursor:zoom-in" onclick="v42View(${i})"></div>
+ <div class="v42f"><label>١) البند<select id="v42n" onchange="v42N(this.value)"><option value="">— اختر البند —</option>${visItems().map(it=>`<option value="${it.n}">${dg(it.n)} — ${esc(it.name)}</option>`).join("")}</select></label>
+ <label>٢) التقرير<select id="v42r" disabled onchange="v42R()"><option value="">اختر البند أولاً</option></select></label></div>
+ <div class="bar"><button class="pri" id="v42go" disabled onclick="v42Ok()">نقل الصورة ←</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
+function v42Opts(n){const it=I[n-1];if(!it)return"";return it.ev.map((e,j)=>{const nm=esc(String(e[0]).replace(/[.\s]+$/,"")),A=S.ev[`e${n}_${j}`]||[];if(!A.length)return`<option value="${j}|-1">${nm} (جديد)</option>`;return`<optgroup label="${nm}">${A.map((en,k)=>`<option value="${j}|${k}">${esc(en.title||nm)}</option>`).join("")}</optgroup>`}).join("")}
+function v42N(v){const s=$("#v42r"),n=+v||0;if(s){s.innerHTML=n?`<option value="">— اختر التقرير —</option>${v42Opts(n)}`:`<option value="">اختر البند أولاً</option>`;s.disabled=!n}v42R()}
+function v42R(){const b=$("#v42go"),s=$("#v42r");if(b)b.disabled=!(s&&s.value)}
+function v42Ok(){const n=+($("#v42n")||{}).value||0,v=($("#v42r")||{}).value||"";if(!n||!v)return;const [j,k]=v.split("|").map(Number);v42Do(`e${n}_${j}`,k)}
 function v42Do(d,k){const i=window.__v42i,a=bankList()[i];if(!a)return;const att=Object.assign({},a,{desc:capForDest(d)||"",src:"import"});delete att.text;delete att.tm;delete att.v42c;
  if(d==="crs"){const c=crsNew();c.cert=att;crs().push(c);a.v42c=1}else{let en=null;const kk=d.split("#")[0];if(k>=0&&S.ev[kk]&&S.ev[kk][k])en=S.ev[kk][k];else en=impTarget(d);if(!en){toast("تعذر فتح التقرير");return}en.att=en.att||[];en.att.push(att);en.auto=1}
  try{sxLearn({text:a.text,name:a.name},d)}catch(e){}S.meta.sortLast=d;const r=(S.meta.v42rec||[]).filter(x=>x!==d);r.unshift(d);S.meta.v42rec=r.slice(0,6);
@@ -10616,13 +10622,17 @@ function v42Back(i){const a=bankList()[i];if(!a)return;const u=v37Uses(a);if(!co
 function v42Del(i){const a=bankList()[i];if(!a)return;if(!confirm("حذف هذه الصورة من «صوري» نهائياً؟"))return;bankList().splice(i,1);touch();rr();try{mNav2()}catch(e){}toast("حُذفت")}
 
 /* (3) صفحة «صوري» بدل صفحة الفرز الافتتاحية، واسم «صوري» في أثناء الفرز */
-{const _sp=sortPage;sortPage=function(){if(!(SIMP.items||[]).length&&!SIMP.busy)return v42Page();let h=_sp.apply(this,arguments);return h.replace(/(<div class="apt"><b>)الفرز(<\/b>)/,"$1صوري$2").replace(/احفظها في البنك/g,"اتركها للانتظار").replace(/وُزّعت تلقائياً/g,"مقترحة")}}
+{const _sp=sortPage;sortPage=function(){if(!(SIMP.items||[]).length&&!SIMP.busy)return v42Page();let h=_sp.apply(this,arguments);return h.replace(/<div class="sxsg">[\s\S]*?<\/div>(?=<div class="srtb">)/,"").replace(/<label>النموذج<select id="srdj"/,"<label>التقرير<select id=\"srdj\"").replace(/(<div class="apt"><b>)الفرز(<\/b>)/,"$1صوري$2").replace(/احفظها في البنك/g,"اتركها للانتظار").replace(/وُزّعت تلقائياً/g,"مقترحة")}}
 /* الشريط السفلي: «صوري» وعدد ما ينتظر الترتيب */
 {const _mn=mNav2;mNav2=function(){_mn.apply(this,arguments);try{const a=document.querySelector('#mnav a[data-h="sort"]');if(!a)return;const s=a.querySelector("span");if(s)s.textContent="صوري";const i=a.querySelector("i");const n=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none"&&!x.bk).length+bankList().filter(b=>!v42Used(b).length).length;let e=i&&i.querySelector("em");if(n){if(!e&&i){e=document.createElement("em");i.appendChild(e)}if(e)e.textContent=dg(n)}else if(e)e.remove()}catch(e){}}}
 /* نافذة «اختر من الفرز» داخل التقرير: زر تكبير لكل صورة */
 {const _bd=v37BankDraw;v37BankDraw=function(){const r=_bd.apply(this,arguments);try{document.querySelectorAll("#v37bm .v37c").forEach(c=>{if(c.querySelector(".v42z"))return;const im=c.querySelector("img");if(!im)return;c.style.position="relative";const b=document.createElement("button");b.type="button";b.className="v42z";b.textContent="🔍";b.setAttribute("aria-label","تكبير");b.onclick=e=>{e.stopPropagation();sxView([im.src],0)};c.appendChild(b)});const h=document.querySelector("#v37bm .v37mh b");if(h)h.textContent=h.textContent.replace("من الفرز","من صوري").replace("صور الفرز","صوري")}catch(e){}return r}}
 /* زر «إضافة»: «الفرز» يصير «صوري» */
 {const _as=addSheet;addSheet=function(){const r=_as.apply(this,arguments);try{document.querySelectorAll("#md .addg2 b").forEach(b=>{if(b.textContent.trim()==="الفرز")b.textContent="صوري"})}catch(e){}return r}}
+/* بطاقة الفرز: القائمة الثانية = تقارير البند (مستطيلان: البند ثم التقرير) */
+srddEvs=function(){const n=SRDD.n;if(!I[n-1])return`<option value="">اختر البند أولاً</option>`;return`<option value="">— اختر التقرير —</option>${v42Opts(n)}`};
+srddN=function(v){SRDD.n=+v||0;SRDD.j=0;const s=document.getElementById("srdj");if(s){s.innerHTML=srddEvs();s.disabled=!SRDD.n;s.onchange=()=>{const b=document.getElementById("srdgo");if(b)b.disabled=!s.value}}const b=document.getElementById("srdgo");if(b)b.disabled=true};
+srddGo=function(){const s=document.getElementById("srdj"),v=s&&s.value||"";if(!SRDD.n||!v){toast("اختر البند والتقرير");return}const [j,k]=v.split("|").map(Number),kk=key(SRDD.n,j),en=k>=0&&(S.ev[kk]||[])[k];SRDD.j=j;sortTo(kk+(en&&en.title?"#"+en.title:""))};
 </script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
