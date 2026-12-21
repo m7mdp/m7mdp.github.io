@@ -10570,6 +10570,23 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
 .v42f{display:grid;gap:10px;margin:12px 0}
 .v42f label{display:grid;gap:5px;font-weight:700;font-size:.92em}
 .v42f select{width:100%;min-height:46px;font:inherit;border-radius:12px}
+.v42c{position:relative}
+.v42sel{cursor:pointer}
+.v42sel .v42row{display:none}
+.v42c.on{outline:2px solid #22a08d;outline-offset:-2px}
+.v42ck{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-weight:bold;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.v42ck.on{background:#22a08d;border-color:#22a08d}
+.v42act .v42on{border-color:#22a08d!important;color:#22a08d!important}
+.v42sb{position:fixed;left:12px;right:12px;bottom:96px;z-index:60;display:flex;gap:8px;align-items:center;background:var(--a-card,#fff);border:1px solid var(--a-line,#e6e8ee);border-radius:16px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.v42sb span{flex:1;font-size:.9em}
+.v42sb .pri{flex:1.4}
+.v42l{padding-bottom:6px}
+.v42:has(.v42sb) .v42l{padding-bottom:84px}
+@media(min-width:900px){.v42sb{bottom:16px;left:auto;right:24px;width:440px}}
+.v42pv{display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap}
+.v42pv img{height:84px;width:64px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.v42pv img.one{height:auto;width:auto;max-height:150px;max-width:100%;border-radius:10px}
+.v42pv em{font-style:normal;font-weight:bold}
 .v37c .v42z{position:absolute;bottom:4px;left:4px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 7px;cursor:zoom-in}
 </style>
 <script id="v42">
@@ -10591,40 +10608,47 @@ function v42Used(a){const u=v37Uses(a);return a&&a.v42c?u.concat([{n:2,j:-1,k:-1
 function v42Sug(a){try{const t=normAr(String(a.text||"")),L=t.split(/\n/).map(x=>x.trim()).filter(x=>x.length>2),nm=normAr(String(a.name||"").replace(/[_\-.]+/g," "));let best=null;
  IMPR.forEach(r=>{let sc=0;L.forEach((ln,q)=>{if(r[0].test(ln))sc+=q===0?3:q===1?2:1});if(r[0].test(nm))sc+=2;if(sc&&(!best||sc>best.sc))best={sc,d:r[1],l:r[2]}});
  return best&&best.sc>=3?best:null}catch(e){return null}}
-const V42={tab:"new"};
+const V42={tab:"new",sel:[],selOn:false};
 function v42Rec(){return (S.meta.v42rec||[]).filter(d=>/^e\d+_\d+/.test(d)||d==="crs").slice(0,4)}
 function v42List(){const B=bankList().map((a,i)=>({a,i,u:v42Used(a)}));return{B,nw:B.filter(o=>!o.u.length),us:B.filter(o=>o.u.length)}}
 function v42Date(a){try{return a.tm?new Date(a.tm).toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"}):""}catch(e){return""}}
 function v42Page(){const {B,nw,us}=v42List(),t=V42.tab==="used"&&us.length?"used":V42.tab==="all"?"all":"new",L=t==="new"?nw:t==="used"?us:B;V42.tab=t;V42.L=L.map(o=>o.i);
- const card=o=>{const a=o.a,src=esc(a.data||a.url||"");return`<div class="v42c"><button type="button" class="v42t" onclick="v42View(${o.i})" aria-label="تكبير الصورة"><img src="${src}" alt="" loading="lazy"><i>🔍</i></button><div class="v42b"><span class="v42n">${esc(a.name||"صورة")}${v42Date(a)?" · "+esc(v42Date(a)):""}</span>
+ const card=o=>{const a=o.a,src=esc(a.data||a.url||"");const on=V42.sel.indexOf(o.i)>=0;return`<div class="v42c${on?" on":""}${V42.selOn?" v42sel":""}"${V42.selOn?` onclick="v42Tog(${o.i})"`:""}>${V42.selOn?`<button type="button" class="v42ck${on?" on":""}" onclick="event.stopPropagation();v42Tog(${o.i})" aria-label="تحديد الصورة">${on?"✓":""}</button>`:""}<button type="button" class="v42t" onclick="event.stopPropagation();v42View(${o.i})" aria-label="تكبير الصورة"><img src="${src}" alt="" loading="lazy"><i>🔍</i></button><div class="v42b"><span class="v42n">${esc(a.name||"صورة")}${v42Date(a)?" · "+esc(v42Date(a)):""}</span>
  ${o.u.length?`<div class="v42u">مستخدمة في:<br>${o.u.map(x=>x.j<0?`<a href="#all">${esc(x.t)}</a>`:`<a href="#e${x.n}-${x.j}-${x.k}">البند ${dg(x.n)}: ${esc(x.t)}</a>`).join(" ")}</div><div class="v42row"><button class="ab" onclick="v42Put(${o.i})">＋ ضعها في مكان آخر</button><button class="ab" onclick="v42Back(${o.i})">↩ إرجاعها للانتظار</button></div>`
  :`<div class="v42row"><button class="pri" onclick="v42Put(${o.i})">ضعها في… ←</button><button class="ab" style="flex:0 0 46px" onclick="v42Del(${o.i})" aria-label="حذف نهائي">🗑</button></div>`}</div></div>`};
  return`<div class="app srt">${apHead("صوري",`${dg(B.length)} صورة`)}<div class="v42">
  <div class="v42tabs"><button class="${t==="new"?"on":""}" onclick="V42.tab='new';rr()">بانتظار الترتيب<b>${dg(nw.length)}</b></button><button class="${t==="used"?"on":""}" onclick="V42.tab='used';rr()">مستخدمة<b>${dg(us.length)}</b></button><button class="${t==="all"?"on":""}" onclick="V42.tab='all';rr()">الكل<b>${dg(B.length)}</b></button></div>
- <div class="v42act"><button class="ab" onclick="sortPick()">📷 أضف صوراً من الجوال</button>${nw.length>1?`<button class="ab" onclick="bankSort()">⚡ رتّب بسرعة (بطاقة بطاقة)</button>`:""}</div>
- <div class="v42l">${L.length?L.map(card).join(""):`<p class="v42e">${!B.length?"لا توجد صور بعد. اضغط «أضف صوراً من الجوال».":t==="new"?"✔ كل صورك مرتبة. الصور المستخدمة في خانة «مستخدمة».":"لم تستخدم أي صورة بعد."}</p>`}</div></div></div>`}
+ <div class="v42act"><button class="ab" onclick="sortPick()">📷 أضف صوراً من الجوال</button>${L.length>1?`<button class="ab${V42.selOn?" v42on":""}" onclick="v42SelMode()">${V42.selOn?"✕ إلغاء التحديد":"☑ تحديد أكثر من صورة"}</button>`:""}${nw.length>1&&!V42.selOn?`<button class="ab" onclick="bankSort()">⚡ رتّب بسرعة (بطاقة بطاقة)</button>`:""}</div>
+ <div class="v42l">${L.length?L.map(card).join(""):`<p class="v42e">${!B.length?"لا توجد صور بعد. اضغط «أضف صوراً من الجوال».":t==="new"?"✔ كل صورك مرتبة. الصور المستخدمة في خانة «مستخدمة».":"لم تستخدم أي صورة بعد."}</p>`}</div>${V42.selOn?`<div class="v42sb"><span>محدد: <b>${dg(V42.sel.length)}</b></span><button class="ab" onclick="v42All()">تحديد الكل</button><button class="pri" onclick="v42PutSel()" ${V42.sel.length?"":"disabled"}>ضعها في… (${dg(V42.sel.length)})</button></div>`:""}</div></div>`}
+function v42SelMode(){V42.selOn=!V42.selOn;V42.sel=[];rr()}
+function v42Tog(i){const k=V42.sel.indexOf(i);if(k>=0)V42.sel.splice(k,1);else V42.sel.push(i);rr()}
+function v42All(){const L=V42.L||[];V42.sel=L.every(i=>V42.sel.indexOf(i)>=0)?[]:L.slice();rr()}
+function v42PutSel(){const L=V42.sel.filter(i=>bankList()[i]);if(!L.length){toast("حدّد صورة أو أكثر");return}v42Sheet(L)}
 function v42View(i){const L=(V42.L&&V42.L.indexOf(i)>=0?V42.L:[i]).map(k=>bankList()[k]).filter(Boolean);const a=bankList()[i];sxView(L.map(x=>x.data||x.url),Math.max(0,L.indexOf(a)))}
-function v42Put(i){const a=bankList()[i];if(!a)return;window.__v42i=i;
- modal(`<h3>ضع الصورة في…</h3><div style="display:flex;justify-content:center"><img src="${esc(a.data||a.url||"")}" alt="" style="max-height:150px;max-width:100%;border-radius:10px;cursor:zoom-in" onclick="v42View(${i})"></div>
+function v42Put(i){if(!bankList()[i])return;v42Sheet([i])}
+function v42Sheet(L){window.__v42L=L.slice();const A=L.map(i=>bankList()[i]).filter(Boolean),one=A.length===1;
+ modal(`<h3>${one?"ضع الصورة في…":`ضع ${dg(A.length)} صور في…`}</h3><div class="v42pv">${A.slice(0,one?1:4).map((a,q)=>`<img src="${esc(a.data||a.url||"")}" alt="" class="${one?"one":""}" onclick="v42View(${L[q]})">`).join("")}${A.length>4?`<em>+${dg(A.length-4)}</em>`:""}</div>
  <div class="v42f"><label>١) البند<select id="v42n" onchange="v42N(this.value)"><option value="">— اختر البند —</option>${visItems().map(it=>`<option value="${it.n}">${dg(it.n)} — ${esc(it.name)}</option>`).join("")}</select></label>
  <label>٢) التقرير<select id="v42r" disabled onchange="v42R()"><option value="">اختر البند أولاً</option></select></label></div>
- <div class="bar"><button class="pri" id="v42go" disabled onclick="v42Ok()">نقل الصورة ←</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
+ <div class="bar"><button class="pri" id="v42go" disabled onclick="v42Ok()">${one?"نقل الصورة":`نقل ${dg(A.length)} صور`} ←</button><button class="ab" onclick="mClose()">إلغاء</button></div>`)}
 function v42Opts(n){const it=I[n-1];if(!it)return"";return it.ev.map((e,j)=>{const nm=esc(String(e[0]).replace(/[.\s]+$/,"")),A=S.ev[`e${n}_${j}`]||[];if(!A.length)return`<option value="${j}|-1">${nm} (جديد)</option>`;return`<optgroup label="${nm}">${A.map((en,k)=>`<option value="${j}|${k}">${esc(en.title||nm)}</option>`).join("")}</optgroup>`}).join("")}
 function v42N(v){const s=$("#v42r"),n=+v||0;if(s){s.innerHTML=n?`<option value="">— اختر التقرير —</option>${v42Opts(n)}`:`<option value="">اختر البند أولاً</option>`;s.disabled=!n}v42R()}
 function v42R(){const b=$("#v42go"),s=$("#v42r");if(b)b.disabled=!(s&&s.value)}
 function v42Ok(){const n=+($("#v42n")||{}).value||0,v=($("#v42r")||{}).value||"";if(!n||!v)return;const [j,k]=v.split("|").map(Number);v42Do(`e${n}_${j}`,k)}
-function v42Do(d,k){const i=window.__v42i,a=bankList()[i];if(!a)return;const att=Object.assign({},a,{desc:capForDest(d)||"",src:"import"});delete att.text;delete att.tm;delete att.v42c;
- if(d==="crs"){const c=crsNew();c.cert=att;crs().push(c);a.v42c=1}else{let en=null;const kk=d.split("#")[0];if(k>=0&&S.ev[kk]&&S.ev[kk][k])en=S.ev[kk][k];else en=impTarget(d);if(!en){toast("تعذر فتح التقرير");return}en.att=en.att||[];en.att.push(att);en.auto=1}
- try{sxLearn({text:a.text,name:a.name},d)}catch(e){}S.meta.sortLast=d;const r=(S.meta.v42rec||[]).filter(x=>x!==d);r.unshift(d);S.meta.v42rec=r.slice(0,6);
- mClose();touch();rr();try{mNav2()}catch(e){}toast(`✔ نُقلت إلى ${shortNm(dLabel(d))} — تجدها في «مستخدمة»`)}
+function v42Do(d,k){const A=(window.__v42L||[]).map(i=>bankList()[i]).filter(Boolean);if(!A.length)return;let en=null,c=0;
+ if(d!=="crs"){const kk=d.split("#")[0];if(k>=0&&S.ev[kk]&&S.ev[kk][k])en=S.ev[kk][k];else en=impTarget(d);if(!en){toast("تعذر فتح التقرير");return}en.att=en.att||[]}
+ A.forEach(a=>{const att=Object.assign({},a,{desc:capForDest(d)||"",src:"import"});delete att.text;delete att.tm;delete att.v42c;
+  if(d==="crs"){const cc=crsNew();cc.cert=att;crs().push(cc);a.v42c=1;c++}else if(!en.att.some(x=>v37Same(a,x))){en.att.push(att);en.auto=1;c++}});
+ S.meta.sortLast=d;V42.sel=[];V42.selOn=false;mClose();touch();rr();try{mNav2()}catch(e){}
+ toast(c?`✔ نُقلت ${c===1?"الصورة":dg(c)+" صور"} إلى ${shortNm(dLabel(d))} — تجدها في «مستخدمة»`:"الصور موجودة في هذا التقرير من قبل")}
 function v42Back(i){const a=bankList()[i];if(!a)return;const u=v37Uses(a);if(!confirm(`إزالة الصورة من ${u.length===1?"التقرير":dg(u.length)+" تقارير"} وإرجاعها إلى «بانتظار الترتيب»؟\n(الصورة تبقى في «صوري»)`))return;
  Object.keys(S.ev||{}).forEach(kk=>(S.ev[kk]||[]).forEach(en=>{if(en&&Array.isArray(en.att))en.att=en.att.filter(x=>!v37Same(a,x))}));delete a.v42c;touch();rr();try{mNav2()}catch(e){}toast("↩ أُرجعت إلى «بانتظار الترتيب»")}
-function v42Del(i){const a=bankList()[i];if(!a)return;if(!confirm("حذف هذه الصورة من «صوري» نهائياً؟"))return;bankList().splice(i,1);touch();rr();try{mNav2()}catch(e){}toast("حُذفت")}
+function v42Del(i){const a=bankList()[i];if(!a)return;if(!confirm("حذف هذه الصورة من «صوري» نهائياً؟"))return;bankList().splice(i,1);V42.sel=[];touch();rr();try{mNav2()}catch(e){}toast("حُذفت")}
 
 /* (3) صفحة «صوري» بدل صفحة الفرز الافتتاحية، واسم «صوري» في أثناء الفرز */
 {const _sp=sortPage;sortPage=function(){if(!(SIMP.items||[]).length&&!SIMP.busy)return v42Page();let h=_sp.apply(this,arguments);return h.replace(/<div class="sxsg">[\s\S]*?<\/div>(?=<div class="srtb">)/,"").replace(/<label>النموذج<select id="srdj"/,"<label>التقرير<select id=\"srdj\"").replace(/(<div class="apt"><b>)الفرز(<\/b>)/,"$1صوري$2").replace(/احفظها في البنك/g,"اتركها للانتظار").replace(/وُزّعت تلقائياً/g,"مقترحة")}}
 /* الشريط السفلي: «صوري» وعدد ما ينتظر الترتيب */
-{const _mn=mNav2;mNav2=function(){_mn.apply(this,arguments);try{const a=document.querySelector('#mnav a[data-h="sort"]');if(!a)return;const s=a.querySelector("span");if(s)s.textContent="صوري";const i=a.querySelector("i");const n=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none"&&!x.bk).length+bankList().filter(b=>!v42Used(b).length).length;let e=i&&i.querySelector("em");if(n){if(!e&&i){e=document.createElement("em");i.appendChild(e)}if(e)e.textContent=dg(n)}else if(e)e.remove()}catch(e){}}}
+{const _mn=mNav2;mNav2=function(){_mn.apply(this,arguments);try{const a=document.querySelector('#mnav a[data-h="sort"]');if(!a)return;const s=a.querySelector("span");if(s)s.textContent="صوري";const i=a.querySelector("i");const n=(SIMP.items||[]).filter(x=>x.inc&&!x.dec&&x.dest==="none"&&!x.bk).length+bankList().filter(b=>!v42Used(b).length).length;let e=i&&i.querySelector("em");if(n){if(!e&&i){e=document.createElement("em");i.appendChild(e)}if(e)e.textContent=dg(n)}else if(e)e.remove()}catch(e){}};mNav=mNav2}
 /* نافذة «اختر من الفرز» داخل التقرير: زر تكبير لكل صورة */
 {const _bd=v37BankDraw;v37BankDraw=function(){const r=_bd.apply(this,arguments);try{document.querySelectorAll("#v37bm .v37c").forEach(c=>{if(c.querySelector(".v42z"))return;const im=c.querySelector("img");if(!im)return;c.style.position="relative";const b=document.createElement("button");b.type="button";b.className="v42z";b.textContent="🔍";b.setAttribute("aria-label","تكبير");b.onclick=e=>{e.stopPropagation();sxView([im.src],0)};c.appendChild(b)});const h=document.querySelector("#v37bm .v37mh b");if(h)h.textContent=h.textContent.replace("من الفرز","من صوري").replace("صور الفرز","صوري")}catch(e){}return r}}
 /* زر «إضافة»: «الفرز» يصير «صوري» */
