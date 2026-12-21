@@ -10657,6 +10657,12 @@ function v42Del(i){const a=bankList()[i];if(!a)return;if(!confirm("حذف هذه
 srddEvs=function(){const n=SRDD.n;if(!I[n-1])return`<option value="">اختر البند أولاً</option>`;return`<option value="">— اختر التقرير —</option>${v42Opts(n)}`};
 srddN=function(v){SRDD.n=+v||0;SRDD.j=0;const s=document.getElementById("srdj");if(s){s.innerHTML=srddEvs();s.disabled=!SRDD.n;s.onchange=()=>{const b=document.getElementById("srdgo");if(b)b.disabled=!s.value}}const b=document.getElementById("srdgo");if(b)b.disabled=true};
 srddGo=function(){const s=document.getElementById("srdj"),v=s&&s.value||"";if(!SRDD.n||!v){toast("اختر البند والتقرير");return}const [j,k]=v.split("|").map(Number),kk=key(SRDD.n,j),en=k>=0&&(S.ev[kk]||[])[k];SRDD.j=j;sortTo(kk+(en&&en.title?"#"+en.title:""))};
+/* نافذة «اختر من الفرز»: اختيار صورة لا يعيد رسم النافذة فلا ترجع للأعلى، وأي إعادة رسم في نفس التبويب تحفظ موضع التمرير */
+{const _bd=v37BankDraw;let lastTab=null;v37BankDraw=function(){const g=document.querySelector("#v37bm .v37g"),y=g&&lastTab===V37B.tab?g.scrollTop:0;const r=_bd.apply(this,arguments);lastTab=V37B.tab;if(y){const g2=document.querySelector("#v37bm .v37g");if(g2)g2.scrollTop=y}return r}}
+{const _bt=v37BankTog;v37BankTog=function(i){if(V37B.inp&&!V37B.inp.multiple)return _bt.apply(this,arguments);const k=V37B.sel.indexOf(i);if(k>=0)V37B.sel.splice(k,1);else V37B.sel.push(i);
+ const im=document.querySelector(`#v37bm img[onclick="v37BankTog(${i})"]`),c=im&&im.closest(".v37c");if(!c){const g=document.querySelector("#v37bm .v37g"),y=g?g.scrollTop:0;v37BankDraw();const g2=document.querySelector("#v37bm .v37g");if(g2)g2.scrollTop=y;return}
+ const on=V37B.sel.indexOf(i)>=0;c.classList.toggle("on",on);let t=c.querySelector("i.v37k");if(on&&!t){t=document.createElement("i");t.className="v37k";t.textContent="✓";im.after(t)}else if(!on&&t)t.remove();
+ const b=document.querySelector('#v37bm .v37f .pri');if(b){b.textContent=`إضافة (${dg(V37B.sel.length)})`;b.disabled=!V37B.sel.length}}}
 </script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
