@@ -10598,8 +10598,9 @@ function v39Land(x){const d=V39D.get(v39Src(x));return !!d&&d[0]>d[1]*1.15}
 .v42u+.v42row{flex-direction:column}
 .v42u a{display:block;margin:3px 0}
 }
-@keyframes v42inL{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}
-@keyframes v42inR{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes v42inL{from{opacity:.4}to{opacity:1}}
+@keyframes v42inR{from{opacity:.4}to{opacity:1}}
+html,body{overflow-x:clip;overscroll-behavior-x:none}
 #app.v42slL .app{animation:v42inL .24s ease-out}
 #app.v42slR .app{animation:v42inR .24s ease-out}
 .v37c .v42z{position:absolute;bottom:4px;left:4px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 7px;cursor:zoom-in}
@@ -10634,9 +10635,10 @@ function v42Page(){v42Mig();const {B,nw,us}=v42List(),t=V42.tab==="used"&&us.len
  ${o.u.length?`<div class="v42u">مستخدمة في:<br>${o.u.map(x=>x.j<0?`<a href="#all"><b>البند ٢: ${esc((I[1]||{}).name||"")}</b><span>التقرير: ${esc(x.t)}</span></a>`:`<a href="#e${x.n}-${x.j}-${x.k}"><b>البند ${dg(x.n)}: ${esc((I[x.n-1]||{}).name||"")}</b><span>التقرير: ${esc(x.t)}</span></a>`).join("")}</div><div class="v42row"><button class="ab" onclick="v42Put(${o.i})">＋ ضعها في مكان آخر</button><button class="ab" onclick="v42Back(${o.i})">↩ إرجاعها للانتظار</button></div>`
  :`<div class="v42row"><button class="pri" onclick="v42Put(${o.i})">ضعها في… ←</button><button class="ab" style="flex:0 0 46px" onclick="v42Del(${o.i})" aria-label="حذف نهائي">🗑</button></div>`}</div></div>`};
  return`<div class="app srt">${apHead("صوري",`${dg(B.length)} صورة`)}<div class="v42">
- <div class="v42tabs"><button class="${t==="new"?"on":""}" onclick="V42.tab='new';rr()">بانتظار الترتيب<b>${dg(nw.length)}</b></button><button class="${t==="used"?"on":""}" onclick="V42.tab='used';rr()">مستخدمة<b>${dg(us.length)}</b></button><button class="${t==="all"?"on":""}" onclick="V42.tab='all';rr()">الكل<b>${dg(B.length)}</b></button></div>
+ <div class="v42tabs"><button class="${t==="new"?"on":""}" onclick="v42Tab('new')">بانتظار الترتيب<b>${dg(nw.length)}</b></button><button class="${t==="used"?"on":""}" onclick="v42Tab('used')">مستخدمة<b>${dg(us.length)}</b></button><button class="${t==="all"?"on":""}" onclick="v42Tab('all')">الكل<b>${dg(B.length)}</b></button></div>
  <div class="v42act"><button class="ab" onclick="sortPick()">📷 أضف صوراً من الجوال</button>${L.length>1?`<button class="ab${V42.selOn?" v42on":""}" onclick="v42SelMode()">${V42.selOn?"✕ إلغاء التحديد":"☑ تحديد أكثر من صورة"}</button>`:""}${nw.length>1&&!V42.selOn?`<button class="ab" onclick="bankSort()">⚡ رتّب بسرعة (بطاقة بطاقة)</button>`:""}</div>
  <div class="v42l">${L.length?L.map(card).join(""):`<p class="v42e">${!B.length?"لا توجد صور بعد. اضغط «أضف صوراً من الجوال».":t==="new"?"✔ كل صورك مرتبة. الصور المستخدمة في خانة «مستخدمة».":"لم تستخدم أي صورة بعد."}</p>`}</div>${V42.selOn?`<div class="v42sb"><span>محدد: <b>${dg(V42.sel.length)}</b></span><button class="ab" onclick="v42All()">تحديد الكل</button><button class="pri" onclick="v42PutSel()" ${V42.sel.length?"":"disabled"}>ضعها في… (${dg(V42.sel.length)})</button></div>`:""}</div></div>`}
+function v42Tab(t){if(t===V42.tab)return;V42.sy=V42.sy||{};V42.sy[V42.tab]=scrollY;V42.tab=t;rr();const y=V42.sy[t]||0;requestAnimationFrame(()=>window.scrollTo(0,y));setTimeout(()=>window.scrollTo(0,y),120)}
 function v42SelMode(){V42.selOn=!V42.selOn;V42.sel=[];rr()}
 function v42Tog(i){const k=V42.sel.indexOf(i);if(k>=0)V42.sel.splice(k,1);else V42.sel.push(i);rr()}
 function v42All(){const L=V42.L||[];V42.sel=L.every(i=>V42.sel.indexOf(i)>=0)?[]:L.slice();rr()}
@@ -10693,14 +10695,14 @@ function v42EnName(en,fb){return String(en&&(en.kind||en.title||en.ps)||"").trim
  if(M[cur])restore(2500);
  window.v42ScMap=()=>M})();
 /* السحب يميناً ويساراً في وسط الشاشة ينقل بين التبويبات: «صوري» (بانتظار/مستخدمة/الكل)، تقارير الشاهد، فلتر «ملفي». السحب من حافة الشاشة يبقى للرجوع */
-function v42Groups(){const G=[];["#app .v42tabs","#app .tabs","#app .mflt"].forEach(s=>document.querySelectorAll(s).forEach(c=>{const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const it=[...c.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)&&!/^[＋+]/.test(x.textContent.trim())&&x.offsetParent!==null);if(it.length>1&&it.some(x=>x.classList.contains("on")))G.push(it)}));return G}
+function v42Groups(){const G=[];["#app .v42tabs","#app .tabs"].forEach(s=>document.querySelectorAll(s).forEach(c=>{const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const it=[...c.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)&&!/^[＋+]/.test(x.textContent.trim())&&x.offsetParent!==null);if(it.length>1&&it.some(x=>x.classList.contains("on")))G.push(it)}));return G}
 function v42Swipe(dir){const G=v42Groups();if(!G.length)return false;const it=G[0],i=it.findIndex(x=>x.classList.contains("on")),j=i+dir;if(i<0||j<0||j>=it.length)return false;
  it[j].click();setTimeout(()=>{try{const g=v42Groups()[0];const a=g&&g.find(x=>x.classList.contains("on"));if(a)a.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});const m=document.querySelector("#app");if(m){m.classList.remove("v42slL","v42slR");void m.offsetWidth;m.classList.add(dir>0?"v42slL":"v42slR");setTimeout(()=>m.classList.remove("v42slL","v42slR"),260)}}catch(e){}},30);return true}
-(function(){let x0=0,y0=0,t0=0,ok=false;const EDGE=28;
+(function(){let x0=0,y0=0,t0=0,sy0=0,ok=false;const EDGE=28;
  const blocked=el=>{if(!el||!el.closest)return true;if(el.closest("input,textarea,select,canvas,[contenteditable=true],#srtcard,#sxv,#md,.v37m,#v42pv,.v42sb,.tabs,.mflt,.v42tabs,table,.sheet"))return true;for(let e=el;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+4){const o=getComputedStyle(e).overflowX;if(o==="auto"||o==="scroll")return true}}return false};
- document.addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1)return;const t=e.touches[0];if(t.clientX<EDGE||t.clientX>innerWidth-EDGE)return;if(blocked(e.target))return;x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
- document.addEventListener("touchmove",e=>{if(!ok)return;const t=e.touches[0];if(Math.abs(t.clientY-y0)>40&&Math.abs(t.clientY-y0)>Math.abs(t.clientX-x0))ok=false},{passive:true});
- document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;try{const s=getSelection();if(s&&String(s).length)return}catch(_){}v42Swipe(dx>0?1:-1)},{passive:true});
+ document.addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1)return;const t=e.touches[0];if(t.clientX<EDGE||t.clientX>innerWidth-EDGE)return;if(blocked(e.target))return;x0=t.clientX;y0=t.clientY;t0=Date.now();sy0=scrollY;ok=true},{passive:true});
+ document.addEventListener("touchmove",e=>{if(!ok)return;const t=e.touches[0];const ax=Math.abs(t.clientX-x0),ay=Math.abs(t.clientY-y0);if(ay>24||Math.abs(scrollY-sy0)>8||(ax+ay>18&&ay>ax*0.6))ok=false},{passive:true});
+ document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>650||Math.abs(dx)<90||Math.abs(dx)<Math.abs(dy)*2.5||Math.abs(scrollY-sy0)>8)return;try{const s=getSelection();if(s&&String(s).length)return}catch(_){}v42Swipe(dx>0?1:-1)},{passive:true});
 })();
 </script>
 <script src="js/config.js"></script>
