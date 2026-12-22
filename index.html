@@ -10899,7 +10899,7 @@ const planOf=w=>(WACT.find(x=>x[0]===w)||[])[1]||"";
 const num=L=>L.map((g,i)=>`${dg(i+1)}. ${String(g).replace(/^[\s\d٠-٩.)(\-•*]+/,"")}`).join("\n");
 const saved=()=>S.meta.wocc&&typeof S.meta.wocc==="object"?S.meta.wocc:{};
 function known(n){const k=nrm(n),O=saved();for(const x in O)if(nrm(x)===k)return{t:O[x].t,g:O[x].g};for(const x in WINFO)if(nrm(x)===k)return{t:WINFO[x][0],g:num(WINFO[x][1])};return null}
-function typeOf(n){const s=nrm(n);for(const[r,t]of[[/وطن|تاسيس|العلم|البيعه/,"وطني"],[/صح|سكر|غذا|اسنان|سرطان|تدخين|نظاف|مرض|دفاع المدني|سلام/,"صحي توعوي"],[/رياض|كره|بدني/,"رياضي"],[/لغه|قراء|كتاب|شعر|ثقاف|متحف|تراث/,"ثقافي"],[/بيئ|شجر|تشجير|مياه|ارض/,"بيئي توعوي"],[/قران|حديث|رمضان|حج|صلاه|سيره/,"ديني تربوي"],[/تطوع|خير|جار|يتيم/,"اجتماعي تطوعي"],[/تقن|برمج|ذكاء|فضاء|علوم|ابتكار/,"علمي"]])if(r.test(s))return t;return"توعوي"}
+function typeOf(n){const s=nrm(n);for(const[r,t]of[[/وطن|تاسيس|العلم|البيعه/,"وطني"],[/صح|سكر|غذا|اسنان|سرطان|تدخين|نظاف|مرض|دفاع المدني|سلام/,"صحي توعوي"],[/رياض|كره|بدني/,"رياضي"],[/لغه|قراء|كتاب|شعر|ثقاف|متحف|تراث/,"ثقافي"],[/بيئ|شجر|شجار|نبات|تشجير|مياه|ارض/,"بيئي توعوي"],[/قران|حديث|رمضان|حج|صلاه|سيره/,"ديني تربوي"],[/تطوع|خير|جار|يتيم/,"اجتماعي تطوعي"],[/تقن|برمج|ذكاء|فضاء|علوم|ابتكار/,"علمي"]])if(r.test(s))return t;return"توعوي"}
 const GEN=n=>[`تعريف الطلاب بمناسبة «${n}» وأهميتها.`,"تعزيز القيم والسلوك الإيجابي المرتبط بالمناسبة.","إشراك الطلاب في أنشطة هادفة ومناسبة لأعمارهم."];
 async function ai(n,e){if(!window.CLOUD||!CLOUD.fn||S.meta._aiOff)return null;try{const r=await Promise.race([CLOUD.fn("assist",{mode:"write",item:"الأنشطة المدرسية",title:n,type:typeOf(n),target:"طلاب المرحلة الابتدائية",method:"برنامج نشاط مدرسي"}),new Promise(o=>setTimeout(()=>o(null),30000))]);const g=r&&(r.goals||[]).filter(Boolean).slice(0,4);return g&&g.length?num(g):null}catch(x){return null}}
 /* تقرير الأسبوع الواحد: العنوان المغيَّر أولاً ثم تقرير الخطة */
@@ -10915,12 +10915,13 @@ window.w46Open=function(){const e=cur();if(!e||!e.wact)return;const p=planOf(e.w
  <div class="b46" ${alt?"":"hidden"}><label for="t46">نوع البرنامج</label><input id="t46" type="text" maxlength="40" value="${esc(alt?e.wact.type||"":"")}"><label for="o46">أهداف البرنامج</label><textarea id="o46" rows="5">${esc(F.base)}</textarea>
  <button type="button" class="pri m46" id="s46" onclick="w46Save()">اعتماد</button><div class="f46"><button type="button" class="ab" id="r46" onclick="w46Gen(1)">اكتب أهدافًا غيرها</button></div></div>
  <div class="f46"><button type="button" class="ab" onclick="wCam()">إلغاء</button>${alt&&p?'<button type="button" class="ab" onclick="w46Plan()">ارجع لعنوان الخطة</button>':""}</div></div>`);
- const i=$m("#n46");i.oninput=()=>{F.ask=0;sug();st()};i.onkeydown=k=>{if(k.key==="Enter"){k.preventDefault();i.blur();if(!$m("#g46").hidden)w46Gen()}};$m("#o46").oninput=()=>{F.ask=0};st()};
+ const i=$m("#n46");i.oninput=()=>{F.ask=0;note("");sug();st()};i.onkeydown=k=>{if(k.key==="Enter"){k.preventDefault();i.blur();if(!$m("#g46").hidden)w46Gen()}};$m("#o46").oninput=()=>{F.ask=0;grow()};st();grow()};
 const nm=()=>$m("#n46").value.replace(/\s+/g," ").trim();
 function note(t,w){const n=$m(".n46");n.textContent=t||"";n.classList.toggle("w",!!(t&&w))}
 function st(){const has=!$m(".b46").hidden,stale=nrm(nm())!==nrm(F.for);$m("#g46").hidden=has&&!stale;$m("#g46").className="m46 "+(has?"ab":"pri");$m("#g46").textContent=F.busy?"يكتب الأهداف…":has?"حدّث الأهداف للعنوان الجديد":"اكتب الأهداف";$m("#r46").textContent=F.busy?"يكتب الأهداف…":F.ask?"نعم، استبدل أهدافي":"اكتب أهدافًا غيرها";["#g46","#r46","#s46"].forEach(s=>$m(s).disabled=!!F.busy);$m("#n46").readOnly=!!F.busy}
 function sug(){const q=nrm(nm()),b=$m(".sg46");if(q.length<2){b.innerHTML="";return}const L=[...new Set(Object.keys(saved()).concat(Object.keys(WINFO)))].filter(x=>nrm(x)!==q&&q.split(" ").every(t=>nrm(x).includes(t.replace(/^(وال|ال|لل)(?=..)/,"")))).slice(0,3);b.innerHTML="";L.forEach(x=>{const c=document.createElement("button");c.type="button";c.className="ab";c.textContent=x;c.onclick=()=>{$m("#n46").value=x;b.innerHTML="";w46Gen()};b.appendChild(c)})}
-function fill(n,t,g){F.for=n;F.base=g;$m("#t46").value=t;$m("#o46").value=g;$m(".b46").hidden=false;F.ask=0}
+function fill(n,t,g){F.for=n;F.base=g;$m("#t46").value=t;$m("#o46").value=g;$m(".b46").hidden=false;F.ask=0;grow()}
+function grow(){const o=$m("#o46");if(!o||!o.scrollHeight)return;o.style.height="auto";o.style.height=o.scrollHeight+4+"px"}
 window.w46Gen=async function(other){if(!F||F.busy)return;const n=nm();if(!n){toast("اكتب عنوان النشاط أولاً");$m("#n46").focus();return}$m(".sg46").innerHTML="";
  const o=$m("#o46").value.trim();if(!$m(".b46").hidden&&o&&o!==String(F.base).trim()&&!F.ask){F.ask=1;note("عدّلت الأهداف بيدك. اضغط مرة ثانية إذا تبغى تستبدلها.",1);st();$m("#g46").textContent="نعم، استبدل أهدافي";return}
  const k=other?null:known(n);if(k){fill(n,k.t,k.g);note("راجع الأهداف ثم اعتمدها.");st();return}
