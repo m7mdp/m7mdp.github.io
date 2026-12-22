@@ -10788,13 +10788,13 @@ const uid=()=>cloud()?CLOUD.uid():"local";
 /* ---- الحفظ في الجهاز ---- */
 let DB=null;const idb=()=>DB||(DB=new Promise((ok,no)=>{const r=indexedDB.open("wcam45",1);r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>{DB=null;no(r.error)}}));
 const tx=(m,f)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction("q",m),r=f(t.objectStore("q"));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)}));
-const put=r=>tx("readwrite",s=>s.put({id:r.id,uid:r.uid,w:r.w,name:r.name,ts:r.ts,buf:r.buf,h:r.h,sig:r.sig}));
+const put=r=>tx("readwrite",s=>s.put({id:r.id,uid:r.uid,w:r.w,name:r.name,eid:r.eid,ts:r.ts,buf:r.buf,h:r.h,sig:r.sig}));
 const drop=id=>tx("readwrite",s=>s.delete(id)).catch(()=>{});
 /* ---- أدوات ---- */
 const isIm=a=>/^image/.test(a&&a.type||"");
 const now=()=>{try{const e=/^#e\d/.test(location.hash)?cur():null;return e&&e.wact?e:null}catch(e){return null}};
-const find=r=>{for(const k in S.ev||{})for(const e of S.ev[k]||[])if(e&&e.wact&&e.wact.w===r.w&&e.wact.name===r.name)return e;return null};
-const same=(e,r)=>r.w===e.wact.w&&r.name===e.wact.name&&r.uid===uid();
+const find=r=>{for(const k in S.ev||{})for(const e of S.ev[k]||[])if(e&&e.wact&&e.wact.w===r.w&&(r.eid?e.wact.eid===r.eid:e.wact.name===r.name))return e;return null};
+const same=(e,r)=>r.w===e.wact.w&&(r.eid?r.eid===e.wact.eid:r.name===e.wact.name)&&r.uid===uid();
 const src=r=>{if(!urls.has(r.id))urls.set(r.id,URL.createObjectURL(new Blob([r.buf],{type:"image/jpeg"})));return urls.get(r.id)};
 const pend=e=>Q.filter(r=>same(e,r)&&!r.done);
 /* الصور المرفوعة والمنتظرة بترتيب التصوير */
@@ -10811,8 +10811,8 @@ async function small(f){try{const bm=await createImageBitmap(f),k=Math.min(1,200
 /* ---- الإضافة ---- */
 wAdd=async function(files){const e=now();if(!e||!files.length)return;const room=MAX-items(e).length;if(room<=0){toast("عندك ٤ صور؛ احذف واحدة لتضيف غيرها");return}
  if(files.length>room){const sc=await Promise.all(files.map(wSharp));files=files.map((f,i)=>[f,sc[i],i]).sort((a,b)=>b[1]-a[1]).slice(0,room).sort((a,b)=>a[2]-b[2]).map(x=>x[0]);toast(`اخترت أوضح ${dg(files.length)} من الصور؛ الحد ٤`)}
- UND=null;clearTimeout(undT);const w=e.wact.w,name=e.wact.name,own=uid();
- for(const f of files){const b=await small(f),r={id:"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),uid:own,w,name,ts:Date.now(),buf:await b.arrayBuffer(),h:"",sig:"",n:0,st:"wait"};
+ UND=null;clearTimeout(undT);if(!e.wact.eid){e.wact.eid="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);touch()}const w=e.wact.w,name=e.wact.name,eid=e.wact.eid,own=uid();
+ for(const f of files){const b=await small(f),r={id:"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),uid:own,w,name,eid,ts:Date.now(),buf:await b.arrayBuffer(),h:"",sig:"",n:0,st:"wait"};
   const cnt=find(r);if(cnt&&items(cnt).length>=MAX)break;
   Q.push(r);draw();try{r.sig=await sigOf(b)}catch(x){}try{r.h=await fHash(f)}catch(x){}
   if(Q.indexOf(r)>=0)try{await put(r);r.kept=true}catch(x){console.warn("wcam idb",x)}
@@ -10844,7 +10844,7 @@ function html(e){const L=items(e),n=L.length,P=pend(e),bad=P.filter(r=>r.st==="b
  const tile=(x,i)=>{const r=x.r,b=r&&r.st==="bad",s=SM.has(x.id),st=b?'<em class="s45 bad">لم تُرفع</em>':r?(off?'<em class="s45">بانتظار النت</em>':'<em class="s45"><i></i>جارٍ الرفع</em>'):s?'<em class="s45 sim">متشابهة</em>':'<em class="s45 ok" aria-label="ارتفعت">✓</em>',id=esc(String(x.id)).replace(/'/g,"");
   return`<div class="t45${b?" bad":s?" sim":""}"><img src="${esc(x.src)}" alt="الصورة ${dg(i+1)}"><b class="n45">${dg(i+1)}</b>${st}${b?`<button type="button" class="r45" onclick="w45Re('${id}')"><span>أعد المحاولة</span></button>`:""}<button type="button" class="d45" onclick="w45Del('${id}')" aria-label="حذف الصورة ${dg(i+1)}"><span>حذف</span></button></div>`};
  const stuck=P.length&&(off||bad===P.length)&&P.every(r=>r.kept);
- return`<h3>${esc(e.wact.name)}</h3><p class="sm">الأسبوع ${dg(e.wact.w)} - ${dg(n)} من ${dg(MAX)} صور</p><div class="g45">${L.map(tile).join("")}${Array.from({length:Math.max(0,MAX-n)},(_,i)=>`<div class="t45 e">الصورة ${dg(n+i+1)}</div>`).join("")}</div>
+ return`<h3>${esc(e.wact.name)}</h3><p class="sm">الأسبوع ${dg(e.wact.w)} - ${dg(n)} من ${dg(MAX)} صور</p><button type="button" class="ed46" onclick="w46Open()"><span>تغيير العنوان</span></button><div class="g45">${L.map(tile).join("")}${Array.from({length:Math.max(0,MAX-n)},(_,i)=>`<div class="t45 e">الصورة ${dg(n+i+1)}</div>`).join("")}</div>
  ${UND?'<div class="u45" role="status">حُذفت الصورة<button type="button" onclick="w45Und()">تراجع</button></div>':""}${stuck?'<p class="sm h45">الصور محفوظة في جوالك، ويكمل رفعها لما تفتح الموقع والنت شغال.</p>':""}
  ${n<MAX?`<button type="button" class="pri m45" onclick="wShot(1)">${n?"صوّر الصورة التالية":"صوّر الصورة الأولى"} (${dg(n+1)} من ${dg(MAX)})</button>`:""}<div class="f45">${n<MAX?'<button type="button" class="ab" onclick="wShot(0)">من الاستديو</button>':""}<button type="button" class="${n>=MAX?"pri":"ab"}" ${P.length&&!stuck?"disabled":""} onclick="w45End()">${stuck?"أكمل لاحقاً":P.length?`تم (باقي ${dg(P.length)})`:n?"تم":"لاحقاً"}</button></div>`}
 function draw(){const b=document.querySelector("#md .w45"),e=now();if(b&&e&&win===e.wact.w)b.innerHTML=html(e)}
@@ -10863,6 +10863,59 @@ setInterval(()=>{if(!uid())ready="";else resume();if(Q.some(r=>r.st==="wait"))pu
 addEventListener("online",()=>{Q.forEach(r=>{if(r.st==="bad"){r.st="wait";r.n=0;r.at=0}});draw();pump()});addEventListener("offline",draw);
 addEventListener("beforeunload",e=>{if(Q.some(r=>!r.done&&!r.kept)){e.preventDefault();e.returnValue=""}});
 window.W45={q:()=>Q,near,sigOf};
+})();
+</script>
+<style id="v46css">
+.w45 .ed46{display:block;width:max-content;margin:2px auto 0;min-height:44px;padding:0;border:0;background:none!important;font:inherit;cursor:pointer}
+.w45 .ed46 span{display:block;border:1px solid #5ba3f0;color:#1f6fb8;border-radius:99px;padding:4px 16px;font-weight:700;font-size:14px}
+body.dk .w45 .ed46 span{color:#9ccbff}
+.w46 label{display:block;font-weight:700;margin:12px 0 5px}.w46 input,.w46 textarea{width:100%;box-sizing:border-box;margin:0;font:inherit;font-size:16px;border-radius:12px;padding:11px 12px}
+.w46 textarea{line-height:1.7;resize:vertical;min-height:132px}
+.w46 .sg46{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.w46 .sg46:empty{display:none}.w46 .sg46 button{margin:0;min-height:44px;padding:6px 14px;border-radius:12px;font:inherit;font-weight:700}
+.w46 .n46{margin:10px 0 0;font-size:.92em;line-height:1.6}.w46 .n46:empty{display:none}.w46 .n46.w{background:#fff3d6;color:#5b3d00;border-radius:12px;padding:9px 12px}
+.w46 .m46{width:100%;min-height:48px;margin:12px 0 0}.w46 .f46{display:flex;gap:10px;margin-top:10px}.w46 .f46 button{flex:1;margin:0;min-height:48px}.w46 [hidden]{display:none!important}.w46 button:disabled{opacity:.55}
+</style>
+<script id="v46">
+/* ===== v46 — تغيير عنوان نشاط الأسبوع عند وجود مناسبة: العنوان والنوع والأهداف في شاشة واحدة ===== */
+(function(){
+let F=null;const $m=s=>document.querySelector("#md .w46 "+s);
+const nrm=s=>String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
+const planOf=w=>(WACT.find(x=>x[0]===w)||[])[1]||"";
+const num=L=>L.map((g,i)=>`${dg(i+1)}. ${String(g).replace(/^[\s\d٠-٩.)(\-•*]+/,"")}`).join("\n");
+const saved=()=>S.meta.wocc&&typeof S.meta.wocc==="object"?S.meta.wocc:{};
+function known(n){const k=nrm(n),O=saved();for(const x in O)if(nrm(x)===k)return{t:O[x].t,g:O[x].g};for(const x in WINFO)if(nrm(x)===k)return{t:WINFO[x][0],g:num(WINFO[x][1])};return null}
+function typeOf(n){const s=nrm(n);for(const[r,t]of[[/وطن|تاسيس|العلم|البيعه/,"وطني"],[/صح|سكر|غذا|اسنان|سرطان|تدخين|نظاف|مرض|دفاع المدني|سلام/,"صحي توعوي"],[/رياض|كره|بدني/,"رياضي"],[/لغه|قراء|كتاب|شعر|ثقاف|متحف|تراث/,"ثقافي"],[/بيئ|شجر|تشجير|مياه|ارض/,"بيئي توعوي"],[/قران|حديث|رمضان|حج|صلاه|سيره/,"ديني تربوي"],[/تطوع|خير|جار|يتيم/,"اجتماعي تطوعي"],[/تقن|برمج|ذكاء|فضاء|علوم|ابتكار/,"علمي"]])if(r.test(s))return t;return"توعوي"}
+const GEN=n=>[`تعريف الطلاب بمناسبة «${n}» وأهميتها.`,"تعزيز القيم والسلوك الإيجابي المرتبط بالمناسبة.","إشراك الطلاب في أنشطة هادفة ومناسبة لأعمارهم."];
+async function ai(n,e){if(!window.CLOUD||!CLOUD.fn||S.meta._aiOff)return null;try{const r=await Promise.race([CLOUD.fn("assist",{mode:"write",item:"الأنشطة المدرسية",title:n,type:typeOf(n),target:"طلاب المرحلة الابتدائية",method:"برنامج نشاط مدرسي"}),new Promise(o=>setTimeout(()=>o(null),30000))]);const g=r&&(r.goals||[]).filter(Boolean).slice(0,4);return g&&g.length?num(g):null}catch(x){return null}}
+/* تقرير الأسبوع الواحد: العنوان المغيَّر أولاً ثم تقرير الخطة */
+function weekEn(w){let A=[];for(const k in S.ev||{})if(/^e12_/.test(k))(S.ev[k]||[]).forEach((e,i)=>{if(e&&e.wact&&e.wact.w===w)A.push({e,j:+k.split("_")[1],i})});const p=nrm(planOf(w));return A.filter(x=>nrm(x.e.wact.name)!==p).pop()||A[0]||null}
+{const _s=wStart;wStart=function(wn){const w=wn?WACT.find(x=>x[0]===wn):wNow(),x=S.meta.actCls&&w&&weekEn(w[0]);if(!x)return _s.apply(this,arguments);location.hash=`e12-${x.j}-${x.i}`;setTimeout(()=>wCam(),250)}}
+{const _a=addSheet;addSheet=function(){const r=_a.apply(this,arguments);try{const w=wNow(),x=weekEn(w[0]),s=document.querySelector("#md .wgo small");if(x&&s)s.textContent=`الأسبوع ${dg(w[0])}: ${x.e.wact.name}`}catch(e){}return r}}
+/* ---- الشاشة ---- */
+window.w46Open=function(){const e=cur();if(!e||!e.wact)return;const p=planOf(e.wact.w),alt=nrm(e.wact.name)!==nrm(p);
+ F={e,p,base:alt?e.wact.goals||"":"",for:alt?e.wact.name:"",busy:0,ask:0,run:0};
+ modal(`<div class="w46"><h3>تغيير عنوان النشاط</h3><p class="sm">الأسبوع ${dg(e.wact.w)} فقط، والخطة لا تتغير.</p>
+ <label for="n46">عنوان النشاط</label><input id="n46" type="text" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="مثال: يوم التأسيس" value="${esc(alt?e.wact.name:"")}"><div class="sg46"></div>
+ <button type="button" class="m46 pri" id="g46" onclick="w46Gen()">اكتب الأهداف</button><p class="n46" role="status"></p>
+ <div class="b46" ${alt?"":"hidden"}><label for="t46">نوع البرنامج</label><input id="t46" type="text" maxlength="40" value="${esc(alt?e.wact.type||"":"")}"><label for="o46">أهداف البرنامج</label><textarea id="o46" rows="5">${esc(F.base)}</textarea>
+ <button type="button" class="pri m46" id="s46" onclick="w46Save()">اعتماد</button><div class="f46"><button type="button" class="ab" id="r46" onclick="w46Gen(1)">اكتب أهدافًا غيرها</button></div></div>
+ <div class="f46"><button type="button" class="ab" onclick="wCam()">إلغاء</button>${alt&&p?'<button type="button" class="ab" onclick="w46Plan()">ارجع لعنوان الخطة</button>':""}</div></div>`);
+ const i=$m("#n46");i.oninput=()=>{F.ask=0;sug();st()};i.onkeydown=k=>{if(k.key==="Enter"){k.preventDefault();i.blur();if(!$m("#g46").hidden)w46Gen()}};$m("#o46").oninput=()=>{F.ask=0};st()};
+const nm=()=>$m("#n46").value.replace(/\s+/g," ").trim();
+function note(t,w){const n=$m(".n46");n.textContent=t||"";n.classList.toggle("w",!!(t&&w))}
+function st(){const has=!$m(".b46").hidden,stale=nrm(nm())!==nrm(F.for);$m("#g46").hidden=has&&!stale;$m("#g46").className="m46 "+(has?"ab":"pri");$m("#g46").textContent=F.busy?"يكتب الأهداف…":has?"حدّث الأهداف للعنوان الجديد":"اكتب الأهداف";$m("#r46").textContent=F.busy?"يكتب الأهداف…":F.ask?"نعم، استبدل أهدافي":"اكتب أهدافًا غيرها";["#g46","#r46","#s46"].forEach(s=>$m(s).disabled=!!F.busy);$m("#n46").readOnly=!!F.busy}
+function sug(){const q=nrm(nm()),b=$m(".sg46");if(q.length<2){b.innerHTML="";return}const L=[...new Set(Object.keys(saved()).concat(Object.keys(WINFO)))].filter(x=>nrm(x)!==q&&q.split(" ").every(t=>nrm(x).includes(t.replace(/^(وال|ال|لل)(?=..)/,"")))).slice(0,3);b.innerHTML="";L.forEach(x=>{const c=document.createElement("button");c.type="button";c.className="ab";c.textContent=x;c.onclick=()=>{$m("#n46").value=x;b.innerHTML="";w46Gen()};b.appendChild(c)})}
+function fill(n,t,g){F.for=n;F.base=g;$m("#t46").value=t;$m("#o46").value=g;$m(".b46").hidden=false;F.ask=0}
+window.w46Gen=async function(other){if(!F||F.busy)return;const n=nm();if(!n){toast("اكتب عنوان النشاط أولاً");$m("#n46").focus();return}$m(".sg46").innerHTML="";
+ const o=$m("#o46").value.trim();if(!$m(".b46").hidden&&o&&o!==String(F.base).trim()&&!F.ask){F.ask=1;note("عدّلت الأهداف بيدك. اضغط مرة ثانية إذا تبغى تستبدلها.",1);st();$m("#g46").textContent="نعم، استبدل أهدافي";return}
+ const k=other?null:known(n);if(k){fill(n,k.t,k.g);note("راجع الأهداف ثم اعتمدها.");st();return}
+ F.busy=1;note("");st();const me=F,run=++F.run,g=await ai(n,F.e);if(F!==me||run!==F.run||!$m("#n46"))return;F.busy=0;F.ask=0;
+ if(g){fill(n,other&&$m("#t46").value||typeOf(n),g);note("كتبها المساعد. راجعها ثم اعتمدها.")}
+ else if(other)note("ما وصل رد من المساعد، وأهدافك باقية مثل ما هي.",1);else{fill(n,typeOf(n),num(GEN(n)));note("ما وصل رد من المساعد. هذي أهداف عامة، عدّلها على المناسبة.",1)}st()};
+window.w46Plan=function(){const k=known(F.p)||{t:"توعوي",g:num(GEN(F.p))};$m("#n46").value=F.p;fill(F.p,k.t,k.g);note("هذا نشاط الخطة. اضغط «اعتماد» للرجوع له.");st()};
+window.w46Save=function(){const e=F&&F.e,n=nm(),t=$m("#t46").value.trim(),g=$m("#o46").value.trim();if(!e||cur()!==e){mClose();return}if(!n||!g){toast(n?"اكتب الأهداف أولاً":"اكتب عنوان النشاط أولاً");return}
+ const k=known(n);if(!k||k.g!==g||k.t!==t){const O=S.meta.wocc=Object.assign({},saved());for(const x in O)if(nrm(x)===nrm(n))delete O[x];O[n]={t,g};const K=Object.keys(O);if(K.length>40)delete O[K[0]]}
+ if(e.title===e.wact.name||!e.title||nrm(e.title)===nrm(F.p))e.title=n;e.wact.name=n;e.wact.type=t;e.wact.goals=g;touch();F=null;rr();wCam();toast("✓ تغيّر عنوان نشاط هذا الأسبوع")};
 })();
 </script>
 <script src="js/config.js"></script>
