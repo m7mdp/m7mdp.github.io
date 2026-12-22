@@ -123,14 +123,15 @@
   }
 
   /* ---------- مزامنة من أجهزة أخرى ---------- */
+  function picking() { try { return !!(window.pickBusy && window.pickBusy()); } catch (e) { return false; } }
   async function pull() { if (VIEW_OK) return;
-    if (!sb || !USER || GATE || dirty || SYNC.busy || OFFLINE_MODE || document.body.classList.contains("printing")) return;
+    if (!sb || !USER || GATE || dirty || SYNC.busy || OFFLINE_MODE || picking() || document.body.classList.contains("printing")) return;
     try {
       var q = await Promise.all([sb.from("portfolios").select("version").eq("owner_id", USER.id).maybeSingle(), sb.from("reports").select("id,version").eq("owner_id", USER.id)]);
       if (q[0].error || q[1].error) return;
       var changed = (q[0].data && q[0].data.version !== SYNC.ver.pf) || q[1].data.length !== Object.keys(SYNC.ver.rp).length || q[1].data.some(function (r) { return SYNC.ver.rp[r.id] !== r.version; });
-      if (!changed || dirty) return;
-      var sv = await fetchServer(); if (dirty) return;
+      if (!changed || dirty || picking()) return;
+      var sv = await fetchServer(); if (dirty || picking()) return;
       S = buildState(sv); migrate(); await refreshUrls(); await cacheWrite(false);
       var ae = document.activeElement;
       if (document.querySelector("#md")) { }
@@ -247,6 +248,10 @@
     return { path: path, url: s.data ? s.data.signedUrl : "" };
   }
   async function cloudUp(file, hq) {
+    window.__upN = (window.__upN || 0) + 1;
+    try { return await cloudUp0(file, hq); } finally { window.__upN--; if (window.pickHold) window.pickHold(4000); }
+  }
+  async function cloudUp0(file, hq) {
     if (!file) return null;
     if (!MIME_OK.test(file.type)) { toast("نوع الملف غير مدعوم. المسموح: صور، PDF، Word"); return null; }
     if (OFFLINE_MODE || !navigator.onLine) { var u = await shrink(file, hq); if (u) toast("غير متصل: سيُرفع الملف تلقائياً عند عودة الاتصال"); return u ? { id: "", url: u } : null; }
@@ -277,13 +282,14 @@
   }
   function fixPaths() { walkFiles(S, function (o) { if (!o.path && typeof o.id === "string" && /^[0-9a-f-]{36}\/.+\..+$/i.test(o.id)) o.path = o.id; if (!o.path && typeof o.url === "string") { var m = /\/object\/sign\/evidence\/([^?]+)/.exec(o.url); if (m) o.path = decodeURIComponent(m[1]); } }); }
   async function cleanupFiles() {
+    if (picking()) return; /* صور قيد الإضافة: لا يُحذف شيء الآن */
     fixPaths();
     var ref = {}; walkFiles(S, function (o) { if (o.path) ref[o.path] = 1; if (typeof o.id === "string") ref[o.id] = 1; });
     /* الصور المستخدمة في النسخ اليومية (السحابية والمحلية) لا تُحذف حتى تنتهي النسخة */
     try { var sp = await sb.from("snapshots").select("paths").eq("owner_id", USER.id); if (sp.error) return; (sp.data || []).forEach(function (r) { (r.paths || []).forEach(function (p) { ref[p] = 1; }); }); } catch (e) { return; }
     try { JSON.parse(localStorage.getItem("snaps") || "[]").forEach(function (x) { walkFiles(JSON.parse(x.s), function (o) { if (o.path) ref[o.path] = 1; }); }); } catch (e) {}
     var drop = Object.keys(SYNC.known).filter(function (p) { return !ref[p]; });
-    if (!drop.length) return;
+    if (!drop.length || picking()) return;
     var r = await sb.storage.from(BUCKET).remove(drop);
     if (!r.error) { await sb.from("evidence").delete().in("path", drop); drop.forEach(function (p) { delete SYNC.known[p]; }); }
   }
