@@ -18,6 +18,7 @@
   var SHARE = (function () { try { var v = new URLSearchParams(location.search).get("s") || ""; return /^[0-9a-f]{64}$/.test(v) ? v : ""; } catch (e) { return ""; } })();
   C.isShare = !!SHARE;
   function OID() { return VIEW_OK ? VIEW : USER.id; }
+  C.uid = function () { return USER && !GATE ? USER.id : ""; };
   var SYNC = { pf: null, st: null, rp: {}, ver: { pf: 0, rp: {} }, hasPf: false, known: {}, busy: false, again: false, retry: 0, timer: 0, gen: 0, themeJ: "" };
   var qs = function (s) { return document.querySelector(s); };
   var E = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
