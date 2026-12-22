@@ -249,7 +249,14 @@
   }
   async function cloudUp(file, hq) {
     window.__upN = (window.__upN || 0) + 1;
-    try { return await cloudUp0(file, hq); } finally { window.__upN--; if (window.pickHold) window.pickHold(4000); }
+    try {
+      /* صورة مختارة من «صوري»: يُستخدم ملفها المحفوظ نفسه ولا تُرفع نسخة ثانية */
+      try { var bk = file && (file.name + "|" + file.size), old = bk && V37BK.get(bk); if (old && old.path && old.url) { V37BK.delete(bk); return { id: old.path, path: old.path, url: old.url }; } } catch (e) {}
+      var r = await cloudUp0(file, hq);
+      /* بصمة الملف الأصلي لتنبيه الصورة المكررة */
+      try { if (r && r.path && /^image\//.test(file.type)) { var h = await fHash(file); if (h) (S.meta.v44h = S.meta.v44h || {})[r.path] = h; } } catch (e) {}
+      return r;
+    } finally { window.__upN--; if (window.pickHold) window.pickHold(4000); }
   }
   async function cloudUp0(file, hq) {
     if (!file) return null;

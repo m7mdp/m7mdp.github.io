@@ -5235,7 +5235,7 @@ function skillOpts(v){const c=currOf();if(c){const by={};c.forEach(x=>{(by[x[0]]
  return skillList().map(l=>`<option ${l===v?"selected":""}>${esc(l)}</option>`).join("")}
 function currNote(){if(currOf()&&!(S.meta.curr&&S.meta.curr._gen===false))return S.meta.curr?`<div class="cnote ok">✓ المهارات مطابقة لكتابك</div>`:`<div class="cnote ok">✓ المهارات مطابقة لكتاب الصف الخامس (${esc(semNow())})</div>`;
  return`<div class="cnote">💡 <b>المهارات المعروضة حالياً عامة لمادتك.</b> لتصبح مطابقة لكتابك بدروسه ووحداته، ارفع <b>صور صفحات الفهرس فقط</b>، ولا حاجة لرفع الكتاب كاملاً. <button type="button" class="ab" onclick="idxPick()">📷 رفع صور الفهرس</button></div>`}
-function idxPick(){const f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>idxRead([...f.files]);f.click()}
+function idxPick(){const f=document.createElement("input");f.dataset.nodup=1;f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>idxRead([...f.files]);f.click()}
 async function idxRead(files){if(!files.length)return;toast("جارٍ قراءة صور الفهرس…");let txt="";
  try{for(const f of files){txt+="\n"+(await impOCR(f))}}catch(e){toast("تعذّرت قراءة الصور. تأكد من الاتصال وحاول مرة أخرى.");return}
  const out=[];let br="عام",un="";
@@ -10709,6 +10709,47 @@ function v42Swipe(dir){const G=v42Groups();if(!G.length)return false;const it=G[
  document.addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1)return;const t=e.touches[0];if(t.clientX<EDGE||t.clientX>innerWidth-EDGE)return;if(blocked(e.target))return;x0=t.clientX;y0=t.clientY;t0=Date.now();sy0=scrollY;ok=true},{passive:true});
  document.addEventListener("touchmove",e=>{if(!ok)return;const t=e.touches[0];const ax=Math.abs(t.clientX-x0),ay=Math.abs(t.clientY-y0);if(ay>24||Math.abs(scrollY-sy0)>8||(ax+ay>18&&ay>ax*0.6))ok=false},{passive:true});
  document.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>650||Math.abs(dx)<90||Math.abs(dx)<Math.abs(dy)*2.5||Math.abs(scrollY-sy0)>8)return;try{const s=getSelection();if(s&&String(s).length)return}catch(_){}v42Swipe(dx>0?1:-1)},{passive:true});
+})();
+</script>
+<style>
+.v44{max-height:86vh;overflow:auto}.v44 h3{margin:0 0 4px;text-align:center}.v44>p{margin:0 0 10px;text-align:center}
+.v44r{display:flex;gap:10px;align-items:center;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:8px;margin:8px 0;cursor:pointer}
+.v44r img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex:0 0 76px;background:rgba(128,128,128,.15)}
+.v44r div{flex:1;min-width:0;line-height:1.6}.v44r b{display:block}.v44r span{display:block;font-size:13px;overflow-wrap:anywhere}
+.v44r em{font-style:normal;display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:bold}.v44r input{width:20px;height:20px;flex:0 0 20px;margin:0}
+.v44f{display:flex;gap:8px;margin-top:10px}.v44f button{flex:1;margin:0}
+</style>
+<script id="v44">
+/* ===== v44 (2026-12-22) — تنبيه الصورة المكررة =====
+   نقطة واحدة تمر منها كل أزرار إضافة الصور: بعد الاختيار من الألبوم وقبل الإضافة.
+   المطابقة لا تُضاف إلا بموافقة المعلم، والمشابهة تُضاف ما لم يلغِها. أي خطأ أو بطء لا يمنع الإضافة. */
+(function(){
+const PASS=new WeakSet(),OK=new Set(),FP=new Map();
+/* بصمة لا تتأثر بضغط الصورة وتصغيرها: تصغير متدرّج ثم 32×32 */
+async function fp(blob){const bm=await createImageBitmap(blob);let c=document.createElement("canvas"),w=512,h=512;c.width=w;c.height=h;let x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(bm,0,0,w,h);const old=dHash(bm);
+ while(w>32){w/=2;const d=document.createElement("canvas");d.width=d.height=w;const y=d.getContext("2d");y.drawImage(c,0,0,w,w);c=d}try{bm.close()}catch(e){}return{old,p:dHash(c)}}
+/* كل الصور المضافة: «صوري» والتقارير وشهادات الدورات */
+function known(){const H=S.meta.v44h||{},L=[],seen=new Set(),add=(a,crs)=>{if(!a||a.type&&!/^image\//.test(a.type)||a.type==="image/x-gen")return;const k=a.path||a.id||a.data||a.url;if(!k)return;if(seen.has(k)){const o=L.find(q=>q.k===k);if(o){if(!o.a.h&&a.h){o.a=a;o.h=a.h}if(crs)o.crs=1}return}seen.add(k);L.push({k,a,crs,h:a.h||H[a.path]||(a.orig&&H[a.orig.path])||""})};
+ bankList().forEach(a=>add(a));Object.keys(S.ev||{}).forEach(kk=>(S.ev[kk]||[]).forEach(en=>(en&&en.att||[]).forEach(a=>add(a))));try{crs().forEach(c=>c&&c.cert&&add(c.cert,1))}catch(e){}return L}
+function where(o){try{const u=v37Uses(Object.assign({},o.a));if(u.length)return u.slice(0,2).map(x=>`البند ${dg(x.n)}: ${esc(x.t)}`).join("، ")+(u.length>2?` و${dg(u.length-2)} غيرها`:"")}catch(e){}return o.crs||o.a.v42c?"شهادات الدورات":"«صوري» — بانتظار الترتيب"}
+async function fill(L){const Q=L.filter(o=>!o.a.ph&&!FP.has(o.k));await Promise.all([0,1,2,3].map(async()=>{let o;while((o=Q.shift())){try{const r=await fetch(o.a.data||o.a.url);if(r.ok)FP.set(o.k,(await fp(await r.blob())).p)}catch(e){}}}))}
+async function check(files){const L=known();if(!L.length)return[];/* حذف بصمات الصور التي لم تعد موجودة */try{const H=S.meta.v44h,ks=H&&Object.keys(H);if(ks&&ks.length>L.length*2+50){const P=new Set();L.forEach(o=>{P.add(o.a.path);if(o.a.orig)P.add(o.a.orig.path)});ks.forEach(k=>{if(!P.has(k))delete H[k]})}}catch(e){}
+ await Promise.race([fill(L),new Promise(r=>setTimeout(r,8000))]);const out=[];
+ for(const f of files){if(!/^image\//.test(f.type||""))continue;const h=await fHash(f);let hit=h&&L.find(o=>o.h===h),ex=!!hit;if(!hit){let q=null;try{q=await fp(f)}catch(e){}if(q)hit=L.find(o=>o.a.ph?phNear(o.a.ph,q.old):FP.has(o.k)&&phNear(FP.get(o.k),q.p))}if(hit)out.push({f,h,ex,o:hit})}return out}
+function ask(D,total){return new Promise(ok=>{const d=document.createElement("div");d.className="v37m";d.id="v44m";const U=D.map(x=>URL.createObjectURL(x.f)),one=D.length===1;
+ d.innerHTML=`<div class="v37mb v44" role="dialog" aria-modal="true" aria-label="صورة مكررة"><h3>⚠️ ${one?(D[0].ex?"هذه الصورة مضافة من قبل":"هذه الصورة تشبه صورة عندك"):D.length===2?"صورتان مكررتان":dg(D.length)+" صور مكررة"}</h3><p class="sm">${one?"":"علّم على الصور التي تريد إضافتها."}</p>${D.map((x,i)=>`<label class="v44r"><img src="${U[i]}" alt=""><div>${one?"":`<b>${x.ex?"مضافة من قبل":"تشبه صورة عندك"}</b>`}<span>مكانها: ${where(x.o)}</span><em><input type="checkbox" data-i="${i}" ${x.ex?"":"checked"}> أضفها</em></div></label>`).join("")}<div class="v44f"><button type="button" class="pri" id="v44go"></button><button type="button" class="ab" id="v44no">إلغاء</button></div></div>`;
+ const B=[...d.querySelectorAll("input")],go=d.querySelector("#v44go"),lab=()=>{const n=total-D.length+B.filter(b=>b.checked).length;go.textContent=n?`إضافة ${n===1?"صورة واحدة":n===2?"صورتين":dg(n)+" صور"}`:"تمام، لا تضفها"};
+ const end=v=>{U.forEach(u=>setTimeout(()=>URL.revokeObjectURL(u),500));d.remove();ok(v)};B.forEach(b=>b.onchange=e=>{e.stopPropagation();lab()});lab();go.onclick=()=>end(D.filter((x,i)=>!B[i].checked).map(x=>x.f));d.querySelector("#v44no").onclick=()=>end(null);document.body.appendChild(d)})}
+addEventListener("change",e=>{const t=e.target;if(!t||t.type!=="file")return;if(PASS.has(t)){PASS.delete(t);return}
+ if(t.dataset.nodup||t.hasAttribute("capture")||!(t.multiple||t.id==="fl")||!v37ImgIn(t))return;const files=[...t.files];if(!files.some(f=>/^image\//.test(f.type||""))||files.every(f=>V37BK.has(f.name+"|"+f.size))||!known().length)return;
+ e.stopImmediatePropagation();pickHold(3e5);
+ (async()=>{let drop=[];const tm=setTimeout(()=>toast("جارٍ فحص الصور…"),700);
+  try{const D=await check(files);clearTimeout(tm);if(D.length){drop=await ask(D,files.length);D.forEach(x=>{if(x.h&&drop&&drop.indexOf(x.f)<0)OK.add(x.h)})}}catch(err){console.warn(err);clearTimeout(tm);drop=[]}
+  if(drop===null||drop.length===files.length){pickHold(0);try{t.value=""}catch(e){}return}
+  if(drop.length)try{const dt=new DataTransfer();files.forEach(f=>{if(drop.indexOf(f)<0)dt.items.add(f)});t.files=dt.files}catch(err){console.warn(err)}
+  PASS.add(t);t.dispatchEvent(new Event("change",{bubbles:true}))})()},true);
+/* ما وافق عليه المعلم لا يُستبعد ولا يُسأل عنه مرة ثانية */
+{const _ia=impAdd;impAdd=async function(){const it=await _ia.apply(this,arguments);if(it&&it.dup&&OK.has(it.h)){it.dup="";it.inc=true}return it}}
 })();
 </script>
 <script src="js/config.js"></script>
