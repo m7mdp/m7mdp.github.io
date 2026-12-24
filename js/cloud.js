@@ -38,6 +38,9 @@
 
   /* v47: آخر حالة متزامنة مع الخادم، لدمج ما عُدّل دون اتصال مع ما أُضيف من جهاز آخر */
   var BASE = null;
+  /* v49: تنظيف الملفات غير المستخدمة كان معطلاً قبل هذا التاريخ؛ الملفات الأقدم لا تُحذف تلقائياً،
+     ولا ما رُفع خلال آخر يوم لأنه قد يكون قيد الإضافة من جهاز آخر */
+  var CLEAN_FROM = "2026-12-25";
   function idOf(a) { return a && (a.path || a.id) || ""; }
   function baseNow() { return { pf: SYNC.pf, pfv: SYNC.ver.pf, rp: Object.assign({}, SYNC.rp), ver: Object.assign({}, SYNC.ver.rp), unc: (SYNC.unc || []).slice(), tr: (SYNC.tr || []).slice() }; }
   function markMeta(m) { SYNC.unc = ((m || {}).unc || []).map(idOf); SYNC.tr = ((m || {}).trash47 || []).map(function (t) { return t && t.k; }); }
@@ -133,6 +136,7 @@
     if (VIEW_OK) { var vb = document.createElement("div"); vb.className = "viewbar"; vb.innerHTML = "👁 عرض ملف المعلم <b>" + E((S.meta && S.meta.tname) || "") + "</b> للاطلاع فقط – لا يمكن التعديل. <a href=\"admin.html\">العودة للوحة المدير</a>"; document.body.insertBefore(vb, document.body.firstChild); return; }
     if (dirty) window.save();
     offerLegacy();
+    acctLoad();
   }
 
   /* ---------- قراءة البيانات من الخادم ---------- */
@@ -141,7 +145,7 @@
       sb.from("portfolios").select("data,version").eq("owner_id", OID()).maybeSingle(),
       sb.from("reports").select("id,ev_key,pos,data,version").eq("owner_id", OID()).order("pos"),
       sb.from("user_settings").select("theme").eq("owner_id", OID()).maybeSingle(),
-      sb.from("evidence").select("path").eq("owner_id", OID())
+      sb.from("evidence").select("path,created_at").eq("owner_id", OID())
     ]);
     q.forEach(function (x) { if (x.error) throw x.error; });
     return { pf: q[0].data, rp: q[1].data || [], st: q[2].data, ev: q[3].data || [] };
@@ -156,7 +160,7 @@
     for (var k in S2.ev) S2.ev[k].forEach(function (en, i) { SYNC.rp[en._id] = hash(ser(en)) + "@" + k + ":" + i; });
     var rest = Object.assign({}, S2); delete rest.ev; SYNC.pf = hash(ser(rest));
     markMeta(S2.meta);
-    SYNC.known = {}; sv.ev.forEach(function (e) { SYNC.known[e.path] = 1; });
+    SYNC.known = {}; sv.ev.forEach(function (e) { if (e.created_at && e.created_at >= CLEAN_FROM && Date.now() - new Date(e.created_at) > 864e5) SYNC.known[e.path] = 1; });
     return S2;
   }
   async function loadAll() {
@@ -351,6 +355,8 @@
     var ref = {}; walkFiles(S, function (o) { if (o.path) ref[o.path] = 1; if (typeof o.id === "string") ref[o.id] = 1; });
     /* الصور المستخدمة في النسخ اليومية (السحابية والمحلية) لا تُحذف حتى تنتهي النسخة */
     try { var sp = await sb.from("snapshots").select("paths").eq("owner_id", USER.id); if (sp.error) return; (sp.data || []).forEach(function (r) { (r.paths || []).forEach(function (p) { ref[p] = 1; }); }); } catch (e) { return; }
+    /* v49: صور الملف السابق بعد «ابدأ من جديد» تبقى حتى تنتهي مدته */
+    try { var rs = await sb.from("portfolio_resets").select("paths").eq("owner_id", USER.id); if (rs.error && rs.error.code !== "PGRST205" && rs.error.code !== "42P01") return; (rs.data || []).forEach(function (r) { (r.paths || []).forEach(function (p) { ref[p] = 1; }); }); } catch (e) { return; }
     try { JSON.parse(localStorage.getItem("snaps") || "[]").forEach(function (x) { walkFiles(JSON.parse(x.s), function (o) { if (o.path) ref[o.path] = 1; }); }); } catch (e) {}
     trashPaths().forEach(function (p) { ref[p] = 1; });
     var drop = Object.keys(SYNC.known).filter(function (p) { return !ref[p]; });
@@ -462,8 +468,8 @@
     else if (g.v === "forgot") h = head("استعادة كلمة المرور", "أدخل بريدك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.") + '<form onsubmit="CLOUD.forgot(event)"><label>البريد الإلكتروني<input id="ag-email" type="email" required dir="ltr"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">إرسال الرابط</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">رجوع لتسجيل الدخول</a></div>';
     else if (g.v === "reset") h = head("تعيين كلمة مرور جديدة") + '<form onsubmit="CLOUD.reset(event)"><label>كلمة المرور الجديدة<input id="rp-1" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><label>تأكيدها<input id="rp-2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">حفظ كلمة المرور</button></form>' + (g.back ? '<div class="ag-links"><a href="javascript:CLOUD.recheck()">رجوع دون تغيير</a></div>' : "");
     else if (g.v === "status") {
-      var st = PROF && PROF.status, box = { pending: ["⏳", "حسابك بانتظار موافقة مدير النظام", "تم استلام طلب تسجيلك بنجاح. ستتمكن من الدخول إلى ملف إنجازك فور اعتماد الحساب."], rejected: ["✕", "تم رفض طلب التسجيل", ""], suspended: ["⏸", "الحساب موقوف مؤقتاً", "بياناتك محفوظة ولم تُحذف، وستعود عند إعادة تفعيل الحساب."] }[st] || ["!", "حالة الحساب غير معروفة", ""];
-      h = head("حالة الحساب") + '<div class="ag-st ' + E(st) + '"><div class="ic">' + box[0] + "</div><b>" + box[1] + "</b><p>" + box[2] + "</p>" + (PROF && PROF.status_reason ? '<p class="rs">السبب: ' + E(PROF.status_reason) + "</p>" : "") + '<p class="sm">' + E(PROF && PROF.full_name || "") + " · " + E(PROF && PROF.email || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.recheck()">🔄 تحديث الحالة</button><button onclick="CLOUD.logout()">تسجيل الخروج</button></div>';
+      var st = PROF && PROF.status, box = { pending: ["⏳", "حسابك بانتظار موافقة مدير النظام", "تم استلام طلب تسجيلك بنجاح. ستتمكن من الدخول إلى ملف إنجازك فور اعتماد الحساب."], rejected: ["✕", "تم رفض طلب التسجيل", ""], archived: ["🗄", "حسابك مؤرشف", "ملفك محفوظ ولم يُحذف منه شيء. لاسترجاعه تواصل مع مدير النظام."], suspended: ["⏸", "الحساب موقوف مؤقتاً", "بياناتك محفوظة ولم تُحذف، وستعود عند إعادة تفعيل الحساب."] }[st] || ["!", "حالة الحساب غير معروفة", ""];
+      h = head("حالة الحساب") + '<div class="ag-st ' + E(st) + '"><div class="ic">' + box[0] + "</div><b>" + box[1] + "</b><p>" + box[2] + "</p>" + (PROF && PROF.status_reason ? '<p class="rs">السبب: ' + E(PROF.status_reason) + "</p>" : "") + '<p class="sm">' + E(PROF && PROF.full_name || "") + " · " + E(PROF && PROF.email || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.recheck()">🔄 تحديث الحالة</button>' + (st === "archived" && CFG.SUPPORT_EMAIL ? '<a class="b" href="mailto:' + E(CFG.SUPPORT_EMAIL) + '">✉ تواصل مع المدير</a>' : "") + '<button onclick="CLOUD.logout()">تسجيل الخروج</button></div>';
     }
     else if (g.v === "done") h = head(g.title || "تم") + '<div class="ag-st pending"><div class="ic">✔</div><b>' + E(g.title || "") + "</b><p>" + E(g.msg || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.go(\'login\')">تسجيل الدخول</button></div>';
     else if (g.v === "error") h = head("تعذر المتابعة") + '<div class="ag-st suspended"><div class="ic">!</div><p>' + E(g.msg || "") + "</p></div>" + '<div class="bar ag-c"><button class="pri" onclick="location.reload()">إعادة المحاولة</button>' + (g.offline ? '<button onclick="CLOUD.useOffline()">فتح نسختي على هذا الجهاز' + (g.who ? " (" + E(g.who) + ")" : "") + "</button>" : "") + "</div>";
@@ -577,12 +583,48 @@
     GATE = { v: "login" }; drawGate();
   };
 
+  /* ---------- v49: النشاط، الطلبات، «ابدأ من جديد» ---------- */
+  var ACT = { at: 0, pct: -1 };
+  C.acct = { ready: false, admin: false, req: null, resets: [], gap: 0 };
+  function pctNow() { try { return Math.max(0, Math.min(100, Math.round(window.stats().pct) || 0)); } catch (e) { return null; } }
+  /* وقت آخر نشاط ونسبة الإنجاز فقط، ولا يُسجل عند عرض المدير لملف معلم */
+  async function beat(force) {
+    if (!sb || !USER || GATE || VIEW_OK || OFFLINE_MODE || !navigator.onLine) return null;
+    var p = pctNow(), t = Date.now(); if (!force && t - ACT.at < 30 * 60e3 && !(p !== ACT.pct && t - ACT.at > 5 * 60e3)) return null;
+    ACT.at = t; ACT.pct = p; try { var r = await sb.rpc("touch_activity", { p: p }); return r.error ? null : r.data; } catch (e) { return null; }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") beat(); });
+  setInterval(function () { if (document.visibilityState === "visible") beat(); }, 5 * 60e3);
+  async function acctRefresh() {
+    var q = await Promise.all([sb.from("account_requests").select("kind,reason,created_at").eq("user_id", USER.id).eq("status", "open").maybeSingle(), sb.from("portfolio_resets").select("id,reports,created_at,expires_at").eq("owner_id", USER.id).order("created_at", { ascending: false })]);
+    C.acct.ready = !q[0].error && !q[1].error; C.acct.req = q[0].data || null; C.acct.resets = (q[1].data || []).filter(function (x) { return new Date(x.expires_at) > new Date(); });
+  }
+  async function acctLoad() {
+    try { C.acct.admin = PROF && PROF.role === "super_admin"; var prev = await beat(true); C.acct.gap = prev ? Math.floor((Date.now() - new Date(prev)) / 864e5) : 0; await acctRefresh(); if (window.accCards) window.accCards(); } catch (e) { console.warn("acct", e); }
+  }
+  C.acctCall = async function (fn, args) { if (!sb || !USER || OFFLINE_MODE || VIEW_OK) return false; try { var r = await sb.rpc(fn, args || {}); if (r.error) return false; await acctRefresh(); return true; } catch (e) { return false; } };
+  /* يحفظ الملف الحالي في حساب المعلم أولاً، ولا يُفرَّغ شيء إلا بعد التأكد من حفظه */
+  async function resetSave() {
+    if (!sb || !USER || VIEW_OK || OFFLINE_MODE || !navigator.onLine) return 0;
+    await window.save(); for (var i = 0; i < 60 && (SYNC.busy || dirty); i++) await new Promise(function (ok) { setTimeout(ok, 250); });
+    if (dirty || SYNC.busy) return 0;
+    var paths = {}, n = 0; walkFiles(S, function (o) { if (o.path) paths[o.path] = 1; }); trashPaths().forEach(function (p) { paths[p] = 1; }); for (var k in (S.ev || {})) n += (S.ev[k] || []).length;
+    var r = await sb.from("portfolio_resets").insert({ data: JSON.parse(ser(S)), reports: n, paths: Object.keys(paths) }).select("id,reports").single();
+    return r.error || !r.data || r.data.reports !== n ? 0 : r.data.id;
+  }
+  C.resetTo = async function (make) { var id = await resetSave(); if (!id) return false; S = make(S); migrate(); touch(); try { await refreshUrls(); } catch (e) {} await window.save(); await acctRefresh(); return true; };
+  C.resetBack = async function (id) {
+    var r = await sb.from("portfolio_resets").select("data").eq("id", id).maybeSingle(); if (r.error || !r.data || !r.data.data || !r.data.data.ev) return false;
+    if (!await C.resetTo(function () { return r.data.data; })) return false;
+    if (!dirty) { await sb.from("portfolio_resets").delete().eq("id", id); await acctRefresh(); } return true;
+  };
+
   /* ---------- شريط المستخدم ---------- */
   function userBar() {
     if (!USER || GATE) return; var b = qs("#cbar");
     if (!b) { b = document.createElement("div"); b.id = "cbar"; document.body.insertBefore(b, document.body.firstChild); }
     var admin = PROF && PROF.role === "super_admin";
-    b.innerHTML = '<span class="who">👤 ' + E((PROF && PROF.full_name) || USER.email || "") + '</span><span id="cbst" class="cbst"></span>' + (admin ? '<a href="admin.html" class="adm-l">🛡️ لوحة مدير النظام</a>' : "") + '<button onclick="CLOUD.changePw()" title="تغيير كلمة المرور">🔑</button><button onclick="CLOUD.logout()">خروج</button>';
+    b.innerHTML = '<span class="who">👤 ' + E((PROF && PROF.full_name) || USER.email || "") + '</span><span id="cbst" class="cbst"></span>' + (admin ? '<a href="admin.html" class="adm-l">🛡️ لوحة مدير النظام</a>' : "") + (window.accOpen ? '<button onclick="accOpen()">⚙️ حسابي وبياناتي</button>' : "") + '<button onclick="CLOUD.changePw()" title="تغيير كلمة المرور">🔑</button><button onclick="CLOUD.logout()">خروج</button>';
     setSt(state);
   }
 

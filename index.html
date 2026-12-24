@@ -11267,6 +11267,93 @@ function size(){
 const _pg=paginate;paginate=function(){try{size()}catch(e){console.warn(e)}return _pg.apply(this,arguments)};
 })();
 </script>
+<style id="v49css">
+.acz{border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:12px;margin:0 0 10px}.acz b{display:block}.acz small{display:block;opacity:.8;margin:2px 0 8px;font-size:.9em;line-height:1.7}.acz button{width:100%;min-height:44px;margin:0}.acz.r{border-color:#d98d86}.acz.r button{color:#b3392f;border-color:#d98d86}.acz .two{display:flex;gap:8px}
+body.dk .acz.r button{color:#ff9d94}
+.v49c{border:1px solid #e0b84a;background:#fffaf0;color:#12302f;border-radius:14px;padding:12px 14px;margin:0 0 12px;text-align:right}.v49c.n{border-color:#8fcdb9;background:#eefaf5}.v49c b{display:block;font-size:1.05em;color:inherit}.v49c p{margin:4px 0 8px;color:inherit}.v49c .v49b{display:flex;gap:8px;flex-wrap:wrap}.v49c button{min-height:42px;margin:0;border-radius:10px;padding:6px 14px;background:#fff;color:#12302f;border:1px solid #c5d3d7}.v49c button.pri{background:#16967c;color:#fff;border-color:#16967c}
+.v49s{display:grid;gap:6px;margin:8px 0 0}.v49s button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;justify-content:flex-start}.v49s i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:#dfeae7;color:#12302f;display:inline-flex;align-items:center;justify-content:center;font-weight:700}.v49s .ok{opacity:.65}.v49s .ok i{background:#16967c;color:#fff}.v49s .now{border:2px solid #16967c;font-weight:700}
+body.dk .v49c{background:#2b2615;color:#f3ecd7;border-color:#7a6425}body.dk .v49c.n{background:#12302a;color:#dff5ec;border-color:#2c6b57}body.dk .v49c button:not(.pri){background:#1c2b33;color:#e8f1f3;border-color:#3b515c}
+.v49o{font-size:1em;cursor:pointer}.v49o input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;opacity:1;position:static;accent-color:#16967c;margin:0}
+body.v49on .prgn{display:none}
+body.printing .v49c,body.viewonly .v49c{display:none}@media print{.v49c{display:none!important}}
+</style>
+<script id="v49">
+/* v49: «حسابي وبياناتي»، «ابدأ من جديد»، بداية سهلة، «خطوتك التالية»، «وش وقّفك؟» */
+(function(){
+const on=()=>!!(window.CLOUD&&CLOUD.uid&&CLOUD.uid()&&!CLOUD.isShare&&!document.body.classList.contains("viewonly"));
+const ac=()=>(window.CLOUD&&CLOUD.acct)||{resets:[]};
+const day=x=>Math.max(1,Math.ceil((new Date(x)-Date.now())/864e5));
+const dtx=n=>n===1?"يوم واحد":n===2?"يومان":n<=10?dg(n)+" أيام":dg(n)+" يوماً";
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k+":"+CLOUD.uid());localStorage.setItem(k+":"+CLOUD.uid(),v)}catch(e){return null}};
+const need=()=>{if(!navigator.onLine||!ac().ready){toast("تحتاج اتصالاً بالإنترنت، أعد المحاولة بعد لحظات");return false}return true};
+
+/* ---------- حسابي وبياناتي ---------- */
+window.accOpen=function(){if(!on())return;const a=ac(),q=a.req,r=a.resets||[];
+ modal(`<h3>⚙️ حسابي وبياناتي</h3>
+ <div class="acz"><b>⬇ تنزيل نسخة من ملفي</b><small>نسخة كاملة مع الصور تحتفظ بها على جهازك.</small><button onclick="backup()">تنزيل</button></div>
+ ${r.map(x=>`<div class="acz"><b>↩ ملفك السابق (${dg(x.reports)} تقرير)</b><small>محفوظ، وباقي ${dtx(day(x.expires_at))}. عند إرجاعه يُحفظ ملفك الحالي مكانه.</small><button onclick="accBack(${+x.id})">أرجع ملفي السابق</button></div>`).join("")}
+ <div class="acz"><b>🔄 ابدأ من جديد</b><small>يفرّغ ملفك ويبقى حسابك وبريدك. نحفظ ملفك الحالي ٣٠ يوماً وترجعه من هنا.</small><button onclick="accReset()">ابدأ من جديد</button></div>
+ ${a.admin?"":q?`<div class="acz"><b>📩 ${q.kind==="delete"?"طلب حذف الحساب":"طلب أرشفة الحساب"} قيد المراجعة</b><small>حسابك يعمل كالمعتاد حتى ينفذه مدير النظام.</small><button onclick="accCancel()">إلغاء الطلب</button></div>`
+ :`<div class="acz"><b>🗄 أرشفة حسابي</b><small>توقف مؤقت، وملفك محفوظ وترجع له متى أردت.</small><button onclick="accAsk('archive')">طلب الأرشفة</button></div><div class="acz r"><b>🗑 حذف حسابي</b><small>يصل الطلب لمدير النظام، وبعد تنفيذه لا يمكن استرجاع ملفك.</small><button onclick="accAsk('delete')">طلب الحذف</button></div>`}
+ <p class="sm">🔒 ملفك لا يراه أي معلم آخر. يستطيع مدير النظام فتحه للاطلاع عند الدعم الفني، وكل فتح يُسجَّل.</p>
+ <div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)};
+window.accAsk=function(k){if(!need())return;modal(`<h3>${k==="delete"?"🗑 طلب حذف حسابي":"🗄 طلب أرشفة حسابي"}</h3><p>${k==="delete"?"بعد التنفيذ تُحذف تقاريرك وصورك نهائياً. الأفضل أن تنزّل نسخة أولاً، أو تطلب الأرشفة بدل الحذف.":"يتوقف الدخول، ويبقى ملفك كاملاً حتى تطلب استرجاعه."}</p><label>السبب (اختياري)<textarea id="acr" rows="2" maxlength="500"></textarea></label><div class="bar"><button class="pri" onclick="accSend('${k}')">إرسال الطلب</button><button class="ab" onclick="accOpen()">رجوع</button></div>`)};
+window.accSend=async function(k){const v=($("#acr").value||"").trim();if(await CLOUD.acctCall("request_account",{p_kind:k,p_reason:v||null})){toast("وصل طلبك لمدير النظام");accOpen();accCards()}else toast("تعذر إرسال الطلب. أعد المحاولة")};
+window.accCancel=async function(){if(await CLOUD.acctCall("cancel_account_request")){toast("أُلغي الطلب");mClose();accCards()}else toast("تعذر الإلغاء. أعد المحاولة")};
+
+/* ---------- ابدأ من جديد ---------- */
+const BASIC=["tname","pname","sch","edu","sub","gr","tg","sg","stage","hod","year","term","termStart","termStartC","logo","logo2","lic","licExp","licImg","sigImg","sigPr","subs","curSub","sched","v28sch","pref","dt"],CRS=["crs","courses"];
+window.accReset=function(){if(!need())return;modal(`<h3>🔄 ابدأ من جديد؟</h3><p><b>يُفرَّغ:</b> التقارير والصور والتحليلات.</p><p style="margin-bottom:4px"><b>اختر ما يبقى معك:</b></p>${[["b","بياناتي الأساسية (الاسم والمدرسة)",1],["c","شهاداتي ودوراتي",1],["r","أسماء الطلاب",0]].map(x=>`<label class="v49o" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" id="rs_${x[0]}" ${x[2]?"checked":""} style="width:22px;height:22px;min-height:0;flex:none"><span>${x[1]}</span></label>`).join("")}<p class="sm">ملفك الحالي يُحفظ ٣٠ يوماً، وترجعه من «حسابي وبياناتي».</p><div class="bar"><button class="pri" id="rsgo" onclick="accDoReset()">ابدأ من جديد</button><button class="ab" onclick="accOpen()">رجوع</button></div>`)};
+const wait=t=>{const b=$("#rsgo");if(b){b.disabled=true;b.textContent=t}};
+window.accDoReset=async function(){const k={b:$("#rs_b").checked,c:$("#rs_c").checked,r:$("#rs_r").checked};wait("… نحفظ ملفك الحالي أولاً");
+ const ok=await CLOUD.resetTo(O=>{const m={},o=O.meta||{};(k.b?BASIC:["tg","sg"]).concat(k.c?CRS:[]).forEach(x=>{if(o[x]!==undefined)m[x]=o[x]});
+  const N={meta:Object.assign({year:"1448هـ",term:"الأول",dt:"",students:"",lic:"",licExp:"",courses:"",logo:null},m),ev:{}};["lists","cfg","fv"].forEach(x=>{if(O[x]!==undefined)N[x]=O[x]});if(k.r&&O.roster)N.roster=O.roster;if(k.b)N.setupV=1;return N});
+ if(!ok){toast("لم يتغير شيء: تعذر حفظ ملفك الحالي. تأكد من الإنترنت وأعد المحاولة");accReset();return}
+ mClose();location.hash="home";render();accCards();toast("بدأت ملفاً جديداً، والسابق محفوظ")};
+window.accBack=async function(id){if(!need())return;if(!confirm("إرجاع ملفك السابق؟ يُحفظ ملفك الحالي مكانه ٣٠ يوماً."))return;toast("جارٍ إرجاع ملفك…");if(await CLOUD.resetBack(id)){mClose();render();accCards();toast("رجع ملفك السابق")}else toast("لم يتغير شيء: تعذر الإرجاع. أعد المحاولة")};
+
+/* ---------- خطوتك التالية: أقرب شاهد للاكتمال ---------- */
+let SK=0;
+function nexts(){const T=taskList().filter(t=>t.st!=="done"),w=t=>-(t.it.w||0);return[...T.filter(t=>t.st==="photo").sort((a,b)=>w(a)-w(b)),...T.filter(t=>t.st==="data").sort((a,b)=>(a.miss||[]).length-(b.miss||[]).length||w(a)-w(b)),...T.filter(t=>t.st==="new").sort((a,b)=>w(a)-w(b))]}
+function nextCard(){const L=nexts();if(!L.length)return"";const t=L[SK%L.length],nm=esc(t.nm),kk=key(t.it.n,t.j);
+ const p=t.st==="photo"?[`باقي صورة واحدة ويكتمل «${nm}»`,"📷 أضف الصورة",`photoTo('${kk}',${t.k||0})`]:t.st==="data"?[`«${nm}» ينقصه: ${esc((t.miss||[]).filter(x=>!/صورة|مرفق/.test(x)).slice(0,2).join("، ")||"بيانات بسيطة")}`,"✏️ أكمله الآن",`location.hash='e${t.it.n}-${t.j}-${t.k||0}'`]:[`ابدأ «${nm}»، ومعظمه يُعبّأ لك`,"＋ ابدأ",`tkGo(${t.it.n},${t.j},'new')`];
+ return`<div class="v49c n" id="v49n"><b>👉 خطوتك التالية</b><p>${p[0]} <small>(البند ${dg(t.it.n)})</small></p><div class="v49b"><button class="pri" onclick="${p[2]}">${p[1]}</button>${L.length>1?`<button onclick="v49Skip()">غيرها</button>`:""}</div></div>`}
+window.v49Skip=function(){SK++;accCards()};
+
+/* ---------- بداية سهلة للمعلم الجديد ---------- */
+function photos(){let n=0;Object.values(S.ev||{}).flat().forEach(en=>((en&&en.att)||[]).forEach(a=>{if(/image/.test(a.type||""))n++}));return n+((S.meta.unc||[]).length)}
+function startCard(){const m=S.meta;if(ls("v49st")==="x"||(ac().resets||[]).length)return"";const ph=photos(),s=[["أكمل بياناتك",!!(m.tname&&m.pname&&m.sch),"location.hash='settings'"],["أضف أول صورة",ph>0,"v49Photo()"],["شاهد أول تقرير جاهز",!!m.v49p,"v49Show()"]];
+ if(ph>5||s.every(x=>x[1]))return"";const now=s.findIndex(x=>!x[1]);
+ return`<div class="v49c n"><b>👋 ابدأ بثلاث خطوات</b><p>بعدها تعرف كيف يكتمل ملفك كله.</p><div class="v49s">${s.map((x,i)=>`<button class="${x[1]?"ok":i===now?"now":""}" onclick="${x[2]}"><i>${x[1]?"✓":dg(i+1)}</i><span>${x[0]}</span></button>`).join("")}</div><div class="v49b" style="margin-top:8px"><button onclick="v49Hide()">إخفاء</button></div></div>`}
+window.v49Hide=function(){ls("v49st","x");accCards()};
+window.v49Photo=function(){const t=nexts().find(x=>x.st==="photo")||nexts().find(x=>x.st==="data");if(t)photoTo(key(t.it.n,t.j),t.k||0);else quickEv()};
+window.v49Show=function(){let b=null;I.forEach(it=>it.ev.forEach((e,j)=>(entries(it.n,j)||[]).forEach((en,k)=>{const im=((en.att)||[]).some(a=>/image/.test(a.type||"")),sc=im?2:["rdy","ok","img","rev"].indexOf(en.st)>=0?1:0;if(!b||sc>b.sc)b={sc,n:it.n,j,k}})));if(!b){toast("أضف تقريراً أولاً");return}S.meta.v49p=1;touch();doPrint(G(entryFull(b.n,b.j,b.k)),1)};
+
+/* ---------- وش وقّفك؟ (مرة واحدة بعد غياب أسبوعين) ---------- */
+let ASKED=0;
+function backCard(){const a=ac();if(a.admin||ASKED||!(a.gap>=14)||ls("v49ask")===String(new Date().toISOString().slice(0,7)))return"";
+ return`<div class="v49c"><b>حياك الله من جديد 👋</b><p>وش اللي وقّفك عن إكمال ملفك؟ جوابك يساعدنا نحسّن الموقع.</p><div class="v49b">${[["hard","صعب عليّ"],["time","ما عندي وقت"],["missing","ناقصه شيء"],["bug","واجهت خللاً"]].map(x=>`<button onclick="v49Ans('${x[0]}')">${x[1]}</button>`).join("")}<button onclick="v49Ans('')">تخطٍّ</button></div></div>`}
+window.v49Ans=function(v){if(!v){v49Done();return}if(v==="missing"||v==="bug"||v==="hard"){modal(`<h3>💬 ${v==="hard"?"وش الشيء الصعب؟":v==="bug"?"وش الخلل؟":"وش ناقصه؟"}</h3><label>اكتبه باختصار (اختياري)<textarea id="ann" rows="3" maxlength="500"></textarea></label><div class="bar"><button class="pri" onclick="v49Send('${v}')">إرسال</button></div>`);return}v49Send(v)};
+window.v49Send=async function(v){const e=$("#ann"),ok=await CLOUD.acctCall("answer_comeback",{p_answer:v,p_note:e&&e.value.trim()||null});mClose();if(ok){toast("وصل جوابك، شكراً لك");v49Done()}else toast("تعذر الإرسال. أعد المحاولة")};
+window.v49Done=function(){ASKED=1;ls("v49ask",new Date().toISOString().slice(0,7));accCards()};
+
+/* ---------- ملف جديد أو طلب معلق ---------- */
+function infoCard(){const a=ac();let h="";const r=(a.resets||[])[0];if(r&&ls("v49r")!==String(r.id))h+=`<div class="v49c"><b>🔄 ملفك السابق محفوظ</b><p>باقي ${dtx(day(r.expires_at))} لإرجاعه.</p><div class="v49b"><button class="pri" onclick="accBack(${+r.id})">↩ أرجع ملفي السابق</button><button onclick="v49R(${+r.id})">إخفاء</button></div></div>`;
+ if(a.req)h+=`<div class="v49c"><b>📩 طلبك قيد المراجعة</b><p>${a.req.kind==="delete"?"طلب حذف الحساب":"طلب أرشفة الحساب"} عند مدير النظام، وحسابك يعمل كالمعتاد.</p><div class="v49b"><button onclick="accCancel()">إلغاء الطلب</button></div></div>`;return h}
+window.v49R=function(id){ls("v49r",String(id));accCards()};
+
+/* ---------- وضع البطاقات أعلى الرئيسية و«ملفي» ---------- */
+window.accCards=function(){try{document.querySelectorAll("#v49w").forEach(x=>x.remove());document.body.classList.remove("v49on");if(!on()||!S.setupV)return;const id=location.hash.slice(1)||"home";if(id!=="home"&&id!=="all")return;
+ const st=startCard(),h=infoCard()+backCard()+(st||nextCard());if(!h)return;const w=document.createElement("div");w.id="v49w";w.innerHTML=G(h);
+ const app=$("#app"),ap=app.querySelector(".app"),hd=ap&&ap.querySelector(".aph");if(hd)hd.insertAdjacentElement("afterend",w);else app.insertBefore(w,app.firstChild);const old=app.querySelector(".stp");if(old)old.style.display=st?"none":"";document.body.classList.add("v49on")}catch(e){console.warn("v49",e)}};
+{const _r=render;render=function(){const r=_r.apply(this,arguments);accCards();return r}}
+/* التنقل بين الصفحات يستدعي العرض الأصلي مباشرة، فتوضع البطاقات بعده */
+addEventListener("hashchange",()=>setTimeout(accCards,0));
+/* البطاقة الجديدة تحل محل سطر «الخطوة التالية» القديم */
+if(typeof home==="function"){const _h=home;home=function(){const h=_h.apply(this,arguments);return on()?h.replace(/<a class="nxt"[\s\S]*?<\/a>/,""):h}}
+if(typeof accountPage==="function"){const _a=accountPage;accountPage=function(){const h=_a.apply(this,arguments);if(!on())return h;return h.replace('<div class="msec"><b>الحساب</b></div><div class="acl">',`$&<a class="acr" href="javascript:accOpen()"><span>⚙️</span><b>حسابي وبياناتي</b><i>${CHV()}</i></a>`)}}
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
