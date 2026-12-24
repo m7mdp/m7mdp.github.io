@@ -328,10 +328,11 @@
   function dataUrlToBlob(d) { var m = /^data:([^;,]+)(;base64)?,(.*)$/.exec(d); if (!m) return null; var raw = m[2] ? atob(m[3]) : decodeURIComponent(m[3]); var u = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i); return new Blob([u], { type: m[1] }); }
   async function liftImages() {   // يرفع الصور المضمّنة (من نسخة احتياطية أو بيانات محلية قديمة) إلى التخزين
     var list = []; walkFiles(S, function (o) { if (o.path) return; var d = typeof o.data === "string" && o.data.indexOf("data:") === 0 ? o.data : (typeof o.url === "string" && o.url.indexOf("data:") === 0 ? o.url : ""); if (d) list.push([o, d]); });
+    var same = new Map();
     for (var i = 0; i < list.length; i++) {
       var o = list[i][0], blob = dataUrlToBlob(list[i][1]); if (!blob) continue;
       var mime = MIME_OK.test(blob.type) ? blob.type : "image/jpeg";
-      var r = await putFile(blob, o.name || "image", mime);
+      var r = same.get(list[i][1]) || await putFile(blob, o.name || "image", mime); same.set(list[i][1], r); /* الصورة المكررة تُرفع مرة واحدة */
       o.path = r.path; o.id = r.path; o.url = r.url; delete o.data; if (!o.type) o.type = mime;
     }
     if (list.length) setTimeout(rr0, 0);

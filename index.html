@@ -11301,6 +11301,27 @@ window.accAsk=function(k){if(!need())return;modal(`<h3>${k==="delete"?"🗑 طل
 window.accSend=async function(k){const v=($("#acr").value||"").trim();if(await CLOUD.acctCall("request_account",{p_kind:k,p_reason:v||null})){toast("وصل طلبك لمدير النظام");accOpen();accCards()}else toast("تعذر إرسال الطلب. أعد المحاولة")};
 window.accCancel=async function(){if(await CLOUD.acctCall("cancel_account_request")){toast("أُلغي الطلب");mClose();accCards()}else toast("تعذر الإلغاء. أعد المحاولة")};
 
+/* ---------- نسخة احتياطية: عدّاد ظاهر، كل صورة مرة واحدة، ثم زر حفظ يعمل على الآيفون ---------- */
+let BK=null;
+backup=async function(){if(BK&&BK.run){bkDraw();return}const J={run:1,n:0,t:0,bad:0};BK=J;bkDraw();try{
+ const copy=JSON.parse(JSON.stringify(S)),F=new Map();(function w(o,d){if(!o||typeof o!=="object"||d>9)return;if(!Array.isArray(o)&&(typeof o.url==="string"||typeof o.data==="string")){const src=typeof o.data==="string"&&o.data.indexOf("data:")===0?o.data:o.url;if(src){const k=o.path||src;if(!F.has(k))F.set(k,{i:F.size,src});o._f=F.get(k).i;delete o.url;delete o.data;delete o.path;delete o.id}}for(const k in o)w(o[k],d+1)})(copy,0);
+ const L=[...F.values()],parts=new Array(L.length);J.t=L.length;let at=0;bkDraw();
+ const one=async x=>{for(let k=0;k<3;k++){if(J.stop)return;try{if(x.src.indexOf("data:")===0){parts[x.i]=new Blob([JSON.stringify(x.src)]);return}const r=await fetch(x.src);if(!r.ok)throw 1;const b=await r.blob();parts[x.i]=new Blob([JSON.stringify(await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)}))]);return}catch(e){await new Promise(r=>setTimeout(r,600*(k+1)))}}J.bad++};
+ await Promise.all([1,2,3,4].map(async()=>{while(at<L.length&&!J.stop){await one(L[at++]);J.n++;bkTick()}}));if(J.stop){BK=null;return}
+ copy._backup={v:3,at:new Date().toISOString(),images:L.length-J.bad};try{copy._theme=JSON.parse(JSON.stringify({...TS,cur:SV.cur,tpl:SV.tpl}))}catch(e){}
+ const js=JSON.stringify(copy),out=[js.slice(0,-1)+',"_files":['];L.forEach((x,i)=>{out.push(i?",":"",parts[i]||"null")});out.push("]}");
+ J.file=new File(out,"backup-portfolio-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"});J.run=0;bkDraw()}catch(e){console.warn(e);J.run=0;J.err=1;bkDraw()}};
+function bkDraw(){const J=BK;if(!J)return;modal(J.err?`<h3>💾 النسخة الاحتياطية</h3><p>تعذر تجهيز النسخة على هذا الجهاز. جرّبها من الكمبيوتر. ملفك لم يتغير.</p><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`
+ :J.file?`<h3>✅ النسخة جاهزة</h3><p>الحجم ${dg(Math.max(1,Math.round(J.file.size/1048576)))} ميغابايت، وفيها ${dg(J.t-J.bad)} صورة.${J.bad?` <b>تعذر تضمين ${dg(J.bad)} صورة.</b>`:""}</p><p class="sm">على الآيفون اختر «حفظ في الملفات».</p><div class="bar"><button class="pri" onclick="bkSave()">💾 احفظ الملف</button><button class="ab" onclick="mClose()">إغلاق</button></div>`
+ :`<h3>💾 نجهز نسختك الاحتياطية</h3><p id="bkt">جارٍ البدء…</p><div style="height:12px;border-radius:9px;background:#8884;overflow:hidden"><i id="bkb" style="display:block;height:100%;width:0;background:#16967c"></i></div><p class="sm">أبقِ الموقع مفتوحاً حتى تنتهي.</p><div class="bar"><button class="ab" onclick="bkStop()">إلغاء</button></div>`);bkTick()}
+function bkTick(){const t=$("#bkt"),J=BK;if(!t||!J||!J.t)return;t.textContent=`الصورة ${dg(J.n)} من ${dg(J.t)}`;$("#bkb").style.width=Math.round(J.n/J.t*100)+"%"}
+window.bkStop=function(){if(BK)BK.stop=1;BK=null;mClose()};
+window.bkSave=async function(){const J=BK,f=J&&J.file;if(!f)return;const done=()=>{try{localStorage.setItem("bk_full",String(Date.now()))}catch(e){}mClose();toast("حُفظت النسخة")};
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});done();return}catch(e){if(e&&e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done()};
+/* استعادة الصيغة الجديدة، والقديمة تعمل كما كانت */
+{const _u=unpackImages;unpackImages=function(x){const F=x&&x._files;if(Array.isArray(F)){(function w(o,d){if(!o||typeof o!=="object"||d>9)return;if(!Array.isArray(o)&&typeof o._f==="number"){const v=F[o._f];if(v)o.url=v;else o.missing=true;delete o._f}for(const k in o)w(o[k],d+1)})(Object.assign({},x,{_files:null}),0);delete x._files}return _u(x)}}
+
 /* ---------- ابدأ من جديد ---------- */
 const BASIC=["tname","pname","sch","edu","sub","gr","tg","sg","stage","hod","year","term","termStart","termStartC","logo","logo2","lic","licExp","licImg","sigImg","sigPr","subs","curSub","sched","v28sch","pref","dt"],CRS=["crs","courses"];
 window.accReset=function(){if(!need())return;modal(`<h3>🔄 ابدأ من جديد؟</h3><p><b>يُفرَّغ:</b> التقارير والصور والتحليلات.</p><p style="margin-bottom:4px"><b>اختر ما يبقى معك:</b></p>${[["b","بياناتي الأساسية (الاسم والمدرسة)",1],["c","شهاداتي ودوراتي",1],["r","أسماء الطلاب",0]].map(x=>`<label class="v49o" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" id="rs_${x[0]}" ${x[2]?"checked":""} style="width:22px;height:22px;min-height:0;flex:none"><span>${x[1]}</span></label>`).join("")}<p class="sm">ملفك الحالي يُحفظ ٣٠ يوماً، وترجعه من «حسابي وبياناتي».</p><div class="bar"><button class="pri" id="rsgo" onclick="accDoReset()">ابدأ من جديد</button><button class="ab" onclick="accOpen()">رجوع</button></div>`)};
