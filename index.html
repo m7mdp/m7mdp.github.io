@@ -11374,6 +11374,66 @@ if(typeof home==="function"){const _h=home;home=function(){const h=_h.apply(this
 if(typeof accountPage==="function"){const _a=accountPage;accountPage=function(){const h=_a.apply(this,arguments);if(!on())return h;return h.replace('<div class="msec"><b>الحساب</b></div><div class="acl">',`$&<a class="acr" href="javascript:accOpen()"><span>⚙️</span><b>حسابي وبياناتي</b><i>${CHV()}</i></a>`)}}
 })();
 </script>
+<style id="v51css">
+.v51t{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.v51t button{flex:1 0 auto;min-width:74px;margin:0;border-radius:12px;min-height:42px;padding:4px 12px;background:transparent;color:inherit;border:1px solid var(--cbd,#d6e0e4)}.v51t button.on{background:#2f7fd6;border-color:#2f7fd6;color:#fff;font-weight:700}
+.v51h{display:flex;align-items:center;gap:8px}.v51h>b{flex:1}.v51h>button,.v51m{flex:none;width:44px;min-width:44px;height:40px;min-height:40px;padding:0;margin:0;border:0;background:transparent;color:inherit;font-size:22px;line-height:1}
+.v51s{border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:10px 12px;margin-bottom:8px}.v51b{display:flex;gap:3px;height:11px}.v51b i{border-radius:5px;display:block}.v51g{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.92em}.v51g i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px}
+.v51r{padding:9px 0}.v51r+.v51r{border-top:1px solid var(--cbd,#d6e0e4)}.v51n{display:flex;align-items:center;gap:8px;margin-bottom:5px}.v51n>i{font-style:normal;opacity:.65;min-width:24px}.v51n>b{flex:1;font-weight:700;min-width:0}
+.v51k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.v51k button{margin:0;min-height:42px;padding:2px 4px;border-radius:10px;background:transparent;color:inherit;border:1px solid var(--cbd,#d6e0e4);font-size:.95em}.v51k button.on{background:var(--k);border-color:var(--k);color:#fff;font-weight:700}
+@media (min-width:760px){.v51r{display:flex;align-items:center;gap:14px}.v51n{flex:1;margin:0}.v51k{width:380px;flex:none}}
+.v51w{border:1px solid #e0b84a;background:#fffaf0;color:#3b2f10;border-radius:14px;padding:12px 14px;margin:12px 0}.v51w>b{display:block;color:#7d5200}.v51w small{opacity:.85}.v51w label{display:flex;align-items:center;gap:10px;padding:8px 0;margin:0;cursor:pointer}.v51w label+label{border-top:1px solid #ecd9a8}.v51w label span{flex:1;color:#3b2f10}body.dk .v51w label span{color:#f3ecd7}.v51w input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;opacity:1;position:static;width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:#2f7fd6}.v51w .v51b2 button{background:#fff;color:#12302f;border:1px solid #c5d3d7}.v51w .v51b2 button.pri{background:#2f7fd6;color:#fff;border-color:#2f7fd6}.v51w .v51b2 button:disabled{opacity:.5}
+.v51b2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.v51b2 button{flex:1;margin:0;min-height:44px}
+.v51a{border:1px solid var(--cbd,#d6e0e4);border-radius:12px;margin-top:12px;padding:0 12px}.v51a>summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:700}.v51a>summary::-webkit-details-marker{display:none}.v51a>summary::after{content:"⌄";margin-right:auto;font-size:20px}.v51a[open]>summary::after{content:"⌃"}.v51a[open]{padding-bottom:12px}
+body.dk .v51w{background:#2c2615;color:#f3ecd7;border-color:#7a6425}body.dk .v51w>b{color:#f3d48c}body.dk .v51w label+label{border-color:#5f4f22}body.dk .v51w .v51b2 button:not(.pri){background:#1c2b33;color:#e8f1f3;border-color:#3b515c}
+.v51x input[type=number]{width:92px!important}
+@media (max-width:760px){table.v51x,.v51x tbody{display:block;width:100%}.v51x tr:first-child{display:none}.v51x tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;padding:12px 0;align-items:end}.v51x tr+tr+tr{border-top:1px solid var(--cbd,#d6e0e4)}.v51x td{display:block;border:0!important;padding:0!important;background:none!important;min-width:0!important}.v51x td:nth-child(1),.v51x td:nth-child(2){grid-column:1/-1}.v51x td:nth-child(1){font-weight:700}.v51x td:nth-child(3)::before{content:"قبل %"}.v51x td:nth-child(4)::before{content:"بعد %"}.v51x td:nth-child(5){display:none}.v51x td::before{display:block;font-size:.85em;opacity:.75}.v51x input,.v51x select{width:100%!important;min-width:0!important;max-width:none!important}.v51x td:nth-child(6){text-align:center;padding-bottom:8px!important}}
+</style>
+<script id="v51">
+/* v51: أنماط التعلم حسب الفصل بضغطة واحدة، والخطة العلاجية بأسباب واضحة واختيار فردي */
+(function(){
+/* ---------- أنماط التعلم ---------- */
+let T="",OLD=null;const LN=["سمعي","بصري","حركي","كتابي"];
+const gkOfName=()=>{const M={},G=spGroups();gSort(Object.keys(G)).forEach(g=>G[g].forEach(s=>{const n=(s.n||"").trim();if(n&&!M[n])M[n]=g}));return M};
+const short=g=>{const p=g.split("|");return p[1]?"فصل "+dg(p[1]):p[0]||"بلا فصل"};
+function split(L){const M=gkOfName(),B={};L.rows.forEach((r,i)=>{const n=(r.n||"").trim();const g=n&&M[n]||"-";(B[g]=B[g]||[]).push(i)});return B}
+function sumHtml(L,ix){const c=[0,0,0,0];let no=0;ix.forEach(i=>{const s=+L.rows[i].s;if(s>=0&&s<4)c[s]++;else no++});return`<div class="v51b">${c.map((n,i)=>n?`<i style="flex:${n};background:${LSC[i]}"></i>`:"").join("")}${no?`<i style="flex:${no};background:#8886"></i>`:""}</div><div class="v51g">${LN.map((x,i)=>`<span><i style="background:${LSC[i]}"></i>${x} ${dg(c[i])}</span>`).join("")}${no?`<span><i style="background:#8886"></i>بلا نمط ${dg(no)}</span>`:""}</div>`}
+const _ls=lsForm;
+lsForm=function(en){const old=_ls.apply(this,arguments),L=lsOf(en);if(!L.rows.some(r=>(r.n||"").trim()))return old;OLD=old;
+ const B=split(L),K=gSort(Object.keys(B).filter(g=>g!=="-"));if(B["-"]&&(T==="-"||B["-"].some(i=>(L.rows[i].n||"").trim())))K.push("-");if(K.indexOf(T)<0)T=K[0];const ix=B[T];
+ return`<div class="card fm" id="lsbox"><div class="v51h"><b class="fmt">أنماط التعلم لدى الطلاب</b><button type="button" aria-label="خيارات القائمة" onclick="v51Menu()">⋯</button></div>
+ <div class="v51t">${K.map(g=>`<button type="button" class="${g===T?"on":""}" onclick="v51Tab('${esc(g).replace(/'/g,"\\'")}')">${g==="-"?"بلا فصل":esc(short(g))}</button>`).join("")}</div>
+ <div class="v51s" id="v51s">${sumHtml(L,ix)}</div>
+ <div class="lst v51l">${ix.map((i,q)=>{const r=L.rows[i],nm=(r.n||"").trim();return`<div class="v51r"><div class="v51n"><i>${dg(q+1)}</i>${nm&&T!=="-"?`<b>${esc(nm)}</b>`:`<div class="spw" style="flex:1;min-width:0">${stuPick("ls",i,r.n,"data-ln")}</div>`}<button type="button" class="v51m" aria-label="خيارات الطالب" onclick="v51One(${i})">⋯</button></div><div class="v51k" data-i="${i}">${LN.map((x,k)=>`<button type="button" style="--k:${LSC[k]}" class="${+r.s===k?"on":""}" aria-pressed="${+r.s===k}" onclick="v51Set(${i},${k})">${x}</button>`).join("")}</div></div>`}).join("")}</div>
+ <details class="v51a"><summary>التحليل الإحصائي لكل الفصول</summary><div id="lsst">${lsStatsHtml(L.rows)}</div></details></div>`};
+window.v51Tab=function(g){T=g;rr()};
+window.v51Set=function(i,k){const L=lsOf(cur());if(!L.rows[i])return;L.rows[i].s=k;touch();document.querySelectorAll(`.v51k[data-i="${i}"] button`).forEach((b,q)=>{b.classList.toggle("on",q===k);b.setAttribute("aria-pressed",q===k)});const e=$("#v51s"),B=split(L);if(e&&B[T])e.innerHTML=G(sumHtml(L,B[T]));lsUpd()};
+window.v51One=function(i){const r=lsOf(cur()).rows[i];if(!r)return;modal(`<h3>${esc((r.n||"").trim()||"صف بلا اسم")}</h3><div class="msheet"><button type="button" onclick="mClose();lsDelRow(${i})">🗑 حذف من القائمة</button></div><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`)};
+/* نفس أزرار القائمة السابقة، مجمّعة في مكان واحد */
+window.v51Menu=function(){const m=/<div class="bar">([\s\S]*?)<\/div>/.exec(OLD||"");modal(`<h3>خيارات القائمة</h3><div class="msheet" id="v51mm">${m?m[1].replace("🔀 إعادة توزيع الجميع","🔀 إعادة توزيع الجميع عشوائياً"):""}</div><p class="sm">⚠️ التوزيع التلقائي عشوائي، ولا يعتمد على ملاحظة الطالب. الأفضل أن تحدد النمط حسب ملاحظتك.</p><div class="bar"><button class="ab" onclick="mClose()">إغلاق</button></div>`);const e=$("#v51mm");if(e)e.addEventListener("click",x=>{if(x.target.closest("button")&&e.isConnected)mClose()})};
+{const _a=lsAddRow;lsAddRow=function(){T="-";return _a.apply(this,arguments)}}
+
+/* ---------- الخطة العلاجية ---------- */
+/* «أقل من الحد» = من له درجة فعلية فقط؛ و«لم يحفظ» سبب مستقل بعدد المرات */
+function sugs(R){const used=R.rows.map(r=>(r.n||"").trim()).filter(Boolean),no=R.v51no||[],ok=n=>used.indexOf(n)<0&&no.indexOf(n)<0;
+ const low=(_rpSug18m()||[]).filter(x=>typeof x.p==="number"&&ok(x.s.n)).sort((a,b)=>a.p-b.p).map(x=>({n:x.s.n,p:x.p})),seen={},mem=[];low.forEach(x=>seen[x.n]=1);
+ edAll().forEach(([g,E])=>(E.per||[]).forEach(p=>{if(p.nomem>=3&&ok(p.n)&&!seen[p.n]&&ros().some(s=>s.n===p.n)){seen[p.n]=1;mem.push({n:p.n,c:p.nomem})}}));return{low,mem:mem.sort((a,b)=>b.c-a.c)}}
+function sugCard(k,L,t,d,f){if(!L.length)return"";const show=L.slice(0,5),rest=L.slice(5),li=x=>`<label><input type="checkbox" value="${esc(x.n)}" onchange="v51Cnt(this)"><span>${esc(x.n)}<br><small>${f(x)}</small></span></label>`;
+ return`<div class="v51w" data-k="${k}"><b>${t}</b><small>${d}</small>${show.map(li).join("")}${rest.length?`<details><summary style="cursor:pointer;padding:8px 0">عرض ${dg(rest.length)} آخرين</summary>${rest.map(li).join("")}</details>`:""}<div class="v51b2"><button type="button" onclick="v51No('${k}')">إخفاء</button><button type="button" class="pri" disabled onclick="v51Add('${k}')">إضافة المحدد</button></div></div>`}
+const _rp=rpPanel;
+rpPanel=function(en){const h=_rp.apply(this,arguments);try{
+ const R=rpOf(en),t=document.createElement("template");t.innerHTML=h;const c=t.content.querySelector(".card.smart");if(!c)return h;const q=x=>c.querySelector(x),pull=x=>{const e=q(x);if(e)e.remove();return e};
+ [...c.querySelectorAll(".sugb:not(.v20rpa)")].forEach(e=>e.remove());const ai=pull(".v20aib"),auto=pull(".v20rpa"),note=pull(".cnote"),fill=pull(".anf.rpf"),tb=q("table.rpx");if(tb)tb.classList.add("v51x");
+ const D=(x)=>{const e=document.createElement("div");e.innerHTML=x;return e},b=D("");b.className="v51b2";b.innerHTML='<button type="button" onclick="rpAdd()">＋ إضافة طالب</button>';if(ai&&tb){const a=ai.querySelector(".v20ai");if(a){b.appendChild(a);[...ai.children].forEach(e=>c.appendChild(e))}}c.appendChild(b);
+ const Q=sugs(R),th=+(S.meta.rpThr||60),w=D(sugCard("low",Q.low,`درجاتهم أقل من ${dg(th)}٪`,"من آخر تحليل نتائج في البند ١٠",x=>"درجته "+dg(x.p)+"٪")+sugCard("mem",Q.mem,"اقتراح: طلاب تكرر عليهم «لم يحفظ»","من سجل الحفظ، ٣ مرات فأكثر، وليس من درجاتهم",x=>"لم يحفظ "+dg(x.c)+(x.c<=10?" مرات":" مرة")));[...w.children].forEach(e=>c.appendChild(e));
+ const o=document.createElement("details");o.className="v51a";o.innerHTML=`<summary>خيارات متقدمة</summary><label style="margin-bottom:10px">اقترح من درجته أقل من (٪)<input type="number" min="1" max="100" value="${th}" onchange="S.meta.rpThr=Math.max(1,Math.min(100,+this.value||60));touch();rr()"></label>`;[note,auto,fill].forEach(e=>e&&o.appendChild(e));if((R.v51no||[]).length)o.insertAdjacentHTML("beforeend",`<button type="button" class="ab" onclick="v51Back()">إظهار ${dg(R.v51no.length)} اقتراحات مخفية</button>`);c.appendChild(o);
+ return t.innerHTML}catch(e){console.warn("v51",e);return h}};
+const box=k=>document.querySelector(`.v51w[data-k="${k}"]`),picked=k=>[...box(k).querySelectorAll("input:checked")].map(x=>x.value);
+window.v51Cnt=function(e){const w=e.closest(".v51w"),n=w.querySelectorAll("input:checked").length,b=w.querySelector(".pri");b.disabled=!n;b.textContent=n?`إضافة المحدد (${dg(n)})`:"إضافة المحدد"};
+window.v51Add=function(k){const N=picked(k),R=rpOf(cur()),Q=sugs(R)[k];let n=0;N.forEach(nm=>{const x=Q.find(y=>y.n===nm);if(!x)return;const row=R.rows.find(r=>!(r.n||"").trim())||(R.rows.push(rpRow()),R.rows[R.rows.length-1]);row.n=nm;if(k==="low"){row.b=x.p;row.sug=x.p}else row.sug="";n++});if(!n)return;touch();rr();toast(n===1?"✓ أُضيف طالب للخطة":`✓ أُضيف ${dg(n)} طلاب للخطة`)};
+window.v51No=function(k){const R=rpOf(cur());R.v51no=(R.v51no||[]).concat(sugs(R)[k].map(x=>x.n));touch();rr();toast("أُخفيت الاقتراحات، وتجدها في «خيارات متقدمة»")};
+window.v51Back=function(){delete rpOf(cur()).v51no;touch();rr()};
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js?v=49"></script>
 <script>__boot()</script></body></html>
