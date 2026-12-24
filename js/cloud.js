@@ -301,7 +301,7 @@
     if (r.error) throw r.error;
     var ins = await sb.from("evidence").insert({ path: path, name: String(name || "").slice(0, 255), mime: mime, size_bytes: blob.size });
     if (ins.error) console.warn(ins.error);
-    SYNC.known[path] = 1;
+    /* v49: ما رُفع في هذه الجلسة لا يُنظَّف تلقائياً، فقد يكون بانتظار وضعه في تقرير */
     var s = await sb.storage.from(BUCKET).createSignedUrl(path, SIGN_TTL);
     return { path: path, url: s.data ? s.data.signedUrl : "" };
   }

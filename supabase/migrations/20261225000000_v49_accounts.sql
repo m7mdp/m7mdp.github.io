@@ -185,7 +185,7 @@ begin
   if not public.is_admin() then raise exception 'NOT_ADMIN'; end if;
   return jsonb_build_object(
     'reports',   (select count(*) from public.reports   where owner_id = target),
-    'files',     (select count(*) from public.evidence  where owner_id = target),
+    'files',     (select count(*) from storage.objects where bucket_id = 'evidence' and split_part(name, '/', 1) = target::text),
     'snapshots', (select count(*) from public.snapshots where owner_id = target) + (select count(*) from public.portfolio_resets where owner_id = target));
 end $$;
 
