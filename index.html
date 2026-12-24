@@ -10701,7 +10701,9 @@ function v42EnName(en,fb){return String(en&&(en.kind||en.title||en.ps)||"").trim
 (function(){const K="v42sc";let M={};try{M=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
  let cur=location.hash||"#home",lock=0,t=0;const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}};
  addEventListener("scroll",()=>{if(Date.now()<lock)return;M[cur]=Math.round(window.scrollY);clearTimeout(t);t=setTimeout(save,250)},{passive:true});
- const restore=(ms)=>{const y=M[cur]||0;lock=Date.now()+ms;const end=Date.now()+ms-50;const go=()=>{if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);if(Date.now()<end&&document.documentElement.scrollHeight-innerHeight<y)setTimeout(go,80);else if(Date.now()<end)setTimeout(go,150)};setTimeout(go,30)};
+ /* v53: أول لمسة أو عجلة أو مفتاح من المستخدم توقف الإرجاع فورًا، فلا تتنازع الصفحة مع إصبعه */
+ let run=0;const stop=()=>{if(!run)return;run=0;lock=0};["touchstart","touchmove","wheel","mousedown","keydown"].forEach(v=>addEventListener(v,stop,{passive:true,capture:true}));
+ const restore=(ms)=>{const y=M[cur]||0,id=run=Date.now()+Math.random();lock=Date.now()+ms;const end=Date.now()+ms-50;const go=()=>{if(run!==id)return;if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);if(Date.now()<end&&document.documentElement.scrollHeight-innerHeight<y)setTimeout(go,80);else if(Date.now()<end)setTimeout(go,150);else run=0};setTimeout(go,30)};
  addEventListener("hashchange",()=>{cur=location.hash||"#home";restore(1200)});
  addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
  if(M[cur])restore(2500);
