@@ -11434,6 +11434,27 @@ window.v51No=function(k){const R=rpOf(cur());R.v51no=(R.v51no||[]).concat(sugs(R
 window.v51Back=function(){delete rpOf(cur()).v51no;touch();rr()};
 })();
 </script>
+<style id="v52css">
+.v52 .anmxw{-webkit-overflow-scrolling:touch}.v52 table{border-collapse:separate;border-spacing:0}.v52 tr>th:first-child{position:sticky;inset-inline-start:0;z-index:2;background:#fff;min-width:64px}body.dk .v52 tr>th:first-child{background:#26262b}.v52 th{line-height:1.45;font-size:.95em}.v52 td{min-width:76px}.v52 td button{min-width:64px;min-height:46px;margin:0;font-size:1.05em;font-weight:700}
+.v52 .v52n{margin-top:10px;width:100%;min-height:44px}
+</style>
+<script id="v52">
+/* v52: جدول تقارير تحليل النتائج يبني أعمدته من تقارير المعلم نفسها، بلا أعمدة ثابتة فارغة ولا حد للعدد */
+(function(){
+const ORD=[[/قبلي/,1],[/بعدي/,2],[/الفترة الأولى|الفترة الاولى/,3],[/الفترة الثانية/,4],[/النهائية/,5],[/حفظ/,6],[/قراءة|تلاوة/,7]],ord=t=>{const x=ORD.find(o=>o[0].test(t));return x?x[1]:9};
+const lab=t=>{let x=t.replace(/ \(نور\)/,"").replace(/^الاختبار\s+/,"");const m=/^(القبلي|البعدي)\s*[–-]\s*(.+)$/.exec(x);return m?`${m[1]}<br><small>${esc(m[2])}</small>`:esc(x)};
+const _m=anMatrix;
+anMatrix=function(cur_k){const a=S.ev.e10_0||[],G=spGroups(),rows=gSort(Object.keys(G)),T={};a.forEach(e=>{const A=e.an;if(A&&A.type&&rows.indexOf(A.gk)>=0&&anAvg(e))T[A.type]=1});
+ const cols=Object.keys(T).sort((x,y)=>ord(x)-ord(y)||x.localeCompare(y,"ar"));if(!rows.length||!cols.length)return _m.apply(this,arguments);
+ const seen={},one=new Set(rows.map(g=>g.split("|")[0])).size<2,col=v=>v>=75?"g":v>=60?"y":"r",q=x=>esc(x).replace(/'/g,"\\'");
+ const body=rows.map(gk=>`<tr><th>${esc(one&&gk.split("|")[1]?"فصل "+dg(gk.split("|")[1]):grpLabel(gk))}</th>${cols.map(c=>{const k=a.findIndex(e=>e.an&&e.an.gk===gk&&e.an.type===c&&anAvg(e));if(k<0)return`<td><button type="button" class="mxn" onclick="anMxNew('${q(gk)}','${q(c)}')" aria-label="إنشاء تقرير ${esc(c)}">＋</button></td>`;seen[k]=1;const x=anAvg(a[k]),on=k===cur_k;return`<td><button type="button" class="mxc ${on?"on":col(x.v)}" onclick="${on?`anMxEdit(${k})`:`location.hash='e10-0-${k}'`}">${dg(x.v)}٪</button></td>`}).join("")}</tr>`).join("");
+ const other=a.map((e,k)=>({e,k})).filter(o=>!seen[o.k]);
+ return`<div class="card anmx v52"><b>تقارير تحليل النتائج</b><div class="anmxw"><table><tr><th>الفصل</th>${cols.map(c=>`<th>${lab(c)}</th>`).join("")}</tr>${body}</table></div><small class="sm">الرقم متوسط الفصل من ١٠٠ · اضغطه لفتح التقرير${/mxn/.test(body)?" · ＋ ينشئ التقرير الناقص":""}</small>${other.length?`<div class="sm" style="margin-top:8px">تقارير أخرى أو بلا درجات:</div><div class="anmxo">${other.map(o=>`<a class="${o.k===cur_k?"on":""}" href="#e10-0-${o.k}">${esc(o.e.title||"تقرير")}</a>`).join("")}</div>`:""}<button type="button" class="ab v52n" onclick="v52New()">＋ تقرير تحليل جديد</button></div>`};
+/* التقرير الناقص يأخذ الدرجة العظمى من تقرير نفس الاختبار في فصل آخر */
+const _n=anMxNew;anMxNew=function(gk,ty){const s=(S.ev.e10_0||[]).find(e=>e.an&&e.an.type===ty&&e.an.max);_n.apply(this,arguments);if(s){const e=S.ev.e10_0[S.ev.e10_0.length-1];e.an.max=s.an.max;if(s.an.ph)e.an.ph=s.an.ph;touch()}};
+window.v52New=function(){const a=S.ev.e10_0=S.ev.e10_0||[],en=newEntry(I[9],0);a.push(en);touch();location.hash="e10-0-"+(a.length-1)};
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js?v=49"></script>
 <script>__boot()</script></body></html>
