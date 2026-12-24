@@ -10704,7 +10704,10 @@ function v42EnName(en,fb){return String(en&&(en.kind||en.title||en.ps)||"").trim
  /* v53: أول لمسة أو عجلة أو مفتاح من المستخدم توقف الإرجاع فورًا، فلا تتنازع الصفحة مع إصبعه */
  let run=0;const stop=()=>{if(!run)return;run=0;lock=0};["touchstart","touchmove","wheel","mousedown","keydown"].forEach(v=>addEventListener(v,stop,{passive:true,capture:true}));
  const restore=(ms)=>{const y=M[cur]||0,id=run=Date.now()+Math.random();lock=Date.now()+ms;const end=Date.now()+ms-50;const go=()=>{if(run!==id)return;if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);if(Date.now()<end&&document.documentElement.scrollHeight-innerHeight<y)setTimeout(go,80);else if(Date.now()<end)setTimeout(go,150);else run=0};setTimeout(go,30)};
- addEventListener("hashchange",()=>{cur=location.hash||"#home";restore(1200)});
+ /* v54: فتح بند أو تقرير جديد يبدأ من أعلى الصفحة؛ والرجوع (سحب أو زر رجوع) والصفحات الرئيسية تعود لنفس المكان */
+ const dep=h=>{const m=/^#e\d+(-\d+)?(-\d+)?/.exec(h);return m?1+(m[1]?1:0)+(m[2]?1:0):0},mark=()=>{try{history.replaceState(Object.assign({},history.state,{v54:1}),"")}catch(e){}};
+ {const _r=history.replaceState.bind(history);history.replaceState=function(){const x=_r.apply(null,arguments);cur=location.hash||"#home";return x}}mark();
+ addEventListener("hashchange",()=>{const from=cur,back=!!(history.state&&history.state.v54);cur=location.hash||"#home";mark();const d=dep(cur);if(!back&&d&&d>=dep(from))M[cur]=0;restore(1200)});
  addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
  if(M[cur])restore(2500);
  window.v42ScMap=()=>M})();
