@@ -10934,6 +10934,309 @@ window.w46Save=function(){const e=F&&F.e,n=nm(),t=$m("#t46").value.trim(),g=$m("
  if(e.title===e.wact.name||!e.title||nrm(e.title)===nrm(F.p))e.title=n;e.wact.name=n;e.wact.type=t;e.wact.goals=g;touch();F=null;rr();wCam();toast("✓ تغيّر عنوان نشاط هذا الأسبوع")};
 })();
 </script>
+<style id="v47css">
+/* v47 — «صوري» مثل ألبوم الجوال: شبكة حسب اليوم، تكبير بإصبعين، تحديد بالسحب، سلة محذوفات */
+.p47{--ac:#4f9cf0}
+.p47 .t47{background:var(--a-card,#fff);border:1px solid var(--a-line,#e1e5ea);border-radius:14px;padding:4px;gap:4px;margin-bottom:6px}
+.p47 .t47 button{border:0;background:none;padding:8px 4px;border-radius:11px;min-height:44px}
+.p47 .t47 button.on{background:#1f6f66}
+.pill47{border:1px solid var(--a-line,#e1e5ea);background:var(--a-card,#fff);color:#1f6fb8;border-radius:99px;font:inherit;font-weight:700;min-height:42px;padding:4px 16px;margin:0;cursor:pointer}
+body.dk .pill47{color:#8cc4ff}
+.z47{display:none}
+@media(hover:hover) and (pointer:fine){.z47{display:flex;gap:6px;justify-content:flex-end;margin:0 0 4px}.z47 button{width:40px;height:36px;border-radius:10px;border:1px solid var(--a-line,#e1e5ea);background:var(--a-card,#fff);color:inherit;font-size:18px;cursor:pointer;margin:0;padding:0}}
+.b47{display:flex;align-items:center;gap:10px;background:#fff3d6;color:#5b3d00;border-radius:14px;padding:8px 14px;margin:6px 0;line-height:1.5}
+.b47 span{flex:1}.b47 button{margin:0;border:0;border-radius:10px;background:#5b3d00;color:#fff;font:inherit;font-weight:700;min-height:40px;padding:4px 14px;cursor:pointer}
+.g47{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0 -2px;padding-bottom:20px}
+.d47{display:flex;align-items:baseline;gap:8px;padding:12px 4px 6px}
+.d47 b{font-size:1.05em;line-height:1.4}.d47 small{color:var(--a-sub,#66666f);white-space:nowrap}
+.d47 button{margin:0 auto 0 0;margin-inline-start:auto;border:0;background:none!important;color:#1f6fb8!important;font:inherit;font-size:.92em;min-height:36px;padding:0 4px;cursor:pointer;white-space:nowrap}
+body.dk .d47 button{color:#8cc4ff!important}
+.r47{display:grid;grid-template-columns:repeat(var(--c,3),1fr);gap:2px}
+.c47{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:var(--a-card2,#8883);overflow:hidden;cursor:pointer;border-radius:3px;min-height:0;display:block;-webkit-touch-callout:none}
+.c47 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.g47[data-c="1"] .c47{aspect-ratio:auto;min-height:180px}.g47[data-c="1"] .c47 img{position:static;height:auto;max-height:80vh;object-fit:contain}
+.c47 .no47{position:absolute;inset:0;display:grid;place-items:center;color:var(--a-sub,#66666f);font-size:12px;padding:4px;line-height:1.4}
+.c47 .k47{position:absolute;left:6px;bottom:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);display:none;color:#fff;font-size:14px;font-weight:700;line-height:20px;text-align:center;box-sizing:border-box}
+.p47.sel .c47 .k47{display:block}
+.p47.sel .c47.on{box-shadow:inset 0 0 0 3px var(--ac)}.p47.sel .c47.on img{opacity:.6}.p47.sel .c47.on::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--ac);border-radius:3px}
+.p47.sel .c47.on .k47{background:#2f7fdc}.p47.sel .c47.on .k47::before{content:"✓"}
+.g47[data-c="5"] .c47 .k47,.g47[data-c="7"] .c47 .k47,.g47[data-c="10"] .c47 .k47{width:20px;height:20px;line-height:16px;font-size:12px;left:3px;bottom:3px}
+.c47 .w47{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.7);color:#ffd98a;border-radius:8px;font-size:11px;line-height:1.5;padding:1px 6px}
+.c47 .u47{position:absolute;right:0;left:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:12px;line-height:1.35;padding:16px 6px 5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g47[data-c="5"] .u47,.g47[data-c="7"] .u47,.g47[data-c="10"] .u47,.p47.sel .u47{display:none}
+.e47{text-align:center;color:var(--a-sub,#66666f);padding:48px 12px;line-height:1.9}
+.s47{position:fixed;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:61;display:none;gap:8px;align-items:center;background:var(--a-card,#fff);color:var(--a-tx,#1a1a1d);border:1px solid var(--a-line,#e1e5ea);border-radius:18px;padding:8px;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.p47.sel .s47{display:flex}.p47.sel .g47{padding-bottom:110px}
+.s47 span{padding:0 8px;font-weight:700;white-space:nowrap}.s47 button{margin:0;min-height:46px}.s47 .pri{flex:1}.s47 .del{flex:0 0 48px;padding:0}
+.s47 button:disabled{opacity:.45}
+@media(min-width:900px){.s47{left:24px;right:auto;width:440px;bottom:24px}}
+/* الصورة المفتوحة */
+#vw47{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;direction:rtl;overscroll-behavior:none}
+#vw47 .xh{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;text-align:center}
+#vw47 .xh div{flex:1;line-height:1.4;min-width:0}#vw47 .xh small{display:block;color:#b5b5bd}
+#vw47 .xh button{width:46px;height:46px;border-radius:14px;border:0;background:#2a2a2f;color:#fff;font-size:20px;margin:0;padding:0;cursor:pointer}
+#vw47 .xm{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#vw47 .xm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;pointer-events:none;will-change:transform}
+#vw47 .xm .xo{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:#ffd98a}
+#vw47 .xa{position:absolute;top:50%;margin:-24px 0 0;width:44px;height:48px;border:0;border-radius:12px;background:rgba(40,40,46,.75);color:#fff;font-size:24px;cursor:pointer;display:none;padding:0}
+@media(hover:hover) and (pointer:fine){#vw47 .xa{display:block}}
+#vw47 .xf{padding:6px 14px calc(12px + env(safe-area-inset-bottom,0px));max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+#vw47 .xc{display:block;width:100%;border:0;background:none;color:#c9c9d0;font:inherit;padding:8px;min-height:44px;margin:0;cursor:pointer}
+#vw47 .xg{display:block;width:100%;min-height:50px;border:0;border-radius:15px;background:#4f9cf0;color:#04203c;font:inherit;font-weight:700;font-size:1.1em;margin:0;cursor:pointer}
+#vw47 .xt{display:flex;gap:6px;margin-top:8px}#vw47 .xt button{flex:1;border:0;background:none;color:#fff;font:inherit;font-size:.92em;min-height:48px;margin:0;padding:4px;cursor:pointer}#vw47 .xt .x{color:#ff8a80}
+#vw47 .xu{font-size:.92em;line-height:1.5;max-height:92px;overflow:auto;margin-bottom:8px}#vw47 .xu a{display:block;color:#fff;background:#2a2a2f;border-radius:12px;padding:8px 12px;margin-top:5px;text-decoration:none}
+/* النوافذ */
+.m47 h3{text-align:center;margin:2px 0 8px}
+.m47 h4{margin:14px 2px 6px;font-weight:400;font-size:.95em;color:var(--a-sub,#66666f)}
+.m47 .o47{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid var(--a-line,#e1e5ea);background:var(--a-card2,#f1f2f6);color:inherit;border-radius:14px;padding:8px 12px;margin:0 0 7px;font:inherit;min-height:54px;cursor:pointer;line-height:1.45;box-sizing:border-box}
+.m47 .o47>span{flex:1;min-width:0}.m47 .o47 b{display:block;font-size:1em}.m47 .o47 small{display:block;color:var(--a-sub,#66666f);font-size:.86em}.m47 .o47 small.w{color:#a85f00;font-weight:700}
+body.dk .m47 .o47 small.w{color:#f3bf62}
+.m47 .o47>em{flex:0 0 34px;height:34px;border-radius:10px;background:#1f6f66;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.m47 .o47>em.c{background:#20395a;color:#8cc4ff}.m47 .o47>i{font-style:normal;color:var(--a-sub,#66666f)}
+.m47 .o47.on{box-shadow:0 0 0 2px #22a08d}
+.m47 .bk{border:0;background:none!important;color:inherit;font:inherit;min-height:44px;margin:0;padding:0 6px;cursor:pointer}
+.m47 .s3{display:flex;gap:9px}.m47 .s3 button{flex:1;margin:0;border:1px solid var(--a-line,#e1e5ea);background:var(--a-card2,#f1f2f6);color:inherit;border-radius:16px;min-height:84px;font:inherit;font-weight:700;cursor:pointer;padding:8px 4px}
+.m47 .s3 i{display:block;font-style:normal;color:#b97a10;margin-bottom:4px}body.dk .m47 .s3 i{color:#f3c558}
+.m47 .q47{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 14px}
+.m47 .q47 button{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;border-radius:10px;overflow:hidden;background:#8883;cursor:pointer}
+.m47 .q47 img{width:100%;height:100%;object-fit:cover;display:block}.m47 .q47 span{position:absolute;left:0;right:0;bottom:0;background:#1b8f66;color:#fff;font-size:12px;font-weight:700;padding:3px;line-height:1.4}
+.m47 .q47 .rm span{background:#c0392b}.m47 .q47 .rm img{opacity:.55}.m47 .q47 .on{box-shadow:0 0 0 3px #4f9cf0}
+.m47 .gx47{border:1px solid var(--a-line,#e1e5ea);border-radius:16px;padding:10px;margin:0 0 9px;display:flex;gap:10px}
+.m47 .gx47 img{width:62px;height:62px;object-fit:cover;border-radius:10px;flex:none}.m47 .gx47>div{flex:1;min-width:0}
+.m47 .gx47 .l{display:flex;gap:8px;margin-top:6px;align-items:center}.m47 .gx47 input{flex:1 1 0;width:0!important;min-width:0!important;min-height:44px;font:inherit;font-size:16px;border-radius:11px;margin:0;box-sizing:border-box}.m47 .gx47 .l button{margin:0;min-height:44px}
+.m47 .gx47 small{display:block;color:var(--a-sub,#66666f);line-height:1.5}
+#ta47{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(108px + env(safe-area-inset-bottom,0px));z-index:98;display:flex;align-items:center;gap:12px;background:#12302f;color:#fff;border-radius:14px;padding:6px 16px;min-height:44px;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;box-shadow:0 8px 26px rgba(0,0,0,.4);line-height:1.5}
+#ta47 button{margin:0;border:0;background:none!important;color:#8fd0ff!important;font:inherit;font-weight:700;min-height:44px;padding:0 6px;white-space:nowrap;cursor:pointer}
+body.printing .s47,body.printing #ta47,body.printing #vw47{display:none!important}
+.m47 .s3 svg{width:30px;height:30px;display:inline-block}
+body:has(#vw47) #ta47,body:has(#md) #ta47{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+#vw47 .xf{background:none;border:0;box-shadow:none}#vw47 .xt button,#vw47 .xc{color:#fff!important;background:none!important}#vw47 .xt .xx{color:#ff8a80!important}
+</style>
+<script id="v47">
+/* ===== v47 (2026-12-24) — «صوري» مثل ألبوم الجوال =====
+   صفحة واحدة لكل الصور: شبكة حسب اليوم، تكبير وتصغير بإصبعين، تحديد بالسحب، «ضعها في…» مرة واحدة مع تراجع،
+   سلة محذوفات ٣٠ يوماً، كشف المكرر المطابق، إكمال نواقص التقارير من شاشة واحدة، ومصغّرات محفوظة في الجهاز.
+   لا يُقترح مكان لأي صورة: المعلم يختار البند ثم التقرير. تغليف فقط؛ الصفحات القديمة باقية دون روابط إليها. */
+(function(){
+const $1=(s,r)=>(r||document).querySelector(s),$a=(s,r)=>[...(r||document).querySelectorAll(s)];
+const DAY=864e5,KEEP=30,MAXA=4;
+const kOf=a=>a.path||a.id||a.data||a.url||"";
+const src=a=>a.data||a.url||"";
+const isIm=a=>!!a&&/^image\//.test(a.type||"")&&a.type!=="image/x-gen";
+const isLoc=a=>!a.path&&/^data:/.test(src(a));
+const cloud=()=>!!(window.CLOUD&&CLOUD.enabled&&CLOUD.enabled());
+const cnt=n=>n===1?"صورة واحدة":n===2?"صورتان":n<=10?`${dg(n)} صور`:`${dg(n)} صورة`;
+const cntM=n=>n===2?"صورتين":cnt(n);
+const wideP=()=>matchMedia("(min-width:900px)").matches;
+const STEPS=()=>wideP()?[3,5,7,10]:[1,2,3,5];
+const U={cols:+(()=>{try{return localStorage.getItem("c47")}catch(e){return 0}})()||0,on:false,sel:new Set(),items:[],groups:[],up:0};
+const cols=()=>{const s=STEPS();return s.indexOf(U.cols)>=0?U.cols:(wideP()?7:3)};
+
+/* ---------- المصغّرات: تُحفظ في الجهاز فتفتح الشبكة بسرعة، ودون نت ---------- */
+const MEM=new Map(),HS=new Map(),WAIT=new Map();let DB=null;
+const idb=()=>DB||(DB=new Promise((ok,no)=>{const r=indexedDB.open("th47",1);r.onupgradeneeded=()=>r.result.createObjectStore("t");r.onsuccess=()=>ok(r.result);r.onerror=()=>{DB=null;no(r.error)}}));
+const tx=(m,f)=>idb().then(d=>new Promise((ok,no)=>{const t=d.transaction("t",m),r=f(t.objectStore("t"));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)}));
+async function mkThumb(b){const bm=await createImageBitmap(b),k=Math.min(1,480/Math.min(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(bm,0,0,c.width,c.height);try{bm.close()}catch(e){}return new Promise((ok,no)=>c.toBlob(o=>o?ok(o):no(new Error("thumb")),"image/jpeg",.8))}
+function thumb(a){if(!a.path)return Promise.resolve(src(a));const k=a.path;if(MEM.has(k))return Promise.resolve(MEM.get(k));if(WAIT.has(k))return WAIT.get(k);
+ const p=(async()=>{let r=null;try{r=await tx("readonly",s=>s.get(k))}catch(e){}
+  if(!r){if(!src(a)||!navigator.onLine)return"";const q=await fetch(src(a));if(!q.ok)throw new Error("http "+q.status);const b=await q.blob(),h=await fHash(b),t=await mkThumb(b);r={buf:await t.arrayBuffer(),h};tx("readwrite",s=>s.put(r,k)).catch(()=>{})}
+  if(r.h)HS.set(k,r.h);const u=URL.createObjectURL(new Blob([r.buf],{type:"image/jpeg"}));MEM.set(k,u);return u})().finally(()=>WAIT.delete(k));WAIT.set(k,p);return p}
+const Q=[];let run=0;
+function pump(){while(run<4&&Q.length){const c=Q.shift();if(!c.isConnected)continue;run++;fillT(c).finally(()=>{run--;pump();if(!run&&!Q.length)idle()})}}
+async function fillT(c){const a=U.items[+c.dataset.i];if(!a)return;let u="";try{u=await thumb(a)}catch(e){u=src(a)}if(!c.isConnected)return;
+ const big=cols()<=2&&navigator.onLine&&src(a);let im=$1("img",c);if(!u&&!big){if(!$1(".no47",c)){const s=document.createElement("span");s.className="no47";s.textContent=navigator.onLine?"تعذر عرضها":"تظهر مع النت";c.prepend(s)}return}
+ if(!im){im=document.createElement("img");im.alt="";im.draggable=false;c.prepend(im)}const n=$1(".no47",c);if(n)n.remove();im.src=u||src(a);if(big&&u&&u!==src(a)){const l=new Image();l.onload=()=>{if(im.isConnected&&cols()<=2)im.src=l.src};l.src=src(a)}}
+let IO=null,idT=0;
+function watch(){if(IO)IO.disconnect();Q.length=0;IO=new IntersectionObserver(E=>{E.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);Q.push(e.target)}});pump()},{rootMargin:"500px 0px"});$a(".g47 .c47").forEach(c=>{const a=U.items[+c.dataset.i];const m=a&&(a.path?MEM.get(a.path):src(a));if(m&&cols()>2){if(!$1("img",c)){const im=document.createElement("img");im.alt="";im.draggable=false;im.src=m;c.prepend(im)}}else IO.observe(c)})}
+/* بقية الصور غير المصنّفة تُجهَّز بهدوء بعد الظاهر على الشاشة، فتعمل دون نت ويُكشف المكرر */
+function idle(){clearTimeout(idT);dupBar();idT=setTimeout(async()=>{if(!$1(".p47")||V42.tab!=="new"||navigator.connection&&navigator.connection.saveData)return;for(const a of U.items.slice()){if(!$1(".p47")||run)return;if(a.path&&!MEM.has(a.path)&&navigator.onLine){try{await thumb(a)}catch(e){}}}dupBar()},900)}
+
+/* ---------- الصفحة ---------- */
+function dayName(t){const d=new Date(t),n=new Date();try{return d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",Object.assign({weekday:"long",day:"numeric",month:"long"},Math.abs(n-d)>300*DAY?{year:"numeric"}:{}))}catch(e){return cIso(d)}}
+function group(L,t){const G=new Map(),add=(id,ti,o,s)=>{if(!G.has(id))G.set(id,{id,ti,s,L:[]});G.get(id).L.push(o)};
+ L.forEach(o=>{if(t==="used"){const u=o.u[0];add("i"+u.n,`البند ${dg(u.n)}: ${(I[u.n-1]||{}).name||""}`,o,-u.n)}else if(o.a.tm)add("d"+cIso(new Date(o.a.tm)),dayName(o.a.tm),o,new Date(o.a.tm).setHours(0,0,0,0));else add("x","بدون تاريخ",o,-1)});
+ const A=[...G.values()].sort((a,b)=>b.s-a.s);A.forEach(g=>g.L.sort((a,b)=>(b.a.tm||0)-(a.a.tm||0)));return A}
+function purge(){const T=S.meta.trash47;if(!Array.isArray(T)||!T.length)return;const K=T.filter(x=>Date.now()-x.t<KEEP*DAY);if(K.length!==T.length){S.meta.trash47=K;setTimeout(touch,0)}}
+v42Page=function(){v42Mig();purge();const{B,nw,us}=v42List(),t=V42.tab==="used"&&us.length?"used":V42.tab==="all"?"all":"new",L=(t==="new"?nw:t==="used"?us:B).filter(o=>isIm(o.a)||!o.a.type);V42.tab=t;try{localStorage.setItem("v42tab",t)}catch(e){}
+ const G=group(L,t);U.items=[];U.groups=G;const live=new Set(L.map(o=>kOf(o.a)));[...U.sel].forEach(k=>{if(!live.has(k))U.sel.delete(k)});if(!L.length)U.on=false;
+ const cell=o=>{const i=U.items.push(o.a)-1,k=kOf(o.a);return`<button type="button" class="c47${U.sel.has(k)?" on":""}" data-i="${i}" aria-label="صورة ${dg(i+1)}">${o.u.length?`<span class="u47">${esc(o.u[0].t)}${o.u.length>1?` +${dg(o.u.length-1)}`:""}</span>`:""}${cloud()&&isLoc(o.a)?'<span class="w47">بانتظار الرفع</span>':""}<b class="k47"></b></button>`};
+ setTimeout(mount,0);
+ return`<div class="app srt p47${U.on?" sel":""}">${apHead(U.on?"تحديد":"صوري",U.on?"اختر الصور":cnt(B.length),L.length?`<button type="button" class="pill47" onclick="P47.mode()">${U.on?"إلغاء":"تحديد"}</button>`:"")}
+ <div class="v42tabs t47"><button class="${t==="new"?"on":""}" onclick="v42Tab('new')">غير مصنّفة ${dg(nw.length)}</button><button class="${t==="used"?"on":""}" onclick="v42Tab('used')">مصنّفة ${dg(us.length)}</button><button class="${t==="all"?"on":""}" onclick="v42Tab('all')">الكل ${dg(B.length)}</button></div>
+ <div class="z47"><button type="button" onclick="P47.zoom(1)" aria-label="تصغير الصور">－</button><button type="button" onclick="P47.zoom(-1)" aria-label="تكبير الصور">＋</button></div><div id="db47"></div>
+ <div class="g47" data-c="${cols()}" style="--c:${cols()}">${G.map((g,q)=>`<section><div class="d47"><b>${esc(g.ti)}</b><small>${cnt(g.L.length)}</small><button type="button" data-g="${q}">${t==="used"?"تحديد البند":g.id==="x"?"تحديدها":"تحديد اليوم"}</button></div><div class="r47">${g.L.map(cell).join("")}</div></section>`).join("")||`<p class="e47">${!B.length?"لا توجد صور بعد.<br>اضغط زر الكاميرا تحت لتضيف.":t==="new"?"✔ كل صورك مصنّفة.":"لم تستخدم أي صورة بعد."}</p>`}</div>
+ <div class="s47"><span></span><button type="button" class="pri" onclick="P47.putSel()">ضعها في…</button><button type="button" class="ab del" onclick="P47.delSel()" aria-label="حذف المحددة">🗑</button></div></div>`};
+function mount(){const g=$1(".g47");if(!g)return;if(!g._b){g._b=1;bind(g)}watch();bar();dupBar()}
+function bar(){const p=$1(".p47");if(!p)return;p.classList.toggle("sel",U.on);const n=U.sel.size,b=$1(".s47",p);$1("span",b).textContent=n?`${dg(n)} محددة`:"لم تحدد";$a("button",b).forEach(x=>x.disabled=!n);
+ const h=$1(".apt b",p),s=$1(".apt small",p),q=$1(".pill47",p);if(h)h.textContent=U.on?"تحديد":"صوري";if(s)s.textContent=U.on?"اختر الصور":cnt(bankList().length);if(q)q.textContent=U.on?"إلغاء":"تحديد";
+ $a(".c47",p).forEach(c=>{const a=U.items[+c.dataset.i],on=!!a&&U.sel.has(kOf(a));c.classList.toggle("on",on);if(U.on)c.setAttribute("aria-pressed",on);else c.removeAttribute("aria-pressed")});
+ $a(".d47 button",p).forEach(d=>{const x=U.groups[+d.dataset.g];if(!x)return;const all=U.on&&x.L.every(o=>U.sel.has(kOf(o.a)));d.textContent=all?"✓ إلغاء":V42.tab==="used"?"تحديد البند":x.id==="x"?"تحديدها":"تحديد اليوم"})}
+function mode(v){U.on=v===undefined?!U.on:v;if(!U.on)U.sel.clear();bar()}
+function tog(i,v){const a=U.items[i];if(!a)return;const k=kOf(a);if(v===undefined?!U.sel.has(k):v)U.sel.add(k);else U.sel.delete(k)}
+function zoom(d,cx,cy){const s=STEPS(),i=s.indexOf(cols()),n=s[Math.max(0,Math.min(s.length-1,i+d))];if(n===cols())return false;const g=$1(".g47");if(!g)return false;
+ const x=cx===undefined?innerWidth/2:cx,y=cy===undefined?innerHeight/2:cy;let c=document.elementFromPoint(x,y);c=c&&c.closest(".c47");if(!c){let m=1e9;$a(".c47",g).forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(q<m){m=q;c=e}})}
+ U.cols=n;try{localStorage.setItem("c47",n)}catch(e){}g.dataset.c=n;g.style.setProperty("--c",n);if(c){const r=c.getBoundingClientRect();scrollBy(0,r.top+r.height/2-y)}watch();return true}
+
+/* اللمس: إصبعان = تكبير وتصغير، ضغطة مطولة = تحديد، سحب بالعرض أثناء التحديد = تحديد متتابع */
+function bind(g){let d0=0,z=false,x0=0,y0=0,st=-1,drag=false,add=true,base=null,lp=0,sup=0,raf=0,lx=0,ly=0;
+ const at=(x,y)=>{const e=document.elementFromPoint(x,y),c=e&&e.closest&&e.closest(".c47");return c?+c.dataset.i:-1};
+ const range=i=>{if(i<0)return;U.sel=new Set(base);const a=Math.min(st,i),b=Math.max(st,i);for(let q=a;q<=b;q++)tog(q,add);bar()};
+ const begin=()=>{base=new Set(U.sel);add=!U.sel.has(kOf(U.items[st]||{}));drag=true;range(st)};
+ const auto=()=>{cancelAnimationFrame(raf);if(!drag)return;const top=130,bot=innerHeight-190;let v=0;if(ly<top)v=-Math.min(16,(top-ly)/6);else if(ly>bot)v=Math.min(16,(ly-bot)/6);if(v){scrollBy(0,v);range(at(lx,Math.max(top,Math.min(bot,ly))))}raf=requestAnimationFrame(auto)};
+ const stop=()=>{clearTimeout(lp);cancelAnimationFrame(raf);if(drag||z)sup=Date.now()+500;drag=false};
+ g.addEventListener("touchstart",e=>{clearTimeout(lp);if(e.touches.length===2){stop();z=true;const[a,b]=e.touches;d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);return}if(e.touches.length!==1)return;const t=e.touches[0],c=e.target.closest(".c47");x0=lx=t.clientX;y0=ly=t.clientY;st=c?+c.dataset.i:-1;
+  if(U.on)e.stopPropagation();if(st>=0&&!U.on)lp=setTimeout(()=>{U.on=true;begin();auto();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},430)},{passive:true});
+ g.addEventListener("touchmove",e=>{if(z){if(e.cancelable)e.preventDefault();if(e.touches.length<2)return;const[a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=d/(d0||1),cx=(a.clientX+b.clientX)/2,cy=(a.clientY+b.clientY)/2;if(r>1.28){zoom(-1,cx,cy);d0=d}else if(r<.78){zoom(1,cx,cy);d0=d}return}
+  const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;lx=t.clientX;ly=t.clientY;if(drag){if(e.cancelable)e.preventDefault();range(at(lx,ly));return}
+  if(Math.abs(dx)>8||Math.abs(dy)>8)clearTimeout(lp);if(U.on&&st>=0&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();begin();auto()}},{passive:false});
+ g.addEventListener("touchend",e=>{if(e.touches.length)return;stop();z=false});g.addEventListener("touchcancel",()=>{stop();z=false});
+ g.addEventListener("gesturestart",e=>e.preventDefault());g.addEventListener("contextmenu",e=>{if(e.target.closest(".c47"))e.preventDefault()});
+ g.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();if(Date.now()<(g._w||0))return;g._w=Date.now()+180;zoom(e.deltaY>0?1:-1,e.clientX,e.clientY)},{passive:false});
+ let last=-1;g.addEventListener("click",e=>{if(Date.now()<sup){sup=0;return}const d=e.target.closest("[data-g]");if(d){const x=U.groups[+d.dataset.g];if(!x)return;const all=U.on&&x.L.every(o=>U.sel.has(kOf(o.a)));U.on=true;x.L.forEach(o=>all?U.sel.delete(kOf(o.a)):U.sel.add(kOf(o.a)));bar();return}
+  const c=e.target.closest(".c47");if(!c)return;const i=+c.dataset.i;if(!U.on){view(U.items,i);return}if(e.shiftKey&&last>=0){for(let q=Math.min(last,i);q<=Math.max(last,i);q++)tog(q,true)}else tog(i);last=i;bar()})}
+const picked=()=>U.items.filter((a,i,L)=>U.sel.has(kOf(a))&&L.findIndex(b=>kOf(b)===kOf(a))===i);
+
+/* ---------- رسالة قصيرة مع زر ---------- */
+let taT=0;function ta(m,b,f,ms){clearTimeout(taT);let d=$1("#ta47");if(d)d.remove();if(!m)return;const o=$1("#toast");if(o)o.style.display="none";d=document.createElement("div");d.id="ta47";d.setAttribute("role","status");const s=document.createElement("span");s.textContent=G(m);d.append(s);if(b){const x=document.createElement("button");x.type="button";x.textContent=b;x.onclick=()=>{d.remove();f()};d.append(x)}document.body.append(d);if(ms!==0)taT=setTimeout(()=>d.remove(),ms||8000)}
+function sheet(h){modal(`<div class="m47">${h}</div>`);const m=$1("#md");if(m)m.classList.add("sheetm")}
+function ask(t,p,b,f){sheet(`<h3>${esc(t)}</h3><p>${p}</p><div class="bar"><button type="button" class="pri" id="y47">${esc(b)}</button><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);$1("#y47").onclick=()=>{mClose();f()}}
+const nav=()=>{try{mNav2()}catch(e){}};
+
+{const _t=toast;toast=function(){const d=$1("#ta47");if(d&&!U.up)d.remove();return _t.apply(this,arguments)}}
+/* ---------- «ضعها في…»: آخر التقارير، ثم البند ثم التقرير. لا اقتراح تلقائي ---------- */
+const imgs=en=>(en.att||[]).filter(x=>/^image/.test(x.type||"")&&!x.missing).length;
+const stat=en=>{const n=imgs(en);return en.wact?[`${dg(n)} من ${dg(MAXA)} صور`,n<MAXA]:n?[`فيه ${cnt(n)}`,0]:["ينقصه صورة",1]};
+const evN=(n,j)=>String(((I[n-1]||{}).ev[j]||[""])[0]).replace(/[.\s]+$/,"");
+let PT=null;
+function put(L,o){if(L&&!L.length)return;PT=Object.assign({L:L||[]},o||{});put1()}
+function recents(){const R=[];Object.keys(S.ev||{}).forEach(kk=>{const m=/^e(\d+)_(\d+)$/.exec(kk);if(!m||!visItems().some(x=>x.n===+m[1]))return;(S.ev[kk]||[]).forEach((en,k)=>{if(en&&en.mt&&(en.att||[]).length)R.push({kk,k,n:+m[1],j:+m[2],en})})});return R.sort((a,b)=>b.en.mt-a.en.mt).slice(0,3)}
+function rowEn(kk,k,n,j,en,rec){const s=stat(en);return`<button type="button" class="o47" data-kk="${kk}" data-k="${k}">${rec?`<em class="c">↺</em>`:""}<span><b>${esc(v42EnName(en,evN(n,j)))}</b><small class="${s[1]?"w":""}">${rec?`البند ${dg(n)} · `:""}${s[0]}</small></span><i>›</i></button>`}
+function wire(){$a(".m47 .o47[data-kk]").forEach(b=>b.onclick=()=>pickD({kk:b.dataset.kk,k:+b.dataset.k}));const c=$1(".m47 [data-crs]");if(c)c.onclick=()=>pickD({crs:1})}
+function put1(){const n=PT.L.length,R=recents(),T=taskList();
+ sheet(`<h3>${PT.cb?"اختر التقرير":n===1?"ضع الصورة في…":`ضع ${cntM(n)} في…`}</h3>${R.length?`<h4>آخر ما استخدمت</h4>${R.map(r=>rowEn(r.kk,r.k,r.n,r.j,r.en,1)).join("")}`:""}<h4>${R.length?"أو اختر":"اختر"} البند، ثم التقرير</h4>${visItems().map(it=>{const w=T.filter(t=>t.it===it&&t.st==="photo").length;return`<button type="button" class="o47" data-n="${it.n}"><em>${dg(it.n)}</em><span><b>${esc(it.name)}</b>${w?`<small class="w">${w===1?"شاهد ينقصه صورة":w===2?"شاهدان ينقصهما صورة":`${dg(w)} شواهد تنقصها صورة`}</small>`:""}</span><i>›</i></button>`}).join("")}<div class="bar"><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);
+ $a(".m47 .o47[data-n]").forEach(b=>b.onclick=()=>put2(+b.dataset.n));wire()}
+function put2(n){const it=I[n-1];sheet(`<button type="button" class="bk" id="bk47">‹ رجوع للبنود</button><h3>البند ${dg(n)}: ${esc(it.name)}</h3>${n===2?`<h4>الدورات</h4><button type="button" class="o47" data-crs="1"><span><b>شهادات الدورات والورش</b><small>تُضاف كل صورة كشهادة دورة جديدة</small></span><i>›</i></button>`:""}${it.ev.map((e,j)=>{const kk=key(n,j),A=entries(n,j)||[];return`<h4>${esc(evN(n,j))}</h4>${A.map((en,k)=>rowEn(kk,k,n,j,en)).join("")}<button type="button" class="o47" data-kk="${kk}" data-k="-1"><span><b>＋ تقرير جديد</b></span></button>`}).join("")}<div class="bar"><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);$1("#bk47").onclick=put1;const b=$1("#md .mdb");if(b)b.scrollTop=0;wire()}
+function pickD(d){const P=PT;if(!P)return;if(P.cb){const cb=P.cb;mClose();cb(d);return}if(apply(d,P.L)!==false)PT=null}
+const dName=d=>{if(d.crs)return"شهادات الدورات";const m=/^e(\d+)_(\d+)$/.exec(d.kk);const en=d.en||(d.k>=0&&(S.ev[d.kk]||[])[d.k]);return en?v42EnName(en,evN(+m[1],+m[2])):`تقرير جديد: ${evN(+m[1],+m[2])}`};
+function apply(d,L){const U0=[];let en=null,made=false,c=0;
+ if(!d.crs){const m=/^e(\d+)_(\d+)$/.exec(d.kk),A=S.ev[d.kk]=S.ev[d.kk]||[];en=d.en&&A.indexOf(d.en)>=0?d.en:d.k>=0?A[d.k]:null;
+  const nw=L.filter(a=>!en||!(en.att||[]).some(x=>v37Same(a,x))).length;if(en&&en.wact&&imgs(en)+nw>MAXA){const r=MAXA-imgs(en);toast(r>0?`تقرير النشاط يكفيه ${cnt(MAXA)}؛ باقي له ${cnt(r)} وأنت محدد ${cntM(nw)}`:`تقرير النشاط فيه ${cnt(MAXA)}، وهذا هو العدد المطلوب`);return false}
+  if(!en){en=newEntry(I[+m[1]-1],+m[2]);en.auto=1;A.push(en);made=true}en.att=en.att||[]}
+ L.forEach(a=>{const att=Object.assign({},a,{desc:a.desc||(d.crs?"":capForDest(d.kk))||"",src:"import"});["text","tm","v42c","v42bf"].forEach(k=>delete att[k]);
+  if(d.crs){const cc=crsNew();cc.id+=Math.random().toString(36).slice(2,5);cc.cert=att;crs().push(cc);a.v42c=1;U0.push(()=>{const q=crs().indexOf(cc);if(q>=0)crs().splice(q,1);delete a.v42c});c++}
+  else if(!en.att.some(x=>v37Same(a,x))){en.att.push(att);U0.push(()=>{const q=en.att.indexOf(att);if(q>=0)en.att.splice(q,1)});c++}});
+ if(!d.crs)S.meta.sortLast=d.kk;d.en=en;const nm=dName(d);U.sel.clear();U.on=false;mClose();vClose();touch();rr();nav();
+ if(!c){ta(`موجودة في «${shortNm(nm)}» من قبل`);return true}
+ let left="";if(en&&en.wact&&imgs(en)<MAXA)left=`، وباقي له ${cnt(MAXA-imgs(en))}`;
+ ta(`✔ ${c===1?"نُقلت الصورة":c===2?"نُقلت صورتان":`نُقلت ${cnt(c)}`} إلى «${shortNm(nm)}»${left}`,"تراجع",()=>{U0.forEach(f=>f());if(made){const A=S.ev[d.kk],q=A.indexOf(en);if(q>=0&&!en.att.length)A.splice(q,1)}touch();rr();nav();toast("↩ رجعت الصور كما كانت")});return true}
+
+/* ---------- سلة المحذوفات: ٣٠ يوماً، والصورة ترجع إلى تقاريرها ---------- */
+const bin=()=>Array.isArray(S.meta.trash47)?S.meta.trash47:(S.meta.trash47=[]);
+const bare=a=>{const o=Object.assign({},a);["id","url","path","data","orig","missing"].forEach(k=>delete o[k]);return o};
+function trash(L){const T=[];L.forEach(a=>{const refs=[];Object.keys(S.ev||{}).forEach(kk=>(S.ev[kk]||[]).forEach((en,k)=>{if(!en||!Array.isArray(en.att))return;en.att=en.att.filter(x=>{if(!v37Same(a,x))return true;refs.push({kk,k,e:en._id||"",a:bare(x)});return false})}));
+  try{crs().forEach(c=>{if(c&&c.cert&&v37Same(a,c.cert)){refs.push({c:c.id,a:bare(c.cert)});delete c.cert}})}catch(e){}
+  const t={t:Date.now(),k:Math.random().toString(36).slice(2,9),a:bare(a),refs};if(a.path)t.tp=a.path;else t.td=src(a);if(a.orig&&a.orig.path)t.og={tp:a.orig.path,ty:a.orig.type||""};const q=bankList().indexOf(a);if(q>=0)bankList().splice(q,1);bin().unshift(t);T.push(t)});
+ try{pickHold(3000)}catch(e){}touch();U.sel.clear();U.on=false;vClose();rr();nav();ta(`${L.length===1?"انتقلت الصورة":L.length===2?"انتقلت صورتان":`انتقلت ${cnt(L.length)}`} إلى سلة المحذوفات`,"تراجع",()=>back(T));return T}
+async function back(T){const B=[];T.forEach(t=>{const q=bin().indexOf(t);if(q<0)return;bin().splice(q,1);const f=t.tp?{id:t.tp,path:t.tp,url:""}:{id:"",url:t.td};const a=Object.assign({},t.a,f);if(t.og)a.orig={id:t.og.tp,path:t.og.tp,url:"",type:t.og.ty};bankList().push(a);B.push(a);
+  t.refs.forEach(r=>{const x=Object.assign({},r.a,f);if(a.orig)x.orig=Object.assign({},a.orig);if(r.c){const c=crs().find(c=>c.id===r.c);if(c&&!c.cert)c.cert=x;return}const A=S.ev[r.kk]||[],en=r.e?A.find(e=>e._id===r.e):A[r.k];if(en){en.att=en.att||[];if(!en.att.some(y=>v37Same(a,y)))en.att.push(x)}})});
+ touch();rr();nav();try{if(cloud()&&CLOUD.refreshUrls)await CLOUD.refreshUrls()}catch(e){}rr();toast(`↩ رجعت ${B.length===1?"الصورة":cnt(B.length)} إلى مكانها`)}
+function trashAsk(L){if(!L.length)return;const u=[];L.forEach(a=>v42Used(a).forEach(x=>{if(!u.some(y=>y.t===x.t&&y.n===x.n))u.push(x)}));
+ ask(L.length===1?"حذف الصورة؟":`حذف ${cntM(L.length)}؟`,`${u.length?`بتنحذف أيضًا من: ${u.slice(0,4).map(x=>`«${esc(x.t)}»`).join("، ")}${u.length>4?` و${dg(u.length-4)} غيرها`:""}.<br>`:""}تبقى في سلة المحذوفات ${dg(KEEP)} يومًا، وتقدر ترجعها.`,"حذف",()=>trash(L))}
+async function trashOpen(){purge();const T=bin(),sel=new Set();sheet(`<h3>سلة المحذوفات</h3>${T.length?`<p class="sm">تنحذف كل صورة نهائيًا بعد ${dg(KEEP)} يومًا من حذفها. اضغط على الصور ثم اختر.</p><div class="q47">${T.map((t,i)=>`<button type="button" data-i="${i}"><img alt=""><span style="background:rgba(0,0,0,.65)">باقي ${dg(Math.max(1,Math.ceil(KEEP-(Date.now()-t.t)/DAY)))} يوم</span></button>`).join("")}</div><div class="bar"><button type="button" class="pri" id="rs47" disabled>استرجاع</button><button type="button" class="ab" id="dl47" disabled>حذف نهائي</button><button type="button" class="ab" onclick="mClose()">إغلاق</button></div>`:`<p class="e47">السلة فارغة.</p><div class="bar"><button type="button" class="ab" onclick="mClose()">إغلاق</button></div>`}`);
+ if(!T.length)return;const rs=$1("#rs47"),dl=$1("#dl47"),up=()=>{rs.disabled=dl.disabled=!sel.size;rs.textContent=sel.size?`استرجاع (${dg(sel.size)})`:"استرجاع"},B=$a(".q47 button");B.forEach(b=>b.onclick=()=>{const t=T[+b.dataset.i];sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle("on",sel.has(t));up()});
+ rs.onclick=()=>{mClose();back([...sel])};dl.onclick=()=>ask(`حذف ${sel.size===1?"الصورة":cntM(sel.size)} نهائيًا؟`,"ما تقدر ترجعها بعد كذا.","حذف نهائي",()=>{S.meta.trash47=bin().filter(t=>!sel.has(t));touch();toast("حُذفت نهائيًا");trashOpen()});
+ let M={};const need=[];for(const t of T){if(!t.tp)continue;let r=MEM.get(t.tp);if(!r)try{r=await thumb({path:t.tp})}catch(e){}if(r)M[t.tp]=r;else need.push(t.tp)}if(need.length&&cloud()&&CLOUD.sign)try{Object.assign(M,await CLOUD.sign(need))}catch(e){}B.forEach(b=>{const t=T[+b.dataset.i],u=t.tp?M[t.tp]:t.td;if(u)$1("img",b).src=u})}
+
+/* ---------- المكرر المطابق تماماً ---------- */
+function dups(){const H=S.meta.v44h||{},M=new Map(),G=[];v42List().B.forEach(o=>{if(!isIm(o.a))return;const ks=[o.a.h&&"s"+o.a.h,H[o.a.path]&&"s"+H[o.a.path],HS.get(o.a.path)&&"b"+HS.get(o.a.path),isLoc(o.a)&&"d"+src(o.a),o.a.path&&"p"+o.a.path].filter(Boolean);let g=null;ks.forEach(k=>{const x=M.get(k);if(x&&x!==g){if(!g)g=x;else{x.forEach(y=>g.push(y));x.dead=1;M.forEach((v,q)=>{if(v===x)M.set(q,g)})}}});if(!g){g=[];G.push(g)}g.push(o);ks.forEach(k=>M.set(k,g))});
+ return G.filter(g=>!g.dead&&g.length>1).map(g=>g.sort((a,b)=>b.u.length-a.u.length)).filter(g=>g.some((o,i)=>i&&!o.u.length))}
+const extra=g=>g.filter((o,i)=>i&&!o.u.length);
+function dupBar(){const b=$1("#db47");if(!b)return;const n=V42.tab==="new"?dups().reduce((s,g)=>s+extra(g).length,0):0,h=n?`<div class="b47"><span>${n===1?"فيه صورة مكررة":n===2?"فيه صورتان مكررتان":`فيه ${cnt(n)} مكررة`} بالضبط</span><button type="button" onclick="P47.dups()">راجعها</button></div>`:"";if(b._h!==h){b._h=h;b.innerHTML=h}}
+function dupOpen(){const D=dups();if(!D.length){toast("لا توجد صور مكررة");return}const rm=new Set();D.forEach(g=>extra(g).forEach(o=>rm.add(o.a)));
+ sheet(`<h3>الصور المكررة</h3><p class="sm">اخترت لك نسخة وحدة تبقى من كل صورة. اضغط على أي نسخة لتغيّر.</p>${D.map((g,q)=>`<h4>${g.length===2?"نسختان":`${dg(g.length)} نسخ`}</h4><div class="q47">${g.map((o,i)=>`<button type="button" data-g="${q}" data-i="${i}"><img alt=""><span></span></button>`).join("")}</div>`).join("")}<div class="bar"><button type="button" class="pri" id="dg47"></button><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);
+ const B=$a(".m47 .q47 button"),go=$1("#dg47"),draw=()=>{B.forEach(b=>{const o=D[+b.dataset.g][+b.dataset.i],r=rm.has(o.a);b.classList.toggle("rm",r);$1("span",b).textContent=o.u.length?"مستخدمة، تبقى":r?"للسلة":"تبقى"});go.textContent=`انقل ${rm.size===1?"صورة":cntM(rm.size)} للسلة`;go.disabled=!rm.size};
+ B.forEach(b=>{const g=D[+b.dataset.g],o=g[+b.dataset.i];thumb(o.a).catch(()=>src(o.a)).then(u=>{if(u)$1("img",b).src=u});b.onclick=()=>{if(o.u.length)return;if(rm.has(o.a))rm.delete(o.a);else{if(g.filter(x=>!rm.has(x.a)).length<2){toast("لازم تبقى نسخة وحدة");return}rm.add(o.a)}draw()}});draw();go.onclick=()=>{mClose();trash([...rm])}}
+
+/* ---------- الصورة المفتوحة ---------- */
+let W=null;
+function view(L,i){vClose();ta("");W={L:L.slice(),i,z:1,x:0,y:0,rot:0,t:0};const d=document.createElement("div");d.id="vw47";d.setAttribute("role","dialog");d.setAttribute("aria-label","عرض الصورة");d.innerHTML=`<div class="xh"><button type="button" onclick="P47.close()" aria-label="رجوع">‹</button><div><b></b><small></small></div><span style="width:46px"></span></div><div class="xm"><img alt=""><button type="button" class="xa" style="left:10px" onclick="P47.go(1)" aria-label="التالية">›</button><button type="button" class="xa" style="right:10px" onclick="P47.go(-1)" aria-label="السابقة">‹</button></div><div class="xf"></div>`;d.addEventListener("touchstart",e=>e.stopPropagation(),{passive:true});document.body.append(d);vBind($1(".xm",d));vDraw()}
+function vClose(){if(!W)return;vRot(1);W=null;const d=$1("#vw47");if(d)d.remove()}
+function vT(dx,dy,an){const im=$1("#vw47 .xm img");if(!im)return;im.style.transition=an?"transform .18s ease-out":"none";const r=W.rot%360,q=r%180?Math.min(im.clientWidth/im.clientHeight,im.clientHeight/im.clientWidth):1;im.style.transform=`translate(${W.x+(dx||0)}px,${W.y+(dy||0)}px) scale(${W.z*(q||1)}) rotate(${W.rot}deg)`}
+async function vDraw(){const w=W,a=w.L[w.i],d=$1("#vw47");if(!a||!d)return;const im=$1(".xm img",d),u=v42Used(a);w.z=1;w.x=w.y=0;vT();$1(".xh b",d).textContent=a.tm?dayName(a.tm):"بدون تاريخ";$1(".xh small",d).textContent=`${dg(w.i+1)} من ${dg(w.L.length)}`;
+ $1(".xf",d).innerHTML=`${u.length?`<div class="xu">موجودة في:${u.map(x=>`<a href="${x.j<0?"#i2":`#e${x.n}-${x.j}-${x.k}`}" onclick="P47.close()">البند ${dg(x.n)}: ${esc(x.t)} ›</a>`).join("")}</div>`:`<button type="button" class="xc" onclick="P47.cap()">${a.desc?esc(a.desc):"＋ أضف تعليقًا"}</button>`}<button type="button" class="xg" onclick="P47.putOne()">${u.length?"＋ ضعها في مكان آخر":"ضعها في…"}</button><div class="xt">${u.length?`<button type="button" onclick="P47.unuse()">↩ لغير المصنّفة</button>`:`<button type="button" onclick="P47.scan()">✨ مسح ذكي</button><button type="button" onclick="P47.rot()">↻ تدوير</button>${a.orig?`<button type="button" onclick="P47.orig()">الأصل</button>`:""}`}<button type="button" class="xx" onclick="P47.delOne()">🗑 حذف</button></div>`;
+ $a(".xf button",d).forEach(b=>b.dataset.v20h="1");const o=$1(".xo",d);if(o)o.remove();im.removeAttribute("src");const m=a.path&&MEM.get(a.path);if(m)im.src=m;let t=m;if(!t&&a.path)try{t=await thumb(a)}catch(e){}if(W!==w||w.L[w.i]!==a)return;if(t&&!im.getAttribute("src"))im.src=t;
+ if(isLoc(a)){im.src=src(a);return}if(!navigator.onLine){const s=document.createElement("div");s.className="xo";s.textContent="نسخة مصغّرة؛ الصورة الكاملة تظهر مع النت";$1(".xm",d).append(s);return}
+ const l=new Image();l.onload=()=>{if(W===w&&w.L[w.i]===a)im.src=l.src};l.src=src(a)}
+function vGo(k){if(!W)return;const n=W.i+k;if(n<0||n>=W.L.length){vT(0,0,1);return}vRot(1);W.i=n;W.rot=0;vDraw()}
+function vBind(m){const P=new Map();let d0=0,z0=1,sx=0,sy=0,x0=0,y0=0,ax="",mv=0,lt=0,two=0;const D=()=>{const[a,b]=[...P.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+ m.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;try{m.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){two=1;d0=D();z0=W.z;vT()}else if(P.size===1){two=0;ax="";mv=0;sx=e.clientX;sy=e.clientY;x0=W.x;y0=W.y}});
+ m.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!W)return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){W.z=Math.max(1,Math.min(6,z0*D()/d0));if(W.z===1)W.x=W.y=0;vT();return}if(two)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)mv=1;if(W.z>1){W.x=x0+dx;W.y=y0+dy;vT();return}if(!ax&&mv)ax=Math.abs(dx)>Math.abs(dy)?"x":"y";if(ax==="x")vT(dx,0);else if(ax==="y")vT(0,Math.max(0,dy))});
+ const end=e=>{if(!P.delete(e.pointerId)||!W)return;if(P.size||two){return}const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv){const n=Date.now();if(n-lt<320){W.z=W.z>1?1:2.5;W.x=W.y=0;vT(0,0,1);lt=0}else lt=n;return}if(W.z>1)return;if(ax==="x"&&Math.abs(dx)>55)vGo(dx>0?1:-1);else if(ax==="y"&&dy>110)vClose();else vT(0,0,1)};
+ m.addEventListener("pointerup",end);m.addEventListener("pointercancel",e=>{P.delete(e.pointerId);if(W&&W.z===1)vT(0,0,1)});
+ m.addEventListener("wheel",e=>{e.preventDefault();if(!W)return;W.z=Math.max(1,Math.min(6,W.z*(e.deltaY<0?1.15:1/1.15)));if(W.z===1)W.x=W.y=0;vT()},{passive:false})}
+document.addEventListener("keydown",e=>{if(!W||$1("#md"))return;if(e.key==="Escape")vClose();else if(e.key==="ArrowLeft")vGo(1);else if(e.key==="ArrowRight")vGo(-1)});
+addEventListener("hashchange",()=>{vClose();if(U.on&&location.hash!=="#sort"){U.on=false;U.sel.clear()}});
+const blobOf=async a=>{const r=await fetch(src(a));if(!r.ok)throw new Error("http");return r.blob()};
+/* تبديل ملف الصورة (مسح أو تدوير) مع حفظ الأصل */
+async function swap(a,b){const r=await up(new File([b],String(a.name||"صورة").replace(/\.\w{2,4}$/,"")+".jpg",{type:"image/jpeg"}),1);if(!r)return false;if(bankList().indexOf(a)<0)return false;if(!a.orig){a.orig={id:a.id,url:a.url,path:a.path,type:a.type};if(a.data)a.orig.data=a.data;if(!a.orig.path)delete a.orig.path}a.id=r.id||r.path||a.id;a.url=r.url;if(r.path)a.path=r.path;else{delete a.path;a.id="r"+Date.now().toString(36)}delete a.data;delete a.h;delete a.ph;a.type="image/jpeg";touch();return true}
+function vRot(now){const w=W;if(!w||!w.rot)return;const a=w.L[w.i],r=((w.rot%360)+360)%360;clearTimeout(w.t);if(!now){w.t=setTimeout(()=>vRot(1),1400);return}if(!r)return;w.rot=0;
+ (async()=>{try{const bm=await createImageBitmap(await blobOf(a)),c=document.createElement("canvas"),s=r%180;c.width=s?bm.height:bm.width;c.height=s?bm.width:bm.height;const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(r*Math.PI/180);x.drawImage(bm,-bm.width/2,-bm.height/2);const b=await new Promise(o=>c.toBlob(o,"image/jpeg",.92));if(await swap(a,b)){if(W&&W.L[W.i]===a)vDraw();if($1(".p47"))rr()}else throw 0}catch(e){toast("تعذر حفظ التدوير؛ تحقق من النت");if(W&&W.L[W.i]===a)vDraw()}})()}
+
+/* ---------- الإضافة: إلى تقرير مباشرة أو «لاحقاً» ---------- */
+{const _ic=impClassify;impClassify=async function(it){if(U.pdf&&it){it.dest="none";it.why="";it.cap="";return}return _ic.apply(this,arguments)}}
+async function pdfPics(f){const sv=SIMP;SIMP={items:[],busy:false,msg:"",sug:[],ocr:false};U.pdf=1;let R=[];try{await impPdf(f);R=SIMP.items.filter(x=>x.blob&&!/موجودة مسبقاً|مكررة ضمن/.test(x.dup||"")).map(x=>new File([x.blob],x.name+".jpg",{type:x.blob.type||"image/jpeg",lastModified:f.lastModified}))}finally{U.pdf=0;SIMP=sv}return R}
+async function add(files,d){files=[...files];if(!files.length)return;if(U.up){toast("انتظر حتى يكتمل رفع الصور الحالية");return}U.up=1;const N=[];let bad=0;try{pickHold(3e5);
+  let F=[];for(const f of files){if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){ta("جارٍ استخراج الصور من ملف PDF…",0,0,0);F=F.concat(await pdfPics(f))}else F.push(f)}
+  if(!F.length){ta("ما لقيت صورًا جديدة في الملف");return}
+  for(let i=0;i<F.length;i++){const f=F[i];ta(F.length>1?`جارٍ الرفع ${dg(i+1)} من ${dg(F.length)}…`:"جارٍ رفع الصورة…",0,0,0);let r=null;try{r=await up(f)}catch(e){}if(!r||!r.url){bad++;continue}
+   let ex="",h="",ph="";try{ex=await exifDate(f)}catch(e){}try{h=await fHash(f)}catch(e){}try{ph=(await thumbOf(f,64)).ph}catch(e){}const lm=f.lastModified||Date.now(),tm=ex&&cIso(new Date(lm))!==ex?new Date(ex+"T12:00:00").getTime():lm;
+   const a={id:r.id||("bk"+Math.random().toString(36).slice(2,10)),url:r.url,type:/^image\//.test(f.type)?f.type:"image/jpeg",name:f.name||"صورة",desc:"",h,ph,src:"bank",tm};if(r.path)a.path=r.path;bankList().push(a);N.push(a);touch()}
+ }finally{U.up=0;try{pickHold(4000)}catch(e){}}
+ if(!N.length){ta(bad?"تعذر رفع الصور؛ تحقق من النت وأعد المحاولة":"");return}
+ const warn=()=>{if(bad)setTimeout(()=>toast(`لم تُرفع ${cnt(bad)}؛ أعد إضافتها`),1500)};
+ if(d){if(apply(d,N)===false){V42.tab="new";rr();ta(`${cnt(N.length)} زيادة عن المطلوب، فتركتها في «غير مصنّفة»`,"شوفها",()=>{location.hash="sort"})}warn();return}
+ V42.tab="new";if(location.hash==="#sort")rr();nav();ta(`✔ أُضيفت ${cnt(N.length)} إلى «غير مصنّفة»`,location.hash==="#sort"?"":"شوفها",()=>{location.hash="sort"});warn()}
+function pickF(s,d){const f=document.createElement("input");f.type="file";if(s==="pdf")f.accept="application/pdf";else{f.accept=s==="lib"&&!d?"image/*,application/pdf":"image/*";if(s==="cam")f.setAttribute("capture","environment");else f.multiple=true}f.onchange=()=>add(f.files,d);V37CL.call(f)}
+sortPick=function(){pickF("lib",null)};
+bankSort=function(){if(SIMP&&SIMP.items)SIMP.items=[];V42.tab="new";location.hash="sort";rr()};
+bankRemind=function(){try{const n=v42List().nw.length,t=cIso(new Date());if(!n||localStorage.getItem("bankRm")===t)return;localStorage.setItem("bankRm",t);setTimeout(()=>toast(`عندك ${cnt(n)} غير مصنّفة في «صوري»`),2500)}catch(e){}};
+/* زر الكاميرا: الوجهة أولاً ثم المصدر، وبقية الأدوات تحتها كما هي */
+{const _as=addSheet;addSheet=function(){const r=_as.apply(this,arguments);try{const b=$1("#md .adds2");if(!b)return r;b.classList.add("m47");$a(".camgo,.lastc",b).forEach(x=>x.remove());$a(".addg2 button",b).forEach(x=>{const t=($1("b",x)||x).textContent.trim();if(t==="صوري"||t==="الفرز")x.remove()});$a(".addm button",b).forEach(x=>{if(/ملف PDF/.test(x.textContent))x.remove()});
+  const h=$1("h3",b),w=document.createElement("div");let D={ask:1};w.innerHTML=`<h4>١. وين تروح الصور؟</h4><button type="button" class="o47" data-w="r"><em class="c">📁</em><span><b>اختر التقرير</b><small>تدخل فيه مباشرة</small></span><i>›</i></button><button type="button" class="o47" data-w="l"><em class="c">🕓</em><span><b>لاحقًا</b><small>تنتظرك في «صوري»</small></span><i></i></button><h4>٢. من وين؟</h4><div class="s3"><button type="button" data-s="cam"><i>${IC.cam}</i>تصوير</button><button type="button" data-s="lib"><i>${IC.cards}</i>من الجوال</button><button type="button" data-s="pdf"><i>${IC.pdf}</i>ملف PDF</button></div><h4>أدوات أخرى</h4>`;h.after(w);
+  const R=$1('[data-w="r"]',w),L=$1('[data-w="l"]',w);const draw=()=>{R.classList.toggle("on",!D.later);L.classList.toggle("on",!!D.later);$1("i",L).textContent=D.later?"✓":"";$1("small",R).textContent="تدخل فيه مباشرة"};draw();
+  R.onclick=()=>choose("");L.onclick=()=>{D={later:1};draw()};$a("[data-s]",w).forEach(x=>x.onclick=()=>{const s=x.dataset.s;if(D.later){mClose();pickF(s,null)}else choose(s)});
+ }catch(e){console.warn(e)}return r}}
+/* بعد اختيار التقرير: يُفتح المصدر مباشرة، أو يُسأل عنه */
+function choose(s){put(null,{cb:d=>{if(s){pickF(s,d);return}sheet(`<h3>${esc(shortNm(dName(d)))}</h3><h4>من وين؟</h4><div class="s3"><button type="button" data-s="cam"><i>${IC.cam}</i>تصوير</button><button type="button" data-s="lib"><i>${IC.cards}</i>من الجوال</button><button type="button" data-s="bank"><i>${IC.folder}</i>من «صوري»</button></div><div class="bar"><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);$a(".m47 [data-s]").forEach(x=>x.onclick=()=>{mClose();if(x.dataset.s==="bank"){V42.tab="new";U.on=true;location.hash="sort";rr();toast("حدّد الصور ثم اضغط «ضعها في…»")}else pickF(x.dataset.s,d)})}})}
+
+/* ---------- إكمال النواقص من شاشة واحدة ---------- */
+function gaps(){const A=[],Z=[];visItems().forEach(it=>it.ev.forEach((e,j)=>{const kk=key(it.n,j);(entries(it.n,j)||[]).forEach((en,k)=>{if(!en||!(en.att||[]).length&&en.st==="inc")return;let m=[];try{m=(stMissing(en,kk)||[]).filter(f=>!/اسم المعلم|صورة|مرفق/.test(f))}catch(x){}const o={n:it.n,j,k,kk,en,m:m.filter(f=>f!==FKL.date)};if(m.indexOf(FKL.date)>=0)A.push(o);else if(m.length)Z.push(o)})}));return{A,Z}}
+function photoDay(en){let t=0;const B=bankList();(en.att||[]).filter(isIm).forEach(x=>{const b=B.find(a=>a.tm&&v37Same(a,x));const v=x.wts||(b&&b.tm)||0;if(v&&(!t||v<t))t=v});return t?cIso(new Date(t)):""}
+function fixOpen(){const{A,Z}=gaps();if(!A.length&&!Z.length){mClose();ta("✔ ما فيه تقارير ناقصة");return}
+ const pic=en=>{const a=(en.att||[]).find(isIm);return a?`<img alt="" data-p="${esc(a.path||"")}" ${a.path?"":`src="${esc(src(a))}"`}>`:""},sg=A.map(o=>photoDay(o.en)),q=sg.filter(Boolean).length;
+ sheet(`<h3>إكمال النواقص</h3>${A.length?`<h4>بدون تاريخ (${dg(A.length)})</h4>${q?`<p class="sm">التواريخ المعبأة مأخوذة من الصور. راجعها، وقد تختلف إذا وصلتك الصورة لاحقًا.</p>`:""}${A.map((o,i)=>`<div class="gx47" data-i="${i}">${pic(o.en)}<div><b>${esc(v42EnName(o.en,evN(o.n,o.j)))}</b><small>البند ${dg(o.n)}<span class="hj">${sg[i]?` · ${esc(hijri(sg[i]))}`:""}</span></small><div class="l"><input type="date" value="${sg[i]}" aria-label="تاريخ التنفيذ"><button type="button" class="pri" ${sg[i]?"":"disabled"}>اعتماد</button></div></div></div>`).join("")}${q>1?`<button type="button" class="pri" id="al47" style="width:100%;min-height:48px">اعتماد كل التواريخ المعبأة (${dg(q)})</button>`:""}`:""}${Z.length?`<h4>ناقصها بيانات (${dg(Z.length)})</h4>${Z.map(o=>`<button type="button" class="o47" data-h="e${o.n}-${o.j}-${o.k}"><span><b>${esc(v42EnName(o.en,evN(o.n,o.j)))}</b><small class="w">ينقصه: ${esc(o.m.join("، "))}</small></span><i>أكمله ›</i></button>`).join("")}`:""}<div class="bar"><button type="button" class="ab" onclick="mClose();rr()">إغلاق</button></div>`);
+ const set=(o,v)=>{o.en.date=v;o.en.dcal="h"};
+ $a(".m47 .gx47").forEach(r=>{const o=A[+r.dataset.i],f=$1("input",r),b=$1(".l button",r);f.oninput=()=>{b.disabled=!f.value;$1(".hj",r).textContent=f.value?" · "+hijri(f.value):""};b.onclick=()=>{if(!f.value)return;set(o,f.value);touch();const y=$1("#md .mdb").scrollTop;fixOpen();const m=$1("#md .mdb");if(m)m.scrollTop=y;toast("✔ اعتُمد التاريخ")}});
+ const al=$1("#al47");if(al)al.onclick=()=>{let c=0;$a(".m47 .gx47").forEach(r=>{const v=$1("input",r).value;if(v){set(A[+r.dataset.i],v);c++}});touch();fixOpen();toast(`✔ اعتُمد ${dg(c)} تواريخ`)};
+ $a(".m47 [data-h]").forEach(b=>b.onclick=()=>{mClose();location.hash=b.dataset.h});$a(".m47 .gx47 img[data-p]").forEach(im=>{if(im.dataset.p){const a=bankList().find(x=>x.path===im.dataset.p)||{path:im.dataset.p};thumb(a).catch(()=>src(a)).then(u=>{if(u)im.src=u})}})}
+{const _sd=statsData;statsData=function(){const D=_sd.apply(this,arguments);try{D.chk.forEach(c=>{if(c.ic==="📅"||c.ic==="✏️")c.go="P47.fix()"})}catch(e){}return D}}
+
+/* ---------- الروابط: لا صفحة ثانية للصور ---------- */
+{const _ap=accountPage;accountPage=function(){return _ap.apply(this,arguments).replace(/<a class="acr" href="#sort">[\s\S]*?<\/a>/,`<a class="acr" href="javascript:P47.trash()"><span>🗑️</span><b>سلة المحذوفات</b><i>${CHV()}</i></a>`)}}
+{const _h=home;home=function(){return _h.apply(this,arguments).replace(/<a class="b pri" href="#admin-import">[\s\S]*?<\/a>/,"")}}
+
+window.addEventListener("beforeunload",e=>{if(U.up){e.preventDefault();e.returnValue=""}});
+window.addEventListener("online",()=>{if($1(".p47")&&!$1("#md")&&!U.on)rr()});
+const cA=()=>W&&W.L[W.i];
+window.P47={mode:()=>mode(),zoom:d=>zoom(d),putSel:()=>put(picked()),delSel:()=>trashAsk(picked()),putOne:()=>{const a=cA();if(a){vRot(1);put([a])}},delOne:()=>{const a=cA();if(a)trashAsk([a])},close:vClose,go:vGo,dups:dupOpen,trash:trashOpen,fix:fixOpen,
+ rot(){if(!W)return;W.z=1;W.x=W.y=0;W.rot+=90;vT(0,0,1);vRot()},
+ unuse(){const i=bankList().indexOf(cA());if(i>=0){vClose();v42Back(i)}},
+ cap(){const a=cA();if(!a)return;sheet(`<h3>تعليق الصورة</h3><textarea id="cp47" rows="3" maxlength="200" style="width:100%;font:inherit;font-size:16px;box-sizing:border-box" placeholder="يظهر أسفل الصورة في التقرير">${esc(a.desc||"")}</textarea><div class="bar"><button type="button" class="pri" id="cs47">حفظ</button><button type="button" class="ab" onclick="mClose()">إلغاء</button></div>`);$1("#cp47").focus();$1("#cs47").onclick=()=>{a.desc=$1("#cp47").value.trim();touch();mClose();if(cA()===a)vDraw()}},
+ async scan(){const a=cA();if(!a)return;ta("جارٍ المسح الذكي…",0,0,0);try{const o=await autoScanBlob(await blobOf(a),1);if(!o){ta("ما لقيت ورقة واضحة في الصورة");return}if(!await swap(a,o))throw 0;ta("✔ تم المسح، والأصل محفوظ");if(cA()===a)vDraw();if($1(".p47"))rr()}catch(e){ta("تعذر المسح؛ تحقق من النت")}},
+ orig(){const a=cA();if(!a||!a.orig)return;const o=a.orig;a.id=o.id;a.url=o.url;a.type=o.type||a.type;if(o.path)a.path=o.path;else delete a.path;if(o.data)a.data=o.data;delete a.orig;touch();vDraw();if($1(".p47"))rr();toast("✔ رجعت الصورة الأصلية")},
+ wipe:()=>{MEM.forEach(u=>URL.revokeObjectURL(u));MEM.clear();HS.clear();return tx("readwrite",s=>s.clear()).catch(()=>{})},_:{U,dups,add,gaps,thumb,apply,HS}};
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>

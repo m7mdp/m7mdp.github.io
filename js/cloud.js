@@ -34,7 +34,36 @@
     del: function (k) { return this.open().then(function (d) { return new Promise(function (ok) { var tx = d.transaction("kv", "readwrite"); tx.objectStore("kv").delete(k); tx.oncomplete = function () { ok(true); }; tx.onerror = function () { ok(false); }; }); }).catch(function () { return false; }); }
   };
   function themeJson() { return JSON.stringify(Object.assign({}, TS, { cur: SV.cur, tpl: SV.tpl })); }
-  function cacheWrite(isDirty) { if (!USER || VIEW_OK) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "" }); }
+  function cacheWrite(isDirty) { if (!USER || VIEW_OK) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, base: OFFLINE_MODE ? BASE : baseNow(), at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "" }); }
+
+  /* v47: آخر حالة متزامنة مع الخادم، لدمج ما عُدّل دون اتصال مع ما أُضيف من جهاز آخر */
+  var BASE = null;
+  function idOf(a) { return a && (a.path || a.id) || ""; }
+  function baseNow() { return { pf: SYNC.pf, pfv: SYNC.ver.pf, rp: Object.assign({}, SYNC.rp), ver: Object.assign({}, SYNC.ver.rp), unc: (SYNC.unc || []).slice(), tr: (SYNC.tr || []).slice() }; }
+  function markMeta(m) { SYNC.unc = ((m || {}).unc || []).map(idOf); SYNC.tr = ((m || {}).trash47 || []).map(function (t) { return t && t.k; }); }
+  function mergeOffline(L, V, base) {   // L: نسخة الجهاز المعدلة، V: نسخة الخادم الأحدث
+    if (!base || !base.ver) return L;
+    var loc = {}, srv = {}, k; for (k in L.ev) (L.ev[k] || []).forEach(function (en, i) { if (en && en._id) loc[en._id] = { k: k, i: i, en: en }; });
+    for (k in V.ev) V.ev[k].forEach(function (en, i) { srv[en._id] = { k: k, i: i, en: en }; });
+    var same = function (id) { var o = loc[id]; return !!o && String(base.rp[id] || "").split("@")[0] === hash(ser(o.en)); };
+    Object.keys(srv).forEach(function (id) {
+      var s = srv[id], A;
+      if (!(id in base.ver)) { if (!loc[id]) { A = L.ev[s.k] = L.ev[s.k] || []; A.push(s.en); } return; }         // تقرير جديد من جهاز آخر
+      if (loc[id] && SYNC.ver.rp[id] !== base.ver[id] && same(id)) L.ev[loc[id].k][loc[id].i] = s.en;               // عُدّل هناك ولم يُعدّل هنا
+    });
+    Object.keys(loc).forEach(function (id) { if ((id in base.ver) && !srv[id] && same(id)) L.ev[loc[id].k] = L.ev[loc[id].k].filter(function (e) { return e !== loc[id].en; }); });   // حُذف هناك
+    if (base.pfv !== SYNC.ver.pf) {
+      var rest = Object.assign({}, L); delete rest.ev;
+      if (hash(ser(rest)) === base.pf) { var ev = L.ev; L = Object.assign({}, V, { ev: ev }); }
+      else {
+        var un = L.meta.unc = L.meta.unc || [], tr = L.meta.trash47 = L.meta.trash47 || [], hv = {}, ht = {}; un.forEach(function (a) { hv[idOf(a)] = 1; });
+        tr.forEach(function (t) { hv[t.tp] = 1; ht[t.k] = 1; });
+        (V.meta.unc || []).forEach(function (a) { var id = idOf(a); if (id && !hv[id] && (base.unc || []).indexOf(id) < 0) un.push(a); });
+        (V.meta.trash47 || []).forEach(function (t) { if (t && !ht[t.k] && (base.tr || []).indexOf(t.k) < 0) { tr.push(t); L.meta.unc = un = un.filter(function (a) { return idOf(a) !== t.tp; }); } });
+      }
+    }
+    return L;
+  }
 
   /* ---------- تحميل مكتبة Supabase ---------- */
   function loadOne(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = function () { window.supabase && window.supabase.createClient ? ok() : no(new Error("lib")); }; s.onerror = function () { s.remove(); no(new Error("lib")); }; document.head.appendChild(s); }); }
@@ -48,7 +77,16 @@
     if (secretKey(CFG.SUPABASE_ANON_KEY)) { GATE = { v: "error", msg: "تم إيقاف الموقع للحماية: المفتاح المكتوب في js/config.js مفتاح سري (Secret / service_role) لا يجوز نشره. استبدله فوراً بالمفتاح العام Publishable، ثم من لوحة Supabase أنشئ مفتاحاً سرياً جديداً وألغِ القديم." }; drawGate(); return; }
     GATE = { v: "loading" }; drawGate();
     if (SHARE) { bootShare(); return; }
-    loadLib().then(function () {
+    offlineFirst().then(function (ok) { if (!ok) connect(); });
+    window.addEventListener("online", function () { if (USER && !OFFLINE_MODE && (dirty || SYNC.retry)) window.save(); backOnline(); });
+    window.addEventListener("offline", function () { if (USER) setSt("offline"); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { pull(); backOnline(); } });
+    setInterval(pull, 120000); setInterval(refreshUrls, 6 * 3600 * 1000); setInterval(backOnline, 20000);
+  };
+
+  function connect() {
+    return loadLib().then(function () {
+      if (sb) return sb.auth.getSession();
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, experimental: { passkey: true } } });
       C.sb = sb;
       sb.auth.onAuthStateChange(function (ev, session) {
@@ -59,23 +97,37 @@
     }).then(function (r) {
       if (GATE && GATE.v === "reset") return;
       var session = r && r.data && r.data.session;
-      if (session) return afterLogin(session.user); GATE = { v: "login" }; drawGate();
-    }).catch(function (e) { console.warn(e); GATE = { v: "error", msg: "تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); });
-    window.addEventListener("online", function () { if (USER && !OFFLINE_MODE && (dirty || SYNC.retry)) window.save(); });
-    window.addEventListener("offline", function () { if (USER) setSt("offline"); });
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") pull(); });
-    setInterval(pull, 120000); setInterval(refreshUrls, 6 * 3600 * 1000);
-  };
+      if (session) return afterLogin(session.user);
+      if (r && r.error && isNet(r.error)) return autoOffline().then(function (ok) { if (!ok) { GATE = { v: "login" }; drawGate(); } });
+      GATE = { v: "login" }; drawGate();
+    }).catch(async function (e) { console.warn(e); if (await autoOffline()) return; GATE = { v: "error", msg: "تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); });
+  }
+
+  /* ---------- v47: يفتح الموقع دون نت على نسخة الجهاز، ثم يتزامن وحده عند عودة الاتصال ---------- */
+  function isNet(e) { return !navigator.onLine || /fetch|network|load failed|timeout|retryable/i.test(String(e && (e.name + " " + e.message) || e)); }
+  /* لا تُفتح نسخة الجهاز إلا إذا بقيت جلسة دخول هذا الحساب محفوظة (تسجيل الخروج يمنعها) */
+  function savedUid() { try { var id = localStorage.getItem("cloud_last_uid") || ""; if (!id) return ""; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!/^sb-.*-auth-token$/.test(k)) continue; var v = JSON.parse(localStorage.getItem(k)); var u = v && (v.user || (v.currentSession || {}).user); return u && u.id === id ? id : ""; } } catch (e) {} return ""; }
+  async function autoOffline() { var id = savedUid(); if (!id || VIEW) return false; var c = await IDB.get("u:" + id); if (!c || !c.S) return false; await C.useOffline(); return true; }
+  async function offlineFirst() { if (navigator.onLine) return false; try { return await autoOffline(); } catch (e) { return false; } }
+  var BACK = false;
+  async function backOnline() {
+    if (!OFFLINE_MODE || BACK || !navigator.onLine || document.visibilityState !== "visible") return;
+    var ae = document.activeElement; if (qs("#md") || qs("#vw47") || qs(".p47.sel") || picking() || document.body.classList.contains("printing") || (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) return;
+    BACK = true;
+    try { var ping = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/health", { headers: { apikey: CFG.SUPABASE_ANON_KEY }, cache: "no-store" }); if (!ping.ok) return;
+      clearTimeout(tm); await cacheWrite(dirty); OFFLINE_MODE = false; BASE = null; await connect(); if (USER && !GATE && !OFFLINE_MODE) toast("رجع النت، وتزامن ملفك"); } catch (e) { console.warn(e); } finally { BACK = false; }
+  }
 
   async function afterLogin(user) {
     USER = user; GATE = { v: "loading" }; drawGate();
     var r = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    if (r.error && isNet(r.error) && await autoOffline()) return;
     if (r.error || !r.data) { GATE = { v: "error", msg: "تعذر قراءة بيانات الحساب. أعد المحاولة لاحقاً." }; drawGate(); return; }
     PROF = r.data;
     if (PROF.status !== "approved") { GATE = { v: "status" }; drawGate(); return; }
     VIEW_OK = !!(VIEW && PROF.role === "super_admin");
     if (VIEW_OK) { try { await sb.rpc("admin_log_view", { target: VIEW }); } catch (e) {} document.body.classList.add("viewonly"); }
-    try { await loadAll(); } catch (e) { console.warn(e); return openOfflineCopy("تعذر تحميل بياناتك من الخادم."); }
+    try { await loadAll(); } catch (e) { console.warn(e); if (isNet(e) && await autoOffline()) return; return openOfflineCopy("تعذر تحميل بياناتك من الخادم."); }
     GATE = null; loaded = true; document.body.classList.remove("gate"); try { localStorage.setItem("lgName", String(PROF.full_name || "").split(" ")[0]); } catch (e) {} render(); userBar(); setSt(dirty ? "dirty" : "saved"); loadCal(); try { if (!VIEW_OK && window.pkOffer) window.pkOffer(); } catch (e) {}
     refreshUrls().then(function () { if (!GATE) rr0(); });
     if (VIEW_OK) { var vb = document.createElement("div"); vb.className = "viewbar"; vb.innerHTML = "👁 عرض ملف المعلم <b>" + E((S.meta && S.meta.tname) || "") + "</b> للاطلاع فقط – لا يمكن التعديل. <a href=\"admin.html\">العودة للوحة المدير</a>"; document.body.insertBefore(vb, document.body.firstChild); return; }
@@ -103,6 +155,7 @@
     });
     for (var k in S2.ev) S2.ev[k].forEach(function (en, i) { SYNC.rp[en._id] = hash(ser(en)) + "@" + k + ":" + i; });
     var rest = Object.assign({}, S2); delete rest.ev; SYNC.pf = hash(ser(rest));
+    markMeta(S2.meta);
     SYNC.known = {}; sv.ev.forEach(function (e) { SYNC.known[e.path] = 1; });
     return S2;
   }
@@ -113,7 +166,7 @@
     SYNC.st = th ? hash(JSON.stringify(th)) : null;
     var cache = VIEW_OK ? null : await IDB.get("u:" + USER.id);
     if (cache && cache.dirty && cache.S) {      // تعديلات محلية لم تُرفع بعد: تُعتمد وتُرفع
-      S = Object.assign({ meta: {}, ev: {} }, JSON.parse(cache.S)); dirty = true;
+      S = mergeOffline(Object.assign({ meta: {}, ev: {} }, JSON.parse(cache.S)), S2, cache.base); dirty = true;
       try { var t = JSON.parse(cache.T); TS = normTs(t); TH = TS.cur; } catch (e) {}
     } else {
       S = S2; dirty = false;
@@ -170,7 +223,7 @@
       if (ph !== SYNC.pf) {
         var u = !SYNC.hasPf ? await sb.from("portfolios").insert({ owner_id: USER.id, data: JSON.parse(pj) }).select("version") : await sb.from("portfolios").update({ data: JSON.parse(pj) }).eq("owner_id", USER.id).eq("version", SYNC.ver.pf).select("version");
         if (u.error) { if (!SYNC.hasPf && (u.error.code === "23505" || /duplicate key/i.test(u.error.message || ""))) conflicts.push({ t: "pf" }); else throw u.error; }
-        if (!u.data || !u.data.length) conflicts.push({ t: "pf" }); else { SYNC.hasPf = true; SYNC.ver.pf = u.data[0].version; SYNC.pf = ph; }
+        if (!u.data || !u.data.length) conflicts.push({ t: "pf" }); else { SYNC.hasPf = true; SYNC.ver.pf = u.data[0].version; SYNC.pf = ph; markMeta(JSON.parse(pj).meta); }
       }
       // 2) التصميم
       var tj = SYNC.themeJ || themeJson(), th = hash(tj);
@@ -289,6 +342,9 @@
     }
   }
   function fixPaths() { walkFiles(S, function (o) { if (!o.path && typeof o.id === "string" && /^[0-9a-f-]{36}\/.+\..+$/i.test(o.id)) o.path = o.id; if (!o.path && typeof o.url === "string") { var m = /\/object\/sign\/evidence\/([^?]+)/.exec(o.url); if (m) o.path = decodeURIComponent(m[1]); } }); }
+  /* v47: ملفات سلة المحذوفات تُحفظ حتى تنتهي مدتها (اسم الحقل tp حتى لا تصل إلى زائر رابط المشاركة) */
+  function trashPaths() { var L = []; ((S.meta || {}).trash47 || []).forEach(function (t) { if (t && t.tp) L.push(t.tp); if (t && t.og && t.og.tp) L.push(t.og.tp); }); return L; }
+  C.sign = async function (L) { var M = {}; if (!sb || !USER || OFFLINE_MODE) return M; for (var i = 0; i < L.length; i += 100) { var r = await sb.storage.from(BUCKET).createSignedUrls(L.slice(i, i + 100), 3600); (r.data || []).forEach(function (x) { if (x && x.path && x.signedUrl) M[x.path] = x.signedUrl; }); } return M; };
   async function cleanupFiles() {
     if (picking()) return; /* صور قيد الإضافة: لا يُحذف شيء الآن */
     fixPaths();
@@ -296,6 +352,7 @@
     /* الصور المستخدمة في النسخ اليومية (السحابية والمحلية) لا تُحذف حتى تنتهي النسخة */
     try { var sp = await sb.from("snapshots").select("paths").eq("owner_id", USER.id); if (sp.error) return; (sp.data || []).forEach(function (r) { (r.paths || []).forEach(function (p) { ref[p] = 1; }); }); } catch (e) { return; }
     try { JSON.parse(localStorage.getItem("snaps") || "[]").forEach(function (x) { walkFiles(JSON.parse(x.s), function (o) { if (o.path) ref[o.path] = 1; }); }); } catch (e) {}
+    trashPaths().forEach(function (p) { ref[p] = 1; });
     var drop = Object.keys(SYNC.known).filter(function (p) { return !ref[p]; });
     if (!drop.length || picking()) return;
     var r = await sb.storage.from(BUCKET).remove(drop);
@@ -308,6 +365,7 @@
     if (!sb || !USER || VIEW_OK || OFFLINE_MODE || SYNC.snapDay === today()) return;
     try {
       var paths = {}; walkFiles(S, function (o) { if (o.path) paths[o.path] = 1; });
+      trashPaths().forEach(function (p) { paths[p] = 1; });
       var n = 0; for (var k in (S.ev || {})) n += (S.ev[k] || []).length;
       var r = await sb.from("snapshots").upsert({ owner_id: USER.id, day: today(), data: JSON.parse(ser(S)), reports: n, paths: Object.keys(paths) });
       if (!r.error) SYNC.snapDay = today(); else console.warn("snapshot", r.error);
@@ -375,10 +433,10 @@
   }
   C.useOffline = async function () {
     var uid = localStorage.getItem("cloud_last_uid"), cache = await IDB.get("u:" + uid);
-    OFFLINE_MODE = true; USER = { id: uid, email: cache.email }; PROF = { full_name: cache.name, role: "teacher", status: "approved" };
+    OFFLINE_MODE = true; BASE = cache.base || null; USER = { id: uid, email: cache.email }; PROF = { full_name: cache.name, role: "teacher", status: "approved" };
     S = Object.assign({ meta: {}, ev: {} }, JSON.parse(cache.S)); try { TS = normTs(JSON.parse(cache.T)); TH = TS.cur; } catch (e) {}
-    dirty = !!cache.dirty; migrate(); applyTheme(); GATE = null; loaded = true; render(); setSt("offline");
-    toast("تعمل الآن على النسخة المحفوظة في هذا الجهاز؛ ستُرفع التعديلات عند الاتصال وإعادة فتح الموقع");
+    dirty = !!cache.dirty; migrate(); applyTheme(); GATE = null; loaded = true; document.body.classList.remove("gate"); render(); userBar(); setSt("offline");
+    toast("بدون نت: تعمل على نسخة جهازك، وتُرفع تعديلاتك لما يرجع الاتصال");
   };
 
   /* ---------- شاشات الدخول والتسجيل والحالة ---------- */
@@ -513,6 +571,7 @@
     if (USER && dirty && !OFFLINE_MODE) { if (navigator.onLine) await window.save(); if (dirty && !confirm("توجد تعديلات لم تُرفع للسحابة بعد. ستبقى محفوظة على هذا الجهاز. هل تريد تسجيل الخروج؟")) return; }
     var id = USER && USER.id;
     if (id && !dirty) await IDB.del("u:" + id);
+    try { if (window.P47) await P47.wipe(); } catch (e) {}
     OFFLINE_MODE = false; USER = null; PROF = null; S = { meta: {}, ev: {} }; dirty = false;
     try { await sb.auth.signOut(); } catch (e) {}
     GATE = { v: "login" }; drawGate();
