@@ -11237,6 +11237,36 @@ window.P47={mode:()=>mode(),zoom:d=>zoom(d),putSel:()=>put(picked()),delSel:()=>
  wipe:()=>{MEM.forEach(u=>URL.revokeObjectURL(u));MEM.clear();HS.clear();return tx("readwrite",s=>s.clear()).catch(()=>{})},_:{U,dups,add,gaps,thumb,apply,HS}};
 })();
 </script>
+<style id="v48css">
+.sheet .v48c{margin-top:5mm}
+.sheet .v48c figure{margin:0 0 4mm;border:1px solid var(--cbd);border-radius:var(--rad);padding:2mm;break-inside:avoid}
+.sheet .v48c figure:last-child{margin-bottom:0}
+.sheet .v48c .cim{height:88mm;display:flex;align-items:center;justify-content:center}
+.sheet .v48c img{max-width:100%;max-height:100%;object-fit:contain}
+.sheet .v48c figcaption{text-align:center;font-size:var(--r-txt);color:var(--mu);margin-top:1mm}
+</style>
+<script id="v48">
+/* ===== v48 (2026-12-24) — شهادات الدورات كبيرة تحت الجدول =====
+   الشهادة الأولى تحت جدول الدورات بأكبر حجم يتسع، وما بعدها شهادتان في كل صفحة، والأخيرة الفردية كبيرة.
+   إن ضاق المكان تحت الجدول عن حجم مقروء بدأت الشهادات من الصفحة التالية. تغليف فقط. */
+(function(){
+const MM=96/25.4,MAXH=130*MM,MINH=85*MM;
+const _cs=crsSheets;crsSheets=function(){const o=_cs.apply(this,arguments);if(o.length)o[0]=o[0].replace('<div class="crsg">','<div class="v48c">');return o};
+function size(){
+ /* إرجاع صفحات الشهادات السابقة إلى صفحة الجدول قبل القياس (إعادة الترحيل لا تكرر شيئاً) */
+ document.querySelectorAll("#pr .sheet.v48src.pgc").forEach(n=>{const o=n.previousElementSibling,pg=o&&o.querySelector(":scope > .pg"),np=n.querySelector(":scope > .pg");if(pg&&np){[...np.children].forEach(c=>pg.appendChild(c));n.remove()}});
+ document.querySelectorAll("#pr .sheet.v48pg").forEach(n=>{let o=n.previousElementSibling;while(o&&!o.classList.contains("v48src"))o=o.previousElementSibling;const c=o&&o.querySelector(".v48c");if(!c)return;n.querySelectorAll(".v48c > figure").forEach(f=>c.appendChild(f));n.remove()});
+ document.querySelectorAll("#pr .v48c").forEach(c=>{const s=c.closest(".sheet"),pg=s&&s.querySelector(":scope > .pg"),F=[...c.children];if(!pg||!F.length)return;c.style.display="";s.classList.add("v48src");pg.style.zoom="";
+  const k=pgK(s),H=(f,h)=>{f.querySelector(".cim").style.height=Math.floor(h)+"px"},over=f=>(f.getBoundingClientRect().height-f.querySelector(".cim").getBoundingClientRect().height)/k;
+  const o0=over(F[0]),room=(pgLimit(s)-F[0].getBoundingClientRect().top)/k-2-o0;let i=0,last=s;
+  if(room>=MINH){H(F[0],Math.min(MAXH,room));i=1}
+  for(;i<F.length;i+=2){const n=pgNew(last);n.classList.remove("pgc","v48src");n.classList.add("v48pg");const d=c.cloneNode(false);d.style.display="";const two=F.slice(i,i+2);two.forEach(f=>d.appendChild(f));n.querySelector(":scope > .pg").appendChild(d);last=n;
+   const av=(pgLimit(n)-two[0].getBoundingClientRect().top)/k-2-(two.length-1)*4*MM-two.reduce((t,f)=>t+over(f),0);two.forEach(f=>H(f,Math.min(MAXH,av/two.length)))}
+  if(!c.children.length)c.style.display="none"; /* حاوية فارغة لا تحجز صفحة */
+ })}
+const _pg=paginate;paginate=function(){try{size()}catch(e){console.warn(e)}return _pg.apply(this,arguments)};
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js"></script>
 <script>__boot()</script></body></html>
