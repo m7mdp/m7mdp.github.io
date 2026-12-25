@@ -73,10 +73,10 @@
   async function loadLib() { if (window.supabase && window.supabase.createClient) return; var err; for (var i = 0; i < LIBS.length; i++) { try { await loadOne(LIBS[i]); return; } catch (e) { err = e; } } throw err || new Error("lib"); }
 
   /* ---------- v60: الباب الواحد: المعلم الجديد يبدأ ملفه السريع بلا حساب، وشغله على جهازه حتى يسجل ----------
-     يظهر الباب فقط لمن فتح الرابط وفيه ?new (نسخة تجربة)؛ شاشة الدخول المعتادة لا تتغير لغيره */
+     يظهر لكل من ليس مسجلاً على هذا الجهاز؛ و«عندي حساب» تفتح شاشة الدخول المعتادة */
   var GUEST = false;
   C.guest = function () { return GUEST; };
-  function doorOn() { try { if (/[?&]new(=|&|$)/.test(location.search)) { localStorage.setItem("qdoor", "1"); return true; } return localStorage.getItem("qdoor") === "1"; } catch (e) { return false; } }
+  function doorOn() { return true; }
   function hasSession() { try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch (e) {} return /access_token=|[?&]code=|error_description=/.test(location.href); }
   function guestWrite() { return IDB.set("guest", { S: JSON.stringify(S), T: themeJson(), at: Date.now() }); }
   async function openDoor() {
