@@ -11606,6 +11606,7 @@ body .q6 .q6o{margin:18px}.q6o svg{width:60px;height:60px}.q6o b{font-size:24px}
 }
 @media (min-width:1200px){.q6p:has(+.q6a){min-height:max(400px,calc(100vh - 385px))}}
 @media (min-width:1200px) and (max-width:1599px),(min-width:1200px) and (max-height:779px){.q6p:has(+.q6a){min-height:max(320px,calc(100vh - 290px))}}
+@media (min-width:1000px){body.q58 #md.sheetm{align-items:center!important;place-items:center}body.q58 #md.sheetm>*{border-radius:22px!important;margin-block:auto!important}}
 .sheet.q5nw::before{display:none!important}
 .sheet .q5doc{font-size:19px;line-height:2.15;padding:6mm 5mm}.sheet .q5doc p{margin:0 0 5mm;text-align:justify}
 .sheet table.q5cv{width:100%;border-collapse:collapse;font-size:19px;margin-top:6mm}.sheet table.q5cv th,.sheet table.q5cv td{padding:5mm;border:1px solid #cfd9dd;text-align:start}.sheet table.q5cv th{width:32%}
@@ -11749,8 +11750,11 @@ async function gread(fs){const old=GR&&document.querySelector(".q5t")?(grab(),GR
  const im=fs.filter(f=>/^image\//.test(f.type)||/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));GR={max:G10()?G10().max:"",rows:old,note:""};
  if(!o||!o.names.length){GR.note=err||"ما لقيت أسماء الطلاب في الكشف. صوّره من فوق وبإضاءة زينة، أو الصق الدرجات تحت.";if(im.length&&!(o&&o.ids))gatt(im);return draw()}
  /* كشف فيه أرقام هويات: تُؤخذ الدرجات فقط، ولا تُرفع صورته ولا تدخل الملف */
- GR.ids=o.ids;if(!o.ids)gatt(im);GR.o=o;if(o.cols.length>1)return gcol();guse(0)}
-async function gatt(fs){if(!fs.length)return;const out=await toAtt(fs);if(out.length){li("grd").att=(li("grd").att||[]).concat(out);touch()}}
+ GR.ids=o.ids;GR.o=o;if(o.groups&&o.groups.length>1){GR.im=o.ids?[]:im;return gcls()}if(!o.ids)gatt(im);if(o.cols.length>1)return gcol();guse(0)}
+async function gatt(fs,pg){if(!fs.length)return;let out=await toAtt(fs);if(pg&&out.length>1)out=out.filter((a,i)=>pg.indexOf(i)>=0);if(out.length){li("grd").att=(li("grd").att||[]).concat(out);touch()}}
+/* كشف فيه أكثر من فصل: يختار المعلم فصلاً أو الكل */
+function gcls(){const o=GR.o,n=o.groups.map((g,i)=>o.grp.filter(x=>x===i).length);sh(`<h3>الكشف فيه ${n.length===2?"فصلان":dg(n.length)+(n.length>10?" فصلاً":" فصول")}</h3><p>أي فصل نحلل؟</p><div class="q5o">${o.groups.map((g,i)=>btn(`${X(g||"الفصل "+dg(i+1))}<small>${dg(n[i])}${n[i]>10?" طالباً":" طلاب"}</small>`,`Q58.gsel(${i})`)).join("")}${btn(`كلهم<small>${dg(o.names.length)} طالباً</small>`,"Q58.gsel(-1)")}</div>`)}
+function gsel(g){const o=GR.o,im=GR.im||[];if(im.length)gatt(im,g>=0&&im.length===1?o.gp[g]:null);if(g>=0){const K=o.grp.map((x,i)=>x===g?i:-1).filter(i=>i>=0),f=a=>K.map(i=>a[i]);o.names=f(o.names);o.nq=f(o.nq);o.cols.forEach(c=>c.vals=f(c.vals))}o.groups=[];if(o.cols.length>1)gcol();else guse(0)}
 function gcol(){const o=GR.o,k=Math.max(0,o.names.findIndex((n,i)=>n&&o.cols.every(c=>c.vals[i].v!=="")));sh(`<h3>أي درجة نستخدم؟</h3><p>مثال من الكشف: ${X(o.names[k])}</p><div class="q5o">${o.cols.map((c,i)=>btn(`${X(c.label||"عمود "+dg(i+1))}<small>${dg(c.vals[k].v)}${c.max?" من "+dg(c.max):""}</small>`,`Q58.guse(${i})`)).join("")}</div>`)}
 function guse(i){const o=GR.o,c=o.cols[i],R=o.names.map((n,k)=>{const v=c?c.vals[k]:{v:"",q:true,im:""};return{n,v:v.v===""?"":String(v.v),q:v.q||v.v===""?1:0,im:v.im,nq:o.nq[k].q?1:0,ni:o.nq[k].im}});
  const has=n=>GR.rows.findIndex(r=>nrm(r.n)===nrm(n));R.forEach(r=>{const j=r.n?has(r.n):-1;if(j>=0)GR.rows[j]=r;else GR.rows.push(r)});if(c&&c.max)GR.max=c.max;const y=GR.rows.filter(r=>r.q||r.nq).length;
@@ -11809,7 +11813,7 @@ function rd(){const c=document.body.classList;c.toggle("q58",/^#quick/.test(loca
 function home6(){const q=S.meta&&S.meta.qf,a=document.getElementById("app");if(!q||!q.ready||guest()||!/^#?(home)?$/.test(location.hash)||!a||a.querySelector(".q6hm"))return;const n=okN(),t=rows().length,d=document.createElement("div");d.className="q6hm";d.innerHTML=`<div><b>${n>=t?"ملفك الأساسي مكتمل ✓":"ملفك السريع: "+dg(n)+" من "+dg(t)}</b><small>كل اللي تحت إضافات إذا حبيت تزيد.</small></div><a href="#quick-all">افتحه</a>`;a.insertBefore(d,a.firstChild)}
 const _v=view;view=function(id){return/^quick(-|$)/.test(id)?page():_v.apply(this,arguments)};
 const _r=render;render=function(){rd();const r=_r.apply(this,arguments);try{home6()}catch(e){}return r};
-window.Q58={gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
+window.Q58={gsel,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
  start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch||!d.q5sub){toast("اكتب اسمك ومدرستك ومادتك");return}begin(d);rr();scrollTo(0,0)},
  data(){const m=S.meta;sh(`<h3>بياناتي</h3>${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"],["pname","مدير المدرسة"],["q5spec","تخصصك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" value="${X(m[x[0]]||"")}"></label>`).join("")}${btn("احفظ","Q58.dataOk()","q5g")}`)},
  dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch||!d.q5sub){toast("الاسم والمدرسة والمادة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();location.hash='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
@@ -11820,10 +11824,11 @@ window.Q58={gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,rety
 (function(){
 const clean=s=>normAr(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/\s+/g," ").trim();
 const en=s=>clean(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٫،,](?=\d)/g,".");
-const isId=s=>/\d{7,}/.test(en(s).replace(/[\s-]/g,""));
+const isId=s=>/\d{7,}/.test(en(s));
 /* خانة درجة: 27 أو 27.5 أو 27/30 أو «27 من 30» */
 function pc(s){const m=/^(\d{1,3}(?:\.\d+)?)(?:\s*(?:\/|من)\s*(\d{1,3}))?$/.exec(en(s));return m?{v:Math.round(+m[1]*100)/100,m:m[2]?+m[2]:0}:null}
-const NOT=/كشف|درج|اختبار|الصف|الفصل|المدرس|المعلم|المادة|وزارة|التعليم|المملكة|العربية|الإدارة|توقيع|ملاحظ|المجموع|الفترة|العام|الطالب|الطلاب|الاسم|اسم|رقم|الواجب|المشارك|المهام|التقويم|مدير|يوم|تاريخ|السعودية|الدراسي|القرآن|المواظبة|العاا|دارسي|هوية/;
+const NW=/^(الطالب|الطلاب|طلاب|(ال)?(كشف|درج[ةه]|درجات|صف|فصل|مدرس[ةه]|مدارس|معلم|ماد[ةه]|تعليم|عربي[ةه]|[إا]دار[ةه]|توقيع|ملاحظ[ةه]|ملاحظات|فتر[ةه]|عام|اسم|رقم|واجب|واجبات|مشارك[ةه]|مهام|تقويم|تقويمات|مدير|يوم|تاريخ|قر[آا]ن|مواظب[ةه]|هوي[ةه]|منطق[ةه]|متوسط|[أا]على|[أا]دنى|عدد|شعب[ةه]|ابتدائي[ةه]?|متوسط[ةه]|شفهي[ةه]|تحريري[ةه]|[أا]دائي[ةه]))$/,NX=/اختبار|وزارة|المملكة|المجموع|السعودية|الدراسي|دارسي|مكتب التعليم/;
+const NOT={test:t=>NX.test(t)||String(t).split(/\s+/).some(w=>NW.test(w.replace(/[^ء-ي]/g,"")))};
 function isName(s){s=clean(s).replace(/^[\d٠-٩\s.()\-]+/,"");if(/[\d٠-٩]/.test(s)||NOT.test(s)||s.length>60)return"";const w=s.split(" ");if(w.length<2||w.length>8)return"";const ar=(s.match(/[ء-ي]/g)||[]).length;return ar>=s.replace(/\s/g,"").length*.85&&w.filter(x=>x.length>1).length>=2?s:""}
 const SER=/^(م|ت|#|الرقم|رقم|مسلسل|التسلسل|العدد|الترتيب)$/,TOT=/مجموع|النهائي/;
 const txt=c=>c==null?"":typeof c==="object"?c.t:String(c);
@@ -11834,13 +11839,13 @@ function table(R0){let R=R0.map(r=>Array.from(r||[]));const W=Math.max(0,...R.ma
  const at=[];R.forEach((r,i)=>{if(isName(txt(r[nc]))||(r[nc]&&r[nc].miss))at.push(i)});const names=at.map(i=>isName(txt(R[i][nc]))),nq=at.map(i=>{const x=R[i][nc];return{q:!!(x&&(x.q||x.miss)),im:(x&&x.im)||""}}),cols=[];
  for(let c=0;c<W;c++){if(c===nc)continue;const cell=at.map(i=>R[i][c]),v=cell.map(x=>pc(txt(x)));const n=v.filter(Boolean).length;if(n<Math.max(1,at.length*.3))continue;
   const head=[];let max=0;for(let i=Math.max(0,at[0]-4);i<at[0];i++){const s=clean(txt(R[i][c]));if(!s)continue;const p=pc(s);if(p){max=p.v;continue}if(s.length<=40&&!isId(s))head.push(s)}
-  let label=head.slice(-2).join(" ");const mm=/(?:من|\/|\()\s*(\d{1,3})\s*\)?/.exec(en(label));if(mm)max=+mm[1];
+  let label=head.slice(-2).join(" ");const mm=/(?:من|\/|[()])\s*(\d{1,3})\s*[()]?/.exec(en(label));if(mm)max=+mm[1];
   if(R0.pic)max=0;
   const q=v.filter(Boolean).map(x=>x.v),st=v.slice(1).filter((x,i)=>x&&v[i]&&x.v===v[i].v+1).length;
   if(SER.test(label)||(at.length>3&&st>=(at.length-1)*.6))continue;
   if(/العظمى|الكلية/.test(label)&&new Set(q).size===1){cols.forEach(o=>{if(!o.max)o.max=q[0]});continue}
   const pm=v.filter(x=>x&&x.m).map(x=>x.m);if(pm.length)max=pm[0];
-  label=label.replace(/[(\[]?\s*(?:من\s*)?[\d٠-٩]+\s*[)\]]?/g," ").replace(/[()\[\]؟?:]+/g," ").replace(/\s+/g," ").trim();
+  label=label.replace(/[()\[\]]?\s*(?:من\s*)?[\d٠-٩]+\s*[()\[\]]?/g," ").replace(/[()\[\]؟?:]+/g," ").replace(/\s+/g," ").trim();
   cols.push({label,max:max||0,vals:v.map((x,i)=>{const o=cell[i]&&typeof cell[i]==="object"?cell[i]:{};return{v:x?x.v:"",q:!x||!!o.q,im:o.im||""}})})}
  /* إذا كان عمود المجموع يساوي جمع بقية الأعمدة فهو تحقق: المطابق مؤكد، والمخالف يحتاج نظر المعلم */
  if(cols.length>2)for(const t of cols){const o=cols.filter(c=>c!==t),okr=names.map((_,i)=>t.vals[i].v!==""&&o.every(c=>c.vals[i].v!=="")&&Math.abs(o.reduce((s,c)=>s+c.vals[i].v,0)-t.vals[i].v)<.02);if(okr.filter(Boolean).length>=Math.max(2,names.length*.5)){if(!t.label)t.label="المجموع";cols.forEach(c=>c.vals.forEach((v,i)=>v.q=!okr[i]));break}}
@@ -11850,9 +11855,11 @@ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[a.length>>1]:0};
 function lines(W){const h=med(W.map(w=>w.y1-w.y0))||10,L=[];W.slice().sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1)).forEach(w=>{const y=(w.y0+w.y1)/2,l=L[L.length-1];if(l&&Math.abs(l.y-y)<h*.55){l.w.push(w);l.y+=(y-l.y)/l.w.length}else L.push({y,w:[w]})});return{L,h}}
 function geo(W,cut,ext){const T=[];W.forEach(w=>{const p=clean(w.t).split(" ").filter(Boolean);if(p.length<2){if(p[0])T.push(Object.assign({},w,{t:p[0]}));return}const n=p.join(" ").length;let o=0;p.forEach(t=>{const a=o/n,b=(o+t.length)/n;o+=t.length+1;T.push(Object.assign({},w,{t,x1:w.x1-(w.x1-w.x0)*a,x0:w.x1-(w.x1-w.x0)*b}))})});
  const{L,h}=lines(T);L.forEach(l=>{const g=[];l.w.filter(w=>/[ء-ي]/.test(w.t)).sort((a,b)=>b.x1-a.x1).forEach(w=>{const k=g[g.length-1];if(k&&k.x0-w.x1<h*1.1){k.t+=" "+w.t;k.q=Math.min(k.q,w.q===undefined?100:w.q);k.x0=Math.min(k.x0,w.x0)}else g.push({t:w.t,q:w.q===undefined?100:w.q,x0:w.x0,x1:w.x1})});l.g=g;l.n=g.filter(k=>isName(k.t)).sort((a,b)=>b.t.length-a.t.length)[0];l.num=l.w.filter(w=>/[\d٠-٩]/.test(w.t)&&!/[ء-ي]/.test(w.t))});
- let N=L.filter(l=>l.n);if(!N.length)return null;const nx=med(N.map(l=>l.n.x1));N=N.filter(l=>Math.abs(l.n.x1-nx)<h*6);if(!N.length)return null;const y0t=N[0].y-h*.3;
+ let N=L.filter(l=>l.n);if(!N.length)return null;if(N.length>4){const pt=med(N.slice(1).map((l,i)=>l.y-N[i].y)),c=med(N.map(l=>l.num.length));const far=(a,b)=>Math.abs(a.y-b.y)>pt*1.6,mid=N.length>>1;let a=mid,z=mid;const weak=l=>l.num.length<c;for(let i=mid;i>0;i--)if(far(N[i],N[i-1])&&weak(N[i-1])){a=i;break}else a=i-1;for(let i=mid;i<N.length-1;i++)if(far(N[i],N[i+1])&&weak(N[i+1])){z=i;break}else z=i+1;N=N.slice(a,z+1);
+  /* سطر فيه درجات ولم يُقرأ اسمه: يظهر ليكتبه المعلم، ولا يضيع */
+  if(!ext&&c){const f=N[0],e=N[N.length-1];L.forEach(l=>{if(l.y>f.y&&l.y<e.y&&N.indexOf(l)<0&&l.num.length>=c&&N.every(n=>Math.abs(n.y-l.y)>pt*.6)){l.n={t:"",miss:1,q:0,x0:f.n.x0,x1:f.n.x1};N.push(l)}});N.sort((a,b)=>a.y-b.y)}}const nx=med(N.map(l=>l.n.x1));N=N.filter(l=>Math.abs(l.n.x1-nx)<h*6);if(!N.length)return null;const y0t=N[0].y-h*.3;
  /* اسم انكسر على سطرين: يُضم الباقي إليه، وتؤخذ الدرجة من منتصف السطرين */
- L.forEach(l=>{if(N.indexOf(l)>=0)return;let b=null,bd=1e9;N.forEach(n=>{const d=Math.abs(l.y-n.y);if(d<bd){bd=d;b=n}});if(bd>h*1.75)return;const g=l.y>b.y&&l.g.find(k=>k.x1>b.n.x0-h&&k.x0<b.n.x1+h&&!NOT.test(k.t)&&k.t.split(" ").length<3&&k.t.length>2);if(g&&!b.more){b.more=l.y;b.n.t+=" "+g.t;b.n.x0=Math.min(b.n.x0,g.x0);b.n.x1=Math.max(b.n.x1,g.x1)}if(l.num.length&&(l.y>y0t||N.length===1))b.num=b.num.concat(l.num)});
+ L.forEach(l=>{if(N.indexOf(l)>=0)return;let b=null,bd=1e9;N.forEach(n=>{const d=Math.abs(l.y-n.y);if(d<bd){bd=d;b=n}});if(bd>h*1.75)return;const g=l.y>b.y&&l.g.find(k=>k.x1>b.n.x0-h&&k.x0<b.n.x1+h&&!NOT.test(k.t)&&k.t.split(" ").length<3&&k.t.length>2);if(g&&!b.more){b.more=l.y;b.n.t+=" "+g.t;b.n.x0=Math.min(b.n.x0,g.x0);b.n.x1=Math.max(b.n.x1,g.x1)}if(l.num.length>b.num.length&&(l.y>y0t||N.length===1))b.num=b.num.concat(l.num)});
  N.forEach(l=>{if(l.more)l.y=(l.y+l.more)/2});
  /* أعمدة الأرقام: تجمّع مراكزها أفقيًا */
  const P=[];if(!ext)N.forEach(l=>l.num.forEach(w=>P.push({x:(w.x0+w.x1)/2,w,l})));P.sort((a,b)=>b.x-a.x);const C=[];P.forEach(p=>{const c=C[C.length-1];if(c&&c.last-p.x<h*1.1){c.p.push(p);c.last=p.x}else C.push({p:[p],last:p.x})});
@@ -11861,19 +11868,21 @@ function geo(W,cut,ext){const T=[];W.forEach(w=>{const p=clean(w.t).split(" ").f
  const lf=K.filter(k=>k.x<nx);if(lf.length)K.splice(0,K.length,...lf);
  K.forEach((k,i)=>{const a=K[i-1],b=K[i+1],d=Math.min(a?a.x-k.x:1e9,b?k.x-b.x:1e9);k.r=d<1e9?d/2:Math.max(h*2.5,k.w)});
  const R=[];const y0=N[0].y,near=(k,w)=>Math.abs((w.x0+w.x1)/2-k.x)<=k.r;
- const hd=[""].concat(K.map(k=>{let s=[];L.filter(l=>l.y<y0-h*.5&&l.y>y0-h*7).forEach(l=>{const t=l.w.filter(w=>near(k,w)).sort((a,b)=>b.x1-a.x1).map(w=>w.t).join(" ");if(t)s.push(t)});return s.slice(-2).join(" ")}));R.push(hd);
- N.forEach(l=>R.push([{t:l.n.t,q:l.n.q<55}].concat(K.map(k=>{const w=l.num.filter(w=>near(k,w)).sort((a,b)=>a.x0-b.x0);const t=w.map(x=>x.t).join("");return cut?cut(l,k,t,h,w):t}))));return R}
+ {const f=N[0],sr=f.w.filter(w=>/^[\d٠-٩]{1,3}$/.test(w.t)&&w.x0>f.n.x1-h*.5).map(w=>+en(w.t));R.first=sr.length?sr[0]:0;R.lab="";L.forEach(l=>{if(l.y>=y0||R.lab)return;const A=l.w.slice().sort((a,b)=>b.x1-a.x1),i=A.findIndex((w,j)=>/^(ال)?(صف|فصل)$/.test(w.t)&&A[j+1]&&!/دراسي/.test(A[j+1].t));if(i<0)return;let t=A[i].t;for(let j=i+1;j<A.length&&j<i+5&&A[j-1].x0-A[j].x1<h*1.5;j++)t+=" "+A[j].t;R.lab=t})}
+ const hd=[""].concat(K.map(k=>{let s=[];let py=y0,sk=0;const U=[];L.filter(l=>l.y<y0-h*.5&&l.y>y0-h*9).sort((a,b)=>b.y-a.y).forEach(l=>{if(sk||!l.w.some(w=>near(k,w)))return;if(py-l.y>h*(U.length?1.8:2.6)){sk=1;return}py=l.y;U.unshift(l)});U.forEach(l=>{const t=l.w.filter(w=>near(k,w)).sort((a,b)=>b.x1-a.x1).map(w=>w.t).join(" ");if(t)s.push(t)});return s.slice(-4).join(" ")}));R.push(hd);
+ N.forEach(l=>R.push([{t:l.n.t,q:l.n.q<55,miss:l.n.miss}].concat(K.map(k=>{const w=l.num.filter(w=>near(k,w)).sort((a,b)=>a.x0-b.x0);const t=w.map(x=>x.t).join("");return cut?cut(l,k,t,h,w):t}))));return R}
 /* ---------- PDF ---------- */
 async function pdfRows(buf,say){const J=await loadPdfJs(),d=await J.getDocument({data:new Uint8Array(buf)}).promise,out=[],pages=Math.min(d.numPages,8);
  for(let i=1;i<=pages;i++){say("أقرأ الصفحة "+dg(i)+" من "+dg(pages)+"…");const pg=await d.getPage(i),it=(await pg.getTextContent()).items.filter(x=>x.str&&(x.str.trim()||x.width>.5));let W=it.map(x=>{const hh=Math.abs(x.transform[3])||x.height||10;return{t:clean(x.str),x0:x.transform[4],x1:x.transform[4]+x.width,y0:-x.transform[5]-hh,y1:-x.transform[5]}});
-  /* بعض الملفات تخزن العربية معكوسة */
-  const all=W.map(w=>w.t).join(" ");if((all.match(/(^|\s)ال/g)||[]).length<(all.match(/لا(\s|$)/g)||[]).length)W.forEach(w=>{if(/[ء-ي]/.test(w.t))w.t=[...w.t].reverse().join("")});
   /* بعض الملفات تخزن كل حرف وحده: تُجمع الأجزاء المتلاصقة كلمةً، والفراغ داخل الجزء حدّ بين كلمتين */
-  {const T=[];W.forEach((w,i)=>{const r=normAr(it[i].str),t=w.t;if(!t){T.push(Object.assign({},w,{sp:1}));return}const n=t.length;let o=0;const P=t.split(" ");P.forEach((q,k)=>{const a=o/n,b=(o+q.length)/n,num=/[\d٠-٩]/.test(q);o+=q.length+1;T.push(Object.assign({},w,{t:q,num,i,x1:w.x1-(w.x1-w.x0)*a,x0:w.x1-(w.x1-w.x0)*b,R:k>0||/^\s/.test(r),L:k<P.length-1||/\s$/.test(r)}))})});
-   if(T.length){const{L,h}=lines(T);W=[];L.forEach(l=>{let k=null;const A=l.w.sort((a,b)=>b.x0+b.x1-a.x0-a.x1);
+  const join=rv=>{const T=[];let O=[];W.forEach((w,i)=>{const fx=x=>rv&&/[ء-ي]/.test(x)?[...x].reverse().join(""):x,r=fx(normAr(it[i].str)),t=fx(w.t);if(!t){T.push(Object.assign({},w,{sp:1}));return}const n=t.length;let o=0;const P=t.split(" ");P.forEach((q,k)=>{const a=o/n,b=(o+q.length)/n,num=/[\d٠-٩]/.test(q);o+=q.length+1;T.push(Object.assign({},w,{t:q,num,i,x1:w.x1-(w.x1-w.x0)*a,x0:w.x1-(w.x1-w.x0)*b,R:k>0||/^\s/.test(r),L:k<P.length-1||/\s$/.test(r)}))})});
+   if(T.length){const{L,h}=lines(T);L.forEach(l=>{let k=null;const A=l.w.sort((a,b)=>b.x0+b.x1-a.x0-a.x1);
     /* حروف متداخلة (مثل «وا»): الترتيب من تسلسل الملف */
     let up=0;for(let j=1;j<A.length;j++)up+=A[j].i<A[j-1].i?1:-1;for(let j=1;j<A.length;j++){const a=A[j-1],b=A[j],ov=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0);if(a.i!==undefined&&b.i!==undefined&&a.i!==b.i&&ov>.25*Math.min(a.x1-a.x0,b.x1-b.x0)&&(b.i<a.i)!==(up>0)){A[j-1]=b;A[j]=a}}
-    A.forEach(w=>{if(w.sp){k=null;return}if(k&&!k.L&&!w.R&&k.x0-w.x1<h*.2&&k.num===w.num){k.t=w.num?w.t+k.t:k.t+w.t;k.x0=Math.min(k.x0,w.x0);k.L=w.L}else W.push(k=Object.assign({},w))})})}}
+    A.forEach(w=>{if(w.sp){k=null;return}if(k&&!k.L&&!w.R&&k.x0-w.x1<h*.2&&k.num===w.num){k.t=w.num?w.t+k.t:k.t+w.t;k.x0=Math.min(k.x0,w.x0);k.L=w.L}else O.push(k=Object.assign({},w))})})}return O};
+  /* بعض الملفات تخزن العربية معكوسة: نعرفها من بداية الكلمات ونهايتها */
+  const sco=O=>O.reduce((n,w)=>{const t=w.t;return t.length<3||!/[ء-ي]/.test(t)?n:n+(/^ال/.test(t)?1:0)+(/[ةى]$/.test(t)?1:0)-(/لا$/.test(t)?1:0)-(/^[ةى]/.test(t)?1:0)},0);
+  {const A=join(false);W=sco(A)<0?join(true):A}
   let R=geo(W);if(!R||table(R).names.length<2){const v=pg.getViewport({scale:2.4}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;R=await picRows(c,say)}
   R=R||[];R.ids=R.ids||W.some(w=>isId(w.t));out.push(R)}return out}
 /* ---------- الصورة: تبييض، تعديل ميلان، إزالة خطوط الجدول، ثم قراءة ---------- */
@@ -11971,11 +11980,11 @@ async function sheets(f,say){const n=(f.name||"").toLowerCase();if(/^image\//.te
  if(u[0]===0xD0&&u[1]===0xCF)return xls(buf);if(u[0]===0x50&&u[1]===0x4B)return/\.docx$/.test(n)?[await readDocx(buf)]:xlsx(buf);
  const t=dec(buf);if(/<table/i.test(t))return html(t);const l=t.split(/\r?\n/),sp=["\t",";",","].map(s=>[s,l.filter(x=>x.indexOf(s)>=0).length]).sort((a,b)=>b[1]-a[1])[0][0];return[l.map(x=>x.split(sp).map(c=>c.replace(/^"|"$/g,"")))]}
 /* الناتج: names، cols، ids. الصفحات المتشابهة تُضم، والاسم المكرر يُؤخذ مرة */
-async function read(files,say){let O=null,ids=false;for(const f of files){const L=await sheets(f,say),pages=/^image\//.test(f.type)||/pdf/i.test(f.type+f.name),T=L.map(table);ids=ids||T.some(t=>t.ids);const G=T.filter(t=>t.names.length);if(!G.length)continue;
+async function read(files,say){let O=null,ids=false,gi=-1,GL=[],GP=[];for(const f of files){const L=await sheets(f,say),pages=/^image\//.test(f.type)||/pdf/i.test(f.type+f.name),T=L.map(r=>Object.assign(table(r),{first:r.first,lab:r.lab||""}));ids=ids||T.some(t=>t.ids);const G=T.filter(t=>t.names.length);if(!G.length)continue;
   const use=pages?G:[G.slice().sort((a,b)=>(b.cols.length?1:0)-(a.cols.length?1:0)||b.names.length-a.names.length)[0]];
-  use.forEach(t=>{if(!O){O=t;return}if(t.cols.length!==O.cols.length&&t.cols.length&&O.cols.length){const k=Math.min(t.cols.length,O.cols.length);O.cols.length=k;t.cols.length=k}
-   t.names.forEach((n,i)=>{if(n&&O.names.some(x=>nrm(x)===nrm(n)))return;O.names.push(n);O.nq.push(t.nq[i]);O.cols.forEach((c,j)=>c.vals.push(t.cols[j]?t.cols[j].vals[i]:{v:"",q:true,im:""}))})})}
- return O?Object.assign(O,{ids}):{names:[],cols:[],ids}}
+  use.forEach(t=>{t.p=T.indexOf(t);if(gi<0||(pages&&(t.first===1||(t.lab&&t.lab!==GL[gi])))){gi=t.lab?GL.indexOf(t.lab):-1;if(gi<0)gi=GL.push(t.lab)-1}(GP[gi]=GP[gi]||[]).push(t.p);if(!O){O=t;O.grp=t.names.map(()=>gi);return}if(t.cols.length!==O.cols.length&&t.cols.length&&O.cols.length){const k=Math.min(t.cols.length,O.cols.length);O.cols.length=k;t.cols.length=k}
+   t.names.forEach((n,i)=>{if(n&&O.names.some((x,j)=>O.grp[j]===gi&&nrm(x)===nrm(n)))return;O.names.push(n);O.grp.push(gi);O.nq.push(t.nq[i]);O.cols.forEach((c,j)=>c.vals.push(t.cols[j]?t.cols[j].vals[i]:{v:"",q:true,im:""}))})})}
+ return O?Object.assign(O,{ids,groups:GL,gp:GP}):{names:[],cols:[],ids}}
 window.G59={read,table,geo,xls};
 })();
 </script>
