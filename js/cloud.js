@@ -104,6 +104,13 @@
     try { mClose(); } catch (e) {} GUEST = false; C.go(how);
   };
   C.guestBack = function () { GUEST = false; openDoor(); };
+  /* الرئيسية: تعرض شاشة البداية مع «كمّل ملفك» بعد حفظ الشغل على الجهاز */
+  C.goHome = async function () {
+    clearTimeout(tm); if (!await guestWrite()) { toast("تعذر الحفظ على الجهاز. حاول مرة ثانية"); return; }
+    try { mClose(); } catch (e) {}
+    GUEST = false; GATE = { v: "start", resume: String(S.meta.tname || "") };
+    history.replaceState(null, "", location.pathname + location.search); drawGate(); scrollTo(0, 0);
+  };
   /* بعد الدخول: ينتقل ملف الضيف إلى الحساب، ولا تُحذف نسخة الجهاز قبل كتابتها في الحساب */
   async function takeGuest() {
     GUEST = false; var g = await IDB.get("guest"); if (!g || !g.S) return false; var G; try { G = JSON.parse(g.S); } catch (e) { return false; }
@@ -538,7 +545,7 @@
     document.body.classList.add("gate");
     var back = function () { if (doorOn() && (g.v === "login" || g.v === "signup")) { var a = document.createElement("p"); a.className = "q6bk"; a.innerHTML = '<a href="javascript:CLOUD.guestBack()">رجوع للملف السريع</a>'; var bx = qs("#app .lgc") || qs("#app"); bx.appendChild(a); } };
     if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); back(); return; }
-    if (h === "__START__") { qs("#app").innerHTML = startHtml(); return; }
+    if (h === "__START__") { qs("#app").innerHTML = startHtml(g.resume); return; }
     var tabs = g.v === "signup" ? '<div class="lgtg lgu" style="--d:.05s"><span onclick="CLOUD.go(\'login\')">دخول</span><span class="on">حساب جديد <em>مجاناً</em></span></div>' : "";
     qs("#app").innerHTML = '<div class="lgx lgv-' + g.v + '"><div class="lgc ag">' + tabs + h + "</div>" + brandHtml() + "</div>"; lgAnim(); back();
     if (g.v === "login") loadAnnouncement();
@@ -567,13 +574,13 @@
       + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
       + brandHtml() + '</div>';
   }
-  function startHtml() {
+  function startHtml(resume) {
     var f = function (k, t, a, ex, opt) { return "<label>" + t + (opt ? " <i>(اختياري)</i>" : "") + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" placeholder="مثال: ' + ex + '"' + (opt ? "" : " required") + "></label>"; };
     var dots = "", i; for (i = 0; i < 14; i++) dots += '<i class="q7dot" aria-hidden="true" style="left:' + ((i * 37 + 9) % 100) + "%;width:" + (2 + i % 5) + "px;height:" + (2 + i % 5) + "px;animation-duration:" + (6 + i % 8) + "s;animation-delay:-" + (i * 1.7 % 9).toFixed(1) + 's"></i>';
     return '<div class="q6d">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + '<div class="q6dh"><h1>اكتب اسمك،<br><em>وملفك يتجهز</em></h1><p>🎁 مجاني بالكامل · وتضيف صورك بعدين</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
-      + '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
-      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>'
+      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>🎁 مجاني بالكامل · وتضيف صورك بعدين</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
+      + (resume == null ? '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
+      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();CLOUD.guestBack()"><p>ملفك محفوظ على هذا الجهاز' + (resume ? "، يا " + E(resume) : "") + '</p><button type="submit">كمّل ملفك</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
   }
   function brandHtml() {
