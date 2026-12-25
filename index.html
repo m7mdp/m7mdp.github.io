@@ -11479,11 +11479,13 @@ new MutationObserver(ask).observe(document.getElementById("app")||document.body,
 })();
 </script>
 <style id="v57css">
-/* v57: بطاقة الصورة: التعليق + «تعديل»، وبقية الأزرار داخل قائمة (الجوال والآيباد) */
+/* v57: بطاقة الصورة: الصورة + «تعديل» (والتعليق إن وُجد)، وبقية الأزرار داخل قائمة (الجوال والآيباد) */
 .v57b{display:none}
 #app .aiw2.v57>.ai{margin-inline:0;max-width:100%}
 @media (max-width:820px),(pointer:coarse) and (max-width:1400px){
 .aiw2.v57 .aib{display:none!important}
+/* خانة التعليق تظهر إذا فيها كلام أو طلبها المعلم من «تعديل» */
+.aiw2.v57 .capin:placeholder-shown:not(:focus):not(.v57c){display:none}
 .aiw2.v57 .v57b{display:flex;gap:6px;margin-top:6px}
 .aiw2.v57 .v57b button{flex:1 1 0;min-width:0;min-height:44px;margin:0;padding:6px 4px;white-space:nowrap;font-size:15px}
 .aiw2.v57 .v57b .e{font-weight:700;color:var(--a-acc,#1f6f8b)}
@@ -11510,6 +11512,7 @@ function open57(c){const B=btns(c),L=[];
  M.forEach(m=>{const b=B.find(x=>fn(x)===m[0]);if(b)L.push([b,m[1],m[2],m[0]==="delAtt"])});
  /* أي زر يضاف لاحقاً ولا نعرفه يظهر باسمه ولا يضيع */
  B.forEach(b=>{const f=fn(b);if(!M.some(m=>m[0]===f))L.splice(-1,0,[b,b.textContent.trim(),b.title||"",false])});
+ const cp=c.querySelector(".capin");if(cp)L.unshift([{click(){cp.classList.add("v57c");cp.focus()}},cp.value.trim()?"💬 تعديل التعليق":"💬 أضف تعليقاً","سطر يظهر تحت الصورة في التقرير (اختياري)",false]);
  modal('<h3>تعديل الصورة</h3>'+L.map((x,i)=>'<button type="button" class="v57l'+(x[3]?" d":"")+'" data-v20h="1" data-i="'+i+'"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></button>').join("")+'<button type="button" class="v57x" data-v20h="1" onclick="mClose()">إغلاق</button>');
  const o=document.getElementById("md");o.classList.add("v57m");
  o.querySelectorAll(".v57l").forEach(b=>b.onclick=()=>{mClose();L[+b.dataset.i][0].click()})}
