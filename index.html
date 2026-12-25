@@ -11513,6 +11513,8 @@ function open57(c){const B=btns(c),L=[];
  modal('<h3>تعديل الصورة</h3>'+L.map((x,i)=>'<button type="button" class="v57l'+(x[3]?" d":"")+'" data-v20h="1" data-i="'+i+'"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></button>').join("")+'<button type="button" class="v57x" data-v20h="1" onclick="mClose()">إغلاق</button>');
  const o=document.getElementById("md");o.classList.add("v57m");
  o.querySelectorAll(".v57l").forEach(b=>b.onclick=()=>{mClose();L[+b.dataset.i][0].click()})}
+/* الصورة المنقولة إلى تقرير لا يُكتب تحتها تعليق جاهز؛ تعليق المعلم نفسه يبقى */
+capForDest=function(){return""};
 /* يعمل قبل رسم الشاشة، فلا تتحرك الصفحة بعد ظهورها */
 const run=()=>document.querySelectorAll("#app .aiw2:not(.v57)").forEach(dress);
 new MutationObserver(run).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
