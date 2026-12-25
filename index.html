@@ -11460,6 +11460,24 @@ const _n=anMxNew;anMxNew=function(gk,ty){const s=(S.ev.e10_0||[]).find(e=>e.an&&
 window.v52New=function(){const a=S.ev.e10_0=S.ev.e10_0||[],en=newEntry(I[9],0);a.push(en);touch();location.hash="e10-0-"+(a.length-1)};
 })();
 </script>
+<style id="v56css">
+/* v56: شريط التراجع يلتصق بأعلى الشاشة، وخلفيته تغطي ما خلف الساعة أثناء التمرير فقط */
+body .v19ub{top:0}
+body .v19ub.stk{background:none;box-shadow:none}
+body .v19ub.stk::before{content:"";position:absolute;z-index:-1;top:-140px;bottom:0;left:-12px;right:-12px;background:var(--a-bg,var(--bg,#f4f6f8));box-shadow:0 6px 10px -8px #0006;pointer-events:none}
+@media (max-width:820px){body .v19ub.stk::before{left:50%;right:auto;width:100vw;transform:translateX(-50%)}}
+@media print{.v19ub.stk::before{display:none}}
+</style>
+<script id="v56">
+(function(){let q=0;
+function chk(){q=0;const b=document.getElementById("v19ub");if(!b)return;
+ b.classList.toggle("stk",scrollY>0&&b.getBoundingClientRect().top<=(parseFloat(getComputedStyle(b).top)||0)+.5)}
+function ask(){if(!q)q=requestAnimationFrame(chk)}
+addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);
+/* بعد إعادة الرسم يكون الشريط عنصراً جديداً */
+new MutationObserver(ask).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/cloud.js?v=49"></script>
 <script>__boot()</script></body></html>
