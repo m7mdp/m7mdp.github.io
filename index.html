@@ -11573,6 +11573,7 @@ body.gate:has(.q6d){background:#0f1f3a;padding:0;margin:0}body.gate:has(.q6d) #a
 :is(.q6,.q6d,.q5m) :is(button,a,input):focus-visible{outline:3px solid #4f8fe6;outline-offset:2px}
 .q6bk{text-align:center;margin:10px 0 0}.q6bk a{display:inline-block;padding:10px;color:inherit;text-underline-offset:4px}
 .q6ct td,.q6ct th{padding:.8mm 2mm!important}
+html body.q58.q6gs.q6gs.q6gs #mnav{display:none!important}html body.q58.q6gs.q6gs.q6gs{padding-right:0!important;padding-left:0!important}
 .sheet.q5nw::before{display:none!important}
 .sheet .q5doc{font-size:19px;line-height:2.15;padding:6mm 5mm}.sheet .q5doc p{margin:0 0 5mm;text-align:justify}
 .sheet table.q5cv{width:100%;border-collapse:collapse;font-size:19px;margin-top:6mm}.sheet table.q5cv th,.sheet table.q5cv td{padding:5mm;border:1px solid #cfd9dd;text-align:start}.sheet table.q5cv th{width:32%}
@@ -11631,7 +11632,7 @@ function card(id){const x=row(id),f=find(id),o=li(id),it=I[x[1]-1],pv=nxt(id,-1)
 /* كل الصفحات: الفاضي أولاً */
 function tile(id){const x=row(id),f=find(id),im=f&&imgs(f.en)[0],g=isOk(id);return`<a href="#quick-${id}" class="${g?"ok":li(id).skip?"sk":"em"}"><span>${im?`<img src="${im.url||im.data}" alt="">`:g?`<b class="v">✓</b>${f?"<em>بدون صورة</em>":""}`:li(id).skip?"<em>تركتها</em>":"<b>＋</b>"}</span>${X(x[2])}</a>`}
 function all(){const a=ids(),em=a.filter(i=>!isOk(i)&&!li(i).skip),sk=a.filter(i=>!isOk(i)&&li(i).skip),ok=a.filter(isOk),bl=(t,l)=>l.length?`<h2>${t}</h2><div class="q6k">${l.map(tile).join("")}</div>`:"";return`<div class="q6">${bar6()}<div class="q6v"><h1>صفحاتك</h1>${bl("باقي عليك "+dg(em.length),em)}${bl("جاهزة",ok)}${bl("تركتها فاضية",sk)}
- ${btn("＋ أضف صفحة","Q58.more()","q6w wide")}${btn("خلصت، جهّز ملفي","Q58.finish()","q6g wide")}<p class="q6e">${guest()?"ملفك محفوظ على هذا الجهاز بس.":""} <a href="javascript:Q58.data()">تعديل بياناتي</a></p></div></div>`}
+ ${btn("＋ أضف صفحة","Q58.more()","q6w wide")}${btn("خلصت، جهّز ملفي","Q58.finish()","q6g wide")}<p class="q6e">${guest()?"ملفك محفوظ على هذا الجهاز بس.":""} <a href="javascript:Q58.data()">تعديل بياناتي</a>${guest()?"":' <a href="#home">الملف الكامل</a>'}</p></div></div>`}
 function done(){const n=okN();if(!n)return all();return`<div class="q6">${bar6()}<div class="q6v q6x"><i class="tk">✓</i><h1>ملفك جاهز</h1><p>غلاف ومقدمة وسيرة وفواصل وخاتمة، و${n===1?"تقرير واحد":n===2?"تقريران":dg(n)+(n>10?" تقريراً":" تقارير")}.</p><div class="q6y"><small>${X(dg(S.meta.year||""))}</small><b>ملف شواهد<br>الأداء الوظيفي</b><em>${X(S.meta.tname)}</em></div>
  ${btn("شوفه واطبعه","Q58.go()","q6g wide")}${btn("أرسله واتساب أو احفظه PDF","Q58.send()","q6w wide")}${guest()?btn("احفظه في حسابي","Q58.keep(1)","q6w wide"):""}<div class="q6z"><b>تبي تزيد على ملفك؟</b><p>فيه شواهد وقوالب أكثر إذا حبيت، وشغلك ينتقل معك.</p>${btn("افتح الملف الكامل","Q58.full()","q6w wide")}</div><p class="q6e"><a href="#quick-all">رجوع لصفحاتي</a></p></div></div>`}
 /* ---------- إضافة الصور ---------- */
@@ -11771,7 +11772,7 @@ async function send(){if(typeof htmlToImage==="undefined"){toast("التجهيز
  sh(`<h3>ملفك صار PDF</h3><p>حجمه ${dg(Math.max(.1,Math.round(F.size/104858)/10))} ميغابايت. اقرأه قبل ما تسلّمه.</p>${can?btn("أرسله واتساب أو غيره","Q58.sendOk(1)","q5g"):""}${btn("احفظه في الجهاز","Q58.sendOk()",can?"q5w":"q5g")}`)}
 async function sendOk(s){const f=window.__q6f;if(!f)return;if(s){try{await navigator.share({files:[f],title:"ملف شواهد الأداء الوظيفي"});mClose();return}catch(e){if(e&&e.name==="AbortError")return}}const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);mClose()}
 function go(){mClose();toast("الكلام مكتوب باسمك، فاقرأه قبل ما تسلّمه");doPrint(html(),1)}
-function rd(){document.body.classList.toggle("q58",/^#quick/.test(location.hash))}
+function rd(){const c=document.body.classList;c.toggle("q58",/^#quick/.test(location.hash));c.toggle("q6gs",guest())}
 /* من بدأ بالسريع يشوف في الملف الكامل أن الأساسي مكتمل، ويرجع له بضغطة */
 function home6(){const q=S.meta&&S.meta.qf,a=document.getElementById("app");if(!q||!q.ready||guest()||!/^#?(home)?$/.test(location.hash)||!a||a.querySelector(".q6hm"))return;const n=okN(),t=rows().length,d=document.createElement("div");d.className="q6hm";d.innerHTML=`<div><b>${n>=t?"ملفك الأساسي مكتمل ✓":"ملفك السريع: "+dg(n)+" من "+dg(t)}</b><small>كل اللي تحت إضافات إذا حبيت تزيد.</small></div><a href="#quick-all">افتحه</a>`;a.insertBefore(d,a.firstChild)}
 const _v=view;view=function(id){return/^quick(-|$)/.test(id)?page():_v.apply(this,arguments)};
