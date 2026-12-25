@@ -72,6 +72,60 @@
   function loadOne(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = function () { window.supabase && window.supabase.createClient ? ok() : no(new Error("lib")); }; s.onerror = function () { s.remove(); no(new Error("lib")); }; document.head.appendChild(s); }); }
   async function loadLib() { if (window.supabase && window.supabase.createClient) return; var err; for (var i = 0; i < LIBS.length; i++) { try { await loadOne(LIBS[i]); return; } catch (e) { err = e; } } throw err || new Error("lib"); }
 
+  /* ---------- v60: الباب الواحد: المعلم الجديد يبدأ ملفه السريع بلا حساب، وشغله على جهازه حتى يسجل ----------
+     يظهر الباب فقط لمن فتح الرابط وفيه ?new (نسخة تجربة)؛ شاشة الدخول المعتادة لا تتغير لغيره */
+  var GUEST = false;
+  C.guest = function () { return GUEST; };
+  function doorOn() { try { if (/[?&]new(=|&|$)/.test(location.search)) { localStorage.setItem("qdoor", "1"); return true; } return localStorage.getItem("qdoor") === "1"; } catch (e) { return false; } }
+  function hasSession() { try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch (e) {} return /access_token=|[?&]code=|error_description=/.test(location.href); }
+  function guestWrite() { return IDB.set("guest", { S: JSON.stringify(S), T: themeJson(), at: Date.now() }); }
+  async function openDoor() {
+    var g = await IDB.get("guest");
+    if (g && g.S) { try { S = Object.assign({ meta: {}, ev: {} }, JSON.parse(g.S)); TS = normTs(JSON.parse(g.T)); TH = TS.cur; return enterGuest(); } catch (e) { console.warn(e); } }
+    GATE = { v: "start" }; drawGate();
+  }
+  function enterGuest() {
+    GUEST = true; GATE = null; loaded = true; dirty = false; migrate(); applyTheme(); SYNC.themeJ = themeJson(); document.body.classList.remove("gate");
+    if (!/^#quick/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#quick");
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    render(); scrollTo(0, 0);
+  }
+  C.guestStart = function (ev) {
+    ev.preventDefault(); var d = {}; ["tname", "sch", "q5sub"].forEach(function (k) { d[k] = (qs("#dr-" + k).value || "").trim(); });
+    if (!d.tname || !d.sch || !d.q5sub) { toast("اكتب اسمك ومدرستك ومادتك"); return; }
+    S = { meta: { year: "1448هـ", term: "الأول", dt: "", students: "", lic: "", licExp: "", courses: "", logo: null }, ev: {} }; TS = normTs({}); TH = TS.cur;
+    GUEST = true; GATE = null; loaded = true; window.Q58.begin(d); enterGuest(); guestWrite();
+  };
+  /* يخرج من وضع الضيف إلى التسجيل أو الدخول، وشغله محفوظ على الجهاز حتى يُنقل إلى حسابه */
+  C.guestTo = async function (how) {
+    clearTimeout(tm); if (!await guestWrite()) { toast("تعذر الحفظ على الجهاز. حاول مرة ثانية"); return; }
+    if (how === "google") { if (!sb) { toast("لحظة، يكتمل الاتصال ثم أعد الضغط"); connect(); return; } var r = await C.gLogin(); return r; }
+    if (!sb) { try { await connect(); } catch (e) {} } if (!sb) { toast("تحتاج إنترنت للتسجيل"); return; }
+    try { mClose(); } catch (e) {} GUEST = false; C.go(how);
+  };
+  C.guestBack = function () { GUEST = false; openDoor(); };
+  /* بعد الدخول: ينتقل ملف الضيف إلى الحساب، ولا تُحذف نسخة الجهاز قبل كتابتها في الحساب */
+  async function takeGuest() {
+    GUEST = false; var g = await IDB.get("guest"); if (!g || !g.S) return false; var G; try { G = JSON.parse(g.S); } catch (e) { return false; }
+    var n = 0, mine = 0, k; for (k in (G.ev || {})) n += (G.ev[k] || []).filter(function (e) { return e && !e.sd; }).length; for (k in (S.ev || {})) mine += (S.ev[k] || []).filter(function (e) { return e && !e.sd; }).length;
+    if (mine || (S.meta && S.meta.qf && S.meta.qf.ready)) {
+      try { if (localStorage.getItem("guest_no") === USER.id + ":" + g.at) return false; } catch (e) {}
+      if (!confirm("على هذا الجهاز ملف سريع بدأته قبل الدخول" + (n ? "، عدد تقاريره " + n : "") + ".\n\nنضيفه إلى ملفك في حسابك؟ لن يتغير شيء من تقاريرك الحالية.")) { try { localStorage.setItem("guest_no", USER.id + ":" + g.at); } catch (e) {} return false; }
+      var have = S.meta.qf && S.meta.qf.ready, ids = {}; for (k in S.ev) (S.ev[k] || []).forEach(function (e) { if (e && e.qf) ids[e.qf] = 1; });
+      for (k in G.ev) (G.ev[k] || []).forEach(function (e) { if (!e || e.sd) return; e = Object.assign({}, e); delete e._id; if (e.qf && ids[e.qf]) delete e.qf; (S.ev[k] = S.ev[k] || []).push(e); });
+      if (!have) S.meta.qf = G.meta.qf;
+    } else {
+      S.meta = Object.assign({}, S.meta, G.meta); S.ev = S.ev || {}; for (k in G.ev) S.ev[k] = (S.ev[k] || []).concat(G.ev[k] || []);
+      S.setupV = G.setupV || 1;
+      try { TS = normTs(JSON.parse(g.T)); TH = TS.cur; applyTheme(); SYNC.themeJ = themeJson(); } catch (e) {}
+    }
+    dirty = true; SYNC.gen++; await IDB.set("guest_bak", Object.assign({}, g, { uid: USER.id })); await cacheWrite(true);
+    var c = await IDB.get("u:" + USER.id); if (!c || !c.dirty || !c.S) return true; await IDB.del("guest"); try { localStorage.removeItem("qdoor"); } catch (e) {}
+    var go = ""; try { go = sessionStorage.getItem("q6to"); sessionStorage.removeItem("q6to"); } catch (e) {}
+    history.replaceState(null, "", location.pathname + (go === "home" ? "#home" : "#quick")); setTimeout(function () { toast("انحفظ ملفك في حسابك"); }, 900);
+    return true;
+  }
+
   /* ---------- الإقلاع ---------- */
   C.boot = function () {
     injectCss();
@@ -80,7 +134,8 @@
     if (secretKey(CFG.SUPABASE_ANON_KEY)) { GATE = { v: "error", msg: "تم إيقاف الموقع للحماية: المفتاح المكتوب في js/config.js مفتاح سري (Secret / service_role) لا يجوز نشره. استبدله فوراً بالمفتاح العام Publishable، ثم من لوحة Supabase أنشئ مفتاحاً سرياً جديداً وألغِ القديم." }; drawGate(); return; }
     GATE = { v: "loading" }; drawGate();
     if (SHARE) { bootShare(); return; }
-    offlineFirst().then(function (ok) { if (!ok) connect(); });
+    if (!VIEW && doorOn() && !hasSession()) { openDoor().then(function () { connect(); }); }
+    else offlineFirst().then(function (ok) { if (!ok) connect(); });
     window.addEventListener("online", function () { if (USER && !OFFLINE_MODE && (dirty || SYNC.retry)) window.save(); backOnline(); });
     window.addEventListener("offline", function () { if (USER) setSt("offline"); });
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { pull(); backOnline(); } });
@@ -94,16 +149,17 @@
       C.sb = sb;
       sb.auth.onAuthStateChange(function (ev, session) {
         if (ev === "PASSWORD_RECOVERY") { USER = session && session.user; GATE = { v: "reset" }; drawGate(); }
-        else if (ev === "SIGNED_OUT") { USER = null; PROF = null; GATE = { v: "login" }; drawGate(); }
+        else if (ev === "SIGNED_OUT") { if (GUEST || (GATE && GATE.v === "start")) return; USER = null; PROF = null; GATE = { v: "login" }; drawGate(); }
       });
       return sb.auth.getSession();
     }).then(function (r) {
       if (GATE && GATE.v === "reset") return;
       var session = r && r.data && r.data.session;
       if (session) return afterLogin(session.user);
+      if (GUEST || (GATE && GATE.v === "start")) return;
       if (r && r.error && isNet(r.error)) return autoOffline().then(function (ok) { if (!ok) { GATE = { v: "login" }; drawGate(); } });
       GATE = { v: "login" }; drawGate();
-    }).catch(async function (e) { console.warn(e); if (await autoOffline()) return; GATE = { v: "error", msg: "تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); });
+    }).catch(async function (e) { console.warn(e); if (GUEST || (GATE && GATE.v === "start")) return; if (await autoOffline()) return; GATE = { v: "error", msg: "تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); });
   }
 
   /* ---------- v47: يفتح الموقع دون نت على نسخة الجهاز، ثم يتزامن وحده عند عودة الاتصال ---------- */
@@ -131,6 +187,7 @@
     VIEW_OK = !!(VIEW && PROF.role === "super_admin");
     if (VIEW_OK) { try { await sb.rpc("admin_log_view", { target: VIEW }); } catch (e) {} document.body.classList.add("viewonly"); }
     try { await loadAll(); } catch (e) { console.warn(e); if (isNet(e) && await autoOffline()) return; return openOfflineCopy("تعذر تحميل بياناتك من الخادم."); }
+    if (!VIEW_OK) { try { if (!dirty) { var gb = await IDB.get("guest_bak"); if (gb && gb.uid === USER.id) await IDB.del("guest_bak"); } await takeGuest(); } catch (e) { console.warn("guest", e); } }
     GATE = null; loaded = true; document.body.classList.remove("gate"); try { localStorage.setItem("lgName", String(PROF.full_name || "").split(" ")[0]); } catch (e) {} render(); userBar(); setSt(dirty ? "dirty" : "saved"); loadCal(); try { if (!VIEW_OK && window.pkOffer) window.pkOffer(); } catch (e) {}
     refreshUrls().then(function () { if (!GATE) rr0(); });
     if (VIEW_OK) { var vb = document.createElement("div"); vb.className = "viewbar"; vb.innerHTML = "👁 عرض ملف المعلم <b>" + E((S.meta && S.meta.tname) || "") + "</b> للاطلاع فقط – لا يمكن التعديل. <a href=\"admin.html\">العودة للوحة المدير</a>"; document.body.insertBefore(vb, document.body.firstChild); return; }
@@ -205,12 +262,12 @@
 
   function hookGlobals() {
     var T0 = window.touch; window.touch = function () { SYNC.gen++; return T0.apply(this, arguments); };
-    window.save = async function () { clearTimeout(tm); clearTimeout(SYNC.timer); if (!USER || VIEW_OK) return; await cacheWrite(true); if (OFFLINE_MODE || !navigator.onLine) { setSt("offline"); return; } await flush(); };
+    window.save = async function () { clearTimeout(tm); clearTimeout(SYNC.timer); if (GUEST && !USER) { var gn = SYNC.gen, gk = await guestWrite(); if (gk && gn === SYNC.gen) dirty = false; setSt(gk ? "guest" : "error"); return; } if (!USER || VIEW_OK) return; await cacheWrite(true); if (OFFLINE_MODE || !navigator.onLine) { setSt("offline"); return; } await flush(); };
     window.persist = async function () { SYNC.themeJ = themeJson(); dirty = true; SYNC.gen++; await cacheWrite(true); clearTimeout(tm); tm = setTimeout(window.save, 800); };
-    var ST_TXT = { saved: "✔ محفوظ سحابياً", dirty: "● تعديلات بانتظار الحفظ", saving: "… جارٍ الحفظ في السحابة", offline: "⚠ غير متصل — محفوظ على هذا الجهاز وسيُرفع تلقائياً", error: "✕ تعذّر الحفظ — ستتم إعادة المحاولة", conflict: "⚠ تعارض مع جهاز آخر" };
+    var ST_TXT = { guest: "محفوظ على هذا الجهاز", saved: "✔ محفوظ سحابياً", dirty: "● تعديلات بانتظار الحفظ", saving: "… جارٍ الحفظ في السحابة", offline: "⚠ غير متصل — محفوظ على هذا الجهاز وسيُرفع تلقائياً", error: "✕ تعذّر الحفظ — ستتم إعادة المحاولة", conflict: "⚠ تعارض مع جهاز آخر" };
     window.setSt = function (s) { state = s; var e = qs("#sv"); if (e) { e.textContent = ST_TXT[s] || s; e.className = "sv " + s; } var b = qs("#cbst"); if (b) { b.textContent = ST_TXT[s] || s; b.className = "cbst " + s; } };
     var R0 = window.render; C._render = R0;
-    window.render = function () { if (GATE) { drawGate(); return; } R0(); userBar(); };
+    window.render = function () { if (GATE) { drawGate(); return; } if (GUEST && !/^#quick/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#quick"); R0(); userBar(); };
     window.up = cloudUp;
     window.addEventListener("beforeunload", function (e) { if (USER && (dirty || SYNC.busy)) { e.preventDefault(); e.returnValue = ""; } });
   }
@@ -295,6 +352,8 @@
       im.src = URL.createObjectURL(file);
     });
   }
+  /* صورة الضيف تبقى داخل ملفه على الجهاز، وتُرفع بعد التسجيل (liftImages) */
+  async function guestImg(file) { if (!/^image\//.test(file.type)) { toast("أضف صورة"); return null; } return new Promise(function (ok) { var im = new Image(), u = URL.createObjectURL(file); im.onerror = function () { toast("تعذر فتح الصورة"); ok(null); }; im.onload = function () { var k = Math.min(1, 1700 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82)); }; im.src = u; }); }
   async function putFile(blob, name, mime) {
     var path = USER.id + "/" + new Date().getFullYear() + "/" + uuid() + "." + extOf(mime, name);
     var r = await sb.storage.from(BUCKET).upload(path, blob, { contentType: mime, upsert: false });
@@ -319,6 +378,7 @@
   async function cloudUp0(file, hq) {
     if (!file) return null;
     if (!MIME_OK.test(file.type)) { toast("نوع الملف غير مدعوم. المسموح: صور، PDF، Word"); return null; }
+    if (GUEST && !USER) { var gu = await guestImg(file); return gu ? { id: "", url: gu } : null; }
     if (OFFLINE_MODE || !navigator.onLine) { var u = await shrink(file, hq); if (u) toast("غير متصل: سيُرفع الملف تلقائياً عند عودة الاتصال"); return u ? { id: "", url: u } : null; }
     var blob = await compress(file, hq), mime = blob === file ? file.type : "image/jpeg";
     if (blob.size > MAXMB * 1048576) { toast("حجم الملف أكبر من " + MAXMB + " ميغابايت"); return null; }
@@ -454,6 +514,7 @@
     document.body.classList.remove("isadm"); var ub = qs("#cbar"); if (ub) ub.remove();
     if (g.v === "loading") h = head("جارٍ التحميل") + '<div class="ag-load"><span class="spin"></span> لحظات…</div>';
     else if (g.v === "login") h = "__LOGIN__";
+    else if (g.v === "start") h = "__START__";
     else if (g.v === "signup") h = head("إنشاء حساب جديد", "أنشئ حسابك ببريدك وكلمة مرور تختارها، وابدأ ملفك مباشرة. بياناتك خاصة بك ولا يراها غيرك.") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
@@ -475,9 +536,11 @@
     else if (g.v === "done") h = head(g.title || "تم") + '<div class="ag-st pending"><div class="ic">✔</div><b>' + E(g.title || "") + "</b><p>" + E(g.msg || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.go(\'login\')">تسجيل الدخول</button></div>';
     else if (g.v === "error") h = head("تعذر المتابعة") + '<div class="ag-st suspended"><div class="ic">!</div><p>' + E(g.msg || "") + "</p></div>" + '<div class="bar ag-c"><button class="pri" onclick="location.reload()">إعادة المحاولة</button>' + (g.offline ? '<button onclick="CLOUD.useOffline()">فتح نسختي على هذا الجهاز' + (g.who ? " (" + E(g.who) + ")" : "") + "</button>" : "") + "</div>";
     document.body.classList.add("gate");
-    if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); return; }
+    var back = function () { if (doorOn() && (g.v === "login" || g.v === "signup")) { var a = document.createElement("p"); a.className = "q6bk"; a.innerHTML = '<a href="javascript:CLOUD.guestBack()">رجوع للملف السريع</a>'; var bx = qs("#app .lgc") || qs("#app"); bx.appendChild(a); } };
+    if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); back(); return; }
+    if (h === "__START__") { qs("#app").innerHTML = startHtml(); return; }
     var tabs = g.v === "signup" ? '<div class="lgtg lgu" style="--d:.05s"><span onclick="CLOUD.go(\'login\')">دخول</span><span class="on">حساب جديد <em>مجاناً</em></span></div>' : "";
-    qs("#app").innerHTML = '<div class="lgx lgv-' + g.v + '"><div class="lgc ag">' + tabs + h + "</div>" + brandHtml() + "</div>"; lgAnim();
+    qs("#app").innerHTML = '<div class="lgx lgv-' + g.v + '"><div class="lgc ag">' + tabs + h + "</div>" + brandHtml() + "</div>"; lgAnim(); back();
     if (g.v === "login") loadAnnouncement();
     if (g.v === "signup") checkOpen();
   }
@@ -503,6 +566,14 @@
       + '<div class="lgmc">' + mchips.map(function (c, i) { return '<span class="lgu" style="--d:' + (.8 + i * .09).toFixed(2) + 's;--c:' + (2 + i * .8).toFixed(1) + 's">' + c + "</span>"; }).join("") + '</div><div class="lgmcr lgu" style="--d:1.35s">تصميم أ / محمد بادي العصيمي</div>'
       + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
       + brandHtml() + '</div>';
+  }
+  function startHtml() {
+    var f = function (k, t, a) { return "<label>" + t + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" required></label>'; };
+    return '<div class="q6d"><i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
+      + '<div class="q6dh"><h1>ملفك جاهز،<br><em>باقي صورك</em></h1><p>اكتب بياناتك، ويفتح لك ملفك باسمك.</p></div>'
+      + '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name") + f("sch", "مدرستك", "organization") + f("q5sub", "مادتك", "off") + '<button type="submit">افتح ملفي</button></form>'
+      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">أبي الملف الكامل</a></div></div>'
+      + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
   }
   function brandHtml() {
     var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
