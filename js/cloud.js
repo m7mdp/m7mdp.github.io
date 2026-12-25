@@ -522,18 +522,19 @@
     if (g.v === "loading") h = head("جارٍ التحميل") + '<div class="ag-load"><span class="spin"></span> لحظات…</div>';
     else if (g.v === "login") h = "__LOGIN__";
     else if (g.v === "start") h = "__START__";
-    else if (g.v === "signup") h = head("إنشاء حساب جديد", "أنشئ حسابك ببريدك وكلمة مرور تختارها، وابدأ ملفك مباشرة. بياناتك خاصة بك ولا يراها غيرك.") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
+    else if (g.v === "signup") h = head("إنشاء حساب جديد") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
-      + '<label>رقم الجوال (اختياري)<input id="su-phone" type="tel" dir="ltr" maxlength="20" placeholder="05xxxxxxxx"></label>'
-      + '<label>كلمة المرور<input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></label>'
-      + '<label>تأكيد كلمة المرور<input id="su-pass2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>'
-      + '<label class="w">اسم المدرسة (اختياري)<input id="su-school" maxlength="150"></label>'
-      + '<label>المرحلة الدراسية (اختياري)<select id="su-stage"><option value="">— اختر —</option>' + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>"
-      + '<label>التخصص (اختياري)<input id="su-spec" maxlength="100" placeholder="مثال: الدراسات الإسلامية"></label>'
-      + '<label class="w">الإدارة التعليمية (اختياري)<input id="su-edu" maxlength="150" placeholder="مثال: الإدارة العامة للتعليم بالمنطقة الشرقية"></label>'
+      + '<label class="w">كلمة المرور<span class="q7pw"><input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"><button type="button" aria-label="إظهار كلمة المرور" onclick="var i=this.previousElementSibling,s=i.type===\'password\';i.type=s?\'text\':\'password\';this.textContent=s?\'🙈\':\'👁\'">👁</button></span></label>'
       + '</div><div class="ag-type"><span>نوع المستخدم</span><label class="opt"><input type="radio" name="su-type" value="m" checked><span>👨‍🏫 معلم</span></label><label class="opt"><input type="radio" name="su-type" value="f"><span>👩‍🏫 معلمة</span></label></div>'
-      + '<div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">أنشئ حسابي</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">لدي حساب — تسجيل الدخول</a></div>';
+      + '<details class="q7more" id="su-more"><summary>معلومات إضافية <i>(اختياري)</i></summary><div class="ag-g2">'
+      + '<label>رقم الجوال<input id="su-phone" type="tel" dir="ltr" maxlength="20" placeholder="05xxxxxxxx"></label>'
+      + '<label class="w">اسم المدرسة<input id="su-school" maxlength="150"></label>'
+      + '<label>المرحلة الدراسية<select id="su-stage"><option value="">— اختر —</option>' + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>"
+      + '<label>التخصص<input id="su-spec" maxlength="100" placeholder="مثال: الدراسات الإسلامية"></label>'
+      + '<label class="w">الإدارة التعليمية<select id="su-edu"><option value="">اختر إدارتك</option><option value="إدارة التعليم بمنطقة الرياض">منطقة الرياض</option><option value="إدارة التعليم بمنطقة مكة المكرمة">منطقة مكة المكرمة</option><option value="إدارة التعليم بمحافظة جدة">محافظة جدة</option><option value="إدارة التعليم بمحافظة الطائف">محافظة الطائف</option><option value="إدارة التعليم بمنطقة المدينة المنورة">منطقة المدينة المنورة</option><option value="إدارة التعليم بالمنطقة الشرقية">المنطقة الشرقية</option><option value="إدارة التعليم بمحافظة الأحساء">محافظة الأحساء</option><option value="إدارة التعليم بمنطقة القصيم">منطقة القصيم</option><option value="إدارة التعليم بمنطقة عسير">منطقة عسير</option><option value="إدارة التعليم بمنطقة تبوك">منطقة تبوك</option><option value="إدارة التعليم بمنطقة حائل">منطقة حائل</option><option value="إدارة التعليم بمنطقة الحدود الشمالية">منطقة الحدود الشمالية</option><option value="إدارة التعليم بمنطقة جازان">منطقة جازان</option><option value="إدارة التعليم بمنطقة نجران">منطقة نجران</option><option value="إدارة التعليم بمنطقة الباحة">منطقة الباحة</option><option value="إدارة التعليم بمنطقة الجوف">منطقة الجوف</option></select></label>'
+      + '</div></details>'
+      + '<div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">أنشئ حسابي</button></form>';
     else if (g.v === "forgot") h = head("استعادة كلمة المرور", "أدخل بريدك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.") + '<form onsubmit="CLOUD.forgot(event)"><label>البريد الإلكتروني<input id="ag-email" type="email" required dir="ltr"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">إرسال الرابط</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">رجوع لتسجيل الدخول</a></div>';
     else if (g.v === "reset") h = head("تعيين كلمة مرور جديدة") + '<form onsubmit="CLOUD.reset(event)"><label>كلمة المرور الجديدة<input id="rp-1" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><label>تأكيدها<input id="rp-2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">حفظ كلمة المرور</button></form>' + (g.back ? '<div class="ag-links"><a href="javascript:CLOUD.recheck()">رجوع دون تغيير</a></div>' : "");
     else if (g.v === "status") {
@@ -578,7 +579,7 @@
     var f = function (k, t, a, ex, opt) { return "<label>" + t + (opt ? " <i>(اختياري)</i>" : "") + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" placeholder="مثال: ' + ex + '"' + (opt ? "" : " required") + "></label>"; };
     var dots = "", i; for (i = 0; i < 14; i++) dots += '<i class="q7dot" aria-hidden="true" style="left:' + ((i * 37 + 9) % 100) + "%;width:" + (2 + i % 5) + "px;height:" + (2 + i % 5) + "px;animation-duration:" + (6 + i % 8) + "s;animation-delay:-" + (i * 1.7 % 9).toFixed(1) + 's"></i>';
     return '<div class="q6d">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>🎁 مجاني بالكامل · وتضيف صورك بعدين</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
+      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>🎁 مجاني بالكامل · فقط ضيف صورك</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
       + (resume == null ? '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
       + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();CLOUD.guestBack()"><p>ملفك محفوظ على هذا الجهاز' + (resume ? "، يا " + E(resume) : "") + '</p><button type="submit">كمّل ملفك</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
@@ -592,11 +593,27 @@
       + '<div class="lgch">' + chips.map(function (c, i) { return '<span class="' + (c[2] || "") + '" style="--d:' + (.45 + i * .1) + 's"><b>' + c[0] + "</b>" + c[1] + "</span>"; }).join("") + '</div>'
       + '<div class="lgft lgu" style="--d:1.1s"><span>تصميم أ / محمد بادي العصيمي</span><span>٣٥ قالباً · PDF · Word</span></div></div>';
   }
+  /* على الجوال: ثلاث مميزات تتبدل وحدة وحدة بالتلاشي، و«مجاني» ثابتة */
+  function lgChips() {
+    clearInterval(C.lgT3); var box = qs(".lgr .lgch"); if (!box || !window.matchMedia || !matchMedia("(max-width:820px)").matches) return;
+    /* أسماء قصيرة حتى تتساوى المربعات ولا يلتف الكلام */
+    var free = ["🎁", "مجاني بالكامل"], all = [["🗂", "٣٦ شاهداً"], ["📊", "إحصائيات"], ["▦", "باركود"], ["📅", "تقويم ١٤٤٨"], ["📝", "تقارير جاهزة"]], shown = [0, 1], nx = 2, turn = 0;
+    var tile = function (c) { return "<b aria-hidden=\"true\">" + c[0] + "</b><em>" + c[1] + "</em>"; };
+    box.className = "lgch q7ch";
+    box.innerHTML = '<span class="fr">' + tile(free) + "</span>" + shown.map(function (i) { return "<span>" + tile(all[i]) + "</span>"; }).join("");
+    C.lgT3 = setInterval(function () {
+      if (!box.isConnected) return clearInterval(C.lgT3);
+      while (shown.indexOf(nx) >= 0) nx = (nx + 1) % all.length;
+      var slot = turn, el = box.children[slot + 1], i = nx; shown[slot] = i; nx = (nx + 1) % all.length; turn = 1 - turn;
+      el.classList.add("out"); setTimeout(function () { el.innerHTML = tile(all[i]); el.classList.remove("out"); }, 450);
+    }, 1900);
+  }
   function lgAnim() {
     var r = qs(".lgr"); if (!r || window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { var b0 = qs("#lgbar"); if (b0) b0.style.width = "78%"; return; }
     for (var i = 0; i < 14; i++) { var d = document.createElement("i"), z = 2 + Math.random() * 4; d.className = "lgdot"; d.style.cssText = "width:" + z + "px;height:" + z + "px;left:" + Math.random() * 100 + "%;animation-duration:" + (6 + Math.random() * 7) + "s;animation-delay:" + Math.random() * 6 + "s"; r.appendChild(d); }
     var ar = function (n) { return String(n).replace(/\d/g, function (x) { return "٠١٢٣٤٥٦٧٨٩"[x]; }); }, k = 0, j = 0, T = [["قالب «النخبة»", "#1d3b6b"], ["قالب «الواحة»", "#1f6b5a"], ["قالب «العنّاب»", "#7a2a3f"], ["قالب «الرمال»", "#a77b2f"]];
     clearInterval(C.lgT1); clearInterval(C.lgT2);
+    lgChips();
     C.lgT1 = setInterval(function () { var h = qs("#lgh"); if (!h) return clearInterval(C.lgT1); k = (k + 1) % LGH.length; h.classList.add("out"); setTimeout(function () { h.innerHTML = LGH[k][0] + "<br><span>" + LGH[k][1] + "</span>"; h.classList.remove("out"); }, 350); }, 3000);
     var cv = qs("#lgcv"); if (cv) cv.style.background = T[0][1];
     C.lgT2 = setInterval(function () { var c = qs("#lgcv"), t = qs("#lgtn"); if (!c) return clearInterval(C.lgT2); j = (j + 1) % T.length; c.style.background = T[j][1]; t.textContent = T[j][0]; }, 2600);
@@ -624,12 +641,11 @@
     ev.preventDefault(); var f = ev.target; err("");
     var v = function (id) { return (qs("#" + id).value || "").trim(); };
     var d = { full_name: v("su-name"), phone: v("su-phone"), school: v("su-school"), stage: v("su-stage"), specialty: v("su-spec"), edu_admin: v("su-edu"), user_type: (qs('input[name="su-type"]:checked') || {}).value === "f" ? "f" : "m" };
-    var email = v("su-email"), p1 = qs("#su-pass").value, p2 = qs("#su-pass2").value;
+    var email = v("su-email"), p1 = qs("#su-pass").value;
     if (d.full_name.split(/\s+/).length < 2) return err("اكتب الاسم الكامل (اسمان على الأقل).");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("البريد الإلكتروني غير صحيح.");
-    if (d.phone && !/^[0-9+\s]{7,20}$/.test(d.phone)) return err("رقم الجوال غير صحيح.");
+    if (d.phone && !/^[0-9+\s]{7,20}$/.test(d.phone)) { qs("#su-more").open = true; return err("رقم الجوال غير صحيح."); }
     if (p1.length < 8) return err("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
-    if (p1 !== p2) return err("كلمتا المرور غير متطابقتين.");
     busy(f, true);
     var r = await sb.auth.signUp({ email: email, password: p1, options: { data: d, emailRedirectTo: location.href.split("#")[0] } });
     busy(f, false);
