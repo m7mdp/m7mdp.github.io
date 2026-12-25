@@ -556,22 +556,17 @@
   function lgSvg() { return '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="5" width="22" height="28" rx="3" fill="#fff"/><rect x="11" y="10" width="14" height="6" rx="1" fill="#1b2b48"/><rect x="11" y="19" width="14" height="2" rx="1" fill="#c9d2e0"/><rect x="11" y="23" width="10" height="2" rx="1" fill="#c9d2e0"/><circle cx="29" cy="30" r="10" fill="#0f1f3a" stroke="#e9b949" stroke-width="2.5"/><path class="lghand" d="M29 24v6l4 2" stroke="#e9b949" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="lgsp" d="M2 26h6M1 31h7M3 36h6" stroke="#e9b949" stroke-width="2" stroke-linecap="round"/></svg>'; }
   function loginHtml(g) {
     var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!/^[\u0621-\u064A ]+$/.test(nm)) nm = ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
-    var pk = !!(window.PublicKeyCredential && sb && sb.auth && sb.auth.signInWithPasskey);
     var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
-    var mq1 = "تعبئة تلقائية · حفظ تلقائي · تقارير جاهزة · تحليل النتائج آلياً · خطة علاجية ذكية · ", mq2 = "١١ بنداً · ٣٦ شاهداً · PDF و Word · طباعة جاهزة · ";
-    var mchips = ["تعبئة تلقائية", "حفظ تلقائي", "تقارير جاهزة", "تحليل النتائج آلياً", "خطة علاجية ذكية", "PDF و Word"];
-    return '<div class="lgx lgv-login"><div class="lgc">'
-      + '<div class="lgmq" aria-hidden="true"><div class="mq">' + mq1 + mq1 + '</div><div class="mq mq2">' + mq2 + mq2 + mq2 + '</div></div>'
+    var bg = "<s></s><s></s>", k; for (k = 0; k < 14; k++) bg += '<i style="left:' + ((k * 37 + 9) % 100) + "%;width:" + (3 + k % 5) + "px;height:" + (3 + k % 5) + "px;animation-duration:" + (8 + k % 7) + "s;animation-delay:-" + (k * 1.9 % 11).toFixed(1) + 's"></i>';
+    return '<div class="lgx lgv-login"><div class="lgc"><div class="lgbgm" aria-hidden="true">' + bg + '</div>'
       + '<div class="lgmh lgu" style="--d:0s"><span class="lgmlogo"><svg viewBox="0 0 24 24" fill="none" stroke="#E3BB5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v3"/><path d="M8 9h5M8 13h3"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1.3 1"/></svg></span><span><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></span></div>'
-      + '<div class="lgu" style="--d:.05s">' + (hr < 12 ? "صباح الخير" : "مساء الخير") + "، " + (nm ? "أ. " + E(nm) : "أستاذ") + ' 👋</div>'
       + '<h1 class="lgu" style="--d:.12s">' + (g.note ? E(g.note) : 'أكمل ملفك <span class="lgul">من حيث توقفت<i></i></span>') + '</h1><div id="ag-ann"></div>'
       + '<div class="lgtg lgu" style="--d:.2s"><span class="on">دخول</span><span onclick="CLOUD.go(\'signup\')">حساب جديد <em>مجاناً</em></span></div>'
       + '<form onsubmit="CLOUD.login(event)"><label class="lgu" style="--d:.28s">البريد الإلكتروني<span class="lgf"><i><b class="lgie">✉</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><input id="ag-email" type="email" autocomplete="username email" inputmode="email" autocapitalize="off" required dir="ltr" placeholder="name@moe.gov.sa" value="' + E(em) + '"></span></label>'
       + '<label class="lgu" style="--d:.36s">كلمة المرور<span class="lgf"><i><b class="lgie">🔒</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i><input id="ag-pass" type="password" autocomplete="current-password" required minlength="6" dir="ltr" onkeyup="var c=document.getElementById(\'lgcaps\');if(c&&event.getModifierState)c.style.display=event.getModifierState(\'CapsLock\')?\'block\':\'none\'"><button type="button" class="lgeye" aria-label="إظهار كلمة المرور" onclick="CLOUD.eye(this)"><b class="lgie">👁</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small id="lgcaps" class="lgcaps">⇪ زر الحروف الكبيرة مفعّل</small></label>'
       + '<div class="lgrow lgu" style="--d:.42s"><label class="lgchk"><input type="checkbox" id="ag-rem" ' + (em || /Mobi|iPhone|Android/i.test(navigator.userAgent) ? "checked" : "") + '> تذكّرني</label><a href="javascript:CLOUD.go(\'forgot\')">نسيت كلمة المرور؟</a></div>'
       + '<div class="ag-err" id="ag-err"></div><button class="lgbt lgu" style="--d:.5s" type="submit"><span>افتح ملفي</span> <b>←</b></button></form>' + '<button type="button" class="lggo lgu" style="--d:.56s" onclick="CLOUD.gLogin()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> <span>المتابعة بحساب Google</span></button>'
-      + (pk ? '<div class="lgor lgu" style="--d:.56s"><i></i><span>أو</span><i></i></div><button type="button" class="lgpk lgu" style="--d:.62s" onclick="CLOUD.pkLogin()"><b class="lgie">🔐</b><span class="lgscan lgis"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="#E3BB5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1M15 10v1M12 10v3h-1M9.5 16a4 4 0 0 0 5 0"/></svg></span> الدخول بالوجه أو البصمة</button>' : "")
-      + '<div class="lgmc">' + mchips.map(function (c, i) { return '<span class="lgu" style="--d:' + (.8 + i * .09).toFixed(2) + 's;--c:' + (2 + i * .8).toFixed(1) + 's">' + c + "</span>"; }).join("") + '</div><div class="lgmcr lgu" style="--d:1.35s">تصميم أ / محمد بادي العصيمي</div>'
+      + '<div class="lgmcr lgu" style="--d:1.35s">تصميم أ / محمد بادي العصيمي</div>'
       + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
       + brandHtml() + '</div>';
   }
@@ -579,11 +574,34 @@
     var f = function (k, t, a, ex, opt) { return "<label>" + t + (opt ? " <i>(اختياري)</i>" : "") + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" placeholder="مثال: ' + ex + '"' + (opt ? "" : " required") + "></label>"; };
     var dots = "", i; for (i = 0; i < 14; i++) dots += '<i class="q7dot" aria-hidden="true" style="left:' + ((i * 37 + 9) % 100) + "%;width:" + (2 + i % 5) + "px;height:" + (2 + i % 5) + "px;animation-duration:" + (6 + i % 8) + "s;animation-delay:-" + (i * 1.7 % 9).toFixed(1) + 's"></i>';
     return '<div class="q6d">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>🎁 مجاني بالكامل · فقط ضيف صورك</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
+      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>🎁 مجاني بالكامل · فقط ضيف صورك</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em id="q7cn">أ. محمد العصيمي</em><i id="q7cj">الدراسات الإسلامية</i><i id="q7cs">مدرسة السلام الابتدائية</i></div><ul id="q7fs"><li><b>📊</b>إحصائيات تلقائية</li><li><b>🗂</b>٣٦ شاهداً على مادتك</li><li><b>▦</b>طباعة بالباركود</li></ul></div></div>'
       + (resume == null ? '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
       + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();CLOUD.guestBack()"><p>ملفك محفوظ على هذا الجهاز' + (resume ? "، يا " + E(resume) : "") + '</p><button type="submit">كمّل ملفك</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
   }
+  /* كلمة المرور تخضرّ أول ما توصل ثمانية أحرف */
+  document.addEventListener("input", function (e) {
+    if (e.target.id !== "su-pass") return;
+    var w = e.target.closest(".q7pw"); if (w) w.classList.toggle("ok", e.target.value.length >= 8);
+  });
+  /* الغلاف في صفحة البداية يتغير مع الكتابة */
+  document.addEventListener("input", function (e) {
+    if (!/^dr-(tname|sch|q5sub)$/.test(e.target.id || "")) return;
+    var v = function (k) { var el = qs("#dr-" + k); return el ? el.value.trim() : ""; };
+    var set = function (id, t) { var el = qs("#" + id); if (el) el.textContent = t; };
+    var n = v("tname"), sc = v("sch"), sub = v("q5sub"), any = n || sc || sub;
+    set("q7cn", any ? (n ? "أ. " + n.replace(/^أ\s*[./]\s*/, "") : "") : "أ. محمد العصيمي");
+    set("q7cj", any ? sub : "الدراسات الإسلامية");
+    set("q7cs", any ? sc : "مدرسة السلام الابتدائية");
+  });
+  /* المميزات جنب الغلاف: تتبدل وحدة وحدة بالتلاشي */
+  var FEATS = [["📊", "إحصائيات تلقائية"], ["🗂", "٣٦ شاهداً على مادتك"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة"], ["🎨", "٣٥ قالباً"], ["📄", "تصدير PDF و Word"]], ftN = 0;
+  setInterval(function () {
+    var u = qs("#q7fs"); if (!u || document.hidden) return;
+    var li = u.children[ftN % 3], f = FEATS[(ftN + 3) % FEATS.length]; ftN++;
+    li.classList.add("out");
+    setTimeout(function () { li.innerHTML = "<b>" + f[0] + "</b>" + f[1]; [].forEach.call(u.children, function (x) { x.classList.remove("new"); }); li.classList.remove("out"); li.classList.add("new"); }, 350);
+  }, 1600);
   function brandHtml() {
     var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
     return ''
@@ -630,7 +648,7 @@
   C.pkLogin = async function () { err(""); try { if (!sb.auth.signInWithPasskey) return err("الدخول بالوجه غير متاح في هذا المتصفح."); var r = await sb.auth.signInWithPasskey(); if (r.error) { var m = String(r.error.message || ""); return err(/cancel|abort|NotAllowed/i.test(m) ? "" : "لم يُفعّل الدخول بالوجه على هذا الجهاز بعد. ادخل بكلمة المرور ثم فعّله من «حسابي»."); } afterLogin(r.data.user || (r.data.session && r.data.session.user)); } catch (e) { err(/NotAllowed|cancel/i.test(String(e && e.name || e)) ? "" : "تعذر الدخول بالوجه على هذا الجهاز."); } };
   C.eye = function (b) { var i = qs("#ag-pass"); if (!i) return; i.type = i.type === "password" ? "text" : "password"; b.classList.toggle("on", i.type === "text"); };
   C.go = function (v) { GATE = { v: v }; drawGate(); window.scrollTo(0, 0); };
-  async function loadAnnouncement() { try { var r = await sb.from("platform_settings").select("key,value"); var a = (r.data || []).find(function (x) { return x.key === "announcement"; }); var t = a && a.value; var e = qs("#ag-ann"); if (e && typeof t === "string" && t.trim()) e.innerHTML = '<div class="ag-ann">📢 ' + E(t) + "</div>"; } catch (e) {} }
+  async function loadAnnouncement() { try { var r = await sb.from("platform_settings").select("key,value"); var a = (r.data || []).find(function (x) { return x.key === "announcement"; }); var t = a && a.value; var e = qs("#ag-ann"); if (e && typeof t === "string" && t.trim() && !/تنسانا من دعائك/.test(t)) e.innerHTML = '<div class="ag-ann">📢 ' + E(t) + "</div>"; } catch (e) {} }
   async function checkOpen() { try { var r = await sb.from("platform_settings").select("key,value").eq("key", "registration_open").maybeSingle(); if (r.data && r.data.value === false) { var f = qs("#ag-form"); if (f) f.style.display = "none"; qs("#ag-closed").innerHTML = '<div class="ag-st suspended"><div class="ic">🔒</div><b>التسجيل مغلق حالياً</b><p>تواصل مع مدير النظام.</p></div>'; } } catch (e) {} }
   C.login = async function (ev) {
     ev.preventDefault(); var f = ev.target; err(""); busy(f, true); try { var rm = qs("#ag-rem"); if (rm && rm.checked) localStorage.setItem("lgEmail", qs("#ag-email").value.trim()); else if (rm) localStorage.removeItem("lgEmail"); } catch (e) {}
