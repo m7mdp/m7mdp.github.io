@@ -2462,7 +2462,34 @@ html body.aui.wide.printing #mnav,html body.aui.printing #mnav{display:none!impo
 html body.aui.wide.printing{padding-right:0!important;padding-left:0!important}
 html body .sheet.d101 .ft .fxw,html body .sheet.d102 .ft .fxw,html body .sheet.d103 .ft .fxw,html body .sheet.d104 .ft .fxw,html body .sheet.d105 .ft .fxw,html body .sheet.d106 .ft .fxw,html body .sheet.d107 .ft .fxw,html body .sheet.d108 .ft .fxw,html body .sheet.d109 .ft .fxw,html body .sheet.d110 .ft .fxw,html body .sheet.d111 .ft .fxw{display:none!important}
 
-</style></head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
+</style><style id="v62css">
+/* v62: شاشة البداية المتحركة، ووضوح شاشتي الدخول والتسجيل */
+.q7dot{position:absolute;bottom:-8px;border-radius:50%;background:#e9b949;opacity:0;pointer-events:none;animation:q7up linear infinite}
+@keyframes q7up{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-110vh);opacity:0}}
+html body .q6d .q6r{animation:q7rot 18s linear infinite}.q6r::after{content:"";position:absolute;top:-33px;left:50%;width:18px;height:18px;border-radius:50%;background:#e9b949}
+@keyframes q7rot{to{transform:rotate(360deg)}}
+.q6dl,.q6dh,.q6df{position:relative;animation:q7in .6s ease both}.q6dh{animation-delay:.1s}.q6df{animation-delay:.22s}
+@keyframes q7in{from{opacity:0;transform:translateY(18px)}}
+.q7cv{display:flex;align-items:center;gap:14px;margin:0 0 14px}.q7cv>div{width:74px;height:100px;flex:none;box-sizing:border-box;border-radius:6px;background:#1f6b5c;border-right:5px solid #e9b949;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;box-shadow:0 12px 22px -10px #000;animation:q7fl 4s ease-in-out infinite}
+.q7cv b{font-size:11px;line-height:1.5;color:#fff}.q7cv em{font-style:normal;font-size:8px;color:#dbe7e3}.q7cv span{font-size:14px;color:#cbd6ea}
+@keyframes q7fl{50%{transform:translateY(-6px) rotate(-1deg)}}
+body .q6d label i{font-style:normal;font-weight:400;color:#7a869c}body .q6d input::placeholder{color:#8b93a5}
+body .q6d form button{animation:q7pl 2.4s ease-in-out infinite}@keyframes q7pl{50%{box-shadow:0 0 0 7px #e9b94933}}
+.q6da{align-items:flex-start;z-index:1}.q6da a:last-child small{display:inline-block;width:100%}.q6da a small{display:block;text-decoration:none!important;font-size:13px;font-weight:400;color:#aab8d1;text-decoration:none}
+@media (min-width:900px){.q7cv{margin-top:22px}.q7cv>div{width:120px;height:165px}.q7cv b{font-size:17px}.q7cv em{font-size:11.5px}.q7cv span{font-size:17px}}
+@media (max-width:899px) and (max-height:660px){.q7cv{display:none}body .q6d h1{font-size:30px}.q6dh p{margin-bottom:8px;font-size:15px}body .q6d input{min-height:42px}body .q6d label{margin-bottom:6px}body .q6d form button{min-height:46px}}
+@media (min-width:900px) and (max-height:760px){.q7cv{margin-top:6px}.q7cv>div{width:84px;height:114px}.q7cv b{font-size:12px}.q7cv em{font-size:8.5px}}
+html body .lgc .ag-ann,html body .ag-ann{background:#fff6dc!important;border:1px solid #e3bb5e!important;color:#3d2e00!important;font-size:15px;line-height:1.7}
+html body .q6bk a{display:inline-block;color:#14233b!important;font-weight:700;font-size:15.5px;opacity:1;white-space:nowrap}
+html body .q6bk{position:relative;z-index:3;width:100%;text-align:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (max-width:899px) and (min-height:661px) and (max-height:800px){body .q6d h1{font-size:31px}.q6dh p{margin-bottom:8px;font-size:15px}.q7cv{margin-bottom:8px}.q7cv>div{width:54px;height:74px;gap:3px}.q7cv b{font-size:8.5px}.q7cv em{font-size:6.5px}body .q6d input{min-height:42px}body .q6d label{margin-bottom:6px}body .q6d form button{min-height:48px}}
+@media (max-width:820px){html body .lgv-login .q6bk a{color:#e9b949!important}}
+html.v62noios #pr .ptb small{display:none!important}
+.sheet.cvx:is(.ck-frame2,.ck-ornframe,.ck-goldthin){padding-bottom:0!important}
+html body .sheet.cvx:is(.ck-frame2,.ck-ornframe,.ck-goldthin) .cvb{margin-bottom:14mm}
+@media (prefers-reduced-motion:reduce){.q7dot{display:none}html body .q6d .q6r,.q6dl,.q6dh,.q6df,.q7cv>div,body .q6d form button{animation:none!important}}
+</style>
+</head><body><div id="app"></div><div id="pr"></div><div id="toast"></div>
 <script>
 const T="طلاب الصف الخامس الابتدائي",PA="أولياء أمور طلاب الصف الخامس",M="معلمو المدرسة",E=(...a)=>a;
 const I=[
@@ -11573,6 +11600,13 @@ body.gate:has(.q6d){background:#0f1f3a;padding:0;margin:0}body.gate:has(.q6d) #a
 :is(.q6,.q6d,.q5m) :is(button,a,input):focus-visible{outline:3px solid #4f8fe6;outline-offset:2px}
 .q6bk{text-align:center;margin:10px 0 0}.q6bk a{display:inline-block;padding:10px;color:inherit;text-underline-offset:4px}
 .q6ct td,.q6ct th{padding:.8mm 2mm!important}
+.q7c{margin:0 0 10px;color:var(--a-sub,#56657d)}.q7l{background:var(--a-card,#fff);border:1px solid var(--l);border-radius:16px;overflow:hidden}.q7l>*{border-bottom:1px solid var(--l)}.q7l>*:last-child{border-bottom:0}
+body .q6 .q7r{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 14px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:none;color:inherit;font-size:17px;text-align:start}body .q6 .q7r:last-child{border-bottom:0}.q7r u{text-decoration:none;color:var(--a-sub,#8a8a94)}
+.q7ok{flex:none;width:24px;height:24px;line-height:24px;border-radius:50%;background:#1f9d55;color:#fff;font-style:normal;font-size:14px;text-align:center}
+.q7o{padding:14px}.q7h{display:flex;justify-content:space-between;gap:10px;font-size:18px}.q7o p{margin:6px 0 10px;font-size:15px;color:var(--a-sub,#56657d);line-height:1.8}
+.q7o>a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:50px;padding:6px 14px;margin-top:8px;border-radius:12px;background:#e9b949;color:#0f1f3a;text-decoration:none;font-weight:700;box-sizing:border-box}.q7o>a em{font-style:normal;font-size:14px;white-space:nowrap}.q7o>a.ok{background:none;border:1.5px solid #1f9d55;color:inherit}
+html body .q6 .q6y{height:auto;min-height:208px;width:170px;padding:16px 10px}.q6 .q6y>small+b+em+small{font-size:12.5px}
+@media (min-width:900px){html body .q6 .q7dn{display:grid;grid-template-columns:260px minmax(0,420px);justify-content:center;align-content:start;column-gap:36px;max-width:none}.q7dn>.tk,.q7dn>h1,.q7dn>p{grid-column:1/-1;justify-self:center}.q7dn .tk{width:52px;height:52px;line-height:52px}html body .q6 .q7dn .q6y{width:250px;min-height:340px;margin:14px 0}.q7dn .q6y b{font-size:25px}.q7dn .q6y em{font-size:19px}.q7dn .q7bt{align-self:center}.q7dn .q6z{margin-top:14px;padding:10px 14px}}
 html body.q58.q6gs.q6gs.q6gs #mnav{display:none!important}html body.q58.q6gs.q6gs.q6gs{padding-right:0!important;padding-left:0!important}
 /* v60.2: الشاشة العريضة: البطاقة تملأ المكان، الصورة بجانب الكلام */
 @media (min-width:1200px){
@@ -11622,6 +11656,7 @@ const TEC=()=>(PRE.e7_0||[]).slice(0,4).map(p=>({t:p[0].replace(/^استخدام
 /* id، البند، عنوان السطر، شرح الصورة، السؤال، الخيارات */
 const L=[
 ["duty",1,"سجل الدوام أو الانتظار","صورة السجل","أي سجل؟",()=>[{t:"سجل الانتظار",k:"e1_0"},{t:"سجل الدوام",k:"e1_2"},{t:"الإشراف اليومي",k:"e1_3"}]],
+["nat",1,"الانتماء الوطني","رفع العلم أو إذاعة أو اليوم الوطني","",()=>[{t:"",k:"e1_4"}]],
 ["pro",2,"شهادة دورة أو لقاء معلمين","صورة الشهادة أو اللقاء","وش هي؟",()=>[{t:"شهادة دورة",k:"e2_3",free:"اكتب اسم الدورة"},{t:"اجتماع معلمين",k:"e2_2"}]],
 ["par",3,"تواصل مع ولي أمر","لقطة شاشة، وغطِّ الاسم والرقم","وش نوعه؟",()=>[{t:"رسالة أو اتصال",k:"e3_0"},{t:"اجتماع مع ولي أمر",k:"e3_3"},{t:"الجمعية العمومية",k:"e3_1"}]],
 ["st1",4,"استراتيجية تدريس (١)","صورة من الحصة","أي استراتيجية طبقت؟",STR],
@@ -11647,10 +11682,10 @@ const imgs=en=>(en&&en.att||[]).filter(a=>/^image\//.test(a.type||""));
 function sh(h){modal('<div class="q5m">'+h+'</div>');const m=document.getElementById("md");if(m)m.classList.add("sheetm")}
 const btn=(t,f,c)=>`<button type="button" data-v20h="1" class="${c||""}" onclick="${f}">${t}</button>`;
 /* ---------- الصفحات: كل شاهد صفحة تنتظر صورتها، والبداية بالأسهل ---------- */
-const ORD=["st1","pro","mot","tech","st2","par","duty","fol","plan","tst","prj","grd","rem"];
+const ORD=["st1","pro","mot","tech","st2","par","duty","nat","fol","plan","tst","prj","grd","rem"];
 const ids=()=>ORD.concat((qf().x||[]).map(x=>x.id)),okN=()=>rows().filter(x=>isOk(x[0])).length,guest=()=>!!(window.CLOUD&&CLOUD.guest&&CLOUD.guest());
 const sub=()=>location.hash.replace(/^#quick-?/,""),nxt=(id,d)=>{const a=ids(),i=a.indexOf(id)+d;return i<0||i>=a.length?"":a[i]};
-const HOLE={st1:"حط صورة من حصتك",st2:"حط صورة من حصة ثانية",pro:"حط صورة شهادتك",mot:"حط صورة التحفيز",tech:"حط صورة التقنية أو الوسيلة",par:"حط صورة التواصل",duty:"حط صورة السجل",fol:"حط صورة كشف المتابعة",plan:"حط صورة الخطة",tst:"حط صورة ورقة الاختبار",prj:"حط صورة عمل الطالب"};
+const HOLE={nat:"حط صورة المشاركة الوطنية",st1:"حط صورة من حصتك",st2:"حط صورة من حصة ثانية",pro:"حط صورة شهادتك",mot:"حط صورة التحفيز",tech:"حط صورة التقنية أو الوسيلة",par:"حط صورة التواصل",duty:"حط صورة السجل",fol:"حط صورة كشف المتابعة",plan:"حط صورة الخطة",tst:"حط صورة ورقة الاختبار",prj:"حط صورة عمل الطالب"};
 const CAMI='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h3.2L8.6 5.2h6.8L17.3 8h3.2v11h-17z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
 function begin(d){Object.assign(S.meta,d);const sb=S.meta.q5sub;if(sb&&sb!==subjNow()){S.meta.sub=sb;try{subsInit()}catch(e){}const c=(S.meta.subs||[]).find(x=>x.id===S.meta.curSub)||(S.meta.subs||[])[0];if(c)c.name=sb;try{sxApply()}catch(e){}}S.setupV=S.setupV||1;qf().ready=1;touch()}
 function page(){if(!qf().ready)return`<div class="q6 q6f"><h1>ملفك جاهز، باقي صورك</h1><p>اكتب بياناتك، ويفتح لك ملفك باسمك.</p><form onsubmit="Q58.start(event)">${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" maxlength="120" value="${X(S.meta[x[0]]||(x[0]==="q5sub"&&S.meta.tname?subjNow():""))}"></label>`).join("")}<button type="submit" class="q6g">افتح ملفي</button></form></div>`;
@@ -11668,15 +11703,24 @@ function card(id){const x=row(id),f=find(id),o=li(id),it=I[x[1]-1],pv=nxt(id,-1)
   else b=hole("حط صورة خطتك","الخطة الجاهزة عندك، صورة أو PDF","Q58.add('rem')")+`<div class="q6mk"><b>ما عندك خطة؟</b>${btn("سوّها لي","Q58.mk()","q6w")}<small>${G10()?"تختار الطلاب من كشفك":"تكتب اسم طالب أو أكثر، ونرتبها لك"}</small></div>`}
  else if(f){const im=imgs(f.en),pick=x[5]().length>1,fol=(id==="st1"||id==="st2")&&im.length&&!find("fol");b=`<div class="q6i n${Math.min(im.length,3)}">${im.map((a,i)=>`<button type="button" data-v20h="1" onclick="Q58.photo('${id}',${i})" aria-label="خيارات الصورة"><img src="${a.url||a.data}" alt=""><span>تعديل</span></button>`).join("")}${im.length?"":hole("حط صورتها متى ما لقيتها","التقرير مكتوب بدون صورة",`Q58.add('${id}')`)}</div><div class="q6t"><h4>الأهداف</h4>${para(f.en.goals)}<h4>النتائج</h4>${para(f.en.res)}</div>`;
   act=btn("↻ صياغة أخرى",`Q58.vary('${id}')`,"q6w")+btn("عدّل الكلام",`Q58.edit('${id}')`,"q6w")+(pick?btn(x[1]===4?"غيّر الاستراتيجية":"غيّر النوع",`Q58.retype('${id}')`,"q6w"):"")+btn("شوف الورقة",`Q58.see('${id}')`,"q6w")+(fol?btn("حطها لمشاركة الطلاب بعد",`Q58.alsoGo('${id}')`,"q6w wide"):"")+(id[0]==="x"?btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w"):"")}
- else b=`${hole(HOLE[id]||"حط صورتك هنا",o.skip?"تركتها فاضية، وتقدر تضيفها":X(x[3]),`Q58.add('${id}')`)}<div class="q6l" aria-hidden="true"><i></i><i></i><i></i></div><p class="q6e">الأهداف والنتائج تنكتب بعد الصورة.</p>`+(id[0]==="x"?`<div class="q6b1">${btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w wide")}</div>`:"");
+ else b=`${hole(HOLE[id]||"حط صورتك هنا",o.skip?"تركتها فاضية، وتقدر تضيفها":X(x[3]),`Q58.add('${id}')`)}<div class="q6l" aria-hidden="true"><i></i><i></i><i></i></div><p class="q6e"><b>أمثلة:</b> ${EG[x[1]]}<br>الأهداف والنتائج تنكتب بعد الصورة.</p>`+(id[0]==="x"?`<div class="q6b1">${btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w wide")}</div>`:"");
  return`<div class="q6">${bar6()}<div class="q6c">${side(id)}<main><section class="q6p ${good?"ok":""}"><header><b>${X(f?f.en.title:x[2])}</b><small>${X(it.name)}</small></header>${b}</section>${act?`<div class="q6a">${act}</div>`:""}
  <div class="q6n"><button type="button" data-v20h="1" ${pv?`onclick="location.hash='quick-${pv}'"`:"disabled"} aria-label="الصفحة السابقة">›</button>${good||o.skip?btn(nx?"الصفحة التالية":"صفحاتي",`location.hash='quick-${nx||"all"}'`,"q6g"):btn(id==="rem"?"اتركها فاضية":"ما عندي",`Q58.none('${id}')`,"q6w")}<button type="button" data-v20h="1" onclick="location.hash='quick-${nx||"all"}'" aria-label="الصفحة التالية">‹</button></div></main></div></div>`}
+const EG={1:"سجل الدوام، سجل الانتظار · الانتماء الوطني: رفع العلم، إذاعة وطنية، اليوم الوطني، يوم التأسيس",2:"شهادة دورة، ورشة عمل، اجتماع معلمين، زيارة زميل",3:"رسائل لولي الأمر، سجل التواصل، اجتماع أولياء الأمور",4:"طلاب في مجموعات، طالب يشرح لزملائه، مسابقة",5:"خطة علاجية، ورقة إثرائية، تكريم طالب تحسّن",6:"تحضير درس، توزيع المنهج، نشاط صفي",7:"السبورة الذكية، منصة مدرستي، وسيلة تعليمية",8:"لوحة تعزيز، تكريم الطلاب، ركن تعليمي",9:"لوحة قوانين الفصل، خطة الانضباط، مشاركة الطلاب",10:"تحليل اختبار، رسم بياني للدرجات، تصنيف المستويات",11:"اختبار تشخيصي، ورقة عمل، اختبار نهائي، تلاوة شفهية"};
+const SH=["أداء الواجبات","المجتمع المهني","أولياء الأمور","الاستراتيجيات","تحسين النتائج","خطة التعلم","التقنيات","البيئة التعليمية","الإدارة الصفية","تحليل النتائج","أساليب التقويم"];
+/* الصفحة تامة إذا فيها صورة (أو درجات/طلاب في صفحتي الكشف والخطة) */
+const full1=id=>{if(id==="rem"||id==="grd")return isOk(id);const f=find(id);return!!(f&&imgs(f.en).length)};
+function items(){return SH.map((t,i)=>{const p=ORD.concat((qf().x||[]).map(x=>x.id)).filter(id=>row(id)[1]===i+1);const a=p.filter(id=>row(id)[0][0]!=="x");return{n:i+1,t,p,a,d:p.filter(full1).length}})}
+function open1(n){qf().op=n;rr()}
+function list(){const L=items(),first=L.find(x=>x.d<x.p.length),op=qf().op||(first&&first.n);return`<div class="q7l">${L.map(x=>{const ok=x.d===x.p.length,mark=ok?'<i class="q7ok" aria-label="تم">✓</i>':x.d?`<small>${dg(x.d)} من ${dg(x.p.length)}</small>`:"<u>‹</u>";
+ if(x.n!==op)return`<button type="button" data-v20h="1" class="q7r" onclick="Q58.open1(${x.n})"><span>${dg(x.n)}. ${x.t}</span>${mark}</button>`;
+ return`<div class="q7o"><div class="q7h"><b>${dg(x.n)}. ${x.t}</b>${x.p.length>1&&!ok?`<small>${dg(x.d)} من ${dg(x.p.length)}</small>`:ok?mark:""}</div><p>اختر اللي عندك: ${EG[x.n]}</p>${x.p.map(id=>`<a href="#quick-${id}" class="${full1(id)?"ok":""}"><span>${X(row(id)[2])}</span><em>${full1(id)?"✓ أضف زيادة":isOk(id)?"أضف صورة":li(id).skip?"تركتها":"أضف صورة"}</em></a>`).join("")}</div>`}).join("")}</div>`}
 /* كل الصفحات: الفاضي أولاً */
 function tile(id){const x=row(id),f=find(id),im=f?imgs(f.en)[0]:pics(id)[0],g=isOk(id);return`<a href="#quick-${id}" class="${g?"ok":li(id).skip?"sk":"em"}"><span>${im?`<img src="${im.url||im.data}" alt="">`:g?`<b class="v">✓</b>${f?"<em>بدون صورة</em>":""}`:li(id).skip?"<em>تركتها</em>":"<b>＋</b>"}</span>${X(x[2])}</a>`}
-function all(){const a=ids(),em=a.filter(i=>!isOk(i)&&!li(i).skip),sk=a.filter(i=>!isOk(i)&&li(i).skip),ok=a.filter(isOk),bl=(t,l)=>l.length?`<h2>${t}</h2><div class="q6k">${l.map(tile).join("")}</div>`:"";return`<div class="q6">${bar6()}<div class="q6v"><h1>صفحاتك</h1>${bl("باقي عليك "+dg(em.length),em)}${bl("جاهزة",ok)}${bl("تركتها فاضية",sk)}
+function all(){const L=items(),c=L.filter(x=>x.d===x.p.length).length;return`<div class="q6"><div class="q6v"><h1>الملف السريع</h1><p class="q7c">خلصت ${dg(c)} من ${dg(L.length)}</p>${list()}
  ${btn("＋ أضف صفحة","Q58.more()","q6w wide")}${btn("خلصت، جهّز ملفي","Q58.finish()","q6g wide")}<p class="q6e">${guest()?"ملفك محفوظ على هذا الجهاز بس.":""} <a href="javascript:Q58.data()">تعديل بياناتي</a>${guest()?"":' <a href="#home">الملف الكامل</a>'}</p></div></div>`}
-function done(){const n=okN();if(!n)return all();return`<div class="q6">${bar6()}<div class="q6v q6x"><i class="tk">✓</i><h1>ملفك جاهز</h1><p>غلاف ومقدمة وسيرة وفواصل وخاتمة، و${n===1?"تقرير واحد":n===2?"تقريران":dg(n)+(n>10?" تقريراً":" تقارير")}.</p><div class="q6y"><small>${X(dg(S.meta.year||""))}</small><b>ملف شواهد<br>الأداء الوظيفي</b><em>${X(S.meta.tname)}</em></div>
- ${btn("شوفه واطبعه","Q58.go()","q6g wide")}${btn("أرسله واتساب أو احفظه PDF","Q58.send()","q6w wide")}${guest()?btn("احفظه في حسابي","Q58.keep(1)","q6w wide"):""}<div class="q6z"><b>تبي تزيد على ملفك؟</b><p>فيه شواهد وقوالب أكثر إذا حبيت، وشغلك ينتقل معك.</p>${btn("افتح الملف الكامل","Q58.full()","q6w wide")}</div><p class="q6e"><a href="#quick-all">رجوع لصفحاتي</a></p></div></div>`}
+function done(){const n=okN();if(!n)return all();return`<div class="q6"><div class="q6h"><a href="#quick-all" class="q6m">صفحاتي</a></div><div class="q6v q6x q7dn"><i class="tk">✓</i><h1>ملفك جاهز</h1><p>غلاف ومقدمة وسيرة وفواصل وخاتمة، و${n===1?"تقرير واحد":n===2?"تقريران":dg(n)+(n>10?" تقريراً":" تقارير")}.</p><div class="q6y"><small>${X(dg(S.meta.year||""))}</small><b>ملف شواهد<br>الأداء الوظيفي</b><em>${X(S.meta.tname)}</em><small>${X(S.meta.sch||"")}</small></div><div class="q7bt">
+ ${btn("شوفه واطبعه","Q58.go()","q6g wide")}${btn("أرسله واتساب أو احفظه PDF","Q58.send()","q6w wide")}${guest()?btn("احفظه في حسابي","Q58.keep(1)","q6w wide"):""}<div class="q6z"><b>تبي تزيد على ملفك؟</b><p>فيه شواهد وقوالب أكثر إذا حبيت، وشغلك ينتقل معك.</p>${btn("افتح الملف الكامل","Q58.full()","q6w wide")}</div></div></div></div>`}
 /* ---------- إضافة الصور ---------- */
 async function toAtt(fs){const out=[];for(const x of fs){let list=[x];if(/pdf/i.test(x.type)||/\.pdf$/i.test(x.name)){list=[];try{const P=await loadPdfJs(),d=await P.getDocument({data:new Uint8Array(await x.arrayBuffer())}).promise;for(let i=1;i<=Math.min(d.numPages,4);i++){const b=await pdfPageBlob(await d.getPage(i));if(b)list.push(new File([b],x.name.replace(/\.pdf$/i,"")+"-"+i+".jpg",{type:b.type||"image/jpeg"}))}if(d.numPages>4)toast("أُخذت أول ٤ صفحات من الملف")}catch(e){toast("تعذر فتح ملف PDF، جرّب صورة")}}
    for(const y of list){const r=await up(y);if(r)out.push({id:r.id||("q"+Date.now().toString(36)+out.length),url:r.url,path:r.path,name:y.name,type:y.type,desc:"",date:new Date().toLocaleDateString("ar-SA")})}}return out}
@@ -11703,6 +11747,7 @@ function alsoGo(id){const f=find(id);P={id:"fol",att:[Object.assign({},imgs(f.en
 function retype(id){const f=find(id);P={id,att:f.en.att||[],old:1,l:f.en.lesson||""};ask()}
 /* ---------- الصياغات: ثلاث لكل تقرير، والبداية تختلف من معلم لآخر ---------- */
 const AL={
+e1_4:[["تعزيز الانتماء للوطن لدى الطلاب.\nإحياء المناسبات الوطنية في المدرسة.\nغرس الاعتزاز بالعلم والقيادة.","شارك المعلم طلابه في النشاط الوطني، وظهر تفاعلهم واعتزازهم بوطنهم."],["ربط الطلاب بوطنهم وقيمه.\nالمشاركة في فعاليات المدرسة الوطنية.\nتنمية روح المسؤولية تجاه الوطن.","نُفّذت المشاركة الوطنية بحضور الطلاب وتفاعلهم."]],
 e1_0:[["المحافظة على انتظام اليوم الدراسي وعدم ترك الطلاب دون معلم.\nالاستفادة من وقت حصة الانتظار في نشاط نافع.\nالالتزام بالجدول المعتمد وتوثيق الحصص.","التزم المعلم بحصص الانتظار المسندة إليه، وبقي الطلاب في فصلهم بانضباط، واستُفيد من وقت الحصة."],["التعاون مع إدارة المدرسة في سد حصص الغياب.\nشغل وقت الطلاب بمراجعة أو نشاط مناسب.\nالمحافظة على هدوء الفصل وسلامة الطلاب.","نُفّذت الحصص وفق ما أسندته إدارة المدرسة، ومرّ اليوم الدراسي دون انقطاع."]],
 e1_2:[["الانتظام في الحضور والانصراف حسب الأنظمة.\nبدء الحصص في وقتها.\nتقديم صورة حسنة للطلاب في احترام الوقت.","انتظم المعلم في دوامه وحصصه وفق سجل الدوام الرسمي."],["احترام وقت العمل والتقيد بتعليماته.\nالاستفادة من كامل زمن الحصة.\nغرس قيمة الانضباط لدى الطلاب بالقدوة.","حضر المعلم حصصه في مواعيدها، وسُجّل حضوره وانصرافه في السجل المعتمد."]],
 e1_3:[["متابعة الطلاب في الطابور والفسحة والانصراف.\nالمحافظة على سلامتهم وتوجيه سلوكهم.\nالتعاون مع زملاء المناوبة.","شارك المعلم في الإشراف في الأيام المسندة إليه، وتابع الطلاب ووجّههم."],["الوجود بين الطلاب في أوقات الإشراف.\nمعالجة الملاحظات السلوكية في وقتها.\nإبلاغ الإدارة بما يستدعي المتابعة.","نُفّذ الإشراف وفق الجدول، ورُفعت الملاحظات المهمة إلى إدارة المدرسة."]],
@@ -11804,8 +11849,9 @@ function rem(){const R=G10().rows.slice().sort((a,b)=>a.v-b.v).filter((r,i)=>pct
 const rman=()=>{li("rem").names=[...document.querySelectorAll(".q5c input:checked")].map(x=>x.value);touch();man()};
 function rsave(){li("rem").names=[...document.querySelectorAll(".q5c input:checked")].map(x=>x.value);mClose();touch();rr()}
 const picSheet=(id,t)=>{const im=pics(id);return im.length?sheet(im.map(a=>`<div style="text-align:center;margin-bottom:4mm"><img src="${a.url||a.data}" alt="" style="max-width:100%;max-height:${im.length>1?105:215}mm"></div>`).join(""),t):""};
-function gradeSheet(){const g=G10();if(!g)return picSheet("grd","كشف الدرجات");const c=LVL.map(()=>0);g.rows.forEach(r=>c[LVL.indexOf(lvlOf(pct(r.v)))]++);
- const im=imgs(li("grd"));return sheet(`<p class="anp"><b>النتائج:</b> عدد الطلاب ${dg(g.rows.length)}، ومتوسط الدرجات ${dg(avg())}٪.</p><table class="ct"><tr>${LVL.map(l=>`<th>${l[1]}</th>`).join("")}</tr><tr>${c.map(x=>`<td class="c">${dg(x)}</td>`).join("")}</tr></table><table class="ct q6ct" style="margin-top:4mm"><tr><th style="width:9%">م</th><th style="width:49%!important">الطالب</th><th style="width:18%!important">الدرجة</th><th style="width:24%!important">المستوى</th></tr>${g.rows.map((r,i)=>`<tr><td class="c">${dg(i+1)}</td><td>${X(r.n)}</td><td class="c">${dg(r.v)} / ${dg(g.max)}</td><td class="c">${lvlOf(pct(r.v))[1]}</td></tr>`).join("")}</table>`,"تحليل نتائج الطلاب")+(im.length?sheet(im.map(a=>`<div style="text-align:center;margin-bottom:4mm"><img src="${a.url}" alt="" style="max-width:100%;max-height:${im.length>1?105:215}mm"></div>`).join(""),"كشف الدرجات"):"")}
+function gradeSheet(){const g=G10();if(!g)return picSheet("grd","كشف الدرجات");const c=LVL.map(()=>0),ps=g.rows.map(r=>pct(r.v));ps.forEach(p=>c[LVL.indexOf(lvlOf(p))]++);
+ const im=imgs(li("grd")),P=anParts({cnt:c});
+ return sheet(`<div class="anb">${stDonut(P,dg(avg())+"٪","متوسط الدرجات",170)}<div class="anbr">${stTiles([["عدد الطلاب",dg(g.rows.length)],["الأعلى",dg(Math.max(...ps))+"٪"],["الأدنى",dg(Math.min(...ps))+"٪"]])}</div></div><div class="sec">توزيع الطلاب على المستويات</div>${stBars(P.map(x=>[x.n,x.v,x.c]),Math.max(...c,1),"")}`,"تحليل نتائج الطلاب")+(im.length?sheet(im.map(a=>`<div style="text-align:center;margin-bottom:4mm"><img src="${a.url}" alt="" style="max-width:100%;max-height:${im.length>1?105:215}mm"></div>`).join(""),"كشف الدرجات"):"")}
 function remSheet(){const n=remRows(),ps=picSheet("rem","الخطة العلاجية");if(!n.length)return ps;
  return ps+sheet(`<p class="anp"><b>الهدف:</b> رفع مستوى الطلاب ${(li("rem").names||[]).length?"الأقل درجات في آخر اختبار":"الذين يحتاجون إلى دعم"}، ومتابعتهم حتى يتقنوا المهارات الأساسية.</p><table class="ct"><tr><th style="width:9%">م</th><th style="width:33%!important">الطالب</th><th style="width:14%!important">درجته</th><th style="width:26%!important">الإجراء العلاجي</th><th style="width:18%">الدرجة بعد العلاج</th></tr>${n.map((x,i)=>{return`<tr><td class="c">${dg(i+1)}</td><td>${X(x.n)}</td><td class="c">${X(x.v)}</td><td>إعادة شرح المهارة وتدريب فردي</td><td></td></tr>`}).join("")}</table><p class="anp" style="margin-top:5mm">تُعبّأ خانة «الدرجة بعد العلاج» بعد إعادة الاختبار.</p>`,"الخطة العلاجية")}
 /* ---------- الملف المطبوع ---------- */
@@ -11841,10 +11887,10 @@ function rd(){const c=document.body.classList;c.toggle("q58",/^#quick/.test(loca
 function home6(){const q=S.meta&&S.meta.qf,a=document.getElementById("app");if(!q||!q.ready||guest()||!/^#?(home)?$/.test(location.hash)||!a||a.querySelector(".q6hm"))return;const n=okN(),t=rows().length,d=document.createElement("div");d.className="q6hm";d.innerHTML=`<div><b>${n>=t?"ملفك الأساسي مكتمل ✓":"ملفك السريع: "+dg(n)+" من "+dg(t)}</b><small>كل اللي تحت إضافات إذا حبيت تزيد.</small></div><a href="#quick-all">افتحه</a>`;a.insertBefore(d,a.firstChild)}
 const _v=view;view=function(id){return/^quick(-|$)/.test(id)?page():_v.apply(this,arguments)};
 const _r=render;render=function(){rd();const r=_r.apply(this,arguments);try{home6()}catch(e){}return r};
-window.Q58={gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
- start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch||!d.q5sub){toast("اكتب اسمك ومدرستك ومادتك");return}begin(d);rr();scrollTo(0,0)},
+window.Q58={open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
+ start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("اكتب اسمك ومدرستك");return}begin(d);rr();scrollTo(0,0)},
  data(){const m=S.meta;sh(`<h3>بياناتي</h3>${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"],["pname","مدير المدرسة"],["q5spec","تخصصك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" value="${X(m[x[0]]||"")}"></label>`).join("")}${btn("احفظ","Q58.dataOk()","q5g")}`)},
- dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch||!d.q5sub){toast("الاسم والمدرسة والمادة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();location.hash='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
+ dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("الاسم والمدرسة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();location.hash='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
 })();
 </script>
 <script id="v59">
@@ -12016,6 +12062,7 @@ async function read(files,say){let O=null,ids=false,gi=-1,GL=[],GP=[];for(const 
 window.G59={read,table,geo,xls};
 })();
 </script>
+<script>if(!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))document.documentElement.classList.add("v62noios")</script>
 <script src="js/config.js"></script>
-<script src="js/cloud.js?v=50"></script>
+<script src="js/cloud.js?v=62"></script>
 <script>__boot()</script></body></html>

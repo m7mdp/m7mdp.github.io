@@ -92,7 +92,7 @@
   }
   C.guestStart = function (ev) {
     ev.preventDefault(); var d = {}; ["tname", "sch", "q5sub"].forEach(function (k) { d[k] = (qs("#dr-" + k).value || "").trim(); });
-    if (!d.tname || !d.sch || !d.q5sub) { toast("اكتب اسمك ومدرستك ومادتك"); return; }
+    if (!d.tname || !d.sch) { toast("اكتب اسمك ومدرستك"); return; }
     S = { meta: { year: "1448هـ", term: "الأول", dt: "", students: "", lic: "", licExp: "", courses: "", logo: null }, ev: {} }; TS = normTs({}); TH = TS.cur;
     GUEST = true; GATE = null; loaded = true; window.Q58.begin(d); enterGuest(); guestWrite();
   };
@@ -519,14 +519,14 @@
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
       + '<label>رقم الجوال (اختياري)<input id="su-phone" type="tel" dir="ltr" maxlength="20" placeholder="05xxxxxxxx"></label>'
-      + '<label>كلمة المرور<input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label>'
+      + '<label>كلمة المرور<input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></label>'
       + '<label>تأكيد كلمة المرور<input id="su-pass2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>'
-      + '<label class="w">اسم المدرسة<input id="su-school" required maxlength="150"></label>'
-      + '<label>المرحلة الدراسية<select id="su-stage" required><option value="">— اختر —</option>' + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>"
-      + '<label>التخصص<input id="su-spec" required maxlength="100" placeholder="مثال: الدراسات الإسلامية"></label>'
-      + '<label class="w">الإدارة التعليمية<input id="su-edu" required maxlength="150" placeholder="مثال: الإدارة العامة للتعليم بالمنطقة الشرقية"></label>'
+      + '<label class="w">اسم المدرسة (اختياري)<input id="su-school" maxlength="150"></label>'
+      + '<label>المرحلة الدراسية (اختياري)<select id="su-stage"><option value="">— اختر —</option>' + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>"
+      + '<label>التخصص (اختياري)<input id="su-spec" maxlength="100" placeholder="مثال: الدراسات الإسلامية"></label>'
+      + '<label class="w">الإدارة التعليمية (اختياري)<input id="su-edu" maxlength="150" placeholder="مثال: الإدارة العامة للتعليم بالمنطقة الشرقية"></label>'
       + '</div><div class="ag-type"><span>نوع المستخدم</span><label class="opt"><input type="radio" name="su-type" value="m" checked><span>👨‍🏫 معلم</span></label><label class="opt"><input type="radio" name="su-type" value="f"><span>👩‍🏫 معلمة</span></label></div>'
-      + '<div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">إرسال طلب التسجيل</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">لدي حساب — تسجيل الدخول</a></div>';
+      + '<div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">أنشئ حسابي</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">لدي حساب — تسجيل الدخول</a></div>';
     else if (g.v === "forgot") h = head("استعادة كلمة المرور", "أدخل بريدك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.") + '<form onsubmit="CLOUD.forgot(event)"><label>البريد الإلكتروني<input id="ag-email" type="email" required dir="ltr"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">إرسال الرابط</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">رجوع لتسجيل الدخول</a></div>';
     else if (g.v === "reset") h = head("تعيين كلمة مرور جديدة") + '<form onsubmit="CLOUD.reset(event)"><label>كلمة المرور الجديدة<input id="rp-1" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><label>تأكيدها<input id="rp-2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">حفظ كلمة المرور</button></form>' + (g.back ? '<div class="ag-links"><a href="javascript:CLOUD.recheck()">رجوع دون تغيير</a></div>' : "");
     else if (g.v === "status") {
@@ -547,7 +547,7 @@
   var LGH = [["ملفك كامل", "في جلسة واحدة"], ["شواهدك جاهزة", "على مادتك وصفّك"], ["تقاريرك مكتوبة", "عدّل عليها فقط"], ["اطبع ملفك", "بباركود بدل الصور"], ["استورد ملفك", "والإحصائيات تكتب نفسها"]];
   function lgSvg() { return '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="5" width="22" height="28" rx="3" fill="#fff"/><rect x="11" y="10" width="14" height="6" rx="1" fill="#1b2b48"/><rect x="11" y="19" width="14" height="2" rx="1" fill="#c9d2e0"/><rect x="11" y="23" width="10" height="2" rx="1" fill="#c9d2e0"/><circle cx="29" cy="30" r="10" fill="#0f1f3a" stroke="#e9b949" stroke-width="2.5"/><path class="lghand" d="M29 24v6l4 2" stroke="#e9b949" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="lgsp" d="M2 26h6M1 31h7M3 36h6" stroke="#e9b949" stroke-width="2" stroke-linecap="round"/></svg>'; }
   function loginHtml(g) {
-    var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
+    var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!/^[\u0621-\u064A ]+$/.test(nm)) nm = ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
     var pk = !!(window.PublicKeyCredential && sb && sb.auth && sb.auth.signInWithPasskey);
     var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
     var mq1 = "تعبئة تلقائية · حفظ تلقائي · تقارير جاهزة · تحليل النتائج آلياً · خطة علاجية ذكية · ", mq2 = "١١ بنداً · ٣٦ شاهداً · PDF و Word · طباعة جاهزة · ";
@@ -568,11 +568,12 @@
       + brandHtml() + '</div>';
   }
   function startHtml() {
-    var f = function (k, t, a) { return "<label>" + t + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" required></label>'; };
-    return '<div class="q6d"><i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + '<div class="q6dh"><h1>ملفك جاهز،<br><em>باقي صورك</em></h1><p>اكتب بياناتك، ويفتح لك ملفك باسمك.</p></div>'
-      + '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name") + f("sch", "مدرستك", "organization") + f("q5sub", "مادتك", "off") + '<button type="submit">افتح ملفي</button></form>'
-      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">أبي الملف الكامل</a></div></div>'
+    var f = function (k, t, a, ex, opt) { return "<label>" + t + (opt ? " <i>(اختياري)</i>" : "") + '<input id="dr-' + k + '" maxlength="120" autocomplete="' + a + '" placeholder="مثال: ' + ex + '"' + (opt ? "" : " required") + "></label>"; };
+    var dots = "", i; for (i = 0; i < 14; i++) dots += '<i class="q7dot" aria-hidden="true" style="left:' + ((i * 37 + 9) % 100) + "%;width:" + (2 + i % 5) + "px;height:" + (2 + i % 5) + "px;animation-duration:" + (6 + i % 8) + "s;animation-delay:-" + (i * 1.7 % 9).toFixed(1) + 's"></i>';
+    return '<div class="q6d">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
+      + '<div class="q6dh"><h1>اكتب اسمك،<br><em>وملفك يتجهز</em></h1><p>🎁 مجاني بالكامل · وتضيف صورك بعدين</p><div class="q7cv" aria-hidden="true"><div><b>ملف الأداء<br>الوظيفي</b><em>أ. محمد العصيمي</em></div><span>مثال على غلاف ملفك</span></div></div>'
+      + '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
+      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>'
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
   }
   function brandHtml() {
@@ -622,7 +623,6 @@
     if (d.phone && !/^[0-9+\s]{7,20}$/.test(d.phone)) return err("رقم الجوال غير صحيح.");
     if (p1.length < 8) return err("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
     if (p1 !== p2) return err("كلمتا المرور غير متطابقتين.");
-    if (!d.school || !d.stage || !d.specialty || !d.edu_admin) return err("أكمل جميع الحقول المطلوبة.");
     busy(f, true);
     var r = await sb.auth.signUp({ email: email, password: p1, options: { data: d, emailRedirectTo: location.href.split("#")[0] } });
     busy(f, false);
@@ -706,7 +706,7 @@
       + ".ag form label{display:block;margin:8px 0;font-size:.92em;color:#294a52}.ag form input,.ag form select{width:100%;min-height:46px;font-size:16px;padding:8px 10px;border:1px solid #c5d3d7;border-radius:10px;margin-top:4px;box-sizing:border-box;background:#fff}.ag-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.ag-g2 .w{grid-column:1/-1}"
       + ".ag-main{width:100%;min-height:48px;margin-top:10px;font-size:1.05em}.ag-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.95em}.ag-links a{color:var(--pr,#16967c);text-decoration:none;font-weight:600}"
       + ".ag-err{display:none;background:#fdecea;color:#9b2c22;border:1px solid #f3c2bc;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.92em}.ag-ann{background:#eef7f5;border:1px solid #bfe3d8;border-radius:10px;padding:8px 10px;margin-bottom:8px}"
-      + ".ag-type{display:flex;gap:8px;align-items:center;margin:10px 0}.ag-type>span{font-size:.92em;color:#294a52;flex:none}.ag-type .opt{flex:1;margin:0}"
+      + ".ag form .ag-type .opt input{width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}.ag form .ag-type .opt span{cursor:pointer;background:#fff;color:#14233b;border:2px solid #c5d3d7;border-radius:12px;padding:12px 6px}.ag form .ag-type .opt input:checked+span{border-color:#d9a62e;background:#fdf3d8;font-weight:800}.ag form .ag-type .opt input:checked+span::after{content:' ✓';color:#8a640f}.ag form .ag-type .opt input:focus-visible+span{outline:3px solid #4f8fe6}.ag form input::placeholder{direction:rtl;text-align:right}.ag-type{display:flex;gap:8px;align-items:center;margin:10px 0}.ag-type>span{font-size:.92em;color:#294a52;flex:none}.ag-type .opt{flex:1;margin:0}"
       + ".ag-st{text-align:center;padding:16px 10px;border-radius:14px;background:#f5f9fa;border:1px solid #dbe6e9;margin:8px 0}.ag-st .ic{font-size:2.2em}.ag-st b{display:block;font-size:1.1em;margin:6px 0;color:#0f3d4a}.ag-st.rejected{background:#fdf1ef;border-color:#f1c9c3}.ag-st.suspended{background:#fff8ec;border-color:#f0d9a8}.ag-st .rs{color:#9b2c22;font-weight:600}.ag-c{justify-content:center}.ag-load{text-align:center;padding:30px;color:#5b7270}"
       + ".viewbar{position:sticky;top:0;z-index:50;background:#fff4d6;border-bottom:2px solid #e0b84a;padding:8px 14px;text-align:center;font-size:14px}.viewbar a{margin-inline-start:10px}body.viewonly .card input,body.viewonly .card textarea,body.viewonly .card select,body.viewonly .smart button,body.viewonly .card button.d{pointer-events:none}#cbar{position:relative;z-index:5;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:6px auto 0;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:12px;padding:4px 8px 4px 12px;font-size:13px;box-sizing:border-box}#cbar .who{font-weight:700;color:#0f3d4a;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbar .cbsp{flex:1}#cbar button,#cbar a{margin:0;min-height:32px;padding:3px 12px;border-radius:999px;font-size:13px}#cbar .adm-l{background:#0f3d4a;color:#fff;text-decoration:none;display:inline-flex;align-items:center}"
 
