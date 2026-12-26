@@ -2657,6 +2657,44 @@ html body #app .lgx.lgv-login .lgc h1,html body #app .lgx.lgv-login .lgc h1 span
 html body .q6d .q6dh h1,html body .q6d .q6dh h1 em{font-family:MohanadH,Tajawal,sans-serif!important}
 html body #app .lgx.lgv-login .lgc h1 span.lgul{display:block;width:fit-content;width:-webkit-fit-content;margin-top:-6px;color:#e9b949!important;-webkit-text-fill-color:#e9b949}
 html body .q6d{background-color:#0e1420!important}
+/* v87: عنوان شاشة العائد على سطرين مثل صفحة الدخول، وسطر توضيح الملف المفصّل */
+@media (max-width:899px){
+html body .q6d.q6rs .q6dh h1{font-size:clamp(38px,12vw,52px)!important;line-height:1.12!important;margin:6px 0 10px!important}
+html body .q6d.q6rs .q6dh h1 br{display:none}
+html body .q6d.q6rs .q6dh h1 em{display:block;margin:-2px 0 0}
+}
+html body .q6d.q6rs .q6da{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;align-items:stretch!important}
+html body .q6d.q6rs .q6da>a{padding-inline:8px!important}
+html body .q6d.q6rs .q6da small{display:inline-block!important;width:100%;margin-top:2px;font-size:12px;line-height:1.5;text-wrap:balance}
+html body .q6d.q6rs .q7cv{align-items:center}
+html body .q6d.q6rs .q8p{flex:1;min-width:0;color:#eef2fa}
+html body .q6d.q6rs .q8p p{margin:0!important;font-size:16px!important;line-height:1.5;color:#cbd6ea}
+html body .q6d.q6rs .q8p p b{font-size:34px!important;line-height:1!important;color:#e9b949;margin-left:2px}
+html body .q6d.q6rs .q8p i{display:block;max-width:none;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 10px}
+html body .q6d.q6rs .q8p u{display:block;height:100%;min-width:8px;border-radius:9px;background:#e9b949}
+html body .q6d.q6rs .q8p small{display:block;font-size:14px;line-height:1.6;color:#aab8d1}
+html body .q6d.q6rs .q8p small b{font-size:inherit!important;color:#fff;font-weight:700}
+@media (max-width:899px){
+html body .q6d.q6rs .q6dh p{margin:0}
+html body .q6d.q6rs .q7cv{display:flex;margin:18px 0 16px;gap:18px}
+html body .q6d.q6rs .q7cv>div:first-child{width:120px!important;height:160px!important;flex:none}
+html body .q6d.q6rs .q7cv>.q8p{width:auto!important;height:auto!important;padding:0;overflow:visible;background:none;border:0;box-shadow:none;transform:none;animation:none;text-align:right;display:block}
+html body .q6d.q6rs .q7cv>div:first-child b{font-size:13px!important}
+html body .q6d.q6rs .q7cv>div:first-child em{font-size:13px!important}
+html body .q6d.q6rs .q7cv>div:first-child i{font-size:11px!important}
+}
+@media (max-width:899px) and (max-height:660px){html body .q6d.q6rs .q7cv{margin:12px 0}html body .q6d.q6rs .q7cv>div:first-child{display:none}}
+@media (max-width:899px) and (max-height:760px){
+html body .q6d.q6rs .q6dh h1{font-size:clamp(32px,10vw,40px)!important;margin:0 0 4px!important}
+html body .q6d.q6rs .q7cv{margin:10px 0 10px}
+html body .q6d.q6rs .q7cv>div:first-child{width:104px!important;height:138px!important}
+html body .q6d.q6rs .q7cv>div:first-child b,html body .q6d.q6rs .q7cv>div:first-child em{font-size:12px!important}
+html body .q6d.q6rs .q7cv>div:first-child i{font-size:10px!important}
+html body .q6d.q6rs .q6df form{padding-top:4px!important;padding-bottom:14px!important}
+html body .q6d.q6rs .q6da{margin-top:2px}html body .q6d.q6rs .q6da>a{padding-block:6px!important}
+}
+@media (max-width:899px) and (max-height:660px){html body .q6d.q6rs .q6dh>p{display:none}html body .q6d.q6rs .q6dh h1{font-size:30px!important}html body .q6d.q6rs .q8p p b{font-size:26px!important}html body .q6d.q6rs .q6df form p{font-size:14px!important}}
+@media (min-width:900px){html body .q6d.q6rs .q7cv>.q8p{width:auto;height:auto;padding:0;background:none;border:0;box-shadow:none;transform:none;animation:none;text-align:right;max-width:320px;display:block;overflow:visible}html body .q6d.q6rs .q7cv>div:first-child i{font-size:11.5px}html body .q6d.q6rs .q6da small{font-size:14px}}
 html body .q6d .q6r{border-color:#172238!important}
 html body .q6d .q6df form{background-color:#161e2d!important;border-color:#2a3550!important}
 html body .q6d .q6df input{background-color:#0e1420!important;border-color:#2a3550!important}
@@ -12080,7 +12118,7 @@ function home6(){const q=S.meta&&S.meta.qf,a=document.getElementById("app");if(!
 addEventListener("hashchange",()=>{const t=document.getElementById("toast");if(t&&t.textContent==="أضف صورة واحدة على الأقل")t.style.display="none"});
 const _v=view;view=function(id){return/^quick(-|$)/.test(id)?page():_v.apply(this,arguments)};
 const _r=render;render=function(){rd();const r=_r.apply(this,arguments);try{home6()}catch(e){}return r};
-window.Q58={open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
+window.Q58={prog:()=>{const a=ids().filter(i=>!isOk(i)),z=a.find(i=>!li(i).skip);return{n:okN(),t:rows().length,next:z?row(z)[2]:""}},open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
  start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("اكتب اسمك ومدرستك");return}begin(d);rr();scrollTo(0,0)},
  data(){const m=S.meta;sh(`<h3>بياناتي</h3>${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"],["pname","مدير المدرسة"],["q5spec","تخصصك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" value="${X(m[x[0]]||"")}"></label>`).join("")}${btn("احفظ","Q58.dataOk()","q5g")}`)},
  dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("الاسم والمدرسة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();location.hash='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
@@ -12257,5 +12295,5 @@ window.G59={read,table,geo,xls};
 </script>
 <script>if(!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))document.documentElement.classList.add("v62noios")</script>
 <script src="js/config.js"></script>
-<script src="js/cloud.js?v=85"></script>
+<script src="js/cloud.js?v=87"></script>
 <script>__boot()</script></body></html>
