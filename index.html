@@ -11961,6 +11961,21 @@ html body .q6 .q6a{margin-top:18px}html body .q6 .q6n{margin-top:12px}
 @media (min-width:1200px){html body .q6 .q6p header b{font-size:31px}html body .q6 .q6i.n1>button:not(.q6o){margin:0}html body.q58 .q6 .q6s a.on{background:#e9b949;color:#14233b}html body.q58 .q6 .q6p header{padding:22px 30px 4px}.q6i.n1>button:not(.q6o) img{inset:8px 8px 14px!important;width:calc(100% - 16px)!important;height:calc(100% - 22px)!important;border-radius:2px}.v88m{left:24px;top:22px;font-size:24px}.v88a{min-height:62px;padding:6px 34px}html body .q6 .q6o .v88a b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.v88 *,.q6 *,.q6p,.v88f *{animation:none!important;transition:none!important}}
 </style>
+<style id="v89">
+/* ===== v89: صفحات الملف السريع: أبيض وذهبي على ورقة داكنة، حد ذهبي نحيف، ونور ورا الصور ===== */
+html body.q58 .q6 .q6p{--l:#2f3c5a;--a-card:#1b2438;--a-sub:#fff;background:#151d2e;color:#fff;border-right-width:5px;box-shadow:0 0 0 1px #2a3550}
+html body.q58 .q6 .q6p header,html body.q58 .q6 .q6p header b{color:#fff}html body.q58 .q6 .q6p header small{color:#e9b949}
+html body.q58 .q6 .q6p .q6t h4,html body.q58 .q6 .q6p .q6t th,html body.q58 .q6 .q6p .q6e b,html body.q58 .q6 .q6p .q6mk b,.q6e .gz{color:#e9b949}
+html body.q58 .q6 .q6p .q6e,html body.q58 .q6 .q6p .q6o small,html body.q58 .q6 .q6p .q6mk small,html body.q58 .q6 .q6p .q6w{color:#fff}
+html body.q58 .q6 .q6p .q6mk .q6w{border:1.5px solid #e9b949}
+html body.q58 .q6 .q6p .q6o{background:radial-gradient(circle at 50% 44%,#ffd97a59 0,#e9b9492b 28%,#e9b94900 62%),#111a2c;color:#e9b949;border:1.5px solid #e9b949}
+html body.q58 .q6 .q6p .q6o>b{color:#fff}html body.q58 .q6 .q6p .q6o.v88c{border:0}
+.v88q rect{stroke:#e9b949;stroke-width:1.5;stroke-dasharray:none;animation:none}
+html body .q6 .q6o .v88a{background:#e9b949}html body .q6 .q6o .v88a b,html body .q6 .q6o .v88a svg{color:#14233b}
+.v88f .p1,.v88f .p2{opacity:1;filter:brightness(.62)}.v88f em{transition:opacity .2s}.v88f .p1 em,.v88f .p2 em{opacity:0}
+html body.q58 .q6 .q6n>button:first-child,html body.q58 .q6 .q6n>button:last-child{color:#e9b949}
+html body.q58 .q6 .q6p .v88m{color:#e9b949;border-color:#e9b949}
+</style>
 <script id="v58">
 /* ===== v58: الملف السريع: 13 شاهداً، صورة أو «ما عندي»، ثم غلاف ومقدمة وسيرة وفواصل وتقارير وخاتمة ===== */
 (function(){
@@ -12016,7 +12031,7 @@ function card(id){const x=row(id),f=find(id),o=li(id),it=I[x[1]-1],pv=nxt(id,-1)
   else b=hole("حط صورة خطتك","الخطة الجاهزة عندك، صورة أو PDF","Q58.add('rem')")+`<div class="q6mk"><b>ما عندك خطة؟</b>${btn("سوّها لي","Q58.mk()","q6w")}<small>${G10()?"تختار الطلاب من كشفك":"تكتب اسم طالب أو أكثر، ونرتبها لك"}</small></div>`}
  else if(f){const im=imgs(f.en),pick=x[5]().length>1,fol=(id==="st1"||id==="st2")&&im.length&&!find("fol");b=`<div class="q6i n${Math.min(im.length,3)}">${im.map((a,i)=>`<button type="button" data-v20h="1" onclick="Q58.photo('${id}',${i})" aria-label="خيارات الصورة"><img src="${a.url||a.data}" alt=""><span>تعديل</span></button>`).join("")}${im.length?"":hole("حط صورتها متى ما لقيتها","التقرير مكتوب بدون صورة",`Q58.add('${id}')`)}</div><div class="q6t"><h4>الأهداف</h4>${para(f.en.goals)}<h4>النتائج</h4>${para(f.en.res)}</div>`;
   act=btn("↻ صياغة أخرى",`Q58.vary('${id}')`,"q6w")+btn("عدّل الكلام",`Q58.edit('${id}')`,"q6w")+(pick?btn(x[1]===4?"غيّر الاستراتيجية":"غيّر النوع",`Q58.retype('${id}')`,"q6w"):"")+btn("شوف الورقة",`Q58.see('${id}')`,"q6w")+(fol?btn("حطها لمشاركة الطلاب بعد",`Q58.alsoGo('${id}')`,"q6w wide"):"")+(id[0]==="x"?btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w"):"")}
- else b=`${hole(HOLE[id]||"حط صورتك هنا",o.skip?"تركتها فاضية، وتقدر تضيفها":X(x[3]),`Q58.add('${id}')`,id)}<div class="q6l" aria-hidden="true"><i></i><i></i><i></i></div><p class="q6e"><b>أمثلة:</b> ${EG[x[1]]}<br>الأهداف والنتائج تنكتب بعد الصورة.</p>`+(id[0]==="x"?`<div class="q6b1">${btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w wide")}</div>`:"");
+ else b=`${hole(HOLE[id]||"حط صورتك هنا",o.skip?"تركتها فاضية، وتقدر تضيفها":X(x[3]),`Q58.add('${id}')`,id)}<div class="q6l" aria-hidden="true"><i></i><i></i><i></i></div><p class="q6e"><b>أمثلة:</b> ${EG[x[1]]}<br><span class="gz">الأهداف والنتائج تنكتب بعد الصورة.</span></p>`+(id[0]==="x"?`<div class="q6b1">${btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w wide")}</div>`:"");
  return`<div class="q6">${bar6()}<div class="q6c">${side(id)}<main><section class="q6p ${good?"ok":""}"><header><b>${X(f?f.en.title:x[2])}</b><small>${X(it.name)}</small></header>${full1(id)?'<i class="v88m">تمّت</i>':""}${b}</section>${act?`<div class="q6a">${act}</div>`:""}
  <div class="q6n"><button type="button" data-v20h="1" ${pv?`onclick="location.hash='quick-${pv}'"`:"disabled"} aria-label="الصفحة السابقة">‹</button>${good||o.skip?btn(nx?"الصفحة التالية":"صفحاتي",`location.hash='quick-${nx||"all"}'`,"q6g"):btn(id==="rem"?"اتركها فاضية":"ما عندي",`Q58.none('${id}')`,"q6w")}<button type="button" data-v20h="1" onclick="location.hash='quick-${nx||"all"}'" aria-label="الصفحة التالية">›</button></div></main></div></div>`}
 const EG={1:"سجل الدوام، سجل الانتظار · الانتماء الوطني: رفع العلم، إذاعة وطنية، اليوم الوطني، يوم التأسيس",2:"شهادة دورة، ورشة عمل، اجتماع معلمين، زيارة زميل",3:"رسائل لولي الأمر، سجل التواصل، اجتماع أولياء الأمور",4:"طلاب في مجموعات، طالب يشرح لزملائه، مسابقة",5:"خطة علاجية، ورقة إثرائية، تكريم طالب تحسّن",6:"تحضير درس، توزيع المنهج، نشاط صفي",7:"السبورة الذكية، منصة مدرستي، وسيلة تعليمية",8:"لوحة تعزيز، تكريم الطلاب، ركن تعليمي",9:"لوحة قوانين الفصل، خطة الانضباط، مشاركة الطلاب",10:"تحليل اختبار، رسم بياني للدرجات، تصنيف المستويات",11:"اختبار تشخيصي، ورقة عمل، اختبار نهائي، تلاوة شفهية"};
