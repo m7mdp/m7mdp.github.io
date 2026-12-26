@@ -103,7 +103,7 @@
     if (!sb) { try { await connect(); } catch (e) {} } if (!sb) { toast("تحتاج إنترنت للتسجيل"); return; }
     try { mClose(); } catch (e) {} GUEST = false; C.go(how);
   };
-  C.guestBack = function () { GUEST = false; openDoor(); };
+  C.guestBack = function () { GUEST = false; return openDoor(); };
   /* الرئيسية: تعرض شاشة البداية مع «كمّل ملفك» بعد حفظ الشغل على الجهاز */
   C.goHome = async function () {
     clearTimeout(tm); if (!await guestWrite()) { toast("تعذر الحفظ على الجهاز. حاول مرة ثانية"); return; }
@@ -582,10 +582,10 @@
     var ar = function (n) { return String(n).replace(/\d/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[c]; }); };
     var side = P ? '<div class="q8p"><p>' + (P.n ? '<b>' + ar(P.n) + '</b> من ' + ar(P.t) + ' صفحة جاهزة' : '<b>' + ar(P.t) + '</b> صفحة تنتظر صورك') + '</p><i><u style="width:' + Math.round(P.n / P.t * 100) + '%"></u></i><small>' + (P.n >= P.t ? "ملفك مكتمل، راجعه واطبعه" : P.next ? (P.n ? "التالي: " : "ابدأ بـ: ") + "<b>" + E(P.next) + "</b>" : "والباقي تركته فاضي") + '</small></div>'
       : '<ul id="q7fs"><li><b>📊</b>إحصائيات تلقائية</li><li><b>🗂</b>٣٦ شاهداً على مادتك</li><li><b>▦</b>طباعة بالباركود</li></ul>';
-    return '<div class="q6d' + (resume == null ? "" : " q6rs") + '">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>' + (P ? (P.n >= P.t ? "كل صفحاتك جاهزة" : "باقي تضيف صورك") : "🎁 مجاني بالكامل · فقط ضيف صورك") + '</p><div class="q7cv"><div aria-hidden="true"><b>ملف الأداء<br>الوظيفي</b><em id="q7cn">' + E(cn) + '</em><i id="q7cj">' + E(cj) + '</i><i id="q7cs">' + E(cs) + '</i></div>' + side + '</div></div>'
+    return '<div class="q6d' + (resume == null ? "" : " q6rs") + (P ? " v88" : "") + '">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
+      + (P ? window.LIVE.start(P, cn, cj, cs) : '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>' + (P ? (P.n >= P.t ? "كل صفحاتك جاهزة" : "باقي تضيف صورك") : "🎁 مجاني بالكامل · فقط ضيف صورك") + '</p><div class="q7cv"><div aria-hidden="true"><b>ملف الأداء<br>الوظيفي</b><em id="q7cn">' + E(cn) + '</em><i id="q7cj">' + E(cj) + '</i><i id="q7cs">' + E(cs) + '</i></div>' + side + '</div></div>')
       + (resume == null ? '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
-      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();CLOUD.guestBack()"><p>' + (fn ? "أهلاً " + E(fn) + "، شغلك محفوظ على هذا الجهاز" : "شغلك محفوظ على هذا الجهاز") + '</p><button type="submit">كمّل ملفك</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
+      + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();LIVE.dive(CLOUD.guestBack)"><p>' + (fn ? "أهلاً " + E(fn) + "، شغلك محفوظ على هذا الجهاز" : "شغلك محفوظ على هذا الجهاز") + '</p><button type="submit">كمّل ملفك</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
   }
   /* كلمة المرور تخضرّ أول ما توصل ثمانية أحرف */
