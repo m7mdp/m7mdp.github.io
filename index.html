@@ -12000,14 +12000,17 @@ document.addEventListener("touchstart",e=>{b=null;if(e.touches.length!==1||!e.ta
 document.addEventListener("touchmove",e=>{if(b&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>20)far=1},{passive:true,capture:true});
 const end=e=>{const k=b;b=null;if(!k||!k.isConnected||far||Date.now()-t0>1500)return;if(e.cancelable)e.preventDefault();k.click()};
 document.addEventListener("touchend",end,{passive:false,capture:true});document.addEventListener("touchcancel",end,{capture:true})})()</script>
-<style id="v98">/* v98: نجاح الضغطة أعلى الصفحة في تسجيلاته يوافق لحظة تبدّل صور الأمثلة؛ في التطبيق المثبّت على الآيفون تثبت الصور، ورأس البطاقة وأعلى الصفحة في طبقة مستقلة */
-html.iosapp .q6 .v88f,html.iosapp .q6 .v88f *{transition:none!important;animation:none!important}
+<style id="v98">/* v98: عداد لمسات مؤقت للتشخيص، ورأس البطاقة في طبقة مستقلة */
 html.iosapp body.q58 .q6 .q6p>header,html.iosapp .q6 .q6v{position:relative;z-index:20;transform:translateZ(0)}
 html.iosapp .q6 .q6p>.q6o{isolation:isolate;z-index:0}
-#dg98{position:fixed;left:0;right:0;bottom:2px;text-align:center;font:600 12px/1.4 system-ui,sans-serif;color:#e9b949;z-index:99999;pointer-events:none;direction:rtl}</style>
+#dg98{position:fixed;left:0;right:0;bottom:20px;text-align:center;font:600 12px/1.4 system-ui,sans-serif;color:#e9b949;z-index:99999;pointer-events:none;direction:rtl}</style>
 <script id="v98j">/* مؤقت للتشخيص: يُحذف بعد معرفة السبب. يعدّ اللمسات التي وصلت للصفحة ومكان آخر لمسة */
 (function(){if(!document.documentElement.classList.contains("iosapp"))return;let n=0,d;
-document.addEventListener("touchstart",e=>{const t=e.touches[0];n++;if(!d||!d.isConnected){d=document.createElement("div");d.id="dg98";document.body.append(d)}d.textContent="لمسة "+n+" · المكان "+Math.round(t.clientX)+" × "+Math.round(t.clientY)},{passive:true,capture:true})})()</script>
+document.addEventListener("touchstart",e=>{const t=e.touches[0];n++;if(!d||!d.isConnected){d=document.createElement("div");d.id="dg98";document.body.append(d)}const m="لمسة "+n+" · المكان "+Math.round(t.clientX)+" × "+Math.round(t.clientY);setTimeout(()=>{d.textContent=m+" · "+(location.hash.replace("#quick","")||"أول")},120)},{passive:true,capture:true})})()</script>
+<script id="v99">/* v99: الآيفون يعلّق أحياناً الانتقال عبر location.hash في التطبيق المثبّت، فيُضغط الزر ولا تتغير الصفحة؛ الانتقال داخل الملف السريع صار فورياً (pushState ثم hashchange مباشرة) */
+(function(){const go=v=>{const h="#"+String(v).replace(/^#/,""),old=location.href;if(location.hash===h){try{rr()}catch(e){}return}history.pushState(null,"",h);dispatchEvent(new HashChangeEvent("hashchange",{oldURL:old,newURL:location.href}))};
+window.QG={go,set h(v){go(v)},get h(){return location.hash}};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#quick"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(a.getAttribute("href"))})})()</script>
 <script id="v58">
 /* ===== v58: الملف السريع: 13 شاهداً، صورة أو «ما عندي»، ثم غلاف ومقدمة وسيرة وفواصل وتقارير وخاتمة ===== */
 (function(){
@@ -12064,8 +12067,8 @@ function card(id){const x=row(id),f=find(id),o=li(id),it=I[x[1]-1],pv=nxt(id,-1)
  else if(f){const im=imgs(f.en),pick=x[5]().length>1,fol=(id==="st1"||id==="st2")&&im.length&&!find("fol");b=`<div class="q6i n${Math.min(im.length,3)}">${im.map((a,i)=>`<button type="button" data-v20h="1" onclick="Q58.photo('${id}',${i})" aria-label="خيارات الصورة"><img src="${a.url||a.data}" alt=""><span>تعديل</span></button>`).join("")}${im.length?"":hole("حط صورتها متى ما لقيتها","التقرير مكتوب بدون صورة",`Q58.add('${id}')`)}</div><div class="q6t"><h4>الأهداف</h4>${para(f.en.goals)}<h4>النتائج</h4>${para(f.en.res)}</div>`;
   act=btn("↻ صياغة أخرى",`Q58.vary('${id}')`,"q6w")+btn("عدّل الكلام",`Q58.edit('${id}')`,"q6w")+(pick?btn(x[1]===4?"غيّر الاستراتيجية":"غيّر النوع",`Q58.retype('${id}')`,"q6w"):"")+btn("شوف الورقة",`Q58.see('${id}')`,"q6w")+(fol?btn("حطها لمشاركة الطلاب بعد",`Q58.alsoGo('${id}')`,"q6w wide"):"")+(id[0]==="x"?btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w"):"")}
  else b=`${hole(HOLE[id]||"حط صورتك هنا",o.skip?"تركتها فاضية، وتقدر تضيفها":X(x[3]),`Q58.add('${id}')`,id)}<div class="q6l" aria-hidden="true"><i></i><i></i><i></i></div><p class="q6e"><b>أمثلة:</b> ${EG[x[1]]}<br><span class="gz">الأهداف والنتائج تنكتب بعد الصورة.</span></p>`+(id[0]==="x"?`<div class="q6b1">${btn("احذف الصفحة",`Q58.unmore('${id}')`,"q6w wide")}</div>`:"");
- return`<div class="q6">${bar6()}<div class="q6c">${side(id)}<main><section class="q6p ${good?"ok":""}"><header>${btn('<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>صفحاتي</span>',"location.hash='quick-all'","q6pg")}<b>${X(f?f.en.title:x[2])}</b><small>${X(it.name)}</small></header>${full1(id)?'<i class="v88m">تمّت</i>':""}${b}</section>${act?`<div class="q6a">${act}</div>`:""}
- <div class="q6n"><button type="button" data-v20h="1" ${pv?`onclick="location.hash='quick-${pv}'"`:"disabled"} aria-label="الصفحة السابقة">‹</button>${good||o.skip?btn(nx?"الصفحة التالية":"صفحاتي",`location.hash='quick-${nx||"all"}'`,"q6g"):btn(id==="rem"?"اتركها فاضية":"ما عندي",`Q58.none('${id}')`,"q6w")}<button type="button" data-v20h="1" onclick="location.hash='quick-${nx||"all"}'" aria-label="الصفحة التالية">›</button></div></main></div></div>`}
+ return`<div class="q6">${bar6()}<div class="q6c">${side(id)}<main><section class="q6p ${good?"ok":""}"><header>${btn('<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>صفحاتي</span>',"QG.h='quick-all'","q6pg")}<b>${X(f?f.en.title:x[2])}</b><small>${X(it.name)}</small></header>${full1(id)?'<i class="v88m">تمّت</i>':""}${b}</section>${act?`<div class="q6a">${act}</div>`:""}
+ <div class="q6n"><button type="button" data-v20h="1" ${pv?`onclick="QG.h='quick-${pv}'"`:"disabled"} aria-label="الصفحة السابقة">‹</button>${good||o.skip?btn(nx?"الصفحة التالية":"صفحاتي",`QG.h='quick-${nx||"all"}'`,"q6g"):btn(id==="rem"?"اتركها فاضية":"ما عندي",`Q58.none('${id}')`,"q6w")}<button type="button" data-v20h="1" onclick="QG.h='quick-${nx||"all"}'" aria-label="الصفحة التالية">›</button></div></main></div></div>`}
 const EG={1:"سجل الدوام، سجل الانتظار · الانتماء الوطني: رفع العلم، إذاعة وطنية، اليوم الوطني، يوم التأسيس",2:"شهادة دورة، ورشة عمل، اجتماع معلمين، زيارة زميل",3:"رسائل لولي الأمر، سجل التواصل، اجتماع أولياء الأمور",4:"طلاب في مجموعات، طالب يشرح لزملائه، مسابقة",5:"خطة علاجية، ورقة إثرائية، تكريم طالب تحسّن",6:"تحضير درس، توزيع المنهج، نشاط صفي",7:"السبورة الذكية، منصة مدرستي، وسيلة تعليمية",8:"لوحة تعزيز، تكريم الطلاب، ركن تعليمي",9:"لوحة قوانين الفصل، خطة الانضباط، مشاركة الطلاب",10:"تحليل اختبار، رسم بياني للدرجات، تصنيف المستويات",11:"اختبار تشخيصي، ورقة عمل، اختبار نهائي، تلاوة شفهية"};
 const SH=["أداء الواجبات","المجتمع المهني","أولياء الأمور","الاستراتيجيات","تحسين النتائج","خطة التعلم","التقنيات","البيئة التعليمية","الإدارة الصفية","تحليل النتائج","أساليب التقويم"];
 /* الصفحة تامة إذا فيها صورة (أو درجات/طلاب في صفحتي الكشف والخطة) */
@@ -12101,7 +12104,7 @@ function write(i){const x=row(P.id),o=x[5]()[i],fe=document.getElementById("q5f"
  en.qg=[en.goals,en.res];applyV(en,o.k,vStart(o.k));
  if(P.old){const q=find(P.id);if(q){P.att=q.en.att||[];S.ev[q.k].splice(q.i,1)}}
  en.qf=P.id;en.auto=1;en.v33=1;en.att=P.att||[];(S.ev[o.k]=S.ev[o.k]||[]).push(en);li(P.id).skip=0;const id=P.id;P=null;mClose();touch();rr();
- if(sub()!==id)location.hash="quick-"+id;LIVE.land();toast("انكتب التقرير");keepAsk()}
+ if(sub()!==id)QG.h="quick-"+id;LIVE.land();toast("انكتب التقرير");keepAsk()}
 /* الصورة نفسها لتقرير ثانٍ، باختيار المعلم فقط */
 function alsoGo(id){const f=find(id);P={id:"fol",att:[Object.assign({},imgs(f.en)[0])]};write(0)}
 function retype(id){const f=find(id);P={id,att:f.en.att||[],old:1,l:f.en.lesson||""};ask()}
@@ -12149,8 +12152,8 @@ function hideUndo(){if(HD&&HD.u.length){HD.c.getContext("2d").putImageData(HD.u.
 async function hideOk(){const h=HD;if(!h||!h.n){mClose();return}const b=await new Promise(r=>h.c.toBlob(r,"image/jpeg",.9)),en=ent(h.id),k=attI(en,h.i),r=await up(new File([b],"صورة.jpg",{type:"image/jpeg"}));if(!r)return;const n=Object.assign({},en.att[k],{id:r.id||("q"+Date.now().toString(36)),url:r.url});if(r.path)n.path=r.path;else delete n.path;delete n.data;delete n.orig;en.att[k]=n;HD=null;mClose();touch();rr();toast("انغطت")}
 /* ---------- صفحة زيادة ---------- */
 function more(){sh(`<h3>وش تبي تضيف؟</h3><div class="q6q">${I.slice(0,11).map((it,n)=>`<b>${X(it.name)}</b>${it.ev.map((e,j)=>/تحليل نتائج|الخطة العلاجية/.test(e[0])?"":btn(X(e[0].replace(/[.\s]+$/,"")),`Q58.moreOk(${n+1},${j})`)).join("")}`).join("")}</div>`)}
-function moreOk(n,j){const q=qf();q.x=q.x||[];const id="x"+Date.now().toString(36);q.x.push({id,n,k:"e"+n+"_"+j,t:I[n-1].ev[j][0].replace(/[.\s]+$/,"")});mClose();touch();location.hash="quick-"+id}
-function unmore(id){const f=find(id);if(!confirm(f?"حذف الصفحة وصورها؟":"حذف الصفحة؟"))return;if(f)S.ev[f.k].splice(f.i,1);qf().x=(qf().x||[]).filter(x=>x.id!==id);delete qf().li[id];touch();location.hash="quick-all"}
+function moreOk(n,j){const q=qf();q.x=q.x||[];const id="x"+Date.now().toString(36);q.x.push({id,n,k:"e"+n+"_"+j,t:I[n-1].ev[j][0].replace(/[.\s]+$/,"")});mClose();touch();QG.h="quick-"+id}
+function unmore(id){const f=find(id);if(!confirm(f?"حذف الصفحة وصورها؟":"حذف الصفحة؟"))return;if(f)S.ev[f.k].splice(f.i,1);qf().x=(qf().x||[]).filter(x=>x.id!==id);delete qf().li[id];touch();QG.h="quick-all"}
 /* ---------- الحفظ في الحساب (لمن بدأ بلا تسجيل) ---------- */
 const picN=()=>rows().reduce((s,x)=>{const f=find(x[0]);return s+(f?imgs(f.en).length:0)},0);
 function keepAsk(){if(!guest()||qf().ask||rows().filter(x=>{const f=find(x[0]);return f&&imgs(f.en).length}).length<3)return;qf().ask=1;touch();setTimeout(()=>{if(!document.getElementById("md"))keep()},900)}
@@ -12166,7 +12169,7 @@ function gpick(){const f=document.createElement("input");f.type="file";f.multipl
 const FN=/^(بن|ابن|[اآ]ل|محمد|[اأ]حمد|علي|حسن|حسين|عبد.*|خالد|فهد|سعد|سعود|سلطان|ناصر|تركي|فيصل|عمر|يوسف|[اإ]براهيم|صالح|ماجد|بندر|نواف|مشعل|راشد|زياد|عبدالله|سالم|حمد|بدر|مشاري|ريان|يزن|معاذ|وليد|طلال|مهند|عادل|هادي|مهدي|جاسم|قاسم|باسم|سلمان|عيسى|موسى|حمزه|حمزة|نايف|متعب|فارس|جواد|[اأ]مير|حيدر|عباس|رضا|كريم|مازن|وسام|[اأ]نس|[اإ]ياد|[اإ]سماعيل|يحيى|زيد|سامي|رامي|نوره|نورة|ساره|سارة|فاطمه|فاطمة|مريم|ريم|هند|العتيبي|القحطاني|الغامدي|الزهراني|الشهري|الدوسري|الحربي|المطيري|الشمري|السبيعي)$/;
 function looks(o){if(!o||!o.names.length)return false;const N=o.names.filter(Boolean),k=N.filter(n=>n.split(" ").some(w=>FN.test(w))).length/(N.length||1),good=o.cols.some(c=>c.vals.filter(x=>x.v!==""&&x.v<=100).length>=o.names.length*.5);return N.length<3?k>=.5&&good:k>=.3}
 function gnot(){const o=GR.o,id=o&&o.ids;sh(`<h3>هذا ما يبان إنه كشف درجات</h3><p>ما لقيت فيه أسماء طلاب ودرجات مطبوعة. إذا كان بخط اليد، اكتب الدرجات بيدك.${id?" ويمكن فيه أرقام هويات، تأكد وغطّها إذا حطيته كصورة.":""}</p><div class="q5o one">${btn("أختار ملف ثاني","Q58.gpick()")}${GR.im.length?btn("حطه كصورة في الصفحة<small>مثل ما هو، بدون تحليل</small>","Q58.gpic()"):""}${btn("أكتب الدرجات بيدي","Q58.gman()")}${o&&o.names.length?btn("هو كشف درجات، كمّل","Q58.ggo()"):""}</div>`)}
-async function gpic(){const im=GR.im;mClose();li("grd").pic=1;li("grd").skip=0;await gatt(im);if(sub()!=="grd")location.hash="quick-grd";rr()}
+async function gpic(){const im=GR.im;mClose();li("grd").pic=1;li("grd").skip=0;await gatt(im);if(sub()!=="grd")QG.h="quick-grd";rr()}
 const gman=()=>{if(GR.im.length&&!(GR.o&&GR.o.ids))gatt(GR.im);GR.note="";draw()};
 const ggo=()=>gnext(GR.o,GR.im);
 async function gread(fs){const old=GR&&document.querySelector(".q5t")?(grab(),GR.rows):[];sh(`<h3>أقرأ الكشف</h3><p id="q5say">لحظة…</p><div class="q5b" style="margin:6px 0"><i><u class="q5run"></u></i></div>`);const say=t=>{const e=document.getElementById("q5say");if(e)e.textContent=t};let o,err="";
@@ -12197,7 +12200,7 @@ function gbad(i,k){const d=document.querySelectorAll(".q5t div")[i];if(d){const 
 function gsave(){if(((document.getElementById("q5p")||{}).value||"").trim())paste();grab();const max=num(GR.max);if(!max){toast("اكتب الدرجة من كم");const e=document.getElementById("q5x");if(e)e.focus();return}const rows=GR.rows.filter(r=>r.n||String(r.v).trim());if(!rows.length){toast("أضف الطلاب أولاً");return}
  for(const r of rows){const i=GR.rows.indexOf(r),v=num(r.v);if(!r.n){toast("اكتب اسم الطالب في السطر "+dg(i+1));return gbad(i,0)}if(v===null||v<0||v>max){toast(v===null?"ناقص درجة "+r.n:"تأكد من درجة "+r.n);return gbad(i,1)}}
  const y=GR.rows.findIndex(r=>r.n&&(r.q||r.nq)&&!r.ok);if(y>=0&&!GR.sure){GR.sure=1;const c=GR.rows.filter(r=>r.q||r.nq).length;toast("باقي "+dg(c)+" بالأصفر. راجعها ثم اضغط مرة ثانية");return gbad(y,GR.rows[y].q?1:0)}
- li("grd").g={max,rows:rows.map(r=>({n:r.n,v:num(r.v)}))};const o=li("rem");if(o.names)o.names=o.names.filter(n=>rows.some(r=>r.n===n));li("grd").skip=0;touch();if(sub()!=="grd")location.hash="quick-grd";if(isOk("rem")){mClose();rr();toast("انحفظت الدرجات")}else setTimeout(rem,30)}
+ li("grd").g={max,rows:rows.map(r=>({n:r.n,v:num(r.v)}))};const o=li("rem");if(o.names)o.names=o.names.filter(n=>rows.some(r=>r.n===n));li("grd").skip=0;touch();if(sub()!=="grd")QG.h="quick-grd";if(isOk("rem")){mClose();rr();toast("انحفظت الدرجات")}else setTimeout(rem,30)}
 const avg=()=>{const r=G10().rows;return Math.round(r.reduce((a,x)=>a+x.v/G10().max*100,0)/r.length)};
 function mk(){const o=li("rem");if(G10()&&!(o.man||[]).length)return rem();man()}
 let MN=[];
@@ -12233,10 +12236,10 @@ function html(){let b="";for(let n=1;n<=11;n++){const r=rows().filter(x=>x[1]===
 function nw(h){return S.meta.logo?h:h.replace(/<section([^>]*)class="sheet/g,'<section$1class="sheet q5nw')}
 function finish(){const R=rows();if(!okN()){toast("أضف صورة واحدة على الأقل");return}
  const np=R.filter(x=>{const f=find(x[0]);return f&&!imgs(f.en).length}),em=ids().filter(i=>!isOk(i)&&!li(i).skip);if(!np.length&&!em.length)return who();
- sh(`<h3>قبل ما نجهّزه</h3>${em.length?`<p><b>صفحات فاضية، وما تدخل في ملفك:</b><br>${em.map(i=>X(row(i)[2])).join("، ")}</p>`:""}${np.length?`<p><b>تقارير بدون صور:</b><br>${np.map(x=>X(x[2])).join("، ")}</p>`:""}${btn("أكمل الناقص أول",`mClose();location.hash='quick-${em[0]||np[0][0]}'`,"q5g")}${btn("جهّزه كذا","Q58.who()","q5w")}`)}
+ sh(`<h3>قبل ما نجهّزه</h3>${em.length?`<p><b>صفحات فاضية، وما تدخل في ملفك:</b><br>${em.map(i=>X(row(i)[2])).join("، ")}</p>`:""}${np.length?`<p><b>تقارير بدون صور:</b><br>${np.map(x=>X(x[2])).join("، ")}</p>`:""}${btn("أكمل الناقص أول",`mClose();QG.h='quick-${em[0]||np[0][0]}'`,"q5g")}${btn("جهّزه كذا","Q58.who()","q5w")}`)}
 /* ما لم نسأل عنه في البداية: المدير والتخصص */
-function who(){const m=S.meta;if((m.pname&&m.q5spec)||qf().who){mClose();location.hash="quick-done";return}sh(`<h3>باقي سطرين</h3><p>يطلعون في التقارير والسيرة. تقدر تتركهم.</p><label>اسم مدير المدرسة<input id="q6pn" value="${X(m.pname||"")}"></label><label>تخصصك<input id="q6sp" value="${X(m.q5spec||"")}"></label>${btn("جهّز ملفي","Q58.whoOk()","q5g")}`)}
-function whoOk(){S.meta.pname=document.getElementById("q6pn").value.trim();S.meta.q5spec=document.getElementById("q6sp").value.trim();qf().who=1;mClose();touch();location.hash="quick-done"}
+function who(){const m=S.meta;if((m.pname&&m.q5spec)||qf().who){mClose();QG.h="quick-done";return}sh(`<h3>باقي سطرين</h3><p>يطلعون في التقارير والسيرة. تقدر تتركهم.</p><label>اسم مدير المدرسة<input id="q6pn" value="${X(m.pname||"")}"></label><label>تخصصك<input id="q6sp" value="${X(m.q5spec||"")}"></label>${btn("جهّز ملفي","Q58.whoOk()","q5g")}`)}
+function whoOk(){S.meta.pname=document.getElementById("q6pn").value.trim();S.meta.q5spec=document.getElementById("q6sp").value.trim();qf().who=1;mClose();touch();QG.h="quick-done"}
 /* ملف PDF للإرسال: يُجهز أولاً، ثم زر جديد يفتح المشاركة */
 async function send(){if(typeof htmlToImage==="undefined"){toast("التجهيز يحتاج إنترنت أول مرة. جرّب «شوفه واطبعه»");return}const sf=saveFile,cs=navigator.canShare;let F=null;doPrint(html(),1);toast("أجهّز ملفك… خله مفتوح");await new Promise(r=>setTimeout(r,2600));
  try{saveFile=(n,b)=>{F=b};navigator.canShare=()=>false;await prIOS()}catch(e){console.warn(e)}finally{saveFile=sf;try{delete navigator.canShare;if(cs&&navigator.canShare!==cs)navigator.canShare=cs}catch(e){}}
@@ -12253,7 +12256,7 @@ const _r=render;render=function(){rd();const r=_r.apply(this,arguments);try{home
 window.Q58={pix:()=>ids().map(id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)}).filter(Boolean).slice(0,3),prog:()=>{const a=ids().filter(i=>!isOk(i)),z=a.find(i=>!li(i).skip);return{n:okN(),t:rows().length,next:z?row(z)[2]:""}},/* صفحات الكتاب في البداية: الصفحة الجاية، ثم صور المعلم، ثم صفحات من بنود ثانية */book:()=>{const o=[],pic=id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)||""},put=(id,k)=>{const x=row(id);if(o.length<3&&!o.some(y=>y.id===id||(y.n===x[1]&&!k)))o.push({id,n:x[1],t:x[2].replace(/\s*\([^)]*\)/,""),u:pic(id),next:k===1})},A=ids(),e=A.filter(i=>!isOk(i)),z=e.find(i=>!li(i).skip);if(z)put(z,1);A.filter(pic).forEach(i=>put(i,2));e.forEach(i=>put(i));A.forEach(i=>put(i));return o},open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
  start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("اكتب اسمك ومدرستك");return}begin(d);rr();scrollTo(0,0)},
  data(){const m=S.meta;sh(`<h3>بياناتي</h3>${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"],["pname","مدير المدرسة"],["q5spec","تخصصك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" value="${X(m[x[0]]||"")}"></label>`).join("")}${btn("احفظ","Q58.dataOk()","q5g")}`)},
- dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("الاسم والمدرسة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();location.hash='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
+ dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("الاسم والمدرسة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();QG.h='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
 })();
 </script>
 <script id="v59">
@@ -12427,6 +12430,6 @@ window.G59={read,table,geo,xls};
 </script>
 <script>if(!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))document.documentElement.classList.add("v62noios")</script>
 <script src="js/config.js"></script>
-<script src="js/live.js?v=94"></script>
+<script src="js/live.js?v=95"></script>
 <script src="js/cloud.js?v=92"></script>
 <script>__boot()</script></body></html>
