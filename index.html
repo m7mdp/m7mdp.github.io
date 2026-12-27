@@ -11975,6 +11975,8 @@ html body .q6 .q6o .v88a{background:#e9b949}html body .q6 .q6o .v88a b,html body
 .v88f .p1,.v88f .p2{opacity:1;filter:brightness(.62)}.v88f em{transition:opacity .2s}.v88f .p1 em,.v88f .p2 em{opacity:0}
 html body.q58 .q6 .q6n>button:first-child,html body.q58 .q6 .q6n>button:last-child{color:#e9b949}
 html body.q58 .q6 .q6p .v88m{color:#e9b949;border-color:#e9b949}
+/* v90: الآيفون يغطي شريطاً تحت الساعة (نحو 36px) فلا يستجيب الزر العلوي؛ تنزل الأزرار تحته */
+@media (max-width:899px){html body.q58 .q6{padding-top:calc(10px + min(36px,env(safe-area-inset-top,0px)*.6))}}
 </style>
 <script id="v58">
 /* ===== v58: الملف السريع: 13 شاهداً، صورة أو «ما عندي»، ثم غلاف ومقدمة وسيرة وفواصل وتقارير وخاتمة ===== */
