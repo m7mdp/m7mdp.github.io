@@ -68,19 +68,25 @@
   L.start = function (P0, cn, cj, cs) {
     var full = P0.n >= P0.t;
     setTimeout(play, 0);
-    return '<div class="q6dh v88d"><div class="v88t"><h1>ملفك<br><em>ينتظرك</em></h1><div class="v88n"><b>' + ar(P0.n ? P0.n : P0.t) + "</b>" + (full ? "كل صفحاتك جاهزة" : P0.n ? "من " + ar(P0.t) + " صفحة جاهزة" : "صفحة تنتظر صورك") + "</div></div>"
+    return '<div class="q6dh v88d"><div class="v88t"><h1>ملفك<br><em>ينتظرك</em></h1><div class="v88n"><b>' + ar(P0.n ? P0.n : P0.t) + "</b>" + (full ? "كل صفحاتك جاهزة" : P0.n ? "من " + ar(P0.t) + " صفحة جاهزة" : "صفحة، وكل صفحة بصورة") + "</div></div>"
       + '<div class="v88g" aria-hidden="true" data-n="' + esc1(cn) + '" data-j="' + esc1(cj) + '" data-s="' + esc1(cs) + '"><canvas class="v92c"></canvas></div>'
-      + L.seg(P0.n, P0.t) + '<p class="v88x">' + (full ? "ملفك مكتمل، راجعه واطبعه" : P0.next ? (P0.n ? "التالي: " : "ابدأ بـ: ") + "<b>" + esc1(P0.next) + "</b>" : "والباقي تركته فاضي") + "</p></div>";
+      + L.seg(P0.n, P0.t) + '<p class="v88x">' + (full ? "ملفك مكتمل، راجعه واطبعه" : P0.next ? (P0.n ? "التالي: " : (P0.hi ? "أهلاً " + esc1(P0.hi) + "، " : "") + "ابدأ بـ: ") + "<b>" + esc1(P0.next) + "</b>" : "والباقي تركته فاضي") + "</p></div>";
   };
   /* ---------- الكتاب (v92): ورق ينحني، وعنوان البند، وصورة تنزل كاملة، وختم ---------- */
-  var SP = [["cert", "البند ٢", "المجتمع المهني"], ["group", "البند ٤", "الاستراتيجيات"], ["cup", "البند ٨", "البيئة التعليمية"]];
+  var SP0 = [["cert", "البند ٢", "شهادة دورة"], ["group", "البند ٤", "استراتيجية تدريس"], ["cup", "البند ٨", "البيئة التعليمية"]];
+  /* صفحات الكتاب: الأولى هي صفحة المعلم الجاية، ولكل صفحة رسمة مختلفة */
+  function spreads() {
+    var L0 = []; try { L0 = window.Q58.book() || []; } catch (e) {} var used = {};
+    var o = L0.map(function (b) { var ex = b.id === "rem" ? [["sheet"], ["paper"]] : EX[b.id] || EX[BYN[b.n]] || [["cert"]], a = ex.filter(function (x) { return !used[x[0]]; })[0] || ex[0]; if (!b.u) used[a[0]] = 1; return [a[0], b.next ? "صفحتك الجاية" : "البند " + ar(b.n), b.t, b.u]; });
+    for (var i = 0; o.length < 3; i++) o.push(SP0[i]); return o;
+  }
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function io(x) { x = cl(x); return x * x * (3 - 2 * x); }
   function back(x) { x = cl(x) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; }
   function svgImg(s) { var i = new Image(); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" ')); return i; }
-  function Book(g, cv, own, txt) {
+  function Book(g, cv, SP, txt) {
     var TW = 400, TH = 544, x = cv.getContext("2d"), pg = [], w = 100, W = 0, H = 0, dpr = 1, OX = 17, OY = 60;
-    var FN = "MohanadH,Tajawal,sans-serif", imgs = SP.map(function (s, i) { if (own[i]) { var m = new Image(); m.src = own[i]; return m; } return svgImg(P[s[0]]); });
+    var FN = "MohanadH,Tajawal,sans-serif", imgs = SP.map(function (s, i) { if (s[3]) { var m = new Image(); m.src = s[3]; return m; } return svgImg(P[s[0]]); });
     var tex = function () { var c = document.createElement("canvas"); c.width = TW; c.height = TH; return c; };
     var rr = function (c, X, Y, a, b, r) { c.beginPath(); c.moveTo(X + r, Y); c.arcTo(X + a, Y, X + a, Y + b, r); c.arcTo(X + a, Y + b, X, Y + b, r); c.arcTo(X, Y + b, X, Y, r); c.arcTo(X, Y, X + a, Y, r); c.closePath(); };
     var fitT = function (c, t, s, max, wt) { do { c.font = wt + " " + s + "px " + FN; s -= 2; } while (s > 16 && c.measureText(t).width > max); };
@@ -100,8 +106,11 @@
       var c = cn.getContext("2d"), a = io(k * 1.6), b = io(k * 1.5 - .5); paper(c, dark ? "#195649" : "#f3eddd");
       c.strokeStyle = dark ? "#e9b94955" : "#d9cba6"; c.lineWidth = 2.5; rr(c, 30, 30, TW - 60, TH - 60, 8); c.stroke();
       c.textAlign = "center"; c.direction = "rtl"; c.globalAlpha = a; c.fillStyle = dark ? "#e9b949" : "#a57816"; c.font = "800 34px " + FN; c.fillText(SP[i][1], TW / 2, 215 + (1 - a) * 18);
-      c.fillStyle = dark ? "#fff" : "#1f6b5c"; fitT(c, SP[i][2], 58, TW - 90, 800); c.fillText(SP[i][2], TW / 2, 290 + (1 - a) * 18); c.globalAlpha = 1;
-      if (b > 0) { c.strokeStyle = "#e9b949"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(TW / 2 + 90, 338); c.lineTo(TW / 2 + 90 - 180 * b, 338); c.stroke(); }
+      c.fillStyle = dark ? "#fff" : "#1f6b5c"; c.font = "800 54px " + FN;
+      /* العنوان الطويل على سطرين */
+      var ws = SP[i][2].split(" "), ln = [SP[i][2]], j, best = 1e9; if (c.measureText(ln[0]).width > TW - 90) for (j = 1; j < ws.length; j++) { var p1 = ws.slice(0, j).join(" "), p2 = ws.slice(j).join(" "), m = Math.max(c.measureText(p1).width, c.measureText(p2).width); if (m < best) { best = m; ln = [p1, p2]; } }
+      fitT(c, ln.length > 1 && c.measureText(ln[1]).width > c.measureText(ln[0]).width ? ln[1] : ln[0], 54, TW - 80, 800); ln.forEach(function (t, n) { c.fillText(t, TW / 2, 285 + n * 64 + (1 - a) * 18); }); c.globalAlpha = 1; var ly = 268 + ln.length * 64;
+      if (b > 0) { c.strokeStyle = "#e9b949"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(TW / 2 + 90, ly); c.lineTo(TW / 2 + 90 - 180 * b, ly); c.stroke(); }
     }
     /* الصفحة اليسرى */
     var R = [-.05, .045, -.035], PX = 44, PY = 54, PW = 312, PH = 234;
@@ -189,8 +198,8 @@
     this.openAt = OPEN; this.loop = LOOP; this.cover = drawCover; drawCover();
   }
   function play() {
-    var me = ++run, g = q(".v88g"), cv = g && q("canvas", g); if (!cv) return; var d = g.dataset, own = []; try { own = window.Q58.pix() || []; } catch (e) {}
-    var B = new Book(g, cv, own, [d.n, d.j, d.s]), t = 0, last = 0; BK = B;
+    var me = ++run, g = q(".v88g"), cv = g && q("canvas", g); if (!cv) return; var d = g.dataset;
+    var B = new Book(g, cv, spreads(), [d.n, d.j, d.s]), t = 0, last = 0; BK = B;
     if (ro) ro.disconnect(); B.size(); if (window.ResizeObserver) { ro = new ResizeObserver(function () { B.size(); B.draw(still ? 4.5 : t); }); ro.observe(g); }
     if (document.fonts && document.fonts.load) document.fonts.load("800 40px MohanadH", "ملف").then(function () { B.cover(); if (still) B.draw(4.5); }, function () {});
     window.__bk = B;
