@@ -66,39 +66,142 @@
 
   /* ---------- شاشة البداية ---------- */
   L.start = function (P0, cn, cj, cs) {
-    var full = P0.n >= P0.t, pics = []; try { pics = window.Q58.pix() || []; } catch (e) {}
-    var dm = pics.map(function (u) { return '<img src="' + esc1(u) + '" alt="">'; }).concat([P.group, P.cert, P.cup]).slice(0, 3);
-    var leaf = dm.map(function (h, i) {
-      return '<div class="v88l" style="--i:' + (i + 1) + '"><div class="v88p"><div class="v88h" style="--r:' + [-4, 3, -2][i] + 'deg">' + h + "</div>" + [82, 70, 76, 48].map(function (l, j) { return '<i style="top:' + (62 + j * 7) + "%;--l:" + l + "%;--t:" + (.75 + j * .13) + 's"></i>'; }).join("") + '<div class="v88k">✓</div></div><div class="v88p k"></div></div>';
-    }).reverse().join("");
+    var full = P0.n >= P0.t;
     setTimeout(play, 0);
     return '<div class="q6dh v88d"><div class="v88t"><h1>ملفك<br><em>ينتظرك</em></h1><div class="v88n"><b>' + ar(P0.n ? P0.n : P0.t) + "</b>" + (full ? "كل صفحاتك جاهزة" : P0.n ? "من " + ar(P0.t) + " صفحة جاهزة" : "صفحة تنتظر صورك") + "</div></div>"
-      + '<div class="v88g" aria-hidden="true"><div class="v88i"><div class="v88w"><div class="v88b"><div class="v88e"></div>' + leaf
-      + '<div class="v88l cov" style="--i:0"><div class="v88p"><b>ملف الأداء<br>الوظيفي</b><em>' + esc1(cn) + "</em><small>" + esc1(cj) + "</small><small>" + esc1(cs) + '</small></div><div class="v88p k"></div></div></div></div></div></div>'
+      + '<div class="v88g" aria-hidden="true" data-n="' + esc1(cn) + '" data-j="' + esc1(cj) + '" data-s="' + esc1(cs) + '"><canvas class="v92c"></canvas></div>'
       + L.seg(P0.n, P0.t) + '<p class="v88x">' + (full ? "ملفك مكتمل، راجعه واطبعه" : P0.next ? (P0.n ? "التالي: " : "ابدأ بـ: ") + "<b>" + esc1(P0.next) + "</b>" : "والباقي تركته فاضي") + "</p></div>";
   };
-  var run = 0, ro = null;
-  async function play() {
-    var me = ++run, g = q(".v88g"); if (!g) return; var b = q(".v88b", g), cov = q(".cov", g), lv = [].slice.call(g.querySelectorAll(".v88l:not(.cov)")).reverse();
-    var ok = function () { return me === run && g.isConnected; };
-    var fit = function () { if (g.clientHeight) b.style.setProperty("--w", Math.max(60, Math.min(g.clientWidth / 2.12, g.clientHeight / 1.56, 400)) + "px"); };
-    if (ro) ro.disconnect(); fit(); if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(g); }
-    if (still) { b.classList.add("open"); cov.classList.add("on"); lv[0].firstChild.classList.add("in"); return; }
-    var shut = function () { b.classList.remove("open"); cov.classList.remove("on"); lv.forEach(function (l) { l.classList.remove("on"); }); };
-    await wait(1500);
-    while (ok()) {
-      if (document.hidden) { await wait(1000); continue; }
-      b.classList.add("open"); cov.classList.add("on"); await wait(950);
-      for (var i = 0; i < 3; i++) { if (!ok()) return; lv[i].firstChild.classList.add("in"); await wait(2250); if (!ok()) return; if (i < 2) { lv[i].classList.add("on"); await wait(750); } }
-      if (!ok()) return; lv[1].classList.remove("on"); await wait(130); lv[0].classList.remove("on"); await wait(130);
-      if (!ok()) return; shut(); await wait(1100); lv.forEach(function (l) { l.firstChild.classList.remove("in"); }); await wait(2400);
+  /* ---------- الكتاب (v92): ورق ينحني، وعنوان البند، وصورة تنزل كاملة، وختم ---------- */
+  var SP = [["cert", "البند ٢", "المجتمع المهني"], ["group", "البند ٤", "الاستراتيجيات"], ["cup", "البند ٨", "البيئة التعليمية"]];
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function io(x) { x = cl(x); return x * x * (3 - 2 * x); }
+  function back(x) { x = cl(x) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; }
+  function svgImg(s) { var i = new Image(); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" ')); return i; }
+  function Book(g, cv, own, txt) {
+    var TW = 400, TH = 544, x = cv.getContext("2d"), pg = [], w = 100, W = 0, H = 0, dpr = 1, OX = 17, OY = 60;
+    var FN = "MohanadH,Tajawal,sans-serif", imgs = SP.map(function (s, i) { if (own[i]) { var m = new Image(); m.src = own[i]; return m; } return svgImg(P[s[0]]); });
+    var tex = function () { var c = document.createElement("canvas"); c.width = TW; c.height = TH; return c; };
+    var rr = function (c, X, Y, a, b, r) { c.beginPath(); c.moveTo(X + r, Y); c.arcTo(X + a, Y, X + a, Y + b, r); c.arcTo(X + a, Y + b, X, Y + b, r); c.arcTo(X, Y + b, X, Y, r); c.arcTo(X, Y, X + a, Y, r); c.closePath(); };
+    var fitT = function (c, t, s, max, wt) { do { c.font = wt + " " + s + "px " + FN; s -= 2; } while (s > 16 && c.measureText(t).width > max); };
+    var paper = function (c, col) { c.fillStyle = col; c.fillRect(0, 0, TW, TH); };
+    /* الغلاف */
+    var cov = tex(), covB = tex(), plain = tex(), fr = [tex(), tex(), tex()], bk = [tex(), tex(), tex()];
+    function drawCover() {
+      var c = cov.getContext("2d"), gr = c.createLinearGradient(0, 0, TW, TH); gr.addColorStop(0, "#26796a"); gr.addColorStop(1, "#185a4d"); c.fillStyle = gr; c.fillRect(0, 0, TW, TH);
+      c.fillStyle = "#e9b949"; c.fillRect(TW - 26, 0, 26, TH); c.fillStyle = "#0002"; c.fillRect(TW - 32, 0, 6, TH);
+      c.strokeStyle = "#e9b94966"; c.lineWidth = 2.5; rr(c, 20, 20, TW - 72, TH - 40, 10); c.stroke();
+      c.textAlign = "center"; c.direction = "rtl"; var m = (TW - 32) / 2; c.fillStyle = "#fff"; c.font = "800 54px " + FN; c.fillText("ملف الأداء", m, 190); c.fillText("الوظيفي", m, 258);
+      c.fillStyle = "#e9b949"; fitT(c, txt[0], 42, 290, 800); c.fillText(txt[0], m, 335); c.fillStyle = "#d3e5df"; [txt[1], txt[2]].filter(Boolean).forEach(function (t, i) { fitT(c, t, 29, 290, 400); c.fillText(t, m, 385 + i * 40); });
+      c = plain.getContext("2d"); paper(c, "#fbf7ec");
     }
+    /* الصفحة اليمنى: عنوان البند وخط ذهبي ينرسم */
+    function drawTitle(cn, i, k, dark) {
+      var c = cn.getContext("2d"), a = io(k * 1.6), b = io(k * 1.5 - .5); paper(c, dark ? "#195649" : "#f3eddd");
+      c.strokeStyle = dark ? "#e9b94955" : "#d9cba6"; c.lineWidth = 2.5; rr(c, 30, 30, TW - 60, TH - 60, 8); c.stroke();
+      c.textAlign = "center"; c.direction = "rtl"; c.globalAlpha = a; c.fillStyle = dark ? "#e9b949" : "#a57816"; c.font = "800 34px " + FN; c.fillText(SP[i][1], TW / 2, 215 + (1 - a) * 18);
+      c.fillStyle = dark ? "#fff" : "#1f6b5c"; fitT(c, SP[i][2], 58, TW - 90, 800); c.fillText(SP[i][2], TW / 2, 290 + (1 - a) * 18); c.globalAlpha = 1;
+      if (b > 0) { c.strokeStyle = "#e9b949"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(TW / 2 + 90, 338); c.lineTo(TW / 2 + 90 - 180 * b, 338); c.stroke(); }
+    }
+    /* الصفحة اليسرى */
+    var R = [-.05, .045, -.035], PX = 44, PY = 54, PW = 312, PH = 234;
+    function photo(c, i, a, b) { c.fillStyle = "#fff"; c.fillRect(-a / 2 - 9, -b / 2 - 9, a + 18, b + 18); var m = imgs[i]; if (m.complete && m.naturalWidth) { var s = Math.max(a / m.naturalWidth, b / m.naturalHeight), q1 = a / s, q2 = b / s; c.drawImage(m, (m.naturalWidth - q1) / 2, (m.naturalHeight - q2) / 2, q1, q2, -a / 2, -b / 2, a, b); } }
+    function drawPage(i, s) {
+      var c = fr[i].getContext("2d"), j; paper(c, "#fffdf8"); c.setLineDash([10, 8]); c.strokeStyle = "#c99a35"; c.lineWidth = 2.5; c.fillStyle = "#fdf5e0"; rr(c, PX, PY, PW, PH, 8); c.fill(); c.stroke(); c.setLineDash([]);
+      if (s.ph >= 1) { c.save(); c.translate(TW / 2, PY + PH / 2); c.rotate(R[i]); c.shadowColor = "#14233b55"; c.shadowBlur = 14; c.shadowOffsetY = 6; c.fillStyle = "#fff"; c.fillRect(-PW / 2 - 9, -PH / 2 - 9, PW + 18, PH + 18); c.shadowColor = "transparent"; photo(c, i, PW, PH); c.restore(); }
+      c.strokeStyle = "#b9c5d6"; c.lineWidth = 13; c.lineCap = "round"; [312, 262, 288, 180].forEach(function (l, n) { var k = io(s.ln * 2.2 - n * .4); if (k > 0) { c.beginPath(); c.moveTo(TW - 50, 350 + n * 38); c.lineTo(TW - 50 - (l - 14) * k, 350 + n * 38); c.stroke(); } });
+      if (s.st > 0) { var z = s.st < 1 ? 1 + (1 - s.st) * (1 - s.st) * 1.9 : 1; c.save(); c.globalAlpha = cl(s.st * 2); c.translate(92, 446); c.rotate(-.2); c.scale(z, z); c.fillStyle = "#1f6b5c"; c.beginPath(); for (j = 0; j < 36; j++) { var a = j / 36 * 6.2832, q3 = j % 2 ? 43 : 48; c.lineTo(Math.cos(a) * q3, Math.sin(a) * q3); } c.fill(); c.strokeStyle = "#e9b949"; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 35, 0, 7); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 8; c.lineJoin = "round"; c.beginPath(); c.moveTo(-15, 1); c.lineTo(-4, 13); c.lineTo(17, -13); c.stroke(); c.restore(); }
+    }
+    /* إسقاط ثلاثي الأبعاد: المحور x من الكعب، y للأسفل، z نحو العين */
+    var A = { rx: 0, ry: 0, rz: 0, sx: 0, dy: 0 };
+    function pr(X, Y, Z) {
+      X += A.sx; var a = X * A.cy + Z * A.syy, c = -X * A.syy + Z * A.cy, b = Y * A.cx - c * A.sxx; c = Y * A.sxx + c * A.cx;
+      var s = 5.6 * w / (5.6 * w - c), e = a * s, f = b * s; return [W / 2 + e * A.cz - f * A.szz, H / 2 + A.dy + e * A.szz + f * A.cz];
+    }
+    function poly(p, col) { x.fillStyle = col; x.beginPath(); p.forEach(function (q) { x.lineTo(q[0], q[1]); }); x.closePath(); x.fill(); }
+    /* ورقة: th من 0 (يسار) إلى 1 (يمين)، وتنحني وهي تلف */
+    function leaf(F, B, th, bend, z0, big) {
+      var N = th <= 0 || th >= 1 ? 6 : Math.round(Math.max(24, Math.min(90, w / (F === B ? 7 : 4)))), ds = w * (big || 1) / N, hh = w * .68 * (big || 1), X = 0, Z = z0, i, S = [], base = th * Math.PI, lift = Math.sin(base) * bend;
+      for (i = 0; i < N; i++) {
+        var u = (i + .5) / N, f = base - lift * (u - .15) * 1.5; f = f < 0 ? 0 : f > Math.PI ? Math.PI : f; var X2 = X - Math.cos(f) * ds, Z2 = Z + Math.sin(f) * ds;
+        S.push([X, Z, X2, Z2, i, f]); X = X2; Z = Z2;
+      }
+      /* القص على حدود الورقة يخلي أطرافها ناعمة */
+      x.save(); x.beginPath(); S.forEach(function (s) {
+        var a = pr(s[0], -hh, s[1]), b = pr(s[2], -hh, s[3]), c = pr(s[2], hh, s[3]), d = pr(s[0], hh, s[1]), Q = b[0] > a[0] ? [a, b, c, d] : [b, a, d, c];
+        Q.forEach(function (q, i) { if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); }); x.closePath();
+      }); x.clip();
+      S.forEach(function (s) {
+        var a = pr(s[0], -hh, s[1]), b = pr(s[2], -hh, s[3]), c = pr(s[0], hh, s[1]), d = pr(s[2], hh, s[3]), front = b[0] < a[0], T = front ? F : B, sw = TW / N, u;
+        var l = front ? b : a, r = front ? a : b, lb = front ? d : c, rb = front ? c : d, wd = r[0] - l[0]; if (wd < .05) return; u = front ? TW - (s[4] + 1) * sw : s[4] * sw;
+        var dh = Math.abs((rb[1] - lb[1]) - (r[1] - l[1])), ov = (.9 + Math.abs(rb[0] - lb[0] - wd)) * sw / wd, ky = 1 + (dh + .8) / (lb[1] - l[1]); x.save(); x.transform(wd / sw, (r[1] - l[1]) / sw, (lb[0] - l[0]) / TH, (lb[1] - l[1]) / TH, l[0], l[1]);
+        var sr = Math.min(sw + ov, TW - u); x.drawImage(T, u, 0, sr, TH, 0, 0, sr, TH * ky);
+        var k = Math.sin(s[5]), sh = front ? k * .34 : k * .2; if (sh > .01) { x.fillStyle = "rgba(20,28,45," + sh.toFixed(3) + ")"; x.fillRect(0, 0, sw + ov, TH * ky); }
+        x.restore();
+      });
+      x.restore();
+    }
+    /* ظل على صفحة ممدودة، side: ‎-1 يسار، 1 يمين */
+    function shade(side, len, al, z) {
+      if (al < .01) return; var a = pr(0, 0, z), b = pr(side * w * Math.min(1, len), 0, z), G = x.createLinearGradient(a[0], a[1], b[0], b[1]);
+      G.addColorStop(0, "rgba(16,24,40," + al + ")"); G.addColorStop(.7, "rgba(16,24,40," + al * .55 + ")"); G.addColorStop(1, "rgba(16,24,40,0)"); var e = side * w * Math.min(1, len), h = w * .68; poly([pr(0, -h, z), pr(e, -h, z), pr(e, h, z), pr(0, h, z)], G);
+    }
+    /* الجدول الزمني: أول صفحة على مهل، والباقي أسرع، والقفلة تصفّح سريع */
+    var OPEN = 1.1, DOPEN = 1.25, ST = [2.15, 5.55, 8.3], RT = [1, .82, .74], TURN = [4.75, 7.6], DT = [1, .8], CL = 11.2, RN = 6, RD = .5, RG = .085, END = CL + (RN + 3) * RG + .75, LOOP = END + 1.1;
+    var at = function (t, s, d) { return cl((t - s) / d); };
+    function draw(t0) {
+      var t = t0 % LOOP, i, C = CL + (RN + 2) * RG, c0 = io(at(t, OPEN, DOPEN)) - io(at(t, C, .75)), T = TURN.map(function (s, n) { return io(at(t, s, DT[n])) - io(at(t, CL + (RN + 1 - n) * RG, RD)); });
+      var st = ST.map(function (s, n) { var k = (t - s) / RT[n]; return { fly: cl(k / .62), ph: k >= .62 ? 1 : 0, ln: cl((k - .75) / 1.0), st: cl((k - 1.65) / .22), k: k }; });
+      var hit = 0, sq = 0; st.forEach(function (s, n) { var a = t - ST[n] - .62 * RT[n], b = t - ST[n] - 1.85 * RT[n]; if (a > 0 && a < .5) hit += Math.sin(a * 22) * Math.exp(-a * 9) * .018; if (b > 0 && b < .5) hit += Math.sin(b * 26) * Math.exp(-b * 9) * .03; });
+      var o = c0, ph = t0 * 1.15; sq = Math.sin(at(t, OPEN - .35, .5) * Math.PI) * .05;
+      A.rx = .17 + Math.sin(ph) * .035 + my * .16; A.ry = -.3 * (1 - o) + Math.sin(ph * .7) * .05 + mx * .28 + hit; A.rz = (1 - o) * -.03 + Math.sin(ph * .8 + 1) * .016 + hit * .4; A.sx = w * .5 * (1 - o); A.dy = Math.sin(ph) * w * .025 + sq * w + Math.abs(hit) * w * .3;
+      A.cx = Math.cos(A.rx); A.sxx = Math.sin(A.rx); A.cy = Math.cos(A.ry); A.syy = Math.sin(A.ry); A.cz = Math.cos(A.rz); A.szz = Math.sin(A.rz);
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+      /* ظل الكتاب على الأرض */
+      var p = pr(-w * .5 + w * .5 * o, w * .74, 0); x.save(); x.translate(p[0], p[1] + w * .09); x.scale(1, .1); var R0 = w * (.62 + .5 * o), g2 = x.createRadialGradient(0, 0, 0, 0, 0, R0); g2.addColorStop(0, "#000a"); g2.addColorStop(1, "#0000"); x.fillStyle = g2; x.fillRect(-R0, -R0, R0 * 2, R0 * 2); x.restore();
+      st.forEach(function (s, n) { drawPage(n, s); });
+      drawTitle(covB, 0, at(t, OPEN + .75, 1.1), 1); drawTitle(bk[0], 1, at(t, TURN[0] + .55, 1)); drawTitle(bk[1], 2, at(t, TURN[1] + .45, .9));
+      /* جسم الكتاب: الغلاف الخلفي وحواف الورق */
+      var h = w * .68, q4 = function (a, b, c, z) { return [pr(a, -c, z), pr(b, -c, z), pr(b, c, z), pr(a, c, z)]; };
+      poly(q4(-w * 1.025, w * .012, h * 1.025, -w * .05), "#154a3f"); for (i = 0; i < 5; i++) poly(q4(-w * (1.004 - i * .001), 0, h, -w * (.044 - i * .009)), i % 2 ? "#fffdf8" : "#ddd5c1");
+      /* اليسار من تحت لفوق ثم اليمين، والمتحركة فوقهم */
+      var tA = [c0].concat(T), cur = c0 < 1 ? -1 : T[0] < 1 ? 0 : T[1] < 1 ? 1 : 2;
+      var LF = [{ F: cov, B: covB, t: c0, b: 0, g: 1.012 }, { F: fr[0], B: bk[0], t: T[0], b: .95 }, { F: fr[1], B: bk[1], t: T[1], b: .95 }, { F: fr[2], B: plain, t: 0, b: 0 }], rif = [], z = w * .004;
+      if (t > CL) for (i = 0; i < RN; i++) rif.push({ F: plain, B: plain, t: 1 - io(at(t, CL + i * RG, RD)), b: 1.05, r: 1 });
+      var all = [LF[0], LF[1], LF[2]].concat(t > CL ? rif.slice().reverse() : [], [LF[3]]), Lh = null, Rh = null, mv = [];
+      all.forEach(function (l) { if (l.t >= 1) Rh = l; else if (l.t > 0) mv.push(l); else if (!Lh) Lh = l; });
+      if (c0 >= 1) poly(q4(-w * .01, w * 1.025, h * 1.025, -w * .03), "#154a3f");
+      if (Rh) { leaf(Rh.F, Rh.B, 1, 0, z, Rh.g); shade(1, .16, .22, z); }
+      if (Lh) { leaf(Lh.F, Lh.B, 0, 0, z, Lh.g); if (Lh !== LF[0]) shade(-1, .16, .2, z); }
+      mv.forEach(function (m) { var c = Math.cos(m.t * Math.PI), s = Math.sin(m.t * Math.PI); if (c > 0) shade(-1, c + .35 * s + .12, .34 * s + .08, z); else shade(1, -c + .3 * s + .12, .3 * s + .06, z); });
+      mv.sort(function (a, b) { var A1 = a.t < .5 ? -1 : 1, B1 = b.t < .5 ? -1 : 1; return A1 !== B1 ? A1 - B1 : A1 < 0 ? a.t - b.t : b.t - a.t; }).forEach(function (m) { leaf(m.F, m.B, m.t, m.b, z * 2, m.g); });
+      /* الصورة وهي نازلة: فوق الكتاب كله، فلا ينقص منها شيء */
+      st.forEach(function (s, n) {
+        if (!(s.fly > 0 && s.fly < 1) || t > CL) return; var e = back(s.fly), e2 = cl(s.fly * 1.3), up = 1 - e, u = w / TW, X = -w / 2 + (n % 2 ? -1 : 1) * up * w * .32, Y = -h + (PY + PH / 2) * u - up * w * .5, c = pr(X, Y, z * 3 + Math.max(0, up) * w * 1.1), g = pr(X, Y + up * w * .5, z);
+        var k = u * (1 + up * .42), r = A.rz + R[n] + (n % 2 ? -1 : 1) * up * .55; x.save(); x.globalAlpha = e2 * .45 * (1 - Math.max(0, up) * .6); x.translate(g[0] + up * w * .1, g[1] + w * .03 + up * w * .12); x.rotate(r); x.scale(k, k); x.shadowColor = "#0b1322"; x.shadowBlur = (10 + Math.max(0, up) * 50) * dpr * k; x.shadowOffsetX = 3000 * dpr; x.fillRect(-PW / 2 - 3000 / k * Math.cos(r), -PH / 2 + 3000 / k * Math.sin(r), PW, PH); x.restore();
+        x.save(); x.globalAlpha = cl(s.fly * 5); x.translate(c[0], c[1]); x.rotate(r); x.scale(k, k * Math.cos(A.rx)); photo(x, n, PW, PH); x.restore();
+      });
+    }
+    var mx = 0, my = 0, gx = 0, gy = 0;
+    this.aim = function (a, b) { gx = a; gy = b; };
+    this.size = function () { var a = g.clientWidth, b = g.clientHeight; if (!b) return; dpr = Math.min(window.devicePixelRatio || 1, 2.5); w = Math.max(56, Math.min(a / 2.14, b / 1.56, 400)); W = a + OX * 2; H = b + OY * 2; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px"; };
+    this.draw = function (t) { mx += (gx - mx) * .1; my += (gy - my) * .1; draw(t); };
+    this.openAt = OPEN; this.loop = LOOP; this.cover = drawCover; drawCover();
   }
-  addEventListener("pointermove", function (e) { var t = q(".v88i"); if (t && !still) t.style.transform = "rotateY(" + (e.clientX / innerWidth - .5) * 30 + "deg) rotateX(" + (.5 - e.clientY / innerHeight) * 16 + "deg)"; }, { passive: true });
+  function play() {
+    var me = ++run, g = q(".v88g"), cv = g && q("canvas", g); if (!cv) return; var d = g.dataset, own = []; try { own = window.Q58.pix() || []; } catch (e) {}
+    var B = new Book(g, cv, own, [d.n, d.j, d.s]), t = 0, last = 0; BK = B;
+    if (ro) ro.disconnect(); B.size(); if (window.ResizeObserver) { ro = new ResizeObserver(function () { B.size(); B.draw(still ? 4.5 : t); }); ro.observe(g); }
+    if (document.fonts && document.fonts.load) document.fonts.load("800 40px MohanadH", "ملف").then(function () { B.cover(); if (still) B.draw(4.5); }, function () {});
+    window.__bk = B;
+    if (still) { B.draw(4.5); setTimeout(function () { B.draw(4.5); }, 400); return; }
+    (function f(n) { if (me !== run || !g.isConnected) return; if (window.__t92 == null) { if (last) t += Math.min(.05, (n - last) / 1000); last = n; B.draw(t); } requestAnimationFrame(f); })(0);
+  }
+  var run = 0, ro = null, BK = null;
+  addEventListener("pointermove", function (e) { if (BK && !still) BK.aim(e.clientX / innerWidth - .5, .5 - e.clientY / innerHeight); }, { passive: true });
   /* الدخول جوّا الكتاب ثم فتح الصفحة */
   L.dive = async function (go) {
     var d = q(".q6d.v88"); if (!d || d.classList.contains("dive")) return d ? undefined : go(); run++;
-    var b = q(".v88b", d), c = q(".cov", d); if (b) b.classList.add("open"); if (c) c.classList.add("on");
     d.classList.add("dive"); await wait(560); try { await go(); } finally { d.classList.remove("dive"); }
   };
 
