@@ -12000,6 +12000,14 @@ document.addEventListener("touchstart",e=>{b=null;if(e.touches.length!==1||!e.ta
 document.addEventListener("touchmove",e=>{if(b&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>20)far=1},{passive:true,capture:true});
 const end=e=>{const k=b;b=null;if(!k||!k.isConnected||far||Date.now()-t0>1500)return;if(e.cancelable)e.preventDefault();k.click()};
 document.addEventListener("touchend",end,{passive:false,capture:true});document.addEventListener("touchcancel",end,{capture:true})})()</script>
+<style id="v98">/* v98: نجاح الضغطة أعلى الصفحة في تسجيلاته يوافق لحظة تبدّل صور الأمثلة؛ في التطبيق المثبّت على الآيفون تثبت الصور، ورأس البطاقة وأعلى الصفحة في طبقة مستقلة */
+html.iosapp .q6 .v88f,html.iosapp .q6 .v88f *{transition:none!important;animation:none!important}
+html.iosapp body.q58 .q6 .q6p>header,html.iosapp .q6 .q6v{position:relative;z-index:20;transform:translateZ(0)}
+html.iosapp .q6 .q6p>.q6o{isolation:isolate;z-index:0}
+#dg98{position:fixed;left:0;right:0;bottom:2px;text-align:center;font:600 12px/1.4 system-ui,sans-serif;color:#e9b949;z-index:99999;pointer-events:none;direction:rtl}</style>
+<script id="v98j">/* مؤقت للتشخيص: يُحذف بعد معرفة السبب. يعدّ اللمسات التي وصلت للصفحة ومكان آخر لمسة */
+(function(){if(!document.documentElement.classList.contains("iosapp"))return;let n=0,d;
+document.addEventListener("touchstart",e=>{const t=e.touches[0];n++;if(!d||!d.isConnected){d=document.createElement("div");d.id="dg98";document.body.append(d)}d.textContent="لمسة "+n+" · المكان "+Math.round(t.clientX)+" × "+Math.round(t.clientY)},{passive:true,capture:true})})()</script>
 <script id="v58">
 /* ===== v58: الملف السريع: 13 شاهداً، صورة أو «ما عندي»، ثم غلاف ومقدمة وسيرة وفواصل وتقارير وخاتمة ===== */
 (function(){
@@ -12419,6 +12427,6 @@ window.G59={read,table,geo,xls};
 </script>
 <script>if(!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))document.documentElement.classList.add("v62noios")</script>
 <script src="js/config.js"></script>
-<script src="js/live.js?v=93"></script>
+<script src="js/live.js?v=94"></script>
 <script src="js/cloud.js?v=92"></script>
 <script>__boot()</script></body></html>

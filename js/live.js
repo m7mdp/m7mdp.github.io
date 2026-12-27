@@ -58,7 +58,7 @@
     return '<span class="v88f" aria-hidden="true">' + e.map(function (x, i) { return '<span class="p' + i + '">' + P[x[0]] + "<em>" + x[1] + "</em></span>"; }).join("") + "</span>";
   };
   setInterval(function () {
-    if (still || document.hidden) return; var f = q(".v88f"); if (!f) return; var k = f.children, n = k.length;
+    if (still || document.hidden || document.documentElement.classList.contains("iosapp")) return; var f = q(".v88f"); if (!f) return; var k = f.children, n = k.length;
     [].forEach.call(k, function (c) { c.className = "p" + ((+c.className.slice(1) + n - 1) % n); });
   }, 1900);
   /* شريط التقدم: قطعة لكل صفحة */
