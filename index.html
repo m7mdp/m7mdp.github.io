@@ -11984,7 +11984,10 @@ html body.q58 .q6 .q6p .v88m{color:#e9b949;border-color:#e9b949}
 .v88g{position:relative}.v92c{position:absolute;left:-17px;top:-60px;pointer-events:none}
 /* v90: الآيفون يغطي شريطاً تحت الساعة (نحو 36px) فلا يستجيب الزر العلوي؛ تنزل الأزرار تحته */
 @media (max-width:899px){html body.q58 .q6{padding-top:calc(10px + min(36px,env(safe-area-inset-top,0px)*.6))}}
+/* v94: في التطبيق المثبّت على الآيفون يرجع safe-area-inset-top صفراً فلا يعمل v90؛ مسافة ثابتة، وشريط صلب يمنع تظليل النظام فوق الأزرار */
+@media (max-width:899px) and (min-height:700px){html.iosapp body.q58 .q6{padding-top:46px}html.iosapp:has(body.q58)::before{content:"";position:fixed;top:0;left:0;right:0;height:12px;background:#0e1420;z-index:5;pointer-events:none}}
 </style>
+<script>if(navigator.standalone===true&&/iPhone|iPod/.test(navigator.userAgent))document.documentElement.classList.add("iosapp")</script>
 <script id="v58">
 /* ===== v58: الملف السريع: 13 شاهداً، صورة أو «ما عندي»، ثم غلاف ومقدمة وسيرة وفواصل وتقارير وخاتمة ===== */
 (function(){
