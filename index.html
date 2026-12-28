@@ -12429,6 +12429,36 @@ window.G59={read,table,geo,xls};
 })();
 </script>
 <script>if(!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))document.documentElement.classList.add("v62noios")</script>
+<style id="v107css">
+.v107 .v107l{display:grid;gap:8px;margin:10px 0}.v107 .v107r{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--a-line,#d6e0e4);border-radius:12px}
+.v107 .v107r b{flex:1;min-width:0;font-weight:600}.v107 .v107r small{display:block;opacity:.7;font-weight:400}.v107 .v107r em{font-style:normal;font-weight:700;color:#2f7a4f;white-space:nowrap}body.dk .v107 .v107r em{color:#7fd6a2}
+.v107 .v107r button{min-width:44px;min-height:44px;margin:0;padding:0}.v107 .v107n{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v107 .v107n input{width:64px;min-height:44px;text-align:center;margin:0}
+</style>
+<script id="v107">
+/* v107: الخطة الإثرائية تسحب المتقدمين من كشف الدرجات تلقائيًا، مثل الخطة العلاجية */
+(function(){
+const nm=x=>String(x||"").trim(),N=()=>Math.max(1,Math.min(15,+(S.meta.enPer||3)));
+/* لكل فصل: آخر اختبار قبلي (نفس مصدر الخطة العلاجية)، وإن لم يوجد فآخر اختبار عادي غير «حفظ» و«قراءة»؛ والبعدي يملأ «بعد» فقط */
+function src(ph){const by={},alt={};anAll().forEach(e=>{const p=v20Phase(e),g=anOf(e).gk||"";if(!anStats(e).n)return;if(p===ph)by[g]=e;else if(ph==="pre"&&p==="none"&&!/حفظ|قراءة|تلاوة/.test(anOf(e).type||e.title||""))alt[g]=e});return Object.assign(alt,by)}
+function pts(ph){const M={},by=src(ph);Object.keys(by).forEach(g=>anStats(by[g]).rows.forEach(x=>{if(typeof x.p==="number")M[nm(x.s.n)]={p:x.p,g}}));return M}
+function auto(){try{const E=(S.ev.e5_0||[])[0];if(!E||E.enrOff||typeof anAll!=="function")return 0;const by=src("pre"),K=Object.keys(by);if(!K.length)return 0;
+ const sig=N()+"|"+K.map(g=>g+":"+hsh(JSON.stringify([anOf(by[g]).scores||{},anOf(by[g]).max]))).join(",");if(E.enrSig===sig)return 0;
+ const rm=E.enrRm||[],old=E.enrAuto||[],keep=(E.enr||[]).filter(n=>old.indexOf(n)<0),add=[];
+ K.forEach(g=>anStats(by[g]).rows.filter(r=>typeof r.p==="number"&&anLvIdx(r.p)===0).sort((a,b)=>b.p-a.p).filter(r=>{const n=nm(r.s.n);return n&&rm.indexOf(n)<0&&keep.indexOf(n)<0}).slice(0,N()).forEach(r=>add.push(nm(r.s.n))));
+ E.enrSig=sig;E.enrAuto=add;E.enr=Array.from(new Set(keep.concat(add)));return 1}catch(e){console.warn("v107",e);return 0}}
+{const _r=render;render=function(){if(auto())touch();return _r.apply(this,arguments)}}
+function card(en){const L=en.enr||[],P=pts("pre"),Q=pts("post");
+ return`<div class="card smart v107"><b>⭐ الخطة الإثرائية للمتقدمين</b><p class="sm">تنسحب أسماؤهم من كشف الدرجات في البند ١٠، وتظهر في ورقة الخطة الإثرائية.</p>
+ ${L.length?`<div class="v107l">${L.map((n,i)=>{const p=P[nm(n)],q=Q[nm(n)];return`<div class="v107r"><b>${esc(n)}${p&&p.g?`<small>${esc(grpLabel(p.g))}</small>`:""}</b><em>${p?dg(Math.round(p.p))+"٪":""}${q?" ← "+dg(Math.round(q.p))+"٪":""}</em><button type="button" onclick="v107Del(${i})" aria-label="حذف ${esc(n)}">✕</button></div>`}).join("")}</div>`:`<p class="sm">${anAll().length?"ما فيه طالب وصل مستوى «متقدم» في آخر كشف.":"أضف درجات طلابك في البند ١٠، وتطلع أسماؤهم هنا."}</p>`}
+ <div class="v107n"><span>أعلى</span><input type="number" min="1" max="15" value="${N()}" onchange="v107N(this.value)" aria-label="عدد الطلاب من كل فصل"><span>طلاب من كل فصل</span><button type="button" class="ab" onclick="v107Re()">↺ أعد السحب</button></div></div>`}
+{const _p=rpPanel;rpPanel=function(en){const h=_p.apply(this,arguments);try{return h+card(en)}catch(e){console.warn("v107",e);return h}}}
+window.v107Del=function(i){const E=cur(),n=(E.enr||[])[i];if(n===undefined)return;E.enr.splice(i,1);E.enrAuto=(E.enrAuto||[]).filter(x=>x!==n);E.enrRm=(E.enrRm||[]).concat(nm(n));touch();rr();toast("حُذف من الخطة، ولن يُضاف مرة أخرى")};
+window.v107N=function(v){S.meta.enPer=Math.max(1,Math.min(15,+v||3));touch();rr()};
+window.v107Re=function(){const E=cur();E.enrRm=[];E.enrSig="";auto();touch();rr();toast("✓ انسحبت أسماء المتقدمين من الكشف")};
+/* ورقة الخطة: درجة قبل وبعد من الكشف نفسه */
+{const _b=genBody;genBody=function(g){let h=_b.apply(this,arguments);if(!g||g.t!=="ep")return h;try{const P=pts("pre"),Q=pts("post");epNames().forEach(n=>{const p=P[nm(n)],q=Q[nm(n)];if(!p&&!q)return;const a=`<td>${esc(n)}</td>`,i=h.indexOf(a);if(i<0)return;let t=h.slice(i);[p,q].forEach((x,k)=>{let c=0;t=t.replace(/<td class="gline"><\/td>/g,m=>c++===(k&&p?0:k)&&x?`<td class="c">${dg(Math.round(x.p))}٪</td>`:m)});h=h.slice(0,i)+t})}catch(e){}return h}}
+})();
+</script>
 <style id="v105">
 /* v105: جدول تبادل الزيارات: كل زيارة بطاقة على الجوال، والتاريخ يظهر كاملًا على الآيباد */
 html body .vit .v19vd{min-width:0}
