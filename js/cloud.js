@@ -79,6 +79,8 @@
   /* v102: القفل: الملف السريع والمفصّل لا يُفتحان إلا بحساب وافق عليه المدير */
   function doorOn() { return false; }
   function hasSession() { try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch (e) {} return /access_token=|[?&]code=|error_description=/.test(location.href); }
+  var START = "login", PLAN = (location.search.match(/[?&]plan=(quick|full)/) || [])[1] || "";
+  function knownHere() { try { if (localStorage.getItem("cloud_last_uid") || localStorage.getItem("lgName")) return true; } catch (e) {} return navigator.standalone === true || matchMedia("(display-mode:standalone)").matches; }
   function guestWrite() { return IDB.set("guest", { S: JSON.stringify(S), T: themeJson(), at: Date.now() }); }
   async function openDoor() {
     var g = await IDB.get("guest");
@@ -142,6 +144,9 @@
     if (secretKey(CFG.SUPABASE_ANON_KEY)) { GATE = { v: "error", msg: "تم إيقاف الموقع للحماية: المفتاح المكتوب في js/config.js مفتاح سري (Secret / service_role) لا يجوز نشره. استبدله فوراً بالمفتاح العام Publishable، ثم من لوحة Supabase أنشئ مفتاحاً سرياً جديداً وألغِ القديم." }; drawGate(); return; }
     GATE = { v: "loading" }; drawGate();
     if (SHARE) { bootShare(); return; }
+    /* الزائر الجديد يشوف صفحة النماذج والأسعار؛ ومن سبق دخوله أو ثبّت التطبيق تفتح له شاشة الدخول */
+    var hv = (location.hash.match(/^#(login|signup)$/) || [])[1]; if (hv) { START = hv; history.replaceState(null, "", location.pathname + location.search); }
+    if (!VIEW && !hv && !hasSession() && !knownHere()) { location.replace("welcome.html"); return; }
     if (!VIEW && doorOn() && !hasSession()) { openDoor().then(function () { connect(); }); }
     else offlineFirst().then(function (ok) { if (!ok) connect(); });
     window.addEventListener("online", function () { if (USER && !OFFLINE_MODE && (dirty || SYNC.retry)) window.save(); backOnline(); });
@@ -166,7 +171,7 @@
       if (session) return afterLogin(session.user);
       if (GUEST || (GATE && GATE.v === "start")) return;
       if (r && r.error && isNet(r.error)) return autoOffline().then(function (ok) { if (!ok) { GATE = { v: "login" }; drawGate(); } });
-      GATE = { v: "login" }; drawGate();
+      GATE = { v: START }; drawGate();
     }).catch(async function (e) { console.warn(e); if (GUEST || (GATE && GATE.v === "start")) return; if (await autoOffline()) return; GATE = { v: "error", msg: "تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة." }; drawGate(); });
   }
 
@@ -524,6 +529,7 @@
     else if (g.v === "login") h = "__LOGIN__";
     else if (g.v === "start") h = "__START__";
     else if (g.v === "signup") h = head("إنشاء حساب جديد") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
+      + (PLAN ? '<p class="w" style="margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#e9b949;color:#14233b;font-weight:700">' + (PLAN === "quick" ? "النسخة السريعة، ٢٩ ريالًا" : "النسخة المفصّلة، ٤٩ ريالًا للسنة") + ' <a href="welcome.html#price" style="float:left;color:inherit">غيّرها</a></p>' : "")
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
       + '<label class="w">كلمة المرور<span class="q7pw"><input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"><button type="button" aria-label="إظهار كلمة المرور" onclick="var i=this.previousElementSibling,s=i.type===\'password\';i.type=s?\'text\':\'password\';this.textContent=s?\'🙈\':\'👁\'">👁</button></span></label>'
@@ -548,7 +554,7 @@
     var back = function () { if (doorOn() && (g.v === "login" || g.v === "signup")) { var a = document.createElement("p"); a.className = "q6bk"; a.innerHTML = '<a href="javascript:CLOUD.guestBack()">رجوع للملف السريع</a>'; var bx = qs("#app .lgc") || qs("#app"); bx.appendChild(a); } };
     if (h === "__LOGIN__") { qs("#app").innerHTML = loginHtml(g); lgAnim(); loadAnnouncement(); back(); return; }
     if (h === "__START__") { qs("#app").innerHTML = startHtml(g.resume); return; }
-    var tabs = g.v === "signup" ? '<div class="lgtg lgu" style="--d:.05s"><span onclick="CLOUD.go(\'login\')">دخول</span><span class="on">حساب جديد <em>مجاناً</em></span></div>' : "";
+    var tabs = g.v === "signup" ? '<div class="lgtg lgu" style="--d:.05s"><span onclick="CLOUD.go(\'login\')">دخول</span><span class="on">اشتراك جديد</span></div>' : "";
     qs("#app").innerHTML = '<div class="lgx lgv-' + g.v + '"><div class="lgc ag">' + tabs + h + "</div>" + brandHtml() + "</div>"; lgAnim(); back();
     if (g.v === "login") loadAnnouncement();
     if (g.v === "signup") checkOpen();
@@ -557,18 +563,18 @@
   function lgSvg() { return '<svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="5" width="22" height="28" rx="3" fill="#fff"/><rect x="11" y="10" width="14" height="6" rx="1" fill="#1b2b48"/><rect x="11" y="19" width="14" height="2" rx="1" fill="#c9d2e0"/><rect x="11" y="23" width="10" height="2" rx="1" fill="#c9d2e0"/><circle cx="29" cy="30" r="10" fill="#0f1f3a" stroke="#e9b949" stroke-width="2.5"/><path class="lghand" d="M29 24v6l4 2" stroke="#e9b949" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="lgsp" d="M2 26h6M1 31h7M3 36h6" stroke="#e9b949" stroke-width="2" stroke-linecap="round"/></svg>'; }
   function loginHtml(g) {
     var hr = new Date().getHours(), nm = "", em = g.email || ""; try { nm = localStorage.getItem("lgName") || ""; if (!/^[\u0621-\u064A ]+$/.test(nm)) nm = ""; if (!em) em = localStorage.getItem("lgEmail") || ""; } catch (e) {}
-    var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
+    var chips = [["✅", "١١ عنصراً كاملة", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
     var bg = "<s></s><s></s>", k; for (k = 0; k < 14; k++) bg += '<i style="left:' + ((k * 37 + 9) % 100) + "%;width:" + (3 + k % 5) + "px;height:" + (3 + k % 5) + "px;animation-duration:" + (8 + k % 7) + "s;animation-delay:-" + (k * 1.9 % 11).toFixed(1) + 's"></i>';
     return '<div class="lgx lgv-login"><div class="lgc"><div class="lgbgm" aria-hidden="true">' + bg + '</div>'
       + '<div class="lgmh lgu" style="--d:0s"><span class="lgmlogo"><svg viewBox="0 0 24 24" fill="none" stroke="#E3BB5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v3"/><path d="M8 9h5M8 13h3"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1.3 1"/></svg></span><span><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></span></div>'
       + '<h1 class="lgu" style="--d:.12s">' + (g.note ? E(g.note) : 'أكمل ملفك <span class="lgul">من حيث توقفت<i></i></span>') + '</h1><div id="ag-ann"></div>'
-      + '<div class="lgtg lgu" style="--d:.2s"><span class="on">دخول</span><span onclick="CLOUD.go(\'signup\')">حساب جديد <em>مجاناً</em></span></div>'
+      + '<div class="lgtg lgu" style="--d:.2s"><span class="on">دخول</span><span onclick="location.href=\'welcome.html#price\'">اشتراك جديد</span></div>'
       + '<form onsubmit="CLOUD.login(event)"><label class="lgu" style="--d:.28s">البريد الإلكتروني<span class="lgf"><i><b class="lgie">✉</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><input id="ag-email" type="email" autocomplete="username email" inputmode="email" autocapitalize="off" required dir="ltr" placeholder="name@moe.gov.sa" value="' + E(em) + '"></span></label>'
       + '<label class="lgu" style="--d:.36s">كلمة المرور<span class="lgf"><i><b class="lgie">🔒</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i><input id="ag-pass" type="password" autocomplete="current-password" required minlength="6" dir="ltr" onkeyup="var c=document.getElementById(\'lgcaps\');if(c&&event.getModifierState)c.style.display=event.getModifierState(\'CapsLock\')?\'block\':\'none\'"><button type="button" class="lgeye" aria-label="إظهار كلمة المرور" onclick="CLOUD.eye(this)"><b class="lgie">👁</b><svg class="lgis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small id="lgcaps" class="lgcaps">⇪ زر الحروف الكبيرة مفعّل</small></label>'
       + '<div class="lgrow lgu" style="--d:.42s"><label class="lgchk"><input type="checkbox" id="ag-rem" ' + (em || /Mobi|iPhone|Android/i.test(navigator.userAgent) ? "checked" : "") + '> تذكّرني</label><a href="javascript:CLOUD.go(\'forgot\')">نسيت كلمة المرور؟</a></div>'
       + '<div class="ag-err" id="ag-err"></div><button class="lgbt lgu" style="--d:.5s" type="submit"><span>افتح ملفي</span> <b>←</b></button></form>' + '<button type="button" class="lggo lgu" style="--d:.56s" onclick="CLOUD.gLogin()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> <span>المتابعة بحساب Google</span></button>'
       + '<div class="lgmcr lgu" style="--d:1.35s">تصميم أ / محمد بادي العصيمي</div>'
-      + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="javascript:CLOUD.go(\'signup\')">أنشئ ملفك مجاناً</a></p></div>'
+      + '<p class="lgnew lgu" style="--d:.7s">ليس لديك حساب؟ <a href="welcome.html">شوف النماذج والأسعار</a></p></div>'
       + brandHtml() + '</div>';
   }
   function startHtml(resume) {
@@ -585,7 +591,7 @@
     var side = P ? '<div class="q8p"><p>' + (P.n ? '<b>' + ar(P.n) + '</b> من ' + ar(P.t) + ' صفحة جاهزة' : '<b>' + ar(P.t) + '</b> صفحة تنتظر صورك') + '</p><i><u style="width:' + Math.round(P.n / P.t * 100) + '%"></u></i><small>' + (P.n >= P.t ? "ملفك مكتمل، راجعه واطبعه" : P.next ? (P.n ? "التالي: " : "ابدأ بـ: ") + "<b>" + E(P.next) + "</b>" : "والباقي تركته فاضي") + '</small></div>'
       : '<ul id="q7fs"><li><b>📊</b>إحصائيات تلقائية</li><li><b>🗂</b>٣٦ شاهداً على مادتك</li><li><b>▦</b>طباعة بالباركود</li></ul>';
     return '<div class="q6d' + (resume == null ? "" : " q6rs") + (P ? " v88" : "") + '">' + dots + '<i class="q6r" aria-hidden="true"></i><div class="q6dl">' + lgSvg() + "<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>"
-      + (P ? window.LIVE.start(P, cn, cj, cs) : '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>' + (P ? (P.n >= P.t ? "كل صفحاتك جاهزة" : "باقي تضيف صورك") : "🎁 مجاني بالكامل · فقط ضيف صورك") + '</p><div class="q7cv"><div aria-hidden="true"><b>ملف الأداء<br>الوظيفي</b><em id="q7cn">' + E(cn) + '</em><i id="q7cj">' + E(cj) + '</i><i id="q7cs">' + E(cs) + '</i></div>' + side + '</div></div>')
+      + (P ? window.LIVE.start(P, cn, cj, cs) : '<div class="q6dh"><h1>' + (resume == null ? "اكتب اسمك،<br><em>وملفك يتجهز</em>" : "ملفك<br><em>ينتظرك</em>") + '</h1><p>' + (P ? (P.n >= P.t ? "كل صفحاتك جاهزة" : "باقي تضيف صورك") : "فقط ضيف صورك") + '</p><div class="q7cv"><div aria-hidden="true"><b>ملف الأداء<br>الوظيفي</b><em id="q7cn">' + E(cn) + '</em><i id="q7cj">' + E(cj) + '</i><i id="q7cs">' + E(cs) + '</i></div>' + side + '</div></div>')
       + (resume == null ? '<div class="q6df"><form onsubmit="CLOUD.guestStart(event)">' + f("tname", "اسمك", "name", "محمد العصيمي") + f("sch", "مدرستك", "organization", "مدرسة السلام الابتدائية") + f("q5sub", "مادتك", "off", "الدراسات الإسلامية", true) + '<button type="submit">افتح ملفي</button></form>'
       + '<div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>' : '<div class="q6df"><form onsubmit="event.preventDefault();LIVE.dive(CLOUD.guestBack)">' + (P && !P.n ? "" : "<p>" + (fn ? "أهلاً " + E(fn) + "، " : "") + "شغلك محفوظ على هذا الجهاز</p>") + '<button type="submit">' + (P && !P.n ? "ابدأ ملفك" : P && P.n >= P.t ? "افتح ملفك" : "كمّل ملفك") + '</button></form><div class="q6da"><a href="javascript:CLOUD.go(\'login\')">عندي حساب</a><a href="javascript:CLOUD.go(\'signup\')">الملف المفصّل<small>كل الشواهد، وياخذ وقت أطول</small></a></div></div>')
       + '<div class="q6dc">تصميم أ / محمد بادي العصيمي</div></div>';
@@ -614,7 +620,7 @@
     setTimeout(function () { li.innerHTML = "<b>" + f[0] + "</b>" + f[1]; [].forEach.call(u.children, function (x) { x.classList.remove("new"); }); li.classList.remove("out"); li.classList.add("new"); }, 350);
   }, 1600);
   function brandHtml() {
-    var chips = [["🎁", "مجاني بالكامل", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
+    var chips = [["✅", "١١ عنصراً كاملة", "fr"], ["🗂", "٣٦ شاهداً على مادتك"], ["📊", "إحصائيات تلقائية"], ["▦", "طباعة بالباركود"], ["📅", "تقويم ١٤٤٨ مدمج"], ["📝", "تقارير مكتوبة جاهزة", "nw"]];
     return ''
       + '<div class="lgr"><i class="lgring"></i><div class="lgb lgu" style="--d:.1s">' + lgSvg() + '<div><b>ملف الأداء الوظيفي</b><small>العام الدراسي ١٤٤٨هـ</small></div></div>'
       + '<div class="lgh lgu" id="lgh" style="--d:.2s">' + LGH[0][0] + '<br><span>' + LGH[0][1] + '</span></div>'
@@ -626,7 +632,7 @@
   function lgChips() {
     clearInterval(C.lgT3); var box = qs(".lgr .lgch"); if (!box || !window.matchMedia || !matchMedia("(max-width:820px)").matches) return;
     /* أسماء قصيرة حتى تتساوى المربعات ولا يلتف الكلام */
-    var free = ["🎁", "مجاني بالكامل"], all = [["🗂", "٣٦ شاهداً"], ["📊", "إحصائيات"], ["▦", "باركود"], ["📅", "تقويم ١٤٤٨"], ["📝", "تقارير جاهزة"]], shown = [0, 1], nx = 2, turn = 0;
+    var free = ["📝", "تقارير مكتوبة"], all = [["🗂", "٣٦ شاهداً"], ["📊", "إحصائيات"], ["▦", "باركود"], ["📅", "تقويم ١٤٤٨"], ["📝", "تقارير جاهزة"]], shown = [0, 1], nx = 2, turn = 0;
     var tile = function (c) { return "<b aria-hidden=\"true\">" + c[0] + "</b><em>" + c[1] + "</em>"; };
     box.className = "lgch q7ch";
     box.innerHTML = '<span class="fr">' + tile(free) + "</span>" + shown.map(function (i) { return "<span>" + tile(all[i]) + "</span>"; }).join("");

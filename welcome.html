@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ملف الأداء الوظيفي للمعلم</title>
+<meta name="description" content="حط صورة الشاهد وينكتب التقرير. ملف الأداء الوظيفي بعناصره الأحد عشر، جاهز للطباعة.">
+<meta name="theme-color" content="#0e1420">
+<link rel="icon" href="icons/favicon.png?v=2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Mohanad;src:url(welcome/mohanad-extrabold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:Mohanad;src:url(welcome/mohanad-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--night:#0e1420;--navy:#182338;--line:#2c3a55;--gold:#e9b949;--ink:#14233b;--mist:#eef2f7;--soft:#b9c5d9}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;background:var(--night);color:#fff;line-height:1.85;font-size:16px;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,.big{font-family:Mohanad,"Noto Kufi Arabic",sans-serif;font-weight:800;line-height:1.3;text-wrap:balance}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:#f3cb69}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #5a6b8a}
+.btn.line:hover{background:#ffffff12}
+
+header{padding:max(16px,env(safe-area-inset-top)) 0 12px}
+header .w{display:flex;align-items:center;gap:12px}
+header img{width:42px;border-radius:11px}
+header b{font-family:Mohanad;font-weight:800;font-size:21px;white-space:nowrap}
+header a{margin-inline-start:auto;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--gold);text-underline-offset:6px}
+
+.hero{padding:34px 0 76px;overflow:clip}
+.hero .w{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,84px)}
+.hero p{color:var(--soft);font-size:19px;max-width:29em;margin:18px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.turn{position:relative;aspect-ratio:1/.98;max-width:540px;width:100%;margin-inline:auto}
+.turn .rep{position:absolute;left:0;top:0;width:67%;transform:rotate(-3deg);border-radius:3px;box-shadow:0 26px 60px #000a}
+.turn .pic{position:absolute;right:0;bottom:4%;width:51%;background:#fff;padding:11px 11px 40px;transform:rotate(5deg);box-shadow:0 20px 44px #000b;color:var(--ink)}
+.turn .pic::before{content:"";position:absolute;top:-15px;right:50%;width:92px;height:29px;background:#e9b949d9;transform:translateX(50%) rotate(-4deg)}
+.turn .pic span{position:absolute;inset:auto 0 6px;text-align:center;font:700 17px Mohanad}
+
+.show{background:var(--navy);padding:72px 0}
+.show .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+h2{font-size:clamp(34px,4.4vw,52px)}
+.show ol{list-style:none;padding:0;margin-top:22px;counter-reset:s;max-width:34em}
+.show li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.show li::before{content:counter(s,arabic-indic);font:800 34px/1.1 Mohanad;color:var(--gold)}
+.show li b{display:block;font-size:18px}.show li span{color:var(--soft)}
+.vid{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 60px #0008;aspect-ratio:9/16;background:#0b111c}
+.vid video{width:100%;height:100%;object-fit:cover}
+
+.samples{background:var(--mist);color:var(--ink);padding:76px 0 60px}
+.samples>.w>p{color:#4a5a75;margin-top:6px;max-width:40em}
+.set{margin-top:44px}
+.set h3{font-size:32px}
+.set p{color:#4a5a75}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:18px}
+.row button{all:unset;cursor:zoom-in;display:block;box-sizing:border-box}
+.row button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.row img{width:100%;border-radius:3px;box-shadow:0 0 0 1px #d4dce8,0 10px 24px #14233b26}
+.row span{display:block;text-align:center;font-size:14.5px;font-weight:500;margin-top:10px}
+
+.price{padding:80px 0 70px}
+.price h2{text-align:center}
+.duo{display:grid;grid-template-columns:1.12fr 1fr;gap:22px;max-width:900px;margin:34px auto 0;align-items:center}
+.plan{border-radius:22px;padding:30px 28px 28px;background:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
+.plan.full{background:#fffdf7;color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+.plan h3{font-size:31px}
+.plan>p{color:var(--soft)}.plan.full>p{color:#4a5a75}
+.cost{display:flex;align-items:baseline;gap:10px;margin:8px 0 14px}
+.cost .big{font-size:78px;line-height:1}
+.cost span{font-weight:500}
+.plan .btn{width:100%}
+.plan.full{padding-block:40px 36px}
+.cmp{width:100%;max-width:900px;margin:44px auto 0;border-collapse:collapse;table-layout:fixed}
+.cmp caption{font:800 32px/1.4 Mohanad,sans-serif;padding-bottom:12px}
+.cmp th,.cmp td{padding:13px 10px;border-top:1px solid var(--line);text-align:center;font-weight:500;line-height:1.6}
+.cmp tbody th{text-align:start;width:44%}.cmp tr>:first-child{width:44%}
+.cmp thead td,.cmp thead th{border:0;font:800 22px Mohanad,sans-serif}
+.cmp thead th:last-child{color:var(--gold)}.cmp td:last-child{background:#e9b94914}
+.cmp td{color:var(--soft)}.cmp td:last-child{color:#fff}
+.y,.n{display:inline-block}.y{width:17px;height:9px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px)}
+.n{width:16px;height:3px;background:#5a6b8a;border-radius:2px;vertical-align:middle}
+.faq{background:var(--navy);padding:72px 0}
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 0;min-height:44px;font-weight:700;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s;margin-left:6px}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{color:var(--soft);padding-bottom:18px;max-width:38em}
+.faq .wa{margin-top:26px}.num{color:var(--soft);margin-top:10px}
+.bar{display:none}
+.after{max-width:900px;margin:26px auto 0;color:var(--soft);text-align:center}
+
+footer{border-top:1px solid var(--line);padding:28px 0 max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:14.5px}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+footer b{color:var(--gold);font-weight:700}
+
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:#0b111ce8}
+dialog img{max-width:min(94vw,640px);max-height:86dvh;border-radius:4px}
+dialog button{display:block;margin:12px auto 0;min-height:44px;padding:6px 26px;border:0;border-radius:12px;background:var(--gold);color:var(--ink);font:700 16px "Noto Kufi Arabic",Tahoma,sans-serif;cursor:pointer}
+
+@media(max-width:899px){
+ .faq{padding:56px 0}.faq .w{grid-template-columns:1fr;gap:20px}
+ .hero .vid{margin-top:2px}
+ .hero{padding:18px 0 56px}.hero .w,.show .w{grid-template-columns:1fr;gap:34px}
+ .show{padding:56px 0}.vid{width:min(290px,78vw);margin-inline:auto}
+ .samples{padding:56px 0 44px}
+ .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;gap:16px}
+ .row button{flex:0 0 62%;max-width:270px;scroll-snap-align:center}
+ .price{padding:58px 0 54px}
+}
+@media(max-width:699px){
+ .bar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:9;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#0e1420f2;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .bar.on{transform:none;visibility:visible}.bar .btn{flex:1.6}.bar .line{flex:1}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .cmp th,.cmp td{padding:12px 6px;font-size:14.5px}.cmp thead th{font-size:20px}.faq .wa{width:100%}.num{text-align:center}.hero p{font-size:17px}.go .btn{flex:1 1 40%;padding-inline:12px}.duo{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="icons/icon-192.png" alt=""><b>ملف الأداء الوظيفي</b><a href="index.html#login">دخول</a></div></header>
+<main>
+<section class="hero"><div class="w">
+ <div><h1>صورة منك،<br>والتقرير علينا</h1>
+ <p>حط صورة الشاهد من جوالك، وينكتب تقريره بأهدافه ونتائجه. ويطلع لك ملف الأداء الوظيفي كاملًا وجاهزًا للطباعة.</p>
+ <div class="go"><a class="btn" href="#price">اشترك الآن</a><a class="btn line" href="#samples">شوف النماذج</a></div></div>
+ <div class="vid"><video id="v" src="welcome/intro.mp4" poster="welcome/poster.jpg" muted playsinline loop controls preload="metadata" aria-label="فيديو قصير يعرض طريقة استخدام الموقع"></video></div>
+</div></section>
+
+<section class="show"><div class="w">
+ <div><h2>ثلاث خطوات وملفك جاهز</h2>
+ <ol><li><div><b>اختر نسختك وسجّل</b><span>السريعة بـ٢٩ ريالًا، أو المفصّلة بـ٤٩ ريالًا.</span></div></li>
+ <li><div><b>ادفع وينفتح حسابك</b><span>راسلنا على الواتساب ونعطيك طريقة الدفع.</span></div></li>
+ <li><div><b>حط صورك واطبع ملفك</b><span>من الجوال أو الكمبيوتر، وكل كلمة في التقرير تقدر تعدّلها.</span></div></li></ol></div>
+ <div class="turn"><img class="rep" src="welcome/q3.jpg" alt="نموذج تقرير استخدام السبورة الذكية كما يطبعه الموقع" width="640" height="905"><div class="pic"><img src="welcome/photo.jpg" alt="صورة سبورة ذكية في فصل" width="560" height="420"><span>صورتك</span></div></div>
+</div></section>
+
+<section class="samples" id="samples"><div class="w">
+ <h2>هذي نماذجنا</h2><p>الأسماء والدرجات تجريبية. اضغط أي صفحة تكبّرها.</p>
+ <div class="set"><h3>النسخة السريعة</h3><p>شاهد واضح لكل عنصر، بأقل وقت.</p><div class="row">
+  <button><img loading="lazy" src="welcome/q1.jpg" alt="تقرير تعزيز الانتماء الوطني بصورة مدائن صالح" width="640" height="905"><span>الانتماء الوطني</span></button>
+  <button><img loading="lazy" src="welcome/q2.jpg" alt="تقرير استراتيجية العصف الذهني" width="640" height="905"><span>العصف الذهني</span></button>
+  <button><img loading="lazy" src="welcome/q3.jpg" alt="تقرير استخدام السبورة الذكية" width="640" height="905"><span>السبورة الذكية</span></button>
+  <button><img loading="lazy" src="welcome/q4.jpg" alt="تحليل مختصر لنتائج الطلاب" width="640" height="905"><span>تحليل مختصر</span></button></div></div>
+ <div class="set"><h3>النسخة المفصّلة</h3><p>كل الشواهد، وتحليل أعمق، وأغلفة فاخرة.</p><div class="row">
+  <button><img loading="lazy" src="welcome/fc1.jpg" alt="غلاف فاخر كحلي" width="640" height="905"><span>غلاف فاخر</span></button>
+  <button><img loading="lazy" src="welcome/f1.jpg" alt="تحليل نتائج الطلاب مع المهارات والقرارات" width="640" height="905"><span>تحليل النتائج والمهارات</span></button>
+  <button><img loading="lazy" src="welcome/f2.jpg" alt="مقارنة الاختبارات وأقوى المهارات وأضعفها" width="640" height="905"><span>مقارنة الاختبارات</span></button>
+  <button><img loading="lazy" src="welcome/f3.jpg" alt="استمارة تبادل الزيارات بين المعلمين" width="640" height="905"><span>تبادل الزيارات</span></button></div></div>
+</div></section>
+
+<section class="price" id="price"><div class="w">
+ <h2>اختر نسختك</h2>
+ <div class="duo">
+ <div class="plan full"><h3>المفصّلة</h3><p>تجمع شواهدك وتحلل نتائجك طول السنة.</p><div class="cost"><span class="big">٤٩</span><span>ريالًا للسنة الدراسية كاملة</span></div>
+  <a class="btn" href="index.html?plan=full#signup">اشترك في المفصّلة</a></div>
+ <div class="plan"><h3>السريعة</h3><p>ملف واحد جاهز تسلّمه وقت التقييم.</p><div class="cost"><span class="big">٢٩</span><span>ريالًا لملف واحد</span></div>
+  <a class="btn line" href="index.html?plan=quick#signup">اشترك في السريعة</a></div>
+ </div>
+ <table class="cmp"><caption>الفرق بينهما</caption><thead><tr><td></td><th scope="col">السريعة</th><th scope="col">المفصّلة</th></tr></thead><tbody><tr><th scope="row">العناصر الأحد عشر</th><td><i class="y" role="img" aria-label="موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">التقرير ينكتب بعد الصورة</th><td><i class="y" role="img" aria-label="موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">قراءة كشف الدرجات من صورة أو Excel أو PDF</th><td><i class="y" role="img" aria-label="موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">الطباعة وحفظ PDF</th><td><i class="y" role="img" aria-label="موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">عدد الشواهد</th><td>شاهد لكل عنصر</td><td>٣٦ شاهدًا</td></tr><tr><th scope="row">تحليل النتائج</th><td>مختصر</td><td>مع المهارات والقرارات</td></tr><tr><th scope="row">الخطة العلاجية</th><td>جدول مختصر</td><td>بدرجات قبل وبعد</td></tr><tr><th scope="row">مقارنة الاختبارات</th><td><i class="n" role="img" aria-label="غير موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">أغلفة فاخرة وقوالب</th><td><i class="n" role="img" aria-label="غير موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">مساعد يكتب معك</th><td><i class="n" role="img" aria-label="غير موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr><tr><th scope="row">رابط للمدير وتصدير Word</th><td><i class="n" role="img" aria-label="غير موجود"></i></td><td><i class="y" role="img" aria-label="موجود"></i></td></tr></tbody></table>
+ <p class="after">الاشتراك لمعلم واحد.</p>
+</div></section>
+
+<section class="faq"><div class="w"><h2>أسئلة تجيك على بالك</h2><div><details><summary>كيف أدفع؟</summary><p>سجّل حسابك وراسلنا على الواتساب، ونعطيك طريقة الدفع. وبعد الدفع ينفتح حسابك.</p></details><details><summary>أقدر أجرّب قبل ما أدفع؟</summary><p>لا، الاستخدام للمشتركين فقط. وعشان تكون على بيّنة حطينا لك فيديو ونماذج من الملف نفسه.</p></details><details><summary>أي نسخة تناسبني؟</summary><p>إذا تبي ملفًا واحدًا تسلّمه وقت التقييم فخذ السريعة. وإذا تبي تجمع شواهدك طول السنة وتحلل نتائجك فخذ المفصّلة.</p></details><details><summary>أقدر أعدّل كلام التقرير؟</summary><p>إيه، كل كلمة تقدر تغيّرها قبل الطباعة.</p></details><details><summary>مين يشوف صوري ودرجات طلابي؟</summary><p>ملفك محفوظ في حسابك وما يشوفه أي معلم ثاني. ومدير الموقع ما يفتحه إلا للدعم الفني، وكل فتح يتسجّل.</p></details>
+ <a class="btn wa" href="https://wa.me/966599977579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1%20%D8%A7%D9%84%D9%88%D8%B8%D9%8A%D9%81%D9%8A" target="_blank" rel="noopener">اسألنا على الواتساب</a><p class="num"><bdi dir="ltr">0599977579</bdi></p></div></div></section>
+</main>
+<footer><div class="w"><b>تصميم أ / محمد بادي العصيمي</b><span>موقع مستقل، غير تابع لوزارة التعليم.</span><a href="privacy.html">الخصوصية</a></div></footer>
+<div class="bar" id="bar"><a class="btn" href="#price">اشترك الآن</a><a class="btn line" href="https://wa.me/966599977579?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1%20%D8%A7%D9%84%D9%88%D8%B8%D9%8A%D9%81%D9%8A" target="_blank" rel="noopener">واتساب</a></div>
+<dialog id="d"><img alt=""><button autofocus>إغلاق</button></dialog>
+<script>
+(function(){var d=document.getElementById("d"),i=d.querySelector("img");
+document.querySelectorAll(".row button").forEach(function(b){b.type="button";b.onclick=function(){var s=b.querySelector("img");i.src=s.src;i.alt=s.alt;d.showModal()}});
+d.onclick=function(){d.close()};
+var v=document.getElementById("v");if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.4}).observe(v);
+var bar=document.getElementById("bar"),see={};if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){see[x.target.className]=x.isIntersecting});bar.classList.toggle("on",!see.go&&!see.duo&&"go"in see)});[".hero .go",".duo"].forEach(function(q){o.observe(document.querySelector(q))})}
+})();
+</script>
+</body></html>
