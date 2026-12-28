@@ -1,5 +1,5 @@
 /* تطبيق ملف الأداء: يعمل دون اتصال، ويجلب أحدث نسخة عند توفر الإنترنت */
-const V = "mlf-v152-v109";
+const V = "mlf-v153-v110";
 const CORE = ["./", "./index.html", "./js/config.js", "./js/live.js?v=95", "./js/cloud.js?v=95", "./welcome.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
@@ -26,3 +26,10 @@ self.addEventListener("fetch", e => {
   }
   /* طلبات قاعدة البيانات والتخزين لا تمر بالذاكرة */
 });
+/* v110: إشعار مدير النظام بطلب اشتراك جديد */
+self.addEventListener("push", e => { let d = {}; try { d = e.data.json(); } catch (x) {}
+  e.waitUntil(Promise.all([self.registration.showNotification(d.title || "ملف الأداء", { body: d.body || "", tag: d.tag || "order", renotify: true, icon: "./icons/icon-192.png", badge: "./icons/icon-192.png", lang: "ar", dir: "rtl", data: { url: d.url || "./admin.html#req" } }),
+    self.clients.matchAll({ type: "window" }).then(l => l.forEach(c => c.postMessage({ order: 1 })))])); });
+self.addEventListener("notificationclick", e => { e.notification.close(); const u = new URL((e.notification.data || {}).url || "./admin.html#req", self.registration.scope);
+  if (u.origin !== location.origin) return;
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(l => { const c = l.find(x => new URL(x.url).pathname === u.pathname); if (c) { c.postMessage({ order: 2 }); return c.focus(); } return self.clients.openWindow(u.href); })); });
