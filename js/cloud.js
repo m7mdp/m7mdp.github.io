@@ -34,7 +34,7 @@
     del: function (k) { return this.open().then(function (d) { return new Promise(function (ok) { var tx = d.transaction("kv", "readwrite"); tx.objectStore("kv").delete(k); tx.oncomplete = function () { ok(true); }; tx.onerror = function () { ok(false); }; }); }).catch(function () { return false; }); }
   };
   function themeJson() { return JSON.stringify(Object.assign({}, TS, { cur: SV.cur, tpl: SV.tpl })); }
-  function cacheWrite(isDirty) { if (!USER || VIEW_OK) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, base: OFFLINE_MODE ? BASE : baseNow(), at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "" }); }
+  function cacheWrite(isDirty) { if (!USER || VIEW_OK) return Promise.resolve(); try { localStorage.setItem("cloud_last_uid", USER.id); } catch (e) {} return IDB.set("u:" + USER.id, { S: JSON.stringify(S), T: themeJson(), dirty: !!isDirty, base: OFFLINE_MODE ? BASE : baseNow(), at: Date.now(), email: USER.email || "", name: (PROF && PROF.full_name) || "", plan: PROF ? PROF.plan : undefined }); }
 
   /* v47: آخر حالة متزامنة مع الخادم، لدمج ما عُدّل دون اتصال مع ما أُضيف من جهاز آخر */
   var BASE = null;
@@ -80,6 +80,31 @@
   function doorOn() { return false; }
   function hasSession() { try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch (e) {} return /access_token=|[?&]code=|error_description=/.test(location.href); }
   var START = "login", PLAN = (location.search.match(/[?&]plan=(quick|full)/) || [])[1] || "";
+  /* v104: نسختان منفصلتان. من فُعّلت له السريعة لا يفتح إلا الملف السريع */
+  var WA = "966599977579", PN = { quick: "السريعة", full: "المفصّلة" }, PP = { quick: "٢٩ ريالًا", full: "٤٩ ريالًا للسنة" };
+  try { if (PLAN) localStorage.setItem("planAsk", PLAN); } catch (e) {}
+  function asked() { try { return PLAN || localStorage.getItem("planAsk") || ""; } catch (e) { return PLAN; } }
+  function quickOnly() { return !!(PROF && PROF.role !== "super_admin" && PROF.plan !== undefined && PROF.plan !== "full"); }
+  C.quick = quickOnly;
+  function stayQuick() { if (quickOnly() && loaded && S && !S.setupV) S.setupV = 1; if ((GUEST || quickOnly()) && !/^#quick/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#quick"); }
+  /* العناوين المكتوبة باليد: يرجع للملف السريع قبل أن تُرسم أي صفحة من المفصّل */
+  addEventListener("hashchange", function (e) { if (GATE || !loaded || !quickOnly() || /^#quick/.test(location.hash)) return; e.stopImmediatePropagation(); stayQuick(); window.render(); }, true);
+  function waLink(t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+  C.upWa = function () { return waLink("السلام عليكم، عندي النسخة السريعة وأبغى المفصّلة.\nحسابي: " + ((PROF && PROF.email) || "")); };
+  function planPick(cur) { return '<div class="ag-type"><span>نسختك</span>' + ["full", "quick"].map(function (k) { return '<label class="opt"><input type="radio" name="su-plan" value="' + k + '" required' + (cur === k ? " checked" : "") + "><span>" + PN[k] + "<br><small>" + PP[k] + "</small></span></label>"; }).join("") + "</div>"; }
+  function planVal() { return (qs('input[name="su-plan"]:checked') || {}).value || ""; }
+  C.order = async function (ev) {
+    ev.preventDefault(); var pl = planVal(), ph = (qs("#od-phone").value || "").trim(); err("");
+    if (!pl) return err("اختر نسختك."); if (!/^[0-9+ ]{7,20}$/.test(ph)) return err("رقم الجوال غير صحيح.");
+    busy(ev.target, true); var r = await sb.rpc("set_order", { p_plan: pl, p_phone: ph }); busy(ev.target, false);
+    if (r.error) return err("تعذر حفظ طلبك. أعد المحاولة."); PROF.plan_asked = pl; PROF.phone = ph; drawGate();
+  };
+  function pendingHtml() {
+    var k = PROF.plan_asked;
+    if (PROF.plan_asked !== undefined && (!k || !PROF.phone)) return head("باقي خطوة", "اختر نسختك واكتب جوالك عشان نفعّل حسابك.") + '<form onsubmit="CLOUD.order(event)">' + planPick(k || asked()) + '<label>رقم الجوال (واتساب)<input id="od-phone" type="tel" dir="ltr" inputmode="tel" maxlength="20" placeholder="05xxxxxxxx" required value="' + E(PROF.phone || "") + '"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">أرسل طلبي</button></form><div class="ag-links"><a href="javascript:CLOUD.logout()">تسجيل الخروج</a></div>';
+    var t = "السلام عليكم، سجّلت في ملف الأداء الوظيفي وأبغى أدفع.\nالاسم: " + (PROF.full_name || "") + (k ? "\nالنسخة: " + PN[k] + "، " + PP[k] : "") + "\nالبريد: " + (PROF.email || "");
+    return head("وصل طلبك") + '<div class="ag-st pending"><div class="ic">✓</div><b>' + (k ? "النسخة " + PN[k] + "، " + PP[k] : "حسابك ينتظر التفعيل") + "</b><p>باقي الدفع. راسلنا على الواتساب ونعطيك الطريقة، وبعدها ينفتح حسابك.</p><p class=\"sm\">" + E(PROF.full_name || "") + " · " + E(PROF.email || "") + '</p></div><div class="bar ag-c"><a class="pri v104w" target="_blank" rel="noopener" href="' + E(waLink(t)) + '">كمّل الدفع على الواتساب</a><button onclick="CLOUD.recheck()">دفعت، افتح حسابي</button><button onclick="CLOUD.logout()">تسجيل الخروج</button></div>';
+  }
   function knownHere() { try { if (localStorage.getItem("cloud_last_uid") || localStorage.getItem("lgName")) return true; } catch (e) {} return navigator.standalone === true || matchMedia("(display-mode:standalone)").matches; }
   function guestWrite() { return IDB.set("guest", { S: JSON.stringify(S), T: themeJson(), at: Date.now() }); }
   async function openDoor() {
@@ -280,7 +305,7 @@
     var ST_TXT = { guest: "محفوظ على هذا الجهاز", saved: "✔ محفوظ سحابياً", dirty: "● تعديلات بانتظار الحفظ", saving: "… جارٍ الحفظ في السحابة", offline: "⚠ غير متصل — محفوظ على هذا الجهاز وسيُرفع تلقائياً", error: "✕ تعذّر الحفظ — ستتم إعادة المحاولة", conflict: "⚠ تعارض مع جهاز آخر" };
     window.setSt = function (s) { state = s; var e = qs("#sv"); if (e) { e.textContent = ST_TXT[s] || s; e.className = "sv " + s; } var b = qs("#cbst"); if (b) { b.textContent = ST_TXT[s] || s; b.className = "cbst " + s; } };
     var R0 = window.render; C._render = R0;
-    window.render = function () { if (GATE) { drawGate(); return; } if (GUEST && !/^#quick/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#quick"); R0(); userBar(); };
+    window.render = function () { if (GATE) { drawGate(); return; } stayQuick(); R0(); userBar(); };
     window.up = cloudUp;
     window.addEventListener("beforeunload", function (e) { if (USER && (dirty || SYNC.busy)) { e.preventDefault(); e.returnValue = ""; } });
   }
@@ -513,7 +538,7 @@
   }
   C.useOffline = async function () {
     var uid = localStorage.getItem("cloud_last_uid"), cache = await IDB.get("u:" + uid);
-    OFFLINE_MODE = true; BASE = cache.base || null; USER = { id: uid, email: cache.email }; PROF = { full_name: cache.name, role: "teacher", status: "approved" };
+    OFFLINE_MODE = true; BASE = cache.base || null; USER = { id: uid, email: cache.email }; PROF = { full_name: cache.name, role: "teacher", status: "approved", plan: cache.plan };
     S = Object.assign({ meta: {}, ev: {} }, JSON.parse(cache.S)); try { TS = normTs(JSON.parse(cache.T)); TH = TS.cur; } catch (e) {}
     dirty = !!cache.dirty; migrate(); applyTheme(); GATE = null; loaded = true; document.body.classList.remove("gate"); render(); userBar(); setSt("offline");
     toast("بدون نت: تعمل على نسخة جهازك، وتُرفع تعديلاتك لما يرجع الاتصال");
@@ -529,13 +554,13 @@
     else if (g.v === "login") h = "__LOGIN__";
     else if (g.v === "start") h = "__START__";
     else if (g.v === "signup") h = head("إنشاء حساب جديد") + '<div id="ag-closed"></div><form onsubmit="CLOUD.signup(event)" id="ag-form"><div class="ag-g2">'
-      + (PLAN ? '<p class="w" style="margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#e9b949;color:#14233b;font-weight:700">' + (PLAN === "quick" ? "النسخة السريعة، ٢٩ ريالًا" : "النسخة المفصّلة، ٤٩ ريالًا للسنة") + ' <a href="welcome.html#price" style="float:left;color:inherit">غيّرها</a></p>' : "")
+      + '<div class="w">' + planPick(asked()) + '</div>'
       + '<label class="w">الاسم الكامل<input id="su-name" required maxlength="120" autocomplete="name"></label>'
       + '<label>البريد الإلكتروني<input id="su-email" type="email" required dir="ltr" autocomplete="email"></label>'
+      + '<label>رقم الجوال (واتساب)<input id="su-phone" type="tel" dir="ltr" inputmode="tel" maxlength="20" placeholder="05xxxxxxxx" required autocomplete="tel"></label>'
       + '<label class="w">كلمة المرور<span class="q7pw"><input id="su-pass" type="password" required minlength="8" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"><button type="button" aria-label="إظهار كلمة المرور" onclick="var i=this.previousElementSibling,s=i.type===\'password\';i.type=s?\'text\':\'password\';this.textContent=s?\'🙈\':\'👁\'">👁</button></span></label>'
       + '</div><div class="ag-type"><span>نوع المستخدم</span><label class="opt"><input type="radio" name="su-type" value="m" checked><span>👨‍🏫 معلم</span></label><label class="opt"><input type="radio" name="su-type" value="f"><span>👩‍🏫 معلمة</span></label></div>'
       + '<details class="q7more" id="su-more"><summary>معلومات إضافية <i>(اختياري)</i></summary><div class="ag-g2">'
-      + '<label>رقم الجوال<input id="su-phone" type="tel" dir="ltr" maxlength="20" placeholder="05xxxxxxxx"></label>'
       + '<label class="w">اسم المدرسة<input id="su-school" maxlength="150"></label>'
       + '<label>المرحلة الدراسية<select id="su-stage"><option value="">— اختر —</option>' + STAGES.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>"
       + '<label>التخصص<input id="su-spec" maxlength="100" placeholder="مثال: الدراسات الإسلامية"></label>'
@@ -544,6 +569,7 @@
       + '<div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">أنشئ حسابي</button></form>';
     else if (g.v === "forgot") h = head("استعادة كلمة المرور", "أدخل بريدك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.") + '<form onsubmit="CLOUD.forgot(event)"><label>البريد الإلكتروني<input id="ag-email" type="email" required dir="ltr"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">إرسال الرابط</button></form><div class="ag-links"><a href="javascript:CLOUD.go(\'login\')">رجوع لتسجيل الدخول</a></div>';
     else if (g.v === "reset") h = head("تعيين كلمة مرور جديدة") + '<form onsubmit="CLOUD.reset(event)"><label>كلمة المرور الجديدة<input id="rp-1" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><label>تأكيدها<input id="rp-2" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label><div class="ag-err" id="ag-err"></div><button class="pri ag-main" type="submit">حفظ كلمة المرور</button></form>' + (g.back ? '<div class="ag-links"><a href="javascript:CLOUD.recheck()">رجوع دون تغيير</a></div>' : "");
+    else if (g.v === "status" && PROF && PROF.status === "pending") h = pendingHtml();
     else if (g.v === "status") {
       var st = PROF && PROF.status, box = { pending: ["⏳", "حسابك بانتظار موافقة مدير النظام", "تم استلام طلب تسجيلك بنجاح. ستتمكن من الدخول إلى ملف إنجازك فور اعتماد الحساب."], rejected: ["✕", "تم رفض طلب التسجيل", ""], archived: ["🗄", "حسابك مؤرشف", "ملفك محفوظ ولم يُحذف منه شيء. لاسترجاعه تواصل مع مدير النظام."], suspended: ["⏸", "الحساب موقوف مؤقتاً", "بياناتك محفوظة ولم تُحذف، وستعود عند إعادة تفعيل الحساب."] }[st] || ["!", "حالة الحساب غير معروفة", ""];
       h = head("حالة الحساب") + '<div class="ag-st ' + E(st) + '"><div class="ic">' + box[0] + "</div><b>" + box[1] + "</b><p>" + box[2] + "</p>" + (PROF && PROF.status_reason ? '<p class="rs">السبب: ' + E(PROF.status_reason) + "</p>" : "") + '<p class="sm">' + E(PROF && PROF.full_name || "") + " · " + E(PROF && PROF.email || "") + '</p></div><div class="bar ag-c"><button class="pri" onclick="CLOUD.recheck()">🔄 تحديث الحالة</button>' + (st === "archived" && CFG.SUPPORT_EMAIL ? '<a class="b" href="mailto:' + E(CFG.SUPPORT_EMAIL) + '">✉ تواصل مع المدير</a>' : "") + '<button onclick="CLOUD.logout()">تسجيل الخروج</button></div>';
@@ -675,11 +701,12 @@
   C.signup = async function (ev) {
     ev.preventDefault(); var f = ev.target; err("");
     var v = function (id) { return (qs("#" + id).value || "").trim(); };
-    var d = { full_name: v("su-name"), phone: v("su-phone"), school: v("su-school"), stage: v("su-stage"), specialty: v("su-spec"), edu_admin: v("su-edu"), user_type: (qs('input[name="su-type"]:checked') || {}).value === "f" ? "f" : "m" };
+    var d = { full_name: v("su-name"), phone: v("su-phone"), school: v("su-school"), stage: v("su-stage"), specialty: v("su-spec"), edu_admin: v("su-edu"), user_type: (qs('input[name="su-type"]:checked') || {}).value === "f" ? "f" : "m", plan: planVal() };
     var email = v("su-email"), p1 = qs("#su-pass").value;
     if (d.full_name.split(/\s+/).length < 2) return err("اكتب الاسم الكامل (اسمان على الأقل).");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err("البريد الإلكتروني غير صحيح.");
-    if (d.phone && !/^[0-9+\s]{7,20}$/.test(d.phone)) { qs("#su-more").open = true; return err("رقم الجوال غير صحيح."); }
+    if (!d.plan) return err("اختر نسختك.");
+    if (!/^[0-9+ ]{7,20}$/.test(d.phone)) return err("رقم الجوال غير صحيح.");
     if (p1.length < 8) return err("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
     busy(f, true);
     var r = await sb.auth.signUp({ email: email, password: p1, options: { data: d, emailRedirectTo: location.href.split("#")[0] } });
@@ -759,7 +786,7 @@
   }
 
   function injectCss() {
-    var css = ".ag{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;background:linear-gradient(160deg,#eef5f6,#fff)}.ag-card{width:100%;max-width:560px;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:18px;box-shadow:0 10px 40px rgba(15,61,74,.12);padding:18px 18px 22px}"
+    var css = "html body .lgx.lgv-signup .ag-type .opt span{background:#17284a!important;border-color:#33497a!important;color:#eef2fa!important}html body .lgx.lgv-signup .ag-type .opt input:checked+span{border-color:#e9b949!important;color:#fff!important}.ag-type .opt small{opacity:.85}html body .lgx .ag a.v104w{display:flex;align-items:center;justify-content:center;flex:1 1 100%;width:100%;min-height:52px;padding:8px 16px;margin:0 0 6px;box-sizing:border-box;border-radius:12px;background:#e9b949!important;color:#14233b!important;font-weight:700;text-decoration:none}.ag{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;background:linear-gradient(160deg,#eef5f6,#fff)}.ag-card{width:100%;max-width:560px;background:#fff;border:1px solid var(--cbd,#d6e0e4);border-radius:18px;box-shadow:0 10px 40px rgba(15,61,74,.12);padding:18px 18px 22px}"
       + ".ag-hd{display:flex;gap:12px;align-items:center;background:linear-gradient(to right,var(--g1,#2a7fc1),var(--g2,#3fb57d));color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}.ag-hd img{height:44px;width:auto}.ag-hd b{display:block;font-size:1.1em}.ag-hd span{opacity:.92;font-size:.95em}.ag-sub{color:#5b7270;font-size:.92em;margin:4px 2px 10px}"
       + ".ag form label{display:block;margin:8px 0;font-size:.92em;color:#294a52}.ag form input,.ag form select{width:100%;min-height:46px;font-size:16px;padding:8px 10px;border:1px solid #c5d3d7;border-radius:10px;margin-top:4px;box-sizing:border-box;background:#fff}.ag-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.ag-g2 .w{grid-column:1/-1}"
       + ".ag-main{width:100%;min-height:48px;margin-top:10px;font-size:1.05em}.ag-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.95em}.ag-links a{color:var(--pr,#16967c);text-decoration:none;font-weight:600}"
