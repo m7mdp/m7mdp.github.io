@@ -76,7 +76,8 @@
      يظهر لكل من ليس مسجلاً على هذا الجهاز؛ و«عندي حساب» تفتح شاشة الدخول المعتادة */
   var GUEST = false;
   C.guest = function () { return GUEST; };
-  function doorOn() { return true; }
+  /* v102: القفل: الملف السريع والمفصّل لا يُفتحان إلا بحساب وافق عليه المدير */
+  function doorOn() { return false; }
   function hasSession() { try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch (e) {} return /access_token=|[?&]code=|error_description=/.test(location.href); }
   function guestWrite() { return IDB.set("guest", { S: JSON.stringify(S), T: themeJson(), at: Date.now() }); }
   async function openDoor() {
