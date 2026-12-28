@@ -12004,13 +12004,9 @@ if(e.touches.length!==1||!e.target.closest)return;b=e.target.closest(Q);if(!b)re
 document.addEventListener("touchmove",e=>{if(b&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>20)far=1},{passive:true,capture:true});
 const end=e=>{const k=b;b=null;if(!k||!k.isConnected||far||Date.now()-t0>1500)return;if(e.cancelable)e.preventDefault();k.click()};
 document.addEventListener("touchend",end,{passive:false,capture:true});document.addEventListener("touchcancel",end,{capture:true})})()</script>
-<style id="v98">/* v98: عداد لمسات مؤقت للتشخيص، ورأس البطاقة في طبقة مستقلة */
+<style id="v98">/* v98: رأس البطاقة في طبقة مستقلة */
 html.iosapp body.q58 .q6 .q6p>header,html.iosapp .q6 .q6v{position:relative;z-index:20;transform:translateZ(0)}
-html.iosapp .q6 .q6p>.q6o{isolation:isolate;z-index:0}
-#dg98{position:fixed;left:0;right:0;bottom:20px;text-align:center;font:600 12px/1.4 system-ui,sans-serif;color:#e9b949;z-index:99999;pointer-events:none;direction:rtl}</style>
-<script id="v98j">/* مؤقت للتشخيص: يُحذف بعد معرفة السبب. يعدّ اللمسات التي وصلت للصفحة ومكان آخر لمسة */
-(function(){if(!document.documentElement.classList.contains("iosapp"))return;let n=0,d;
-document.addEventListener("touchstart",e=>{const t=e.touches[0];n++;if(!d||!d.isConnected){d=document.createElement("div");d.id="dg98";document.body.append(d)}const m=n+" · "+Math.round(t.clientX)+"×"+Math.round(t.clientY)+" · "+(e.target.nodeName||"?")+(e.target.id?"#"+e.target.id:"")+" · "+e.touches.length+" · "+(window.R100||"-");setTimeout(()=>{d.textContent=m+" · "+window.H100+" · "+(location.hash.replace("#quick","")||"أول")},120)},{passive:true,capture:true})})()</script>
+html.iosapp .q6 .q6p>.q6o{isolation:isolate;z-index:0}</style>
 <script id="v99">/* v99: الآيفون يعلّق أحياناً الانتقال عبر location.hash في التطبيق المثبّت، فيُضغط الزر ولا تتغير الصفحة؛ الانتقال داخل الملف السريع صار فورياً (pushState ثم hashchange مباشرة) */
 (function(){const go=v=>{const h="#"+String(v).replace(/^#/,""),old=location.href;if(location.hash===h){try{rr()}catch(e){}return}history.pushState(null,"",h);dispatchEvent(new HashChangeEvent("hashchange",{oldURL:old,newURL:location.href}))};
 window.QG={go,set h(v){go(v)},get h(){return location.hash}};
