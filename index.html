@@ -5500,7 +5500,7 @@ let IDXP=null;
 function idxSave(){const c=S.meta.curr=S.meta.curr||{};c[semNow()]=IDXP.rows.filter(r=>r[2].trim());touch();mClose();rr();toast("✓ أصبحت المهارات مطابقة لكتابك")}
 
 /* ---------- الطلاب والدرجات ---------- */
-const LVL=[[90,"متقدم","#3b6d11"],[75,"متمكن","#185fa5"],[60,"متوسط","#b07a12"],[0,"يحتاج دعماً","#a32d2d"]];
+const LVL=[[90,"متقدم","#3b6d11"],[75,"متمكن","#185fa5"],[60,"متوسط","#8a7410"],[0,"يحتاج دعماً","#c2540a"]];
 const lvlOf=p=>LVL.find(l=>p>=l[0]);
 function grpOpts(v){const G=spGroups();return Object.keys(G).length?gSort(Object.keys(G)).map(k=>`<option value="${esc(k)}" ${k===v?"selected":""}>${esc(grpLabel(k))} (${G[k].length})</option>`).join(""):""}
 function stuOf(gk){return(spGroups()[gk]||[])}
@@ -8055,10 +8055,10 @@ function stCards(parts,unit){return`<div class="stcd">${parts.map(p=>`<div style
 function stStrip(label,parts,tot){tot=tot||parts.reduce((a,p)=>a+p.v,0)||1;return`<div class="stst"><div class="stsl"><b>${esc(label)}</b><small>${arPl(tot,["طالب واحد","طالبان","طلاب","طالباً"])}</small></div><div class="stsb">${parts.filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}" title="${esc(p.n)}">${p.v/tot>=.09?dg(p.v):""}</i>`).join("")}</div></div>`}
 function stBars(rows,mx,suf){mx=mx||Math.max(...rows.map(r=>r[1]),1);return`<div class="stbr">${rows.map(r=>`<div><span>${esc(r[0])}</span><i><em style="width:${Math.max(2,Math.round(r[1]/mx*100))}%;background:${r[2]||"#2f7a8f"}"></em></i><b>${dg(r[1])}${suf||""}</b></div>`).join("")}</div>`}
 function stTiles(T){return`<div class="sttl">${T.map(t=>`<div><small>${esc(t[0])}</small><b>${t[1]}</b>${t[2]?`<span>${esc(t[2])}</span>`:""}</div>`).join("")}</div>`}
-function anParts(st){return LVL.map((l,i)=>({n:l[1],v:st.cnt[i],c:["#3b6d11","#639922","#d9951f","#a32d2d"][i]}))}
+function anParts(st){return LVL.map((l,i)=>({n:l[1],v:st.cnt[i],c:["#3b6d11","#639922","#c99a12","#dd5f14"][i]}))}
 function anBlock(en,compact){const st=anStats(en);if(!st.n)return"";const P=anParts(st),A=anOf(en),sk=A.sk.filter(x=>x.p!=="");
  return`<div class="anb">${stDonut(P,dg(st.avg)+"٪","متوسط الصف",compact?120:150)}<div class="anbr">${stTiles([["نسبة النجاح",dg(st.pass)+"٪"],["الأعلى",dg(st.hi)+"٪"],["الأدنى",dg(st.lo)+"٪"],["عدد الطلاب",dg(st.n)]])}${stCards(P,v=>arPl(v,["طالب","طالبان","طلاب","طالباً"]).replace(/^[٠-٩]+ /,""))}</div></div>
- ${sk.length?`<div class="sec">إتقان المهارات</div>${stBars(sk.map(x=>[x.s,+x.p,+x.p>=75?"#3b6d11":+x.p>=60?"#d9951f":"#a32d2d"]),100,"٪")}`:""}`}
+ ${sk.length?`<div class="sec">إتقان المهارات</div>${stBars(sk.map(x=>[x.s,+x.p,+x.p>=75?"#3b6d11":+x.p>=60?"#c99a12":+x.p>=50?"#dd5f14":"#a32d2d"]),100,"٪")}`:""}`}
 {const _ah=anStatHtml;anStatHtml=function(en){const st=anStats(en);if(!st.n)return _ah.apply(this,arguments);const t=anText(en);
  return`${anBlock(en)}<p><b>الاستدلال:</b> ${esc(dg(t.sum))}</p>${t.strong.length?`<p><b>نقاط القوة:</b> ${t.strong.map(esc).join("، ")}</p>`:""}${t.weak.length?`<p><b>نقاط الضعف:</b> ${t.weak.map(esc).join("، ")}</p>`:""}${t.dec.length?`<p><b>القرارات المقترحة:</b></p><ul>${t.dec.map(d=>`<li>${esc(dg(d))}</li>`).join("")}</ul><button type="button" class="ab" onclick="anToRes()">↧ نسخ الاستدلال والقرارات إلى «النتائج المسجلة»</button>`:""}`}}
 function prNames(){return!!S.meta.prNames}
@@ -8068,10 +8068,10 @@ anSheet=function(n,en){const st=anStats(en);if(!st.n)return"";if(S.meta.anPerCla
 /* ملخص شامل لكل الطلاب ومقارنة الفصول */
 function anAll(){return(S.ev.e10_0||[]).filter(e=>e.an&&anStats(e).n)}
 function anSummary(n){const L=anAll();if(!L.length)return"";let N=0,sum=0,pass=0;const cnt=[0,0,0,0],skm={};L.forEach(e=>{const s=anStats(e);N+=s.n;sum+=s.avg*s.n;pass+=s.pass*s.n/100;s.cnt.forEach((c,i)=>cnt[i]+=c);anOf(e).sk.filter(x=>x.p!=="").forEach(x=>{(skm[x.s]=skm[x.s]||[]).push(+x.p)})});
- const avg=Math.round(sum/N),P=LVL.map((l,i)=>({n:l[1],v:cnt[i],c:["#3b6d11","#639922","#d9951f","#a32d2d"][i]})),sk=Object.entries(skm).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>b[1]-a[1]);
+ const avg=Math.round(sum/N),P=LVL.map((l,i)=>({n:l[1],v:cnt[i],c:["#3b6d11","#639922","#c99a12","#dd5f14"][i]})),sk=Object.entries(skm).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>b[1]-a[1]);
  const cmp=S.meta.anCmp!==false&&L.length>1?`<div class="sec">مقارنة الفصول والاختبارات</div>${L.map(e=>{const s=anStats(e),A=anOf(e);return stStrip(grpLabel(A.gk)+" – "+A.type+" ("+dg(s.avg)+"٪)",anParts(s),s.n)}).join("")}<div class="stlg">${P.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.n)}</span>`).join("")}</div>`:"";
  return sheet(`<div class="anb">${stDonut(P,dg(avg)+"٪","المتوسط العام",160)}<div class="anbr">${stTiles([["عدد الطلاب",dg(N)],["نسبة النجاح",dg(Math.round(pass/N*100))+"٪"],["الاختبارات المحللة",dg(L.length)]])}${stCards(P)}</div></div>${cmp}
- ${sk.length?(()=>{const st=sk.slice(0,Math.min(3,Math.ceil(sk.length/2))),wk=sk.slice(st.length).slice(-3).reverse();return`<div class="g2p"><div><div class="sec">أقوى المهارات</div>${stBars(st.map(x=>[x[0],x[1],"#3b6d11"]),100,"٪")}</div>${wk.length?`<div><div class="sec">أضعف المهارات</div>${stBars(wk.map(x=>[x[0],x[1],"#a32d2d"]),100,"٪")}</div>`:""}</div>`})():""}`,"الملخص الشامل لنتائج الطلاب","البند "+n+": "+I[n-1].name)}
+ ${sk.length?(()=>{const st=sk.slice(0,Math.min(3,Math.ceil(sk.length/2))),wk=sk.slice(st.length).slice(-3).reverse();return`<div class="g2p"><div><div class="sec">أقوى المهارات</div>${stBars(st.map(x=>[x[0],x[1],"#3b6d11"]),100,"٪")}</div>${wk.length?`<div><div class="sec">أضعف المهارات</div>${stBars(wk.map(x=>[x[0],x[1],x[1]<50?"#a32d2d":"#dd5f14"]),100,"٪")}</div>`:""}</div>`})():""}`,"الملخص الشامل لنتائج الطلاب","البند "+n+": "+I[n-1].name)}
 {const _ex=extraA;extraA=function(n,j,en){const a=_ex.apply(this,arguments);if(key(n,j)==="e10_0"&&en&&anAll()[0]===en){const s=anSummary(n);if(s)a.unshift(s)}return a}}
 function anOpts(){return`<div class="anopt"><label class="chk"><input type="checkbox" ${S.meta.anPerClass!==false?"checked":""} onchange="S.meta.anPerClass=this.checked;touch()"> عرض إحصائية كل فصل في صفحة</label><label class="chk"><input type="checkbox" ${S.meta.anCmp!==false?"checked":""} onchange="S.meta.anCmp=this.checked;touch()"> مقارنة الفصول في الملخص</label><label class="chk"><input type="checkbox" ${prNames()?"checked":""} onchange="S.meta.prNames=this.checked;touch()"> إظهار أسماء الطلاب في الطباعة</label></div>`}
 {const _ap=anPanel;anPanel=function(en){return _ap.apply(this,arguments).replace('<div id="anstat">',anOpts()+'<div id="anstat">')}}
@@ -10400,13 +10400,13 @@ anSummary=function(n){const L=anAll();if(!L.length)return"";const G=[...new Set(
  const base=G.map(g=>v28Pick(g,e=>/نهائ/.test(anOf(e).type||""))||v28Pick(g,()=>true)).filter(Boolean);
  let N=0,sum=0,pass=0;const cnt=[0,0,0,0],skm={};base.forEach(e=>{const s=anStats(e);N+=s.n;sum+=s.avg*s.n;pass+=s.pass*s.n/100;s.cnt.forEach((c,i)=>cnt[i]+=c)});
  L.forEach(e=>anOf(e).sk.filter(x=>x.p!=="").forEach(x=>{(skm[x.s]=skm[x.s]||[]).push(+x.p)}));
- const C=["#3b6d11","#639922","#d9951f","#a32d2d"],part=c=>LVL.map((l,i)=>({n:l[1],v:c[i],c:C[i]}));
+ const C=["#3b6d11","#639922","#c99a12","#dd5f14"],part=c=>LVL.map((l,i)=>({n:l[1],v:c[i],c:C[i]}));
  const avg=Math.round(sum/(N||1)),P=part(cnt),sk=Object.entries(skm).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>b[1]-a[1]);
  const pr=[0,0,0,0],po=[0,0,0,0];let nPr=0,nPo=0;G.forEach(g=>{const a=v28Pick(g,v28IsPre),b=v28Pick(g,v28IsPost);if(!a||!b)return;const s1=anStats(a),s2=anStats(b);s1.cnt.forEach((c,i)=>pr[i]+=c);s2.cnt.forEach((c,i)=>po[i]+=c);nPr+=s1.n;nPo+=s2.n});
  const pp=nPr&&nPo?`<div class="sec">قبل المعالجة وبعدها (نفس الطلاب)</div>${stStrip("الاختبار القبلي",part(pr),nPr)}${stStrip("الاختبار البعدي",part(po),nPo)}${pr[3]>po[3]?`<p class="anp">انخفض عدد من يحتاجون دعماً من ${dg(pr[3])} إلى ${dg(po[3])}${po[3]?"":"، فلم يبقَ طالب يحتاج دعماً بعد المعالجة"}.</p>`:""}`:"";
  const cmp=S.meta.anCmp!==false&&L.length>1?`<div class="sec">مقارنة الفصول والاختبارات</div>${L.map(e=>{const s=anStats(e),A=anOf(e);return stStrip(grpLabel(A.gk)+" – "+A.type+" ("+dg(s.avg)+"٪)",anParts(s),s.n)}).join("")}<div class="stlg">${P.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.n)}</span>`).join("")}</div>`:"";
  return sheet(`<div class="anb">${stDonut(P,dg(avg)+"٪","المتوسط العام",160)}<div class="anbr">${stTiles([["عدد الطلاب",dg(N)],["نسبة النجاح",dg(Math.round(pass/(N||1)*100))+"٪"],["الاختبارات المحللة",dg(L.length)]])}${stCards(P)}</div></div>${pp}${cmp}
- ${sk.length?(()=>{const st=sk.slice(0,Math.min(3,Math.ceil(sk.length/2))),wk=sk.slice(st.length).slice(-3).reverse();return`<div class="g2p"><div><div class="sec">أقوى المهارات</div>${stBars(st.map(x=>[x[0],x[1],"#3b6d11"]),100,"٪")}</div>${wk.length?`<div><div class="sec">أضعف المهارات</div>${stBars(wk.map(x=>[x[0],x[1],"#a32d2d"]),100,"٪")}</div>`:""}</div>`})():""}`,"الملخص الشامل لنتائج الطلاب","البند "+n+": "+I[n-1].name)};
+ ${sk.length?(()=>{const st=sk.slice(0,Math.min(3,Math.ceil(sk.length/2))),wk=sk.slice(st.length).slice(-3).reverse();return`<div class="g2p"><div><div class="sec">أقوى المهارات</div>${stBars(st.map(x=>[x[0],x[1],"#3b6d11"]),100,"٪")}</div>${wk.length?`<div><div class="sec">أضعف المهارات</div>${stBars(wk.map(x=>[x[0],x[1],x[1]<50?"#a32d2d":"#dd5f14"]),100,"٪")}</div>`:""}</div>`})():""}`,"الملخص الشامل لنتائج الطلاب","البند "+n+": "+I[n-1].name)};
 
 /* ---------- (3) شعارات البرامج الحقيقية ---------- */
 const V28REN={"منصة عين":"عين الإثرائية","تطبيق المصحف":"المصحف المدرسي"};
@@ -12061,7 +12061,7 @@ const para=t=>String(t||"").split(/\n+/).filter(Boolean).map(x=>`<p>${X(x)}</p>`
 const picB=id=>{const im=pics(id);return`<div class="q6i n${Math.min(im.length,3)}">${im.map((a,i)=>`<button type="button" data-v20h="1" onclick="Q58.photo('${id}',${i})" aria-label="خيارات الصورة"><img src="${a.url||a.data}" alt=""><span>تعديل</span></button>`).join("")}</div>`};
 const hole=(t,s,fn,id)=>{const w=id?LIVE.fan(id,row(id)[1]):"";return w?`<button type="button" class="q6o v88c" data-v20h="1" onclick="${fn}"><svg class="v88q" aria-hidden="true"><rect x="2" y="2" rx="14" style="width:calc(100% - 4px);height:calc(100% - 4px)"/></svg>${w}<span class="v88a">${CAMI}<b>${t}</b></span><small>${s}</small></button>`:`<button type="button" class="q6o" data-v20h="1" onclick="${fn}">${CAMI}<b>${t}</b><small>${s}</small></button>`};
 function card(id){const x=row(id),f=find(id),o=li(id),it=I[x[1]-1],pv=nxt(id,-1),nx=nxt(id,1),good=isOk(id);let b="",act="";
- if(id==="grd"){const g=G10();if(g){const c=LVL.map(()=>0);g.rows.forEach(r=>c[LVL.indexOf(lvlOf(pct(r.v)))]++);b=`<div class="q6t"><h4>${dg(g.rows.length)} طالباً، المتوسط ${dg(avg())}٪</h4><table><tr>${LVL.map(l=>`<th>${l[1]}</th>`).join("")}</tr><tr>${c.map(n=>`<td>${dg(n)}</td>`).join("")}</tr></table><p>يطلع منها تحليل النتائج والخطة العلاجية.</p></div>`;act=btn("تعديل الدرجات","Q58.grades()","q6w")+btn("شوف الورقة","Q58.see('grd')","q6w")}
+ if(id==="grd"){const g=G10();if(g){const c=LVL.map(()=>0);g.rows.forEach(r=>c[LVL.indexOf(lvlOf(pct(r.v)))]++);b=(window.V111?V111.html({rows:g.rows,max:g.max,per:g.per||"p1",set:"Q58.per",plan:"Q58.wplan",inp:remRows().map(z=>z.n)}):"")+`<div class="q6t"><h4>${dg(g.rows.length)} طالباً، المتوسط ${dg(avg())}٪</h4><table><tr>${LVL.map(l=>`<th>${l[1]}</th>`).join("")}</tr><tr>${c.map(n=>`<td>${dg(n)}</td>`).join("")}</tr></table><p>يطلع منها تحليل النتائج والخطة العلاجية.</p></div>`;act=btn("تعديل الدرجات","Q58.grades()","q6w")+btn("شوف الورقة","Q58.see('grd')","q6w")}
   else if(pics("grd").length){b=picB("grd")+`<div class="q6t"><p>تنحط في ملفك مثل ما هي، بدون تحليل.</p></div>`;act=btn("أضف صورة ثانية","Q58.addPic('grd')","q6w")+btn("شوف الورقة","Q58.see('grd')","q6w")}
   else b=hole("صوّر كشف الدرجات","أو ارفع ملف Excel أو PDF. نقرأها ونكتب لك التحليل","Q58.add('grd')","grd")}
  else if(id==="rem"){const n=remRows(),p=pics("rem").length;if(n.length||p){b=(p?picB("rem"):"")+(n.length?`<div class="q6t"><h4>في خطتك ${n.length===1?"طالب واحد":n.length===2?"طالبان":dg(n.length)+(n.length>10?" طالباً":" طلاب")}</h4>${n.map(z=>`<p>${X(z.n)}${z.v?` <small>(${X(z.v)})</small>`:""}</p>`).join("")}</div>`:`<div class="q6t"><p>تنحط في ملفك مثل ما هي.</p></div>`);act=(n.length?btn("تعديل الطلاب","Q58.mk()","q6w"):"")+btn(p?"أضف صورة ثانية":"أضف صورة خطة","Q58.add('rem')","q6w")+btn("شوف الورقة","Q58.see('rem')","q6w")}
@@ -12189,6 +12189,8 @@ function gsel(g){const o=GR.o,im=GR.im||[];if(im.length)gatt(im,g>=0&&im.length=
 function gcol(){const o=GR.o,k=Math.max(0,o.names.findIndex((n,i)=>n&&o.cols.every(c=>c.vals[i].v!=="")));sh(`<h3>أي درجة نستخدم؟</h3><p>مثال من الكشف: ${X(o.names[k])}</p><div class="q5o">${o.cols.map((c,i)=>btn(`${X(c.label||"عمود "+dg(i+1))}<small>${dg(c.vals[k].v)}${c.max?" من "+dg(c.max):""}</small>`,`Q58.guse(${i})`)).join("")}</div>`)}
 function guse(i){const o=GR.o,c=o.cols[i],R=o.names.map((n,k)=>{const v=c?c.vals[k]:{v:"",q:true,im:""};return{n,v:v.v===""?"":String(v.v),q:v.q||v.v===""?1:0,im:v.im,nq:o.nq[k].q?1:0,ni:o.nq[k].im}});
  const has=n=>GR.rows.findIndex(r=>nrm(r.n)===nrm(n));R.forEach(r=>{const j=r.n?has(r.n):-1;if(j>=0)GR.rows[j]=r;else GR.rows.push(r)});if(c&&c.max)GR.max=c.max;const y=GR.rows.filter(r=>r.q||r.nq).length;
+ /* v111: الفترة من اسم العمود، ودرجة اختبار نهاية العام إن كان لها عمود واحد من ٤٠ */
+ if(c&&window.V111){GR.per=/نهائ|نهاي[ةه]|ثاني|[أا]ول/.test(c.label||"")?V111.per(c.label):"";const E=o.cols.filter((x,j)=>j!==i&&+x.max===40&&/اختبار/.test(x.label||"")&&!/[أا]ول|قصير/.test(x.label));if(E.length===1)o.names.forEach((n,k)=>{const z=E[0].vals[k],w=GR.rows.find(r=>n&&nrm(r.n)===nrm(n));if(w&&z&&!z.q&&z.v!==""&&!isNaN(+z.v))w.ex=+z.v})}
  GR.note=(c?`قرأت ${dg(R.length)} طالباً. تأكد من العدد`:"قرأت الأسماء، وما لقيت أرقاماً مطبوعة. اكتب الدرجات بيدك")+(c&&y?`، وراجع ${dg(y)} باللون الأصفر.`:".")+(GR.ids?" في الكشف أرقام هويات، فأخذت الدرجات بس وما حطيت صورته في ملفك.":"");draw()}
 function grab(){document.querySelectorAll(".q5t div").forEach((d,i)=>{const a=d.querySelectorAll("input");if(GR.rows[i])Object.assign(GR.rows[i],{n:a[0].value.trim(),v:a[1].value})});const m=document.getElementById("q5x");if(m)GR.max=m.value}
 function gok(i,k,e){const r=GR.rows[i];if(r)r[k]=0;e.classList.remove("y")}
@@ -12202,7 +12204,7 @@ function gbad(i,k){const d=document.querySelectorAll(".q5t div")[i];if(d){const 
 function gsave(){if(((document.getElementById("q5p")||{}).value||"").trim())paste();grab();const max=num(GR.max);if(!max){toast("اكتب الدرجة من كم");const e=document.getElementById("q5x");if(e)e.focus();return}const rows=GR.rows.filter(r=>r.n||String(r.v).trim());if(!rows.length){toast("أضف الطلاب أولاً");return}
  for(const r of rows){const i=GR.rows.indexOf(r),v=num(r.v);if(!r.n){toast("اكتب اسم الطالب في السطر "+dg(i+1));return gbad(i,0)}if(v===null||v<0||v>max){toast(v===null?"ناقص درجة "+r.n:"تأكد من درجة "+r.n);return gbad(i,1)}}
  const y=GR.rows.findIndex(r=>r.n&&(r.q||r.nq)&&!r.ok);if(y>=0&&!GR.sure){GR.sure=1;const c=GR.rows.filter(r=>r.q||r.nq).length;toast("باقي "+dg(c)+" بالأصفر. راجعها ثم اضغط مرة ثانية");return gbad(y,GR.rows[y].q?1:0)}
- li("grd").g={max,rows:rows.map(r=>({n:r.n,v:num(r.v)}))};const o=li("rem");if(o.names)o.names=o.names.filter(n=>rows.some(r=>r.n===n));li("grd").skip=0;touch();if(sub()!=="grd")QG.h="quick-grd";if(isOk("rem")){mClose();rr();toast("انحفظت الدرجات")}else setTimeout(rem,30)}
+ const og=G10();li("grd").g={max,rows:rows.map(r=>Object.assign({n:r.n,v:num(r.v)},typeof r.ex==="number"?{ex:r.ex}:{}))};if(GR.per||(og&&og.per))li("grd").g.per=GR.per||og.per;const o=li("rem");if(o.names)o.names=o.names.filter(n=>rows.some(r=>r.n===n));li("grd").skip=0;touch();if(sub()!=="grd")QG.h="quick-grd";if(isOk("rem")){mClose();rr();toast("انحفظت الدرجات")}else setTimeout(rem,30)}
 const avg=()=>{const r=G10().rows;return Math.round(r.reduce((a,x)=>a+x.v/G10().max*100,0)/r.length)};
 function mk(){const o=li("rem");if(G10()&&!(o.man||[]).length)return rem();man()}
 let MN=[];
@@ -12255,7 +12257,10 @@ function home6(){const q=S.meta&&S.meta.qf,a=document.getElementById("app");if(!
 addEventListener("hashchange",()=>{const t=document.getElementById("toast");if(t&&t.textContent==="أضف صورة واحدة على الأقل")t.style.display="none"});
 const _v=view;view=function(id){return/^quick(-|$)/.test(id)?page():_v.apply(this,arguments)};
 const _r=render;render=function(){rd();const r=_r.apply(this,arguments);try{home6()}catch(e){}return r};
-window.Q58={pix:()=>ids().map(id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)}).filter(Boolean).slice(0,3),prog:()=>{const a=ids().filter(i=>!isOk(i)),z=a.find(i=>!li(i).skip);return{n:okN(),t:rows().length,next:z?row(z)[2]:""}},/* صفحات الكتاب في البداية: الصفحة الجاية، ثم صور المعلم، ثم صفحات من بنود ثانية */book:()=>{const o=[],pic=id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)||""},put=(id,k)=>{const x=row(id);if(o.length<3&&!o.some(y=>y.id===id||(y.n===x[1]&&!k)))o.push({id,n:x[1],t:x[2].replace(/\s*\([^)]*\)/,""),u:pic(id),next:k===1})},A=ids(),e=A.filter(i=>!isOk(i)),z=e.find(i=>!li(i).skip);if(z)put(z,1);A.filter(pic).forEach(i=>put(i,2));e.forEach(i=>put(i));A.forEach(i=>put(i));return o},open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
+/* v111 */
+function per(k){const g=G10();if(g){g.per=k;touch();rr()}}
+function wplan(){const g=G10(),o=li("rem");if(!g)return;const a=(o.names||[]).slice(),m=(o.man||[]).map(x=>x.n);let n=0;V111.pick(g.rows,g.max,g.per||"p1").forEach(x=>{if(a.indexOf(x.n)<0&&m.indexOf(x.n)<0){a.push(x.n);n++}});o.names=a;o.skip=0;touch();rr();toast(n?"انحطوا في الخطة العلاجية":"موجودون في الخطة")}
+window.Q58={per,wplan,pix:()=>ids().map(id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)}).filter(Boolean).slice(0,3),prog:()=>{const a=ids().filter(i=>!isOk(i)),z=a.find(i=>!li(i).skip);return{n:okN(),t:rows().length,next:z?row(z)[2]:""}},/* صفحات الكتاب في البداية: الصفحة الجاية، ثم صور المعلم، ثم صفحات من بنود ثانية */book:()=>{const o=[],pic=id=>{const f=find(id),a=(f?imgs(f.en):pics(id))[0];return a&&(a.url||a.data)||""},put=(id,k)=>{const x=row(id);if(o.length<3&&!o.some(y=>y.id===id||(y.n===x[1]&&!k)))o.push({id,n:x[1],t:x[2].replace(/\s*\([^)]*\)/,""),u:pic(id),next:k===1})},A=ids(),e=A.filter(i=>!isOk(i)),z=e.find(i=>!li(i).skip);if(z)put(z,1);A.filter(pic).forEach(i=>put(i,2));e.forEach(i=>put(i));A.forEach(i=>put(i));return o},open1,gsel,mk,man,manAdd,manOk,rman,addPic,gnot,gpic,gman,ggo,gpick,guse,gok,add,opt,write,none,alsoGo,begin,vary,edit,editOk,retype,photo,swap,unpic,hide,hideUndo,hideOk,more,moreOk,unmore,keep,full,who,whoOk,send,sendOk,grades,paste,gx,gsave,rem,rsave,finish,go,html,
  start(ev){ev.preventDefault();const d={};document.querySelectorAll("[data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("اكتب اسمك ومدرستك");return}begin(d);rr();scrollTo(0,0)},
  data(){const m=S.meta;sh(`<h3>بياناتي</h3>${[["tname","اسمك"],["sch","مدرستك"],["q5sub","مادتك"],["pname","مدير المدرسة"],["q5spec","تخصصك"]].map(x=>`<label>${x[1]}<input data-q="${x[0]}" value="${X(m[x[0]]||"")}"></label>`).join("")}${btn("احفظ","Q58.dataOk()","q5g")}`)},
  dataOk(){const d={};document.querySelectorAll("#md [data-q]").forEach(i=>d[i.dataset.q]=i.value.trim());if(!d.tname||!d.sch){toast("الاسم والمدرسة مطلوبة");return}begin(d);mClose();rr();toast("انحفظت")},nopic(id){P={id,att:[]};ask()},skip(id){li(id).skip=1;mClose();touch();QG.h='quick-'+(nxt(id,1)||'all')},see(id){doPrint(nw(rep(id)),1)}};
@@ -12499,6 +12504,57 @@ html body .vit td:nth-child(5) button{min-height:46px;margin:0;white-space:nowra
 html body .vit td:nth-child(5) .ab{padding-inline:10px}html body .vit td:nth-child(5) .lsd{min-width:44px;padding-inline:6px}
 }
 </style>
+<style id="v111css">
+/* v111: «انتبه لهم»: من تحت حد النجاح (أحمر) ومن هو قريب منه (برتقالي). للشاشة فقط ولا تُطبع */
+.wn{--r:#c62f2f;--o:#c25a06;--rf:#d63c3c;--of:#e07a1f;--on:#fff;--t:#14233b;--s:#4f5e75;--ln:#c9d2de;--dt:#93a1b8;color:var(--t);box-sizing:border-box;line-height:1.6;text-align:start}
+.wn *{box-sizing:border-box}body.dk .wn,body.q58 .q6 .wn{--r:#ff7070;--o:#ff9a42;--rf:#ff6464;--of:#ff9234;--on:#1a0d06;--t:#fff;--s:#c3cde0;--ln:#3b4964;--dt:#61739a}
+.q6 .wn{grid-column:1/-1;padding:10px 18px 6px}html body.q58 .q6 .wn{grid-row:2}html body.q58 .q6 .wn+.q6t{grid-column:1/-1;grid-row:3;padding:12px 18px 18px}html body.q58 .q6 .wn+.q6t th,html body.q58 .q6 .wn+.q6t td{padding:9px 6px}@media(min-width:900px){html body.q58 .q6 .wn,html body.q58 .q6 .wn+.q6t{padding-inline:32px}}.card .wn{border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:12px 0}
+.wnT{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:12px}.wn .wnT h4{margin:0;font-size:21px;color:var(--t)}
+.wnS{display:flex;border:1px solid var(--ln);border-radius:12px;padding:3px}body .wn .wnS button{border:0;background:none;color:var(--s);font:inherit;font-size:14.5px;min-height:44px;padding:4px 10px;margin:0;border-radius:9px;cursor:pointer;box-shadow:none}body .wn .wnS button.on{background:#e9b949;color:#0f1f3a;font-weight:700}
+.wnP{position:relative;margin:0 10px;border-bottom:2px solid var(--ln)}.wnP i{position:absolute;width:14px;height:14px;margin-right:-7px;border-radius:50%;background:var(--dt)}.wnP i.r{background:var(--rf)}.wnP i.o{background:var(--of)}.wnP u{position:absolute;right:50%;top:-4px;bottom:-7px;border-right:2px dashed var(--t)}
+.wnX{position:relative;height:28px;margin:7px 10px 12px;font-size:14px;color:var(--s)}.wnX span{position:absolute;transform:translateX(50%);white-space:nowrap}.wnX b{color:var(--t)}
+.wnG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;align-items:start}.wnG section{border-radius:15px;padding:13px 14px 5px}.wnG .r{background:color-mix(in srgb,var(--rf) 11%,transparent)}.wnG .o{background:color-mix(in srgb,var(--of) 11%,transparent)}
+.wn .wnG h5{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px}.wn .r h5{color:var(--r)}.wn .o h5{color:var(--o)}.wnG em{font-style:normal;font-size:14px;border-radius:20px;padding:2px 11px;color:var(--on);font-weight:700;white-space:nowrap}.r em,.r .wnR strong{background:var(--rf)}.o em,.o .wnR strong{background:var(--of)}
+.wnG small{display:block;font-size:14px;color:var(--s);margin-bottom:4px}.wnR{display:flex;gap:13px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--s) 25%,transparent)}.wnR strong{flex:none;min-width:50px;height:50px;padding:0 6px;border-radius:13px;display:grid;place-items:center;font-size:22px;color:var(--on)}
+.wn .wnR p{margin:0;font-size:15px;color:var(--s);min-width:0;overflow-wrap:anywhere}.wn .wnR p>b{display:block;font-size:17px;color:var(--t)}.wn .wnR span b{color:var(--t)}
+.wnG summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;color:var(--t);border-top:1px solid color-mix(in srgb,var(--s) 25%,transparent)}
+.wnF{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:14px 0 4px}body .wn .wnF button{flex:1 1 240px;max-width:420px;min-height:50px;margin:0;border-radius:13px;border:1px solid var(--ln);background:transparent;color:var(--t);font:inherit;font-size:16.5px;font-weight:600;cursor:pointer}body .wn .wnF button:disabled{opacity:.75;cursor:default}.wn .wnF p{margin:0;font-size:14px;color:var(--s)}.wn .wnK{margin:0 0 8px;font-weight:600}
+@media(max-width:480px){body .wn .wnS button{padding:4px 8px;font-size:14px}.wnF p{width:100%;text-align:center}body .wn .wnF button{max-width:none}}
+@media print{.wn{display:none!important}}
+</style>
+<script id="v111">
+(function(){
+const NM={p1:"الفترة الأولى",p2:"الفترة الثانية",fin:"نهاية العام"},LIM=50,NEAR=60,EXM=8,CAP=8;
+const cnt=n=>n===1?"طالب واحد":n===2?"طالبان":dg(n)+(n>10?" طالباً":" طلاب"),f=x=>dg(Math.round(x*100)/100);
+/* الفترة من اسم الاختبار أو العمود */
+const per=t=>/نهائ|نهاي[ةه] العام/.test(t||"")?"fin":/ثاني/.test(t||"")?"p2":"p1";
+/* النسبة الشرطية: ٢٠٪ من اختبار نهاية العام، أي ٨ من ٤٠ */
+const low=(r,p)=>p!=="p1"&&typeof r.ex==="number"&&r.ex<EXM;
+function split(rows,max,p){const L=rows.filter(r=>r.v!==""&&r.v!==null&&r.v!==undefined&&!isNaN(+r.v)).map(r=>({n:r.n,v:+r.v,ex:r.ex,p:+r.v/(+max||1)*100})).sort((a,b)=>a.p-b.p),bad=L.filter(r=>r.p<LIM||low(r,p));return{L,bad,near:L.filter(r=>bad.indexOf(r)<0&&r.p<NEAR)}}
+function say(r,p,full){if(!full)return`${dg(Math.floor(r.p))}٪ من الدرجة`;
+ if(low(r,p))return`اختباره <b>${f(r.ex)} من ٤٠</b>، وأقل المطلوب ${dg(EXM)}`;
+ if(p==="p1")return`يحتاج <b>${f(100-r.v)}</b> في الفترة الثانية`;
+ if(p==="p2")return`ينجح إذا كانت الأولى <b>${f(100-r.v)}</b> فأكثر`;
+ return r.p<LIM?`ناقصه <b>${f(LIM-r.v)}</b>، يدخل الدور الثاني`:"ناجح، وقريب من الحد"}
+/* o: rows,max,per,set(اسم دالة تغيير الفترة),plan(اسم دالة الخطة),inp(أسماء الخطة) */
+function html(o){const full=+o.max===100,p=full?o.per:"p1",s=split(o.rows,o.max,p);if(!s.L.length||(!full&&!s.bad.length&&!s.near.length))return"";
+ const B={};s.L.forEach(r=>{const b=Math.max(0,Math.min(19,Math.floor(r.p/5)));(B[b]=B[b]||[]).push(r)});const H=Math.max(...Object.values(B).map(b=>b.length)),st=H>9?Math.max(4,140/H):15;
+ const dots=Object.keys(B).map(b=>B[b].map((r,i)=>`<i class="${s.bad.indexOf(r)>=0?"r":s.near.indexOf(r)>=0?"o":""}" style="right:${(+b+.5)*5}%;bottom:${Math.round(i*st)+4}px"></i>`).join("")).join("");
+ const row=r=>`<div class="wnR"><strong>${f(r.v)}</strong><p><b>${esc(r.n)}</b><span>${say(r,p,full)}</span></p></div>`;
+ const grp=(c,t,d,L)=>L.length?`<section class="${c}"><h5><span>${t}</span><em>${cnt(L.length)}</em></h5><small>${d}</small>${L.slice(0,6).map(row).join("")}${L.length>6?`<details><summary>بقية الأسماء (${dg(L.length-6)})</summary>${L.slice(6).map(row).join("")}</details>`:""}</section>`:"";
+ const W=s.bad.concat(s.near).slice(0,CAP),done=W.length&&W.every(r=>(o.inp||[]).indexOf(r.n.trim())>=0),ex=s.bad.some(r=>low(r,p)),u=full?"":"٪";
+ return`<div class="wn"><div class="wnT"><h4>انتبه لهم</h4>${full?`<div class="wnS" role="group" aria-label="هذي درجات أي فترة؟">${Object.keys(NM).map(k=>`<button type="button" data-v20h="1" class="${k===p?"on":""}" aria-pressed="${k===p}" onclick="${o.set}('${k}')">${NM[k].replace("الفترة ","")}</button>`).join("")}</div>`:""}</div>
+ <div class="wnP" style="height:${Math.round((H-1)*st)+30}px" aria-hidden="true">${dots}<u></u></div><div class="wnX" aria-hidden="true"><span style="right:0">٠</span><span style="right:50%"><b>${full?"حد النجاح ٥٠":"نصف الدرجة"}</b></span><span style="right:100%">${full?"١٠٠":f(+o.max)}</span></div>
+ ${W.length?`<div class="wnG">${grp("r",p==="fin"?"لم يحقق النجاح":"تحت حد النجاح",(p==="p1"&&full?"أقل من ٥٠، ويقدر يعوّض":"أقل من ٥٠"+u)+(ex?"، أو أقل من ٨ في الاختبار":""),s.bad)}${grp("o","قريب من الرسوب","من ٥٠ إلى أقل من ٦٠"+u,s.near)}</div>
+ <div class="wnF">${o.plan?`<button type="button" data-v20h="1" ${done?"disabled":`onclick="${o.plan}()"`}>${done?"✓ موجودون في الخطة العلاجية":s.bad.length+s.near.length>CAP?`حط أضعف ${dg(CAP)} في الخطة العلاجية`:"حطهم في الخطة العلاجية"}</button>`:""}<p>تظهر لك وحدك، وما تنطبع في الملف.</p></div>`:`<p class="wnK">✓ ما فيه طالب أقل من ٦٠.</p>`}</div>`}
+window.V111={html,per,pick:(rows,max,p)=>{const s=split(rows,max,+max===100?p:"p1");return s.bad.concat(s.near).slice(0,CAP)}};
+/* الملف المفصّل: داخل إحصائية تحليل النتائج في البند ١٠ */
+const src=en=>{const A=anOf(en);return{A,rows:anStats(en).rows.map(r=>({n:r.s.n,v:+r.v})),per:A.per||per((A.type||"")+" "+(en.title||""))}};
+{const _h=anStatHtml;anStatHtml=function(en){const h=_h.apply(this,arguments);try{if(/حفظ|قراء[ةه]/.test(anOf(en).type||""))return h;const s=src(en),R=(S.ev.e5_0||[])[0];return html({rows:s.rows,max:s.A.max,per:s.per,set:"v111Per",plan:"v111Plan",inp:R?rpOf(R).rows.map(r=>(r.n||"").trim()):[]})+h}catch(e){console.warn("v111",e);return h}}}
+window.v111Per=k=>{anOf(cur()).per=k;touch();rr()};
+window.v111Plan=()=>{const s=src(cur()),R=rpOf(rpEntry());let n=0;V111.pick(s.rows,s.A.max,s.per).forEach(r=>{const nm=r.n.trim();if(R.rows.some(x=>(x.n||"").trim()===nm))return;const e=R.rows.find(x=>!(x.n||"").trim()),row=e||rpRow();row.n=nm;row.b=row.sug=Math.round(r.p);if(!e)R.rows.push(row);n++});touch();rr();toast(n?`✓ أُضيف ${nStu(n)} إلى الخطة العلاجية`:"موجودون في الخطة")};
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/live.js?v=95"></script>
 <script src="js/cloud.js?v=95"></script>
